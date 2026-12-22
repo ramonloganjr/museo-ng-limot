@@ -2,11 +2,10 @@ import { gsap } from 'gsap';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { remember, restored, type InkJob } from './ink.ts';
 import { EASE, TIME, VIEWS } from './tokens.ts';
 
-gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, SplitText);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
 /** A late script never touches what the visitor can already see. */
 export const isAhead = (el: Element) => el.getBoundingClientRect().top >= innerHeight;
@@ -105,6 +104,31 @@ function journey(wide: boolean) {
   };
 }
 
+/**
+ * The one line in the room that lands word by word. It is split only as it lands and put back whole right after,
+ * so the text people copy or hear is the text that was printed. SplitText did this too, for 5 KB more.
+ */
+function land(line: HTMLElement): () => void {
+  const whole = [...line.childNodes].map((n) => n.cloneNode(true));
+  const words: HTMLElement[] = [];
+  const walk = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+  const texts: Text[] = [];
+  while (walk.nextNode()) texts.push(walk.currentNode as Text);
+  for (const text of texts) {
+    text.replaceWith(...text.data.split(/(\s+)/).filter(Boolean).map((part) => {
+      if (!part.trim()) return part;
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.textContent = part;
+      words.push(word);
+      return word;
+    }));
+  }
+  const mend = () => line.replaceChildren(...whole);
+  const tween = gsap.from(words, { scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, immediateRender: false, onComplete: mend });
+  return () => { tween.kill(); mend(); };
+}
+
 function papers() {
   const sign = document.querySelector('[data-sign]');
   if (sign && isAhead(sign)) gsap.from(sign, { drawSVG: '0%', duration: 1.1, ease: 'power1.inOut', scrollTrigger: { trigger: sign, start: 'top 78%', once: true } });
@@ -119,16 +143,12 @@ function papers() {
 
   // Words and stamps are pressed into place, never hidden first. On a slow phone a late frame must not
   // leave a blank where an acquittal belongs, so nothing here touches opacity and nothing is set early.
-  // The one line in the room that lands word by word. SplitText keeps the sentence whole for screen readers.
   const line = document.querySelector<HTMLElement>('[data-words]');
-  let split: SplitText | null = null;
-  if (line && isAhead(line)) {
-    split = SplitText.create(line, { type: 'words' });
-    gsap.from(split.words, { immediateRender: false, scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, scrollTrigger: { trigger: line, start: 'top 72%', once: true }, onComplete: () => split?.revert() });
-  }
+  let settle = () => {};
+  if (line && isAhead(line)) ScrollTrigger.create({ trigger: line, start: 'top 72%', once: true, onEnter: () => { settle = land(line); } });
 
   for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { immediateRender: false, scale: 1.3, duration: TIME.press, ease: EASE.press, clearProps: 'transform', scrollTrigger: { trigger: stamp, start: 'top 92%', once: true } });
-  return () => split?.revert();
+  return () => settle();
 }
 
 export function start() {

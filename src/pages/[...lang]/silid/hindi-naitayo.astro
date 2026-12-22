@@ -12,7 +12,7 @@ import T from '../../../components/T.astro';
 import Verified from '../../../components/Verified.astro';
 import { content, floors, published } from '../../../data/site.ts';
 import { unbuilt } from '../../../data/wing.ts';
-import { formatNumber, peso, pesoShort } from '../../../i18n/format.ts';
+import { formatNumber, peso } from '../../../i18n/format.ts';
 import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
 import { AMOUNT } from '../../../i18n/ui.ts';
 import Base from '../../../layouts/Base.astro';
@@ -53,7 +53,7 @@ const name = (u: (typeof units)[number], n: number) => (n === 1 ? u.one : u.many
         <li class="level">
           <div class="level__say">
             <h2><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></h2>
-            <p><strong class="nums">{amount.value.kind === 'exact' && peso(amount.value.pesos)}</strong> <T text={amount.label} lang={lang} />, {amount.date.slice(0, 4)}. {AMOUNT[amount.type].word[lang]}.</p>
+            <p><T text={amount.label} lang={lang} />, {amount.date.slice(0, 4)}: <strong class="nums">{amount.value.kind === 'exact' && peso(amount.value.pesos)}</strong>. {AMOUNT[amount.type].word[lang]}.</p>
             <details><summary>{fil ? 'Pinagmulan ng halaga' : 'Source of the amount'}<span class="hidden">: {plain(f.case.title[lang])}</span></summary><Refs refs={amount.sourceRefs} lang={lang} /></details>
           </div>
           {made.map(({ u, r }) => {

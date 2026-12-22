@@ -132,9 +132,15 @@ test.describe('Full', () => {
     await page.route(/\/_astro\/ink-shader.*\.js/, (r) => r.abort());
     await page.goto(ROOM);
     await expect.poll(() => tier(page)).toBe('full');
+    const line = page.locator('[data-words]');
+    const whole = await line.innerHTML();
+    await line.evaluate((e) => { const w = window as unknown as { most: number }; w.most = 0; new MutationObserver(() => { w.most = Math.max(w.most, e.querySelectorAll('.word').length); }).observe(e, { childList: true, subtree: true }); });
     await walk(page);
     await page.waitForTimeout(1200);
     await readable(page);
+    // The key line landed word by word, and is one plain sentence again.
+    expect(await page.evaluate(() => (window as unknown as { most: number }).most)).toBeGreaterThan(2);
+    expect(await line.innerHTML()).toBe(whole);
     // The balance ends on the figure from the records.
     await expect(page.locator('.journey__left')).toContainText('0.11');
     // Ink that came back is remembered on this device only.

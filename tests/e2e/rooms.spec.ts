@@ -245,3 +245,14 @@ test('every room in the museum ends with one thing to do in five minutes', async
     await expect(page.locator('.five a.pull'), path).toHaveAttribute('href', /^https:\/\//);
   }
 });
+test('drawings stay visible in high-contrast themes, light and dark', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' });
+    await page.goto(TRICK);
+    // Ink on white paper: the ink may not turn into the paper's colour.
+    expect(await page.locator('.diagram').evaluate((e) => getComputedStyle(e).color), colorScheme).toBe('rgb(23, 32, 61)');
+    await page.goto(WING);
+    // Pale ink: the sheet behind it stays dark.
+    expect(await page.locator('.level__draw').first().evaluate((e) => getComputedStyle(e).backgroundColor), colorScheme).toBe('rgb(23, 32, 61)');
+  }
+});

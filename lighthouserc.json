@@ -7,7 +7,11 @@
         "http://127.0.0.1:4331/",
         "http://127.0.0.1:4331/silid/pork-barrel/",
         "http://127.0.0.1:4331/panahon/",
-        "http://127.0.0.1:4331/kaso/binhing-hindi-dumating/"
+        "http://127.0.0.1:4331/kaso/binhing-hindi-dumating/",
+        "http://127.0.0.1:4331/nasaan-na-sila/",
+        "http://127.0.0.1:4331/silid/magkano-dapat/",
+        "http://127.0.0.1:4331/silid/hindi-naitayo/",
+        "http://127.0.0.1:4331/silid/ikaw-ang-engineer/"
       ],
       "numberOfRuns": 3,
       "settings": {

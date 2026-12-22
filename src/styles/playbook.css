@@ -44,3 +44,5 @@
 @keyframes put { from { opacity: 0; transform: translateY(-9px); } }
 @keyframes line { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes grow { from { transform: scaleY(0); } }
+/* The drawing is ink on white paper. In a high-contrast theme it keeps its own two colours, or the ink would turn white too. */
+@media (forced-colors: active) { .diagram { forced-color-adjust: none; color: #17203d; background: var(--folder); } }

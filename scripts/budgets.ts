@@ -120,14 +120,14 @@ rows.push(
   ...rooms.filter((r) => r.room).map((r): Row => ({ what: `${r.name}, GSAP bundle, loaded after the text`, got: r.room, limit: 60, unit: 'KB' })),
   { what: 'Enhanced tier extra (shader)', got: room.shader, limit: 75, unit: 'KB' },
 );
-notes.push(`Heaviest page outside the room: ${weights.filter((w) => w.p !== '/silid/pork-barrel/').sort((a, b) => b.all - a.all).map((w) => `${w.p} ${w.all.toFixed(1)} KB`)[0]}.`);
-notes.push(`Room before any motion code: ${(roomFirst.all - roomFirst.room - roomFirst.shader).toFixed(1)} KB.`);
-notes.push(`The offline worker adds its own downloads in the background, after the page has loaded: a first visit to the lobby then totals ${visitWithWorker.all.toFixed(1)} KB, and to the room ${roomWithWorker.all.toFixed(1)} KB. Lite Mode and data saving skip it.`);
+notes.push(`Heaviest page outside the rooms: ${weights.filter((w) => !Object.values(ROOMS).some(([path]) => path === w.p)).sort((a, b) => b.all - a.all).map((w) => `${w.p} ${w.all.toFixed(1)} KB`)[0]}.`);
+notes.push(`Pork Barrel Room before any motion code: ${(roomFirst.all - roomFirst.room - roomFirst.shader).toFixed(1)} KB.`);
+notes.push(`The offline worker adds its own downloads in the background, after the page has loaded: a first visit to the lobby then totals ${visitWithWorker.all.toFixed(1)} KB, and to the Pork Barrel Room ${roomWithWorker.all.toFixed(1)} KB. Lite Mode and data saving skip it.`);
 
 const site = await serve('dist');
 const jobs = NETWORKS.flatMap((n) => PAGES.flatMap((path) => Array.from({ length: RUNS }, () => ({ n, path }))));
 const seen = new Map<string, { lcp: number[]; cls: number[] }>();
-await Promise.all(Array.from({ length: 6 }, async () => {
+await Promise.all(Array.from({ length: 8 }, async () => {
   for (let j = jobs.shift(); j; j = jobs.shift()) {
     const r = await visit(browser, site.url, j.path, j.n);
     const key = `${j.n.name}|${j.path}`;

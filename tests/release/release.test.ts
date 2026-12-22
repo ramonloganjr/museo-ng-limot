@@ -71,9 +71,12 @@ describe('astro build in production', () => {
     expect(r.log).toContain('Complete!');
     expect(r.code).toBe(0);
     for (const gone of ['ikaw-ang-engineer', 'hindi-naitayo']) {
-      expect(existsSync(join(r.dir, 'silid', gone)), gone).toBe(false);
-      const files = readdirSync(r.dir, { recursive: true, encoding: 'utf8' }).filter((n) => /\.(html|xml|json|csv)$/.test(n));
-      expect(files.filter((n) => readFileSync(join(r.dir, n), 'utf8').includes(gone)), gone).toEqual([]);
+      const files = readdirSync(r.dir, { recursive: true, encoding: 'utf8' }).map((n) => n.replaceAll('\\', '/'));
+      // No page and no share card. The template's own script and stylesheet are named after it, and they stay.
+      expect(files.filter((n) => n.includes(gone) && !n.startsWith('_astro/')), gone).toEqual([]);
+      // No link, search entry, or saved list. The method memo may still explain how the room counts.
+      const address = new RegExp(`(silid|cards/\\w+)/${gone}`);
+      expect(files.filter((n) => /\.(html|xml|json|csv|js)$/.test(n) && address.test(readFileSync(join(r.dir, n), 'utf8'))), gone).toEqual([]);
     }
     expect(existsSync(join(r.dir, 'silid/magkano-dapat/index.html'))).toBe(true);
   });
