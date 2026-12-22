@@ -158,8 +158,7 @@ export function start() {
     try {
       const { shaderFor, capable } = await import('./ink-shader.ts');
       if (gone || !capable()) return;
-      shader = shaderFor(jobs);
-      if (shader) root.dataset['tier'] = 'enhanced';
+      shader = shaderFor(jobs, () => { root.dataset['tier'] = 'enhanced'; });
     } catch {
       // The Full tier stays exactly as it is.
     }

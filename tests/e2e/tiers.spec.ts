@@ -40,7 +40,7 @@ test.describe('Core', () => {
     await page.goto(ROOM);
     await page.waitForTimeout(1500);
     expect(await tier(page)).toBe('core');
-    expect(asked.filter((u) => /\/(room|ink-shader)\./.test(u))).toEqual([]);
+    expect(asked.filter((u) => /\/(room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
     await readable(page);
   });
   test('Lite Mode loads no fonts, no motion code, and keeps every fact', async ({ page }) => {
@@ -49,7 +49,7 @@ test.describe('Core', () => {
     page.on('request', (r) => asked.push(r.url()));
     await page.goto(ROOM);
     await page.waitForTimeout(1500);
-    expect(asked.filter((u) => /\.woff2|\/(room|ink-shader)\./.test(u))).toEqual([]);
+    expect(asked.filter((u) => /\.woff2|\/(room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
     await expect(page.locator('#lite')).toHaveAttribute('aria-pressed', 'true');
     await readable(page);
     expect(await sideways(page)).toBeLessThanOrEqual(0);
@@ -172,6 +172,11 @@ test.describe('Full', () => {
 test.describe('Enhanced', () => {
   test('one shader canvas at a time, and it cleans up after itself', async ({ page }) => {
     await page.addInitScript(() => { new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-force-shader', ''); o.disconnect(); } }).observe(document, { childList: true }); });
+    // Waking the graphics chip froze the page for up to 0.4 seconds, so the page itself must never do it.
+    await page.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...a: unknown[]) { document.documentElement.setAttribute('data-drew-here', ''); return (real as (...a: unknown[]) => unknown).apply(this, a); } as typeof real;
+    });
     await page.goto(ROOM);
     await expect.poll(() => tier(page), { timeout: 15_000 }).toBe('enhanced');
     let most = 0;
@@ -182,6 +187,17 @@ test.describe('Enhanced', () => {
       most = Math.max(most, await page.locator('canvas').count());
     }
     expect(most).toBeLessThanOrEqual(1);
+    await expect(page.locator('html')).not.toHaveAttribute('data-drew-here');
+    await readable(page);
+  });
+  test('without the shader worker, the ordinary ink stays', async ({ page }) => {
+    let asked = false;
+    await page.route(/\/_astro\/ink-worker.*\.js/, (r) => { asked = true; return r.abort(); });
+    await page.goto(ROOM);
+    await expect.poll(() => asked, { timeout: 15_000 }).toBe(true);
+    await walk(page);
+    expect(await tier(page)).toBe('full');
+    expect(await page.locator('canvas').count()).toBe(0);
     await readable(page);
   });
 });

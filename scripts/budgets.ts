@@ -18,7 +18,7 @@ const RUNS = 3;
 type Row = { what: string; got: number; limit: number; unit: 'KB' | 'ms' | '' };
 const rows: Row[] = [];
 const notes: string[] = [];
-const isMotion = (p: string) => /\/_astro\/(room|ink-shader)\./.test(p);
+const isMotion = (p: string) => /\/_astro\/(room|ink-shader|ink-worker)[.-]/.test(p);
 const median = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
 async function weigh(browser: Browser, path: string, scroll = false, workers = false) {
@@ -40,7 +40,7 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   await context.close();
   await site.close();
   const sum = (keep: (p: string) => boolean) => sent.filter((s) => keep(s.path)).reduce((n, s) => n + s.bytes, 0) / KB;
-  return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/room\./.test(p)), shader: sum((p) => /\/ink-shader\./.test(p)), requests: sent.length };
+  return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/room\./.test(p)), shader: sum((p) => /\/ink-(shader|worker)[.-]/.test(p)), requests: sent.length };
 }
 async function scrollAll(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);

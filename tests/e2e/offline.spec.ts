@@ -25,7 +25,7 @@ const ready = (page: import('@playwright/test').Page) => page.waitForFunction(as
 test('a saved room opens offline, with its content date', async ({ page, context }) => {
   await page.goto(site.url + ROOM);
   const button = page.locator('[data-save] button');
-  await expect(button).toHaveText(/I-save ang silid na ito \(\d+ KB\)/);
+  await expect(button).toHaveText(/I-save ang silid na ito \(\d+\sKB\)/);
   await button.click();
   await expect(page.locator('[data-save] [role=status]')).toContainText('Naka-save na');
   await context.setOffline(true);
