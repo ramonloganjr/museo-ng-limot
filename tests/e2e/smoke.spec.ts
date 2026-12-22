@@ -46,3 +46,27 @@ test('the peso sign and enye come from our own fonts', async ({ page }) => {
   });
   for (const faces of loaded) { expect(faces.length).toBeGreaterThan(0); expect(new Set(faces)).toEqual(new Set(['loaded'])); }
 });
+test('a visitor asks the museum, and is refused when the question is an accusation', async ({ page }) => {
+  await page.goto('/tanong/');
+  await page.locator('#tanong').fill('Ano ang ghost project?');
+  await page.getByRole('button', { name: 'Iabot' }).click();
+  await expect(page.locator('#sagot h2')).toHaveText('Ghost project');
+  await page.locator('#tanong').fill('Corrupt ba si Perla Di-Umano?');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#sagot h2')).toHaveText('Hindi kami nagtatatak ng tao');
+});
+test('a visitor punches a bingo card, then tears a leaf off the year', async ({ page }) => {
+  await page.goto('/silid/palusot-bingo/');
+  await expect(page.locator('.asks li').filter({ visible: true })).toHaveCount(0);
+  await page.locator('.spot label').first().click();
+  await expect(page.locator('.asks li').filter({ visible: true })).toHaveCount(1);
+  await page.goto('/silid/limot-wrapped/');
+  await page.locator('.leaf__next').first().click();
+  await expect(page.locator('.leaf').nth(1).locator('h2')).toBeInViewport();
+});
+test('a visitor reads every word of a recording without playing it', async ({ page }) => {
+  await page.goto('/silid/boses-ng-baha/');
+  await expect(page.locator('.band__go').first()).toBeVisible();
+  await expect(page.locator('.band__words li').first()).toBeVisible();
+  expect(await page.locator('audio').evaluateAll((as) => (as as HTMLAudioElement[]).every((a) => a.paused))).toBe(true);
+});
