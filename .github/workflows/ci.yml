@@ -29,18 +29,26 @@ jobs:
       - run: npm ci
       - run: npm run test:release
   browsers:
+    name: browsers (${{ matrix.project }})
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { project: [phone, desktop, firefox, webkit] }
+      matrix:
+        include:
+          - { project: phone, browser: chromium }
+          - { project: desktop, browser: chromium }
+          - { project: firefox, browser: firefox }
+          - { project: webkit, browser: webkit }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # A download once hung here until the whole job was cancelled. Now it is stopped and tried once more.
+      - run: timeout 150 npx playwright install --with-deps ${{ matrix.browser }} || timeout 240 npx playwright install --with-deps ${{ matrix.browser }}
+        timeout-minutes: 8
       - run: npm run build:preview
       - run: npx playwright test --project=${{ matrix.project }}
       - if: failure()
@@ -55,7 +63,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: timeout 150 npx playwright install --with-deps chromium || timeout 240 npx playwright install --with-deps chromium
+        timeout-minutes: 8
       - run: npm run build:preview
       - run: npm run budgets
       - run: npm run lighthouse

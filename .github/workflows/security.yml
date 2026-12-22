@@ -5,7 +5,22 @@ on:
   schedule: [{ cron: "20 1 * * 1" }]
 permissions: { contents: read }
 jobs:
+  # GitHub allows CodeQL on a private repository only with a paid Code Security licence.
+  # It starts by itself once the repository is public. A weekly run does not carry this fact, so it is asked for.
+  visibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs: { private: "${{ steps.ask.outputs.private }}" }
+    steps:
+      - id: ask
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          private=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)
+          echo "private=$private" >> "$GITHUB_OUTPUT"
+          if [ "$private" = true ]; then echo "::notice title=CodeQL did not run::This repository is private. CodeQL starts once it is public."; fi
   codeql:
+    needs: visibility
+    if: needs.visibility.outputs.private == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: { contents: read, security-events: write }

@@ -9,6 +9,12 @@ updates:
       # Matched to the installed browsers. See docs/decisions/0002-pinned-tools.md
       - dependency-name: "@playwright/test"
         update-types: [version-update:semver-major]
+      # Astro's checker does not accept TypeScript 7 yet, so npm refuses to install it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday, timezone: Asia/Manila }
+    # The two halves of CodeQL must be the same version.
+    groups:
+      codeql: { patterns: ["github/codeql-action*"] }
