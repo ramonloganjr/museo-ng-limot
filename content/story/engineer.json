@@ -1,0 +1,489 @@
+{
+  "id": "engineer",
+  "isSample": false,
+  "status": "published",
+  "title": {
+    "fil": "Ikaw ang [[en:Engineer]]",
+    "en": "You Are the Engineer"
+  },
+  "lead": {
+    "fil": "Bago ka sa distrito. May pader na itatayo, may ilog sa tabi, at may sobre sa kamay ng kontratista.",
+    "en": "You are new in the district. There is a wall to build, a river beside it, and an envelope in the contractor's hand."
+  },
+  "planMetres": 4,
+  "start": "sobre",
+  "pages": [
+    {
+      "id": "sobre",
+      "when": {
+        "fil": "Unang linggo",
+        "en": "First week"
+      },
+      "title": {
+        "fil": "Ang sobre",
+        "en": "The envelope"
+      },
+      "body": [
+        {
+          "fil": "Unang proyekto mo ang isang pader laban sa baha. Apat na metro ang taas nito sa plano. Sa likod nito, may barangay.",
+          "en": "Your first project is a flood wall. In the plan it is four metres high. Behind it is a village."
+        },
+        {
+          "fil": "Pagbaba mo ng sasakyan, may iniabot na sobre ang kontratista. \"Pang-merienda lang, [[en:Engineer]].\" Nakatingin ang hepe mo. Tumango siya.",
+          "en": "As you step out of the car, the contractor holds out an envelope. \"Just for snacks, Engineer.\" Your chief is watching. Your chief nods."
+        },
+        {
+          "fil": "May sakit ang nanay mo. Tatlong buwan pa bago ka maging regular.",
+          "en": "Your mother is ill. Your job becomes permanent in three months."
+        }
+      ],
+      "scene": {
+        "wall": 0,
+        "steel": "none",
+        "broken": false,
+        "river": 1.2,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Kunin ang sobre",
+            "en": "Take the envelope"
+          },
+          "to": "kinuha"
+        },
+        {
+          "text": {
+            "fil": "Ibalik ang sobre",
+            "en": "Hand it back"
+          },
+          "to": "ibinalik"
+        }
+      ]
+    },
+    {
+      "id": "kinuha",
+      "when": {
+        "fil": "Ikatlong linggo",
+        "en": "Third week"
+      },
+      "title": {
+        "fil": "Wala namang nangyari",
+        "en": "Nothing happened"
+      },
+      "body": [
+        {
+          "fil": "Nabili mo ang gamot ni Nanay. Walang nagtanong. Mas mabait na sa iyo ang lahat sa opisina.",
+          "en": "You bought your mother's medicine. Nobody asked. Everyone at the office is kinder to you now."
+        },
+        {
+          "fil": "Dumating ang bakal. Mas payat ito kaysa sa nasa plano. Inabot sa iyo ang ulat ng inspeksiyon, at isang ballpen.",
+          "en": "The steel arrives. It is thinner than in the plan. Someone hands you the inspection report, and a pen."
+        },
+        {
+          "fil": "\"Nagkakaintindihan naman tayo, di ba?\"",
+          "en": "\"We understand each other, don't we?\""
+        }
+      ],
+      "scene": {
+        "wall": 0.6,
+        "steel": "thin",
+        "broken": false,
+        "river": 1.2,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Pirmahan ang ulat",
+            "en": "Sign the report"
+          },
+          "to": "pumirma"
+        },
+        {
+          "text": {
+            "fil": "Isauli ang sobre at sabihin ang totoo",
+            "en": "Return the envelope and tell the truth"
+          },
+          "to": "isinauli"
+        }
+      ]
+    },
+    {
+      "id": "ibinalik",
+      "when": {
+        "fil": "Ikatlong linggo",
+        "en": "Third week"
+      },
+      "title": {
+        "fil": "Tahimik ang opisina",
+        "en": "The office goes quiet"
+      },
+      "body": [
+        {
+          "fil": "Walang nagalit. Wala lang kumakausap sa iyo. Nawala ang pangalan mo sa listahan ng mga meeting.",
+          "en": "Nobody got angry. They just stopped talking to you. Your name is gone from the meeting list."
+        },
+        {
+          "fil": "Dumating ang bakal. Mas payat ito kaysa sa nasa plano. \"Pumirma ka na lang,\" sabi ng hepe mo. \"Ganyan din ako noong bago ako.\"",
+          "en": "The steel arrives. It is thinner than in the plan. \"Just sign,\" says your chief. \"I was like you when I was new.\""
+        },
+        {
+          "fil": "Nasa mesa niya ang papel para maging regular ka.",
+          "en": "The paper that makes your job permanent is on that desk."
+        }
+      ],
+      "scene": {
+        "wall": 0.6,
+        "steel": "thin",
+        "broken": false,
+        "river": 1.2,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Pumirma. Kailangan mo ang trabaho.",
+            "en": "Sign. You need the job."
+          },
+          "to": "pumirma"
+        },
+        {
+          "text": {
+            "fil": "Sukatin ang bakal, at isulat sa logbook",
+            "en": "Measure the steel, and write it in the logbook"
+          },
+          "to": "sinukat"
+        }
+      ]
+    },
+    {
+      "id": "pumirma",
+      "when": {
+        "fil": "Ikaanim na buwan",
+        "en": "Sixth month"
+      },
+      "title": {
+        "fil": "Natapos sa oras",
+        "en": "Finished on time"
+      },
+      "body": [
+        {
+          "fil": "May ribbon, may litrato, may lechon. Nasa ulat ang pirma mo. Wala roon ang sa hepe mo.",
+          "en": "There is a ribbon, a photo, and roast pig. Your signature is on the report. Your chief's is not."
+        },
+        {
+          "fil": "Tatlong metro lang ang pader, hindi apat. Sabi ng isang mason, may parteng walang bakal sa loob.",
+          "en": "The wall is three metres high, not four. A mason says parts of it have no steel inside."
+        },
+        {
+          "fil": "Sa Biyernes, may bagyo.",
+          "en": "On Friday, there is a typhoon."
+        }
+      ],
+      "scene": {
+        "wall": 3,
+        "steel": "thin",
+        "broken": false,
+        "river": 1.8,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Manahimik. Tapos na iyon.",
+            "en": "Say nothing. It is done."
+          },
+          "to": "bumigay"
+        },
+        {
+          "text": {
+            "fil": "Puntahan ang barangay, at aminin na mahina ang pader",
+            "en": "Go to the village, and admit that the wall is weak"
+          },
+          "to": "lumikas"
+        }
+      ]
+    },
+    {
+      "id": "isinauli",
+      "when": {
+        "fil": "Ikaapat na linggo",
+        "en": "Fourth week"
+      },
+      "title": {
+        "fil": "Dalawang papel",
+        "en": "Two papers"
+      },
+      "body": [
+        {
+          "fil": "Isinauli mo ang sobre sa harap ng dalawang testigo. Nagastos mo na ang kalahati, kaya nangutang ka.",
+          "en": "You returned the envelope in front of two witnesses. Half was already spent, so you borrowed money."
+        },
+        {
+          "fil": "Dalawang papel ang nasa harap mo. Ang isa, salaysay tungkol sa sobre. Kapag pinirmahan mo iyon, kasama ka sa iimbestigahan. Ang isa, ulat na walang problema ang bakal.",
+          "en": "Two papers are in front of you. One is a statement about the envelope. Sign it, and you will be investigated too. The other is a report that the steel is fine."
+        }
+      ],
+      "scene": {
+        "wall": 1,
+        "steel": "thin",
+        "broken": false,
+        "river": 1.2,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Pirmahan ang salaysay",
+            "en": "Sign the statement"
+          },
+          "to": "salaysay"
+        },
+        {
+          "text": {
+            "fil": "Pirmahan ang ulat",
+            "en": "Sign the report"
+          },
+          "to": "pumirma"
+        }
+      ]
+    },
+    {
+      "id": "sinukat",
+      "when": {
+        "fil": "Ikalawang buwan",
+        "en": "Second month"
+      },
+      "title": {
+        "fil": "Hindi pasado ang bakal",
+        "en": "The steel fails the test"
+      },
+      "body": [
+        {
+          "fil": "Lumabas ang test na hiningi mo. Hindi pasado ang bakal. \"Baka mali ang test,\" sabi ng hepe mo.",
+          "en": "The test you asked for is back. The steel fails. \"Maybe the test is wrong,\" says your chief."
+        },
+        {
+          "fil": "Dalawa pa ang papel sa mesa: ang paglipat mo sa bodega sa kabilang bayan, at ang ulat na puwede mo pang baguhin.",
+          "en": "Two more papers are on the desk: your transfer to a warehouse in another town, and the report, which you could still change."
+        },
+        {
+          "fil": "\"May iba namang pipirma niyan kung ayaw mo.\"",
+          "en": "\"Someone else will sign it if you won't.\""
+        }
+      ],
+      "scene": {
+        "wall": 1,
+        "steel": "thin",
+        "broken": false,
+        "river": 1.2,
+        "village": 0
+      },
+      "choices": [
+        {
+          "text": {
+            "fil": "Huwag baguhin ang ulat. Tanggapin ang paglipat.",
+            "en": "Leave the report as it is. Accept the transfer."
+          },
+          "to": "inilipat"
+        },
+        {
+          "text": {
+            "fil": "Bigyan ng kopya ang awditor at ang barangay",
+            "en": "Give copies to the auditor and the village"
+          },
+          "to": "kasama"
+        }
+      ]
+    },
+    {
+      "id": "bumigay",
+      "when": {
+        "fil": "Biyernes, madaling-araw",
+        "en": "Friday, before dawn"
+      },
+      "title": {
+        "fil": "Bumigay ang pader",
+        "en": "The wall gives way"
+      },
+      "body": [
+        {
+          "fil": "Sa parteng walang bakal ito unang bumigay. Natutulog ang barangay. Umabot sa bubong ang tubig.",
+          "en": "It breaks first where there was no steel. The village is asleep. The water reaches the roofs."
+        },
+        {
+          "fil": "Sa imbestigasyon, isang pirma lang ang nasa ulat. Sa iyo iyon.",
+          "en": "At the inquiry, there is only one signature on the report. It is yours."
+        }
+      ],
+      "scene": {
+        "wall": 3,
+        "steel": "thin",
+        "broken": true,
+        "river": 3.6,
+        "village": 2.8
+      },
+      "ending": {
+        "meaning": {
+          "fil": "Ang inspeksiyon ang huling tumitingin bago takpan ng semento ang bakal. Kapag hindi totoo ang ulat, wala nang ibang makakakita.",
+          "en": "The inspection is the last look before cement covers the steel. When the report is false, nobody else can see it."
+        },
+        "honest": false,
+        "trickId": "tinipid-na-materyales"
+      }
+    },
+    {
+      "id": "lumikas",
+      "when": {
+        "fil": "Biyernes, madaling-araw",
+        "en": "Friday, before dawn"
+      },
+      "title": {
+        "fil": "Walang tao sa mga bahay",
+        "en": "The houses are empty"
+      },
+      "body": [
+        {
+          "fil": "Sinigawan ka nila. Pero lumikas sila. Nang bumigay ang pader, walang natutulog sa likod nito.",
+          "en": "They shouted at you. But they left. When the wall broke, nobody was sleeping behind it."
+        },
+        {
+          "fil": "Kinasuhan ka dahil sa pirma mo. Nasa rekord din na ikaw ang nagbabala. Hindi binubura ng isa ang isa.",
+          "en": "You are charged because of your signature. The record also says that you gave the warning. Neither one erases the other."
+        }
+      ],
+      "scene": {
+        "wall": 3,
+        "steel": "thin",
+        "broken": true,
+        "river": 3.6,
+        "village": 2.8
+      },
+      "ending": {
+        "meaning": {
+          "fil": "Huli na ang pag-amin para sa pader. Hindi ito huli para sa mga tao.",
+          "en": "It was too late to save the wall. It was not too late for the people."
+        },
+        "honest": false,
+        "trickId": "tinipid-na-materyales"
+      }
+    },
+    {
+      "id": "salaysay",
+      "when": {
+        "fil": "Ikaanim na buwan",
+        "en": "Sixth month"
+      },
+      "title": {
+        "fil": "Kasama ka sa kaso",
+        "en": "You are in the case too"
+      },
+      "body": [
+        {
+          "fil": "Itinigil ang proyekto habang may imbestigasyon. Kalahati pa lang ang pader nang dumating ang bagyo. Umabot sa baywang ang tubig sa barangay.",
+          "en": "The project stopped during the inquiry. The wall was only half built when the typhoon came. In the village, the water was waist deep."
+        },
+        {
+          "fil": "Wala ka nang trabaho, at may kaso ka. Dahil sa salaysay mo, apat na pangalan na ang iniimbestigahan, hindi na isa.",
+          "en": "You have no job, and you face a case. Because of your statement, four names are under investigation, not one."
+        }
+      ],
+      "scene": {
+        "wall": 2,
+        "steel": "thin",
+        "broken": false,
+        "river": 3.6,
+        "village": 0.9
+      },
+      "ending": {
+        "meaning": {
+          "fil": "Puwedeng managot ang isang tao, at makatulong pa rin para lumabas ang totoo.",
+          "en": "A person can be held to account, and still help the truth come out."
+        },
+        "honest": false,
+        "trickId": "kickback"
+      }
+    },
+    {
+      "id": "inilipat",
+      "when": {
+        "fil": "Ikaanim na buwan",
+        "en": "Sixth month"
+      },
+      "title": {
+        "fil": "Sa bodega",
+        "en": "In the warehouse"
+      },
+      "body": [
+        {
+          "fil": "Iba ang pumirma. Pero nasa rekord na ang test mo, kaya dinagdagan nila ng bakal ang parteng sinukat mo.",
+          "en": "Someone else signed. But your test was already on record, so they added steel to the part you had measured."
+        },
+        {
+          "fil": "Dumating ang bagyo. Umapaw ang tubig, pero tumayo ang pader. Hanggang tuhod ang baha sa barangay.",
+          "en": "The typhoon came. Water poured over the wall, but it stood. In the village, the flood was knee deep."
+        },
+        {
+          "fil": "Nagbibilang ka ng turnilyo sa bodega. Hindi ka naging regular. Walang tumawag para magpasalamat.",
+          "en": "You are counting screws in a warehouse. The permanent job never came. Nobody called to thank you."
+        }
+      ],
+      "scene": {
+        "wall": 3,
+        "steel": "full",
+        "broken": false,
+        "river": 3.6,
+        "village": 0.5
+      },
+      "ending": {
+        "meaning": {
+          "fil": "Ganito puwedeng magmukha ang pagtanggi: may kapalit, at hindi mo agad makikita kung may silbi. Mayroon.",
+          "en": "Refusing can look like this: it costs you, and you may not see at once whether it did any good. It did."
+        },
+        "honest": true,
+        "trickId": "tinipid-na-materyales"
+      }
+    },
+    {
+      "id": "kasama",
+      "when": {
+        "fil": "Makalipas ang isang taon",
+        "en": "One year later"
+      },
+      "title": {
+        "fil": "Buo, pero huli",
+        "en": "Whole, but late"
+      },
+      "body": [
+        {
+          "fil": "Pinalitan ang bakal. Labing-isang buwang naantala ang pader. Binaha ang kalsada noong unang malakas na ulan, at ikaw ang sinisi.",
+          "en": "The steel was replaced. The wall was eleven months late. The road flooded in the first heavy rain, and you were blamed."
+        },
+        {
+          "fil": "Nang dumating ang bagyo, apat na metro na ang pader. Tuyo ang barangay.",
+          "en": "When the typhoon came, the wall was four metres high. The village stayed dry."
+        },
+        {
+          "fil": "Hindi ka na-promote. Pero may sariling kopya na ng plano ang barangay.",
+          "en": "You were not promoted. But the village now keeps its own copy of the plan."
+        }
+      ],
+      "scene": {
+        "wall": 4,
+        "steel": "full",
+        "broken": false,
+        "river": 3.6,
+        "village": 0
+      },
+      "ending": {
+        "meaning": {
+          "fil": "Mas mahirap patahimikin ang isang ulat kapag marami ang may kopya.",
+          "en": "A report is harder to silence when many people hold a copy."
+        },
+        "honest": true,
+        "trickId": "tinipid-na-materyales"
+      }
+    }
+  ]
+}

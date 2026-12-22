@@ -339,6 +339,37 @@
       ]
     }
   ],
+  "prices": [
+    {
+      "id": "pr-tulay",
+      "isSample": true,
+      "caseId": "tulay",
+      "item": {
+        "fil": "Isang sako ng semento",
+        "en": "One sack of cement"
+      },
+      "date": "1996",
+      "paid": 215,
+      "paidRefs": [
+        {
+          "sourceId": "src-tulay-audit",
+          "page": "16"
+        }
+      ],
+      "fair": 98,
+      "fairRefs": [
+        {
+          "sourceId": "src-tulay-presyo",
+          "page": "2"
+        }
+      ],
+      "scaleMax": 400,
+      "note": {
+        "fil": "Para ito sa tulay na walang ilog.",
+        "en": "It was for the bridge with no river."
+      }
+    }
+  ],
   "sources": [
     {
       "id": "src-tulay-audit",
@@ -373,6 +404,19 @@
       "publisher": "Kataas-taasang Hukumang Halimbawa (kathang-isip)",
       "type": "court-ruling-final",
       "date": "2012-02-28",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-tulay-presyo",
+      "isSample": true,
+      "title": "Halimbawang Listahan ng Presyo ng Materyales, 1996",
+      "publisher": "Tanggapan ng Halimbawang Presyo (kathang-isip)",
+      "type": "official-record",
+      "date": "1996-01-20",
       "url": null,
       "archiveUrl": null,
       "accessedOn": null,

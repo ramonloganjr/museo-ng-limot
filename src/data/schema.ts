@@ -151,6 +151,26 @@ export const Claim = z.strictObject({
 });
 export type Claim = z.infer<typeof Claim>;
 
+/** One item for "Magkano Dapat?". The price paid must come from an audit, and the fair price from an official document. */
+export const PriceCheck = z
+  .strictObject({
+    id: Id,
+    isSample: z.boolean(),
+    caseId: Id,
+    /** With its unit, such as "one sack of cement". */
+    item: Text,
+    date: LooseDate,
+    paid: Pesos,
+    paidRefs: Refs,
+    fair: Pesos,
+    fairRefs: Refs,
+    /** Right end of the measuring tape. Round, and chosen so that it does not give the answer away. */
+    scaleMax: Pesos,
+    note: Text,
+  })
+  .refine((p) => p.scaleMax > Math.max(p.paid, p.fair), 'scaleMax must be longer than both prices');
+export type PriceCheck = z.infer<typeof PriceCheck>;
+
 /** One file per case. A reviewer approves the whole file at one exact hash. */
 export const CaseFile = z.strictObject({
   case: Case,
@@ -159,6 +179,7 @@ export const CaseFile = z.strictObject({
   outcomes: z.array(Outcome),
   amounts: z.array(Amount),
   claims: z.array(Claim),
+  prices: z.array(PriceCheck).default([]),
   sources: z.array(Source),
 });
 export type CaseFile = z.infer<typeof CaseFile>;
@@ -190,7 +211,8 @@ export const Room = z.strictObject({
         details: z.array(Text).default([]),
         /** Figures a drawing is built from, so the drawing can never disagree with the text. */
         count: z.strictObject({ part: z.number().int().nonnegative(), whole: z.number().int().positive(), unit: Text }).optional(),
-        price: z.strictObject({ item: Text, billed: Pesos, market: Pesos }).optional(),
+        /** An item in the same case's `prices`, so the room and "Magkano Dapat?" can never disagree. */
+        priceId: Id.optional(),
       }),
     )
     .min(6)
@@ -210,8 +232,54 @@ export const Lobby = z.strictObject({
 });
 export type Lobby = z.infer<typeof Lobby>;
 
-export const Trick = z.strictObject({ id: Id, name: Text, plain: Text, signs: z.array(Text).min(2).max(4) });
+export const Trick = z
+  .strictObject({
+    id: Id,
+    name: Text,
+    plain: Text,
+    /** Reads the numbers printed on the diagram, in order. It is also the diagram's text equivalent. */
+    steps: z.array(Text).length(3),
+    signs: z.array(Text).min(2).max(4),
+    /** The question that goes with each sign, in the same order. */
+    ask: z.array(Text).min(2).max(4),
+  })
+  .refine((t) => t.signs.length === t.ask.length, 'Every sign needs its own question');
 export type Trick = z.infer<typeof Trick>;
+
+/** "The Unbuilt Wing". What one thing costs, in which year, and who says so. */
+export const UnitCosts = z.strictObject({
+  id: z.literal('unit-costs'),
+  isSample: z.boolean(),
+  status: PublishStatus,
+  lastVerified: Day,
+  items: z.array(z.strictObject({ id: Id, one: Text, many: Text, pesos: Pesos, year: z.number().int(), sourceRefs: Refs })).min(1).max(4),
+  sources: z.array(Source).min(1),
+});
+export type UnitCosts = z.infer<typeof UnitCosts>;
+
+/** "Ikaw ang Engineer". Fiction by design, so it is labelled as a story even when every record is real. */
+const Metres = z.number().min(0).max(6);
+export const Story = z.strictObject({
+  id: z.literal('engineer'),
+  isSample: z.literal(false),
+  status: PublishStatus,
+  title: Text,
+  lead: Text,
+  planMetres: Metres,
+  start: Id,
+  pages: z.array(z.strictObject({
+    id: Id,
+    when: Text,
+    title: Text,
+    body: z.array(Text).min(1).max(4),
+    /** What stands beside the river on this page, in metres. The drawing and its caption are both made from this. */
+    scene: z.strictObject({ wall: Metres, steel: z.enum(['none', 'thin', 'full']), broken: z.boolean(), river: Metres, village: Metres }),
+    choices: z.array(z.strictObject({ text: Text, to: Id })).max(3).default([]),
+    /** Only on the last page of a path. `honest` marks an ending reached by refusing. */
+    ending: z.strictObject({ meaning: Text, honest: z.boolean(), trickId: Id }).nullable().default(null),
+  })).min(6),
+});
+export type Story = z.infer<typeof Story>;
 
 export const Review = z.strictObject({
   /** A key printed by `npm run review:hash`, such as `case:<id>`, `room:<id>`, `memo:<name>`, or `channels`. */

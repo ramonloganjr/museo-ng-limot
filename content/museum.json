@@ -1,11 +1,11 @@
 {
   "replyEmail": null,
   "dataset": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": null,
     "changes": {
-      "fil": "Unang bersiyon. Kathang-isip ang lahat ng tala.",
-      "en": "First version. Every record is fictional."
+      "fil": "Idinagdag ang mga talaan ng presyo at ng gastos sa pagtatayo. Kathang-isip pa rin ang lahat ng tala.",
+      "en": "Added the price and building-cost tables. Every record is still fictional."
     }
   }
 }

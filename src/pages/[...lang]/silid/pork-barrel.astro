@@ -60,6 +60,7 @@ const tally = [
   { n: n((s) => s.status === 'charged'), fil: 'wala pang desisyon', en: 'with no decision yet' },
 ].filter((x) => x.n > 0);
 const official = file.people[0]!;
+const price = file.prices.find((p) => p.id === resibo.priceId)!;
 ---
 <Base lang={lang} path="/silid/pork-barrel/" title={room.title[lang]} description={room.lead[lang]} tab="room" card="pork-barrel" isSample={room.isSample}>
   <header class="room-head on-folder sheet-head" data-from="room">
@@ -144,11 +145,11 @@ const official = file.people[0]!;
     <div class="s-resibo__in">
       <div class="slot"><div class="receipt" data-receipt>
         <table class="receipt__price">
-          <caption>{fil ? 'Halimbawang resibo' : 'Sample receipt'}: <T text={resibo.price!.item} lang={lang} /></caption>
+          <caption>{fil ? 'Halimbawang resibo' : 'Sample receipt'}: <T text={price.item} lang={lang} /></caption>
           <tbody>
-            <tr><th scope="row">{fil ? 'Siningil' : 'Billed'}</th><td>{peso(resibo.price!.billed)}</td></tr>
-            <tr><th scope="row">{fil ? 'Presyo sa bayan' : 'Price in town'}</th><td>{peso(resibo.price!.market)}</td></tr>
-            <tr class="over"><th scope="row">{fil ? 'Patong' : 'Overprice'}</th><td>{peso(resibo.price!.billed - resibo.price!.market)}</td></tr>
+            <tr><th scope="row">{fil ? 'Siningil' : 'Billed'}</th><td>{peso(price.paid)}</td></tr>
+            <tr><th scope="row">{fil ? 'Presyo sa bayan' : 'Price in town'}</th><td>{peso(price.fair)}</td></tr>
+            <tr class="over"><th scope="row">{fil ? 'Patong' : 'Overprice'}</th><td>{peso(price.paid - price.fair)}</td></tr>
           </tbody>
         </table>
         <table>

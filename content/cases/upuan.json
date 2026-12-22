@@ -246,6 +246,37 @@
       ]
     }
   ],
+  "prices": [
+    {
+      "id": "pr-upuan",
+      "isSample": true,
+      "caseId": "upuan",
+      "item": {
+        "fil": "Isang upuan ng estudyante",
+        "en": "One school chair"
+      },
+      "date": "2003",
+      "paid": 2000,
+      "paidRefs": [
+        {
+          "sourceId": "src-upuan-audit",
+          "page": "11"
+        }
+      ],
+      "fair": 640,
+      "fairRefs": [
+        {
+          "sourceId": "src-upuan-presyo",
+          "page": "3"
+        }
+      ],
+      "scaleMax": 3000,
+      "note": {
+        "fil": "48,000 ang binili. Karamihan, dumating nang walang paa.",
+        "en": "48,000 were bought. Most arrived without legs."
+      }
+    }
+  ],
   "sources": [
     {
       "id": "src-upuan-audit",
@@ -280,6 +311,19 @@
       "publisher": "Hukumang Halimbawa (kathang-isip)",
       "type": "court-ruling-final",
       "date": "2016-10-12",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-upuan-presyo",
+      "isSample": true,
+      "title": "Halimbawang Listahan ng Presyo ng Gamit sa Paaralan, 2003",
+      "publisher": "Tanggapan ng Halimbawang Presyo (kathang-isip)",
+      "type": "official-record",
+      "date": "2003-02-14",
       "url": null,
       "archiveUrl": null,
       "accessedOn": null,

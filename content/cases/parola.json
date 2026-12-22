@@ -215,6 +215,37 @@
       ]
     }
   ],
+  "prices": [
+    {
+      "id": "pr-parola",
+      "isSample": true,
+      "caseId": "parola",
+      "item": {
+        "fil": "Isang ilaw ng parola",
+        "en": "One lighthouse lamp"
+      },
+      "date": "2018",
+      "paid": 1850000,
+      "paidRefs": [
+        {
+          "sourceId": "src-parola-audit",
+          "page": "8"
+        }
+      ],
+      "fair": 310000,
+      "fairRefs": [
+        {
+          "sourceId": "src-parola-presyo",
+          "page": "5"
+        }
+      ],
+      "scaleMax": 3000000,
+      "note": {
+        "fil": "Binayaran ang ilaw. Walang nakitang ilaw ang mga awditor.",
+        "en": "The lamp was paid for. Auditors found no lamp."
+      }
+    }
+  ],
   "sources": [
     {
       "id": "src-parola-audit",
@@ -262,6 +293,19 @@
       "publisher": "Hukumang Halimbawa (kathang-isip)",
       "type": "court-record",
       "date": "2025-08-29",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-parola-presyo",
+      "isSample": true,
+      "title": "Halimbawang Listahan ng Presyo ng Kagamitan, 2018",
+      "publisher": "Tanggapan ng Halimbawang Presyo (kathang-isip)",
+      "type": "official-record",
+      "date": "2018-03-05",
       "url": null,
       "archiveUrl": null,
       "accessedOn": null,

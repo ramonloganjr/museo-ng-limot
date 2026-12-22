@@ -3,7 +3,8 @@ import { releaseMode } from './gate.ts';
 import { chargeState, manilaToday } from './legal.ts';
 import type { LifetimeCase } from './lifetime.ts';
 import { loadContent } from './load.ts';
-import type { CaseFile, Source } from './schema.ts';
+import type { CaseFile, Source, Text } from './schema.ts';
+import { wingAmount } from './wing.ts';
 import { plain, type Lang } from '../i18n/text.ts';
 
 export const content = loadContent();
@@ -28,7 +29,26 @@ export const featured = (() => {
   const file = caseById(room.caseId);
   return { room, file, claim: file.claims.find((c) => c.id === lobby.claimId)! };
 })();
-const sources = new Map(content.files.flatMap((f) => f.sources).map((s) => [s.id, s]));
+const sources = new Map([...content.files.flatMap((f) => f.sources), ...content.unitCosts.sources].map((s) => [s.id, s]));
+
+export const tricks = content.tricks.map((x) => ({ ...x, cases: published.filter((f) => f.case.tricks.includes(x.id)) })).filter((x) => x.cases.length > 0).sort((a, b) => b.cases.length - a.cases.length);
+export const prices = published.flatMap((f) => f.prices.map((p) => ({ p, f })));
+export const story = content.story.status === 'published' ? content.story : null;
+/** One floor of the building that was never built, per case with a proven exact amount. Largest first is decided per unit on the page. */
+export const floors = content.unitCosts.status === 'published' ? published.flatMap((f) => { const amount = wingAmount(f); return amount ? [{ f, amount }] : []; }) : [];
+
+/** Every room in the museum, with what a visitor does there. A withdrawn room is left out of every list at once. */
+export type Exhibit = { id: string; path: string; name: Text; does: Text };
+const T = (fil: string, en: string): Text => ({ fil, en });
+export const exhibits: Exhibit[] = [
+  ...rooms.map((r) => ({ id: r.id, path: `/silid/${r.id}/`, name: r.title, does: T('Sundan ang piso hanggang sa bukid.', 'Follow one peso to the farm.') })),
+  ...(story ? [{ id: 'engineer', path: '/silid/ikaw-ang-engineer/', name: story.title, does: T('May sobre. Ikaw ang magpapasya.', 'There is an envelope. You decide.') }] : []),
+  ...(prices.length ? [{ id: 'magkano', path: '/silid/magkano-dapat/', name: T('Magkano Dapat?', 'How Much Should It Cost?'), does: T('Hulaan ang tamang presyo, saka buksan ang resibo.', 'Guess the fair price, then open the receipt.') }] : []),
+  ...(floors.length ? [{ id: 'hindi-naitayo', path: '/silid/hindi-naitayo/', name: T('Ang Hindi Naitayo', 'The Unbuilt Wing'), does: T('Tingnan ang puwedeng naipatayo ng pera.', 'See what the money could have built.') }] : []),
+  { id: 'nasaan', path: '/nasaan-na-sila/', name: T('Nasaan Na Sila?', 'Where Are They Now?'), does: T('Hanapin ang nangyari sa bawat charge.', 'Look up what happened to every charge.') },
+  { id: 'panahon', path: '/panahon/', name: T('Sa Panahon Mo', 'In Your Lifetime'), does: T('Isulat ang taon mo sa libro.', 'Write your year in the book.') },
+  { id: 'orasan', path: '/orasan/', name: T('Orasan ng Hustisya', 'The Justice Clock'), does: T('Bilangin ang mga araw na wala pang desisyon.', 'Count the days without a decision.') },
+];
 export const sourceById = (id: string): Source => sources.get(id)!;
 export const yearOf = (date: string): number => Number(date.slice(0, 4));
 

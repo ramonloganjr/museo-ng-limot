@@ -243,14 +243,7 @@
         "k-binhi-presyo"
       ],
       "details": [],
-      "price": {
-        "item": {
-          "fil": "Binhi, isang sako",
-          "en": "Seeds, one sack"
-        },
-        "billed": 2400,
-        "market": 1200
-      }
+      "priceId": "pr-binhi"
     },
     {
       "id": "bukid",

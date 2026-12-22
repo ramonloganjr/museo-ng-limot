@@ -4,6 +4,7 @@
  */
 import type { Content } from './load.ts';
 import { SOURCE_TYPES, type Source, type SourceRef } from './schema.ts';
+import { storyProblems } from './story.ts';
 
 export type Issue = { level: 'integrity' | 'release'; code: string; record: string; message: string };
 
@@ -22,10 +23,12 @@ export function checkContent(content: Content): Issue[] {
   const sources = new Map<string, Source>();
   for (const f of content.files) {
     claimId(f.case.id, 'cases');
-    for (const [kind, list] of Object.entries({ people: f.people, charges: f.charges, outcomes: f.outcomes, amounts: f.amounts, claims: f.claims, sources: f.sources }))
+    for (const [kind, list] of Object.entries({ people: f.people, charges: f.charges, outcomes: f.outcomes, amounts: f.amounts, claims: f.claims, prices: f.prices, sources: f.sources }))
       for (const r of list) claimId(r.id, `${f.case.id}/${kind}`);
     for (const s of f.sources) sources.set(s.id, s);
   }
+  for (const s of content.unitCosts.sources) { claimId(s.id, 'unit-costs/sources'); sources.set(s.id, s); }
+  for (const u of content.unitCosts.items) claimId(u.id, 'unit-costs/items');
   const slugs = content.files.map((f) => f.case.slug);
   slugs.forEach((s, i) => slugs.indexOf(s) !== i && add('integrity', 'duplicate-slug', s, 'Two cases share this address'));
 
@@ -54,7 +57,7 @@ export function checkContent(content: Content): Issue[] {
     checkRefs(id, f.case.sourceRefs, null);
     for (const t of f.case.tricks) if (!trickIds.has(t)) add('integrity', 'unknown-trick', id, `Trick "${t}" does not exist`);
     for (const r of f.case.dateRanges) if (r.to && r.to < r.from) add('integrity', 'date-order', id, 'A date range ends before it starts');
-    for (const list of [f.charges, f.amounts, f.claims])
+    for (const list of [f.charges, f.amounts, f.claims, f.prices])
       for (const r of list) if (r.caseId !== id) add('integrity', 'wrong-case', r.id, `Says it belongs to "${r.caseId}" but is filed under "${id}"`);
 
     for (const p of f.people) {
@@ -80,6 +83,15 @@ export function checkContent(content: Content): Issue[] {
     for (const a of f.amounts) checkRefs(a.id, a.sourceRefs, null);
     for (const c of f.claims) checkRefs(c.id, c.sourceRefs, c.attribution !== null);
 
+    // A price is only worth guessing when both sides are on paper.
+    for (const p of f.prices) {
+      checkRefs(p.id, p.paidRefs, null);
+      checkRefs(p.id, p.fairRefs, null);
+      const types = (refs: SourceRef[]) => refs.map((r) => sources.get(r.sourceId)?.type);
+      if (!types(p.paidRefs).includes('audit')) add('integrity', 'price-source', p.id, 'The price paid must come from an official audit');
+      if (!types(p.fairRefs).some((t) => t === 'audit' || t === 'official-record')) add('integrity', 'price-source', p.id, 'The fair price must come from an audit or an official record');
+    }
+
     // 3. Money in one group may be counted once per type.
     const groups = new Map<string, number>();
     for (const a of f.amounts) {
@@ -93,7 +105,7 @@ export function checkContent(content: Content): Issue[] {
     for (const [key, n] of groups) if (n !== 1) add('integrity', 'overlap', id, `Overlap group ${key} must count exactly one amount, but counts ${n}`);
 
     // 4. A sample record cannot hide inside a real case, or the reverse.
-    const samples = [f.people, f.charges, f.outcomes, f.amounts, f.claims, f.sources].flat();
+    const samples = [f.people, f.charges, f.outcomes, f.amounts, f.claims, f.prices, f.sources].flat();
     for (const r of samples) if (r.isSample !== f.case.isSample) add('integrity', 'mixed-sample', r.id, 'Sample and real records are mixed in one case');
   }
 
@@ -105,6 +117,7 @@ export function checkContent(content: Content): Issue[] {
     if (room.isSample !== f.case.isSample) add('integrity', 'mixed-sample', room.id, 'The room and its case disagree about being a sample');
     if (room.status === 'published' && f.case.status !== 'published') add('integrity', 'draft-case', room.id, 'A published room points to a draft case');
     for (const s of room.scenes) for (const c of s.claimIds) if (!f.claims.some((x) => x.id === c)) add('integrity', 'unknown-claim', `${room.id}/${s.id}`, `Claim "${c}" does not exist`);
+    for (const s of room.scenes) if (s.priceId && !f.prices.some((x) => x.id === s.priceId)) add('integrity', 'unknown-price', `${room.id}/${s.id}`, `Price "${s.priceId}" does not exist`);
     const get = (id: string) => f.amounts.find((a) => a.id === id);
     const total = get(room.journey.totalAmountId);
     const parts = [...room.journey.stops, room.journey.arrived].map((s) => get(s.amountId));
@@ -116,6 +129,14 @@ export function checkContent(content: Content): Issue[] {
       if (sum !== total.value.pesos) add('integrity', 'journey', room.id, `The pieces add up to ${sum}, not ${total.value.pesos}`);
     }
   }
+  for (const u of content.unitCosts.items) {
+    checkRefs(u.id, u.sourceRefs, null);
+    if (!u.sourceRefs.some((r) => ['audit', 'official-record'].includes(sources.get(r.sourceId)?.type ?? ''))) add('integrity', 'price-source', u.id, 'A unit cost must come from an audit or an official record');
+  }
+  for (const s of content.unitCosts.sources) if (s.isSample !== content.unitCosts.isSample) add('integrity', 'mixed-sample', s.id, 'Sample and real records are mixed in the unit costs');
+  for (const message of storyProblems(content.story)) add('integrity', 'story', 'story:engineer', message);
+  for (const p of content.story.pages) if (p.ending && !trickIds.has(p.ending.trickId)) add('integrity', 'unknown-trick', `story:engineer/${p.id}`, `Trick "${p.ending.trickId}" does not exist`);
+
   const lobbyRoom = content.rooms.find((r) => r.id === content.lobby.roomId);
   if (!lobbyRoom) add('integrity', 'unknown-room', 'lobby', `Room "${content.lobby.roomId}" does not exist`);
   else if (!byCase.get(lobbyRoom.caseId)?.claims.some((c) => c.id === content.lobby.claimId)) add('integrity', 'unknown-claim', 'lobby', 'The lobby fact is not backed by a claim');

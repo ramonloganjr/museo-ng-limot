@@ -9,6 +9,20 @@
       "fil": "Bayad na ang proyekto pero wala ito, o hindi natapos.",
       "en": "The project is paid for, but it is missing or unfinished."
     },
+    "steps": [
+      {
+        "fil": "Sa papel: tapos na, may pirma, may litrato.",
+        "en": "On paper: finished, signed, and photographed."
+      },
+      {
+        "fil": "Lumabas ang bayad.",
+        "en": "The payment goes out."
+      },
+      {
+        "fil": "Sa lugar: damo pa rin.",
+        "en": "On site: still only grass."
+      }
+    ],
     "signs": [
       {
         "fil": "May karatula pero walang ginagawa",
@@ -22,6 +36,20 @@
         "fil": "Lumang litrato ang patunay",
         "en": "The proof is an old photo"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Kailan dapat matapos, at magkano na ang nabayaran?",
+        "en": "When should it be finished, and how much has been paid?"
+      },
+      {
+        "fil": "Puwede bang makita ang ulat na nagsasabing tapos na?",
+        "en": "May I see the report that says it is finished?"
+      },
+      {
+        "fil": "Kailan at saan kinunan ang litrato?",
+        "en": "When and where was the photo taken?"
+      }
     ]
   },
   {
@@ -34,6 +62,20 @@
       "fil": "Isang grupong nasa papel lang ang tumatanggap ng pondo.",
       "en": "A group that exists only on paper receives the money."
     },
+    "steps": [
+      {
+        "fil": "Tatlong pangalan, tatlong papeles.",
+        "en": "Three names, three sets of papers."
+      },
+      {
+        "fil": "Iisang address ang nakasulat sa lahat.",
+        "en": "All of them give the same address."
+      },
+      {
+        "fil": "Doon sa address: walang opisina.",
+        "en": "At that address: no office."
+      }
+    ],
     "signs": [
       {
         "fil": "Bagong rehistro, malaki agad ang pondo",
@@ -47,6 +89,20 @@
         "fil": "Walang natapos na proyekto",
         "en": "No finished project"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Kailan ito narehistro, at kailan unang nabigyan ng pondo?",
+        "en": "When was it registered, and when was it first funded?"
+      },
+      {
+        "fil": "Sino ang nakausap sa address na ito?",
+        "en": "Who was met at this address?"
+      },
+      {
+        "fil": "Ano na ang natapos nila, at saan ito makikita?",
+        "en": "What have they finished, and where can it be seen?"
+      }
     ]
   },
   {
@@ -59,6 +115,20 @@
       "fil": "Mas mataas ang binayaran kaysa presyo sa palengke.",
       "en": "The government paid more than the market price."
     },
+    "steps": [
+      {
+        "fil": "Ang presyo sa bayan.",
+        "en": "The price in town."
+      },
+      {
+        "fil": "Ang siningil sa gobyerno para sa parehong bagay.",
+        "en": "What the government was billed for the same thing."
+      },
+      {
+        "fil": "Ang agwat. Buwis ang nagbayad nito.",
+        "en": "The gap. Taxes paid for it."
+      }
+    ],
     "signs": [
       {
         "fil": "Malayo sa presyo ng ibang bayan",
@@ -72,6 +142,20 @@
         "fil": "Hinati ang bili sa maliliit",
         "en": "One purchase split into small ones"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Magkano ito binili ng katabing bayan?",
+        "en": "What did the next town pay for it?"
+      },
+      {
+        "fil": "Anong brand, sukat, at dami ang nasa kontrata?",
+        "en": "What brand, size, and quantity are in the contract?"
+      },
+      {
+        "fil": "Bakit hindi ito binili nang isang bagsak?",
+        "en": "Why was it not bought all at once?"
+      }
     ]
   },
   {
@@ -84,6 +168,20 @@
       "fil": "May nanalo na bago pa magsimula ang bidding.",
       "en": "The winner is chosen before the bidding starts."
     },
+    "steps": [
+      {
+        "fil": "Tatlong kompanya ang sumali.",
+        "en": "Three companies submit bids."
+      },
+      {
+        "fil": "Isa ang nanalo. Sa susunod, iba naman.",
+        "en": "One wins. Next time, it is another one."
+      },
+      {
+        "fil": "Iisa ang may-ari ng tatlo.",
+        "en": "One owner is behind all three."
+      }
+    ],
     "signs": [
       {
         "fil": "Pare-pareho ang sumasali, salit-salitan ang nananalo",
@@ -97,6 +195,20 @@
         "fil": "Masyadong maikli ang panahon para sumali",
         "en": "Too little time to submit a bid"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Sino ang mga sumali sa huling limang bidding?",
+        "en": "Who joined the last five biddings?"
+      },
+      {
+        "fil": "Sino ang mga may-ari sa rehistro ng bawat kompanya?",
+        "en": "Who are the registered owners of each company?"
+      },
+      {
+        "fil": "Kailan ito ipinaskil, at kailan ang huling araw?",
+        "en": "When was it posted, and when was the deadline?"
+      }
     ]
   },
   {
@@ -109,6 +221,20 @@
       "fil": "May parte ng bayad na ibinabalik nang palihim sa nag-apruba.",
       "en": "Part of the payment goes secretly back to whoever approved it."
     },
+    "steps": [
+      {
+        "fil": "Binayaran ng gobyerno ang kontratista.",
+        "en": "The government pays the contractor."
+      },
+      {
+        "fil": "Mas maliit ang napunta sa gawa kaysa sa nasa kontrata.",
+        "en": "Less goes into the work than the contract says."
+      },
+      {
+        "fil": "May parteng bumalik sa nag-apruba. Wala ito sa resibo.",
+        "en": "Part of it returns to whoever approved it. No receipt shows this."
+      }
+    ],
     "signs": [
       {
         "fil": "Laging iisang kontratista ang pinipili",
@@ -122,6 +248,20 @@
         "fil": "May \"ahente\" na walang malinaw na trabaho",
         "en": "An \"agent\" with no clear job"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Ilang kontrata na ang napunta sa kanila, at paano sila napili?",
+        "en": "How many contracts have they won, and how were they chosen?"
+      },
+      {
+        "fil": "Sino ang nag-inspeksiyon, at ano ang nakita niya?",
+        "en": "Who inspected the work, and what did they find?"
+      },
+      {
+        "fil": "Ano ang trabaho ng ahente, at sino ang nagbayad sa kanya?",
+        "en": "What does the agent do, and who paid them?"
+      }
     ]
   },
   {
@@ -134,6 +274,20 @@
       "fil": "May sumusuweldo na hindi totoong nagtatrabaho.",
       "en": "Someone who does not really work there is on the payroll."
     },
+    "steps": [
+      {
+        "fil": "Walo ang pangalan sa payroll.",
+        "en": "There are eight names on the payroll."
+      },
+      {
+        "fil": "Tatlo ang pumapasok.",
+        "en": "Three people come to work."
+      },
+      {
+        "fil": "Iisa ang kumukuha ng suweldo ng lima.",
+        "en": "One person collects the pay of the other five."
+      }
+    ],
     "signs": [
       {
         "fil": "Pangalang walang nakakakilala sa opisina",
@@ -147,6 +301,20 @@
         "fil": "Magkakapareho ang pirma",
         "en": "Matching signatures"
       }
+    ],
+    "ask": [
+      {
+        "fil": "Saan siya nakatalaga, at sino ang hepe niya?",
+        "en": "Where is this person assigned, and who is their chief?"
+      },
+      {
+        "fil": "Sino ang pumirma para sa bawat suweldo?",
+        "en": "Who signed for each salary?"
+      },
+      {
+        "fil": "Sino ang nagpatunay na pumasok sila?",
+        "en": "Who certified that they came to work?"
+      }
     ]
   },
   {
@@ -159,6 +327,20 @@
       "fil": "Buo ang bayad pero mahina o kulang ang ginamit.",
       "en": "The full price was paid for weak or missing materials."
     },
+    "steps": [
+      {
+        "fil": "Ang nasa plano: makapal, at puno ng bakal.",
+        "en": "The plan: thick, and full of steel."
+      },
+      {
+        "fil": "Ang itinayo: manipis, at kulang ang bakal.",
+        "en": "What was built: thin, and short of steel."
+      },
+      {
+        "fil": "Sa labas, pareho ang itsura. Pareho rin ang bayad.",
+        "en": "From outside they look the same. So does the bill."
+      }
+    ],
     "signs": [
       {
         "fil": "Mabilis masira",
@@ -171,6 +353,20 @@
       {
         "fil": "Walang ulat ng inspeksiyon",
         "en": "No inspection report"
+      }
+    ],
+    "ask": [
+      {
+        "fil": "Hanggang kailan ang garantiya, at sino ang mag-aayos?",
+        "en": "How long is the warranty, and who must repair it?"
+      },
+      {
+        "fil": "Puwede bang makita ang listahan ng materyales sa kontrata?",
+        "en": "May I see the list of materials in the contract?"
+      },
+      {
+        "fil": "Nasaan ang ulat ng inspeksiyon, at sino ang pumirma?",
+        "en": "Where is the inspection report, and who signed it?"
       }
     ]
   }

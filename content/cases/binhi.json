@@ -807,6 +807,37 @@
       ]
     }
   ],
+  "prices": [
+    {
+      "id": "pr-binhi",
+      "isSample": true,
+      "caseId": "binhi",
+      "item": {
+        "fil": "Isang sako ng binhi",
+        "en": "One sack of seeds"
+      },
+      "date": "2010-06",
+      "paid": 2400,
+      "paidRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "27"
+        }
+      ],
+      "fair": 1200,
+      "fairRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "27"
+        }
+      ],
+      "scaleMax": 4000,
+      "note": {
+        "fil": "Parehong bayan, parehong buwan, magkaibang presyo.",
+        "en": "Same town, same month, different price."
+      }
+    }
+  ],
   "sources": [
     {
       "id": "src-binhi-audit",

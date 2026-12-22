@@ -1,0 +1,80 @@
+{
+  "id": "unit-costs",
+  "isSample": true,
+  "status": "published",
+  "lastVerified": "2026-12-22",
+  "items": [
+    {
+      "id": "silid-aralan",
+      "one": {
+        "fil": "silid-aralan",
+        "en": "classroom"
+      },
+      "many": {
+        "fil": "silid-aralan",
+        "en": "classrooms"
+      },
+      "pesos": 3200000,
+      "year": 2024,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gastos-2024",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "id": "health-center",
+      "one": {
+        "fil": "[[en:health center]]",
+        "en": "health centre"
+      },
+      "many": {
+        "fil": "[[en:health center]]",
+        "en": "health centres"
+      },
+      "pesos": 6500000,
+      "year": 2024,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gastos-2024",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "id": "balon",
+      "one": {
+        "fil": "balon na may bomba",
+        "en": "well with a pump"
+      },
+      "many": {
+        "fil": "balon na may bomba",
+        "en": "wells with pumps"
+      },
+      "pesos": 1300000,
+      "year": 2024,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gastos-2024",
+          "page": "12"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-gastos-2024",
+      "isSample": true,
+      "title": "Halimbawang Listahan ng Gastos sa Pagtatayo, 2024",
+      "publisher": "Kagawaran ng Halimbawang Pagtatayo (kathang-isip)",
+      "type": "official-record",
+      "date": "2024-07-01",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

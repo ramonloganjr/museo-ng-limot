@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import { recordHash } from './hash.ts';
-import { CaseFile, Channel, Correction, Cpi, Lobby, Museum, Review, Room, Trick } from './schema.ts';
+import { CaseFile, Channel, Correction, Cpi, Lobby, Museum, Review, Room, Story, Trick, UnitCosts } from './schema.ts';
 
 export type Unit = { key: string; file: string; isSample: boolean; status: 'draft' | 'published'; hash: string };
 
@@ -12,6 +12,8 @@ export type Content = {
   lobby: Lobby;
   tricks: Trick[];
   channels: Channel[];
+  unitCosts: UnitCosts;
+  story: Story;
   corrections: Correction[];
   reviews: Review[];
   cpi: Cpi;
@@ -58,6 +60,8 @@ export function loadContent(root = contentRoot()): Content {
   });
   const tricks = read(z.array(Trick), join(root, 'tricks.json'));
   const channels = read(z.array(Channel), join(root, 'channels.json'));
+  const unitCosts = read(UnitCosts, join(root, 'unit-costs.json'));
+  const story = read(Story, join(root, 'story', 'engineer.json'));
   const corrections = read(z.array(Correction), join(root, 'corrections.json'));
   const museum = read(Museum, join(root, 'museum.json'));
   const cpi = read(Cpi, join(root, 'reference', 'cpi.json'));
@@ -68,6 +72,8 @@ export function loadContent(root = contentRoot()): Content {
     lobby,
     tricks,
     channels,
+    unitCosts,
+    story,
     corrections,
     reviews: readFolder(z.array(Review), join(root, 'reviews')).flatMap((r) => r.data),
     museum,
@@ -76,6 +82,8 @@ export function loadContent(root = contentRoot()): Content {
       ...cases.map((c) => unit(`case:${c.data.case.id}`, c.file, c.data, c.data.case)),
       ...rooms.map((r) => unit(`room:${r.data.id}`, r.file, r.data, r.data)),
       unit('lobby', join(root, 'lobby.json'), lobby, lobby),
+      unit('unit-costs', join(root, 'unit-costs.json'), unitCosts, unitCosts),
+      unit('story:engineer', join(root, 'story', 'engineer.json'), story, story),
       // Not case records, but one changed link or address here could mislead or endanger a visitor.
       unit('tricks', join(root, 'tricks.json'), tricks, real),
       unit('channels', join(root, 'channels.json'), channels, real),

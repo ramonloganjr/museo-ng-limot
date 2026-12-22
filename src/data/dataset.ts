@@ -93,7 +93,26 @@ export function dataset(content: Content): Table[] {
       { name: 'attribution_en', type: 'text', about: 'Who said it, when it rests on testimony or reporting', get: (c) => (c.attribution ? plain(c.attribution.en) : null) },
       { name: 'sources', type: 'list', about: 'Source IDs with page or paragraph', get: (c) => refs(c.sourceRefs) },
     ]),
-    table('sources', 'Every document cited.', files.flatMap((f) => f.sources), [
+    table('prices', 'What was paid for one item, next to its documented reference price.', files.flatMap((f) => f.prices), [
+      { name: 'price_id', type: 'text', about: 'Price ID', get: (p) => p.id },
+      { name: 'case_id', type: 'text', about: 'Case ID', get: (p) => p.caseId },
+      { name: 'is_sample', type: 'boolean', about: 'True when the record is fictional', get: (p) => p.isSample },
+      { name: 'item_en', type: 'text', about: 'The item and its unit, in English', get: (p) => plain(p.item.en) },
+      { name: 'date', type: 'date', about: 'Date of both prices. May be a year or month only', get: (p) => p.date },
+      { name: 'paid_php', type: 'number', about: 'Price paid for one, according to an audit, in original pesos', get: (p) => p.paid },
+      { name: 'paid_sources', type: 'list', about: 'Source IDs with page or paragraph', get: (p) => refs(p.paidRefs) },
+      { name: 'reference_php', type: 'number', about: 'Documented reference price for one, in original pesos', get: (p) => p.fair },
+      { name: 'reference_sources', type: 'list', about: 'Source IDs with page or paragraph', get: (p) => refs(p.fairRefs) },
+    ]),
+    table('unit_costs', 'What one building or facility costs. Used only by the Unbuilt Wing.', content.unitCosts.status === 'published' ? content.unitCosts.items : [], [
+      { name: 'unit_id', type: 'text', about: 'Unit ID', get: (u) => u.id },
+      { name: 'is_sample', type: 'boolean', about: 'True when the record is fictional', get: () => content.unitCosts.isSample },
+      { name: 'name_en', type: 'text', about: 'What is built, in English', get: (u) => plain(u.one.en) },
+      { name: 'cost_php', type: 'number', about: 'Cost of one, in pesos of cost_year', get: (u) => u.pesos },
+      { name: 'cost_year', type: 'number', about: 'Year of the cost', get: (u) => u.year },
+      { name: 'sources', type: 'list', about: 'Source IDs with page or paragraph', get: (u) => refs(u.sourceRefs) },
+    ]),
+    table('sources', 'Every document cited.', [...files.flatMap((f) => f.sources), ...(content.unitCosts.status === 'published' ? content.unitCosts.sources : [])], [
       { name: 'source_id', type: 'text', about: 'Source ID', get: (s) => s.id },
       { name: 'is_sample', type: 'boolean', about: 'True when the document is fictional', get: (s) => s.isSample },
       { name: 'title', type: 'text', about: 'Title of the document', get: (s) => s.title },
@@ -127,7 +146,7 @@ export function dataFiles(content: Content, builtOn: string): { file: string; la
   const dictionary = { columns: ['table', 'column', 'type', 'about'].map((n) => ({ name: n, type: 'text', about: '' })), rows: tables.flatMap((t) => t.columns.map((c) => ({ table: t.name, column: c.name, type: c.type, about: c.about }))) };
   const label: Record<string, { fil: string; en: string }> = {
     cases: { fil: 'Mga kaso', en: 'Cases' }, people: { fil: 'Mga tao', en: 'People' }, charges: { fil: 'Mga charge', en: 'Charges' }, outcomes: { fil: 'Mga desisyon', en: 'Rulings' },
-    amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },
+    amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, prices: { fil: 'Mga presyo', en: 'Prices' }, unit_costs: { fil: 'Gastos sa pagtatayo', en: 'Building costs' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },
   };
   return [
     { file: name('all', 'json'), label: { fil: 'Lahat, sa isang JSON', en: 'Everything, in one JSON' }, body: JSON.stringify({ name: 'Museo ng Limot', version, license: license ?? 'None chosen yet', builtOn, sample, notice: sample ? 'SAMPLE DATA. Every record is fictional.' : 'Selected documented cases. This does not measure all corruption.', changes, tables: tables.map((t) => ({ name: t.name, about: t.about, columns: t.columns, rows: t.rows })) }, null, 1) },
