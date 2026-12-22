@@ -5,9 +5,13 @@
 @font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/courier-prime.woff2') format('woff2'); font-display: swap; }
 /* Courier Prime has no peso sign. Archivo's is used, so the glyph never comes from an unknown font. */
 @font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/peso.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+20B1; }
-/* Stand-ins with matched widths, so the page does not move when the real fonts land. */
-@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue'); size-adjust: 100%; }
-@font-face { font-family: 'Museo Narrow Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; size-adjust: 68%; }
+/* Stand-ins with measured widths, so the page does not move when the real fonts land. The tabs need their own,
+   or they wrap to a second row on a small phone and push the whole page down. */
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 400 500; size-adjust: 98%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 600 900; size-adjust: 96%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 50% 76%; size-adjust: 69%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 77% 90%; size-adjust: 79%; }
+@font-face { font-family: 'Museo Narrow Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; size-adjust: 61%; }
 
 @layer reset {
   *, ::before, ::after { box-sizing: border-box; }

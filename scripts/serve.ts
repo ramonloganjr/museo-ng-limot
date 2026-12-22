@@ -54,7 +54,9 @@ export function serve(dir: string, port = 0): Promise<{ url: string; server: Ser
     if (!cache.has(key)) cache.set(key, zip ? gzipSync(readFileSync(file), { level: 6 }) : readFileSync(file));
     const body = cache.get(key)!;
     if (zip) { headers['content-encoding'] = 'gzip'; headers['vary'] = 'accept-encoding'; }
-    res.writeHead(status, { ...headers, 'content-length': body.length }).end(req.method === 'HEAD' ? undefined : body);
+    for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+    res.setHeader('content-length', body.length);
+    res.writeHead(status).end(req.method === 'HEAD' ? undefined : body);
   });
   return new Promise((ok) => server.listen(port, '127.0.0.1', () => {
     const a = server.address();

@@ -102,6 +102,8 @@ const [weights, room, visitWithWorker, roomWithWorker] = await Promise.all([
 ]);
 const lobby = weights[0]!;
 const roomFirst = weights[1]!;
+// A size that is too good to be true means the scale is broken, not that the page is light.
+if (lobby.all < 20 || lobby.js < 1 || lobby.fonts < 10 || room.room < 20 || room.shader < 5) throw new Error(`The byte count is not believable: ${JSON.stringify({ lobby, room })}`);
 rows.push(
   { what: 'Lobby, whole first load', got: lobby.all, limit: 100, unit: 'KB' },
   { what: 'JavaScript on first load, heaviest page', got: Math.max(...weights.map((w) => w.js)), limit: 35, unit: 'KB' },

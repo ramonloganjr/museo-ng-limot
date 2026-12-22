@@ -11,14 +11,17 @@ if (lite) {
   lite.hidden = false;
   show();
   lite.addEventListener('click', () => {
-    const on = !root.hasAttribute('data-lite');
-    root.toggleAttribute('data-lite', on);
+    const on = lite.getAttribute('aria-pressed') !== 'true';
+    lite.setAttribute('aria-pressed', String(on));
     try {
       localStorage.setItem('museo:lite', on ? '1' : '0');
     } catch {
       // Private browsing can refuse storage. The switch still works for this page.
     }
-    show();
-    window.dispatchEvent(new CustomEvent('museo:lite', { detail: on }));
+    // The switch answers first. Changing fonts and stopping the scenes is slow on a cheap phone, so it waits one frame.
+    requestAnimationFrame(() => setTimeout(() => {
+      root.toggleAttribute('data-lite', on);
+      window.dispatchEvent(new CustomEvent('museo:lite', { detail: on }));
+    }));
   });
 }

@@ -61,6 +61,22 @@ test.describe('Core', () => {
   });
 });
 
+test('nothing moves when our fonts arrive late', async ({ page }) => {
+  test.slow();
+  await page.route(/\.woff2$/, async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+  await page.addInitScript(() => {
+    const w = window as unknown as { cls: number };
+    w.cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number })[]) w.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  });
+  for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/metodo/halaga/', '/en/', '/en/orasan/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+    expect(await page.evaluate(() => (window as unknown as { cls: number }).cls), path).toBeLessThan(0.05);
+  }
+});
+
 test.describe('Full', () => {
   test('blocked motion scripts leave a complete page and no error', async ({ page }) => {
     await page.route(/\/_astro\/(room|boot|pork-barrel).*\.js/, (r) => r.abort());
