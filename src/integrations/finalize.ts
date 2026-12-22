@@ -14,6 +14,9 @@ import * as pagefind from 'pagefind';
 import { GLYPHS } from '../../scripts/glyphs.ts';
 import { releaseMode } from '../data/gate.ts';
 import { loadContent } from '../data/load.ts';
+import { formatDate } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { packEntries, zip } from './pack.ts';
 
 type Page = { path: string; file: string; html: string };
 const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
@@ -61,6 +64,17 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
     p.html = p.html.replaceAll(`%SAVE_URLS:${p.path}%`, urls.join(' ')).replaceAll(`%SAVE_KB:${p.path}%`, String(kb));
     if (/%SAVE_/.test(p.html)) problems.push(`${p.path}: a save placeholder was not filled in`);
     writeFileSync(p.file, p.html);
+  }
+
+  // The classroom pack holds the finished pages, so it is cut after everything else in them is final.
+  for (const lang of ['fil', 'en'] as Lang[]) {
+    const page = pages.find((p) => p.path === (lang === 'en' ? '/en/klase/' : '/klase/'));
+    if (!page) continue;
+    const date = page.html.match(/name="museo:content-date" content="([\d-]+)"/)![1]!;
+    const pack = zip(packEntries(dist, pages, lang, formatDate(date, lang)), date);
+    writeFileSync(join(dist, 'klase', `museo-klase-${lang}.zip`), pack);
+    page.html = page.html.replaceAll('%PACK_KB%', String(Math.ceil(pack.length / 1024)));
+    writeFileSync(page.file, page.html);
   }
 
   // 2. Checks on every page.

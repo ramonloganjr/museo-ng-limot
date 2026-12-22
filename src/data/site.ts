@@ -66,6 +66,9 @@ export const exhibits: Exhibit[] = [
   ...(years.length ? [{ id: 'wrapped', path: '/silid/limot-wrapped/', name: T('[[en:Limot Wrapped]]', 'Limot Wrapped'), does: T('Punitin ang taon, isang dahon bawat bilang.', 'Tear off the year, one number per leaf.'), tag: T(years.map((y) => y.year).sort().join(', '), years.map((y) => y.year).sort().join(', ')) }] : []),
   ...(palusot ? [{ id: 'bingo', path: '/silid/palusot-bingo/', name: T('Palusot Bingo', 'Palusot Bingo'), does: T('Buksan habang may hearing. Butasan ang palusot na marinig mo.', 'Open it during a hearing. Punch the excuse you hear.'), tag: T(`${palusot.items.length} palusot`, `${palusot.items.length} excuses`) }] : []),
 ];
+/** A lesson needs its room, so it leaves the schedule when the room is withdrawn. */
+export const lessons = content.lessons.filter((l) => l.status === 'published' && exhibits.some((x) => x.id === l.exhibitId)).sort((a, b) => a.order - b.order);
+if (lessons.length) exhibits.push({ id: 'klase', path: '/klase/', name: T('Klase sa museo', 'The museum in class'), does: T('Kunin ang aralin, pagsusulit, at susi.', 'Take a lesson, its quiz, and the answer key.'), tag: T(`${lessons.length} aralin`, `${lessons.length} lesson${lessons.length === 1 ? '' : 's'}`) });
 export const sourceById = (id: string): Source => sources.get(id)!;
 
 export const lifetimeCases = (lang: Lang): LifetimeCase[] =>

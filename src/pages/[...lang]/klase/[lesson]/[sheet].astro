@@ -1,0 +1,49 @@
+---
+/** The quiz and its answer key. Both are sheets of paper first, and web pages second. */
+import '../../../../styles/class.css';
+import Icon from '../../../../components/Icon.astro';
+import T from '../../../../components/T.astro';
+import { contentDate, lessons } from '../../../../data/site.ts';
+import { formatDate } from '../../../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../../../i18n/text.ts';
+import Base from '../../../../layouts/Base.astro';
+export const getStaticPaths = () => langPaths().flatMap((p) => lessons.flatMap((l) => (['pagsusulit', 'susi'] as const).map((sheet) => ({ params: { ...p.params, lesson: l.id, sheet }, props: { ...p.props, l, sheet } }))));
+const { lang, l, sheet } = Astro.props as { lang: Lang; l: (typeof lessons)[number]; sheet: 'pagsusulit' | 'susi' };
+const fil = lang === 'fil';
+const key = sheet === 'susi';
+const name = plain(l.title[lang]);
+const letter = (i: number) => 'ABCD'[i]!;
+---
+<Base lang={lang} path={`/klase/${l.id}/${sheet}/`} tab="room" card="klase" surface="paper" isSample={false} index={!key}
+  title={key ? (fil ? `Susi: ${name}` : `Answer key: ${name}`) : fil ? `Pagsusulit: ${name}` : `Quiz: ${name}`}
+  description={fil ? `${l.quiz.length} tanong at isang bukás na tanong, sa isang papel.` : `${l.quiz.length} questions and one open question, on one sheet.`}>
+  <div class="desk sheet-head" data-from="room">
+    <p class="desk__tools"><a href={href(`/klase/${l.id}/`, lang)}>{fil ? 'Bumalik sa aralin' : 'Back to the lesson'}</a> <button class="plainbtn" type="button" data-print hidden>{fil ? 'I-print' : 'Print'}</button></p>
+    <article class:list={['quiz', { 'quiz--key': key }]}>
+      <h1>{key && (fil ? 'Susi: ' : 'Answer key: ')}<T text={l.title} lang={lang} /></h1>
+      {!key && <p class="quiz__who"><span>{fil ? 'Pangalan' : 'Name'}</span><span>{fil ? 'Pangkat' : 'Section'}</span><span>{fil ? 'Petsa' : 'Date'}</span></p>}
+      {key ? null : <p>{fil ? 'Bilugan ang titik ng pinakatamang sagot.' : 'Circle the letter of the best answer.'}</p>}
+      <ol class="quiz__items">
+        {l.quiz.map((q) => (
+          <li>
+            <p class="quiz__ask"><T text={q.ask} lang={lang} /></p>
+            {key ? (
+              <Fragment>
+                <p class="quiz__right"><Icon name="final" /><strong>{letter(q.answer)}. <T text={q.options[q.answer]!} lang={lang} /></strong></p>
+                <p><T text={q.why} lang={lang} /></p>
+              </Fragment>
+            ) : (
+              <ol class="quiz__opts">{q.options.map((o, i) => <li><b>{letter(i)}</b> <span><T text={o} lang={lang} /></span></li>)}</ol>
+            )}
+          </li>
+        ))}
+        <li>
+          <p class="quiz__ask"><T text={l.open.ask} lang={lang} /></p>
+          {key ? <p><strong>{fil ? 'Hanapin sa sagot' : 'Look for'}:</strong> <T text={l.open.look} lang={lang} /></p> : <svg class="quiz__lines" viewBox="0 0 100 25" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5H100M0 10H100M0 15H100M0 20H100M0 25H100" /></svg>}
+        </li>
+      </ol>
+      <p class="label quiz__foot">Museo ng Limot. {fil ? 'Nilalaman hanggang' : 'Content up to'} {formatDate(contentDate, lang)}.</p>
+    </article>
+  </div>
+</Base>
+<script>import '../../../../scripts/print.ts';</script>

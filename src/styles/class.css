@@ -1,0 +1,94 @@
+/* The schedule on a classroom door, a lesson plan, and a sheet of paper. Ruled, plain, and made to be printed. */
+.class { padding: clamp(1.4rem, 3.4vw, 3.4rem) var(--gutter) 0; }
+.class__head { display: grid; gap: .9rem; }
+.class__head h1 { font-size: clamp(2.6rem, 1.7rem + 4.4vw, 7rem); }
+.class__head h1 span { display: block; }
+.class__head p { font-size: 1.1875rem; font-weight: 600; max-width: 38ch; }
+.program { margin-top: clamp(1.6rem, 4vw, 4rem); border: var(--line); border-top-width: .5rem; }
+.program > li { max-width: none; display: grid; grid-template-columns: minmax(4.4rem, 5.4rem) minmax(0, 1fr); }
+.program > li + li { border-top: var(--line); }
+.program__min { display: grid; align-content: start; justify-items: center; gap: .3rem; padding: 1.1rem .3rem; border-right: var(--line); grid-row: 1 / 4; }
+.program__min b { font-size: clamp(3rem, 2.4rem + 2vw, 5.6rem); line-height: .85; }
+.program__what { padding: .7rem 1rem 0; display: grid; gap: .5rem; align-content: start; }
+.program h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 3.4rem); }
+.program h2 a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); }
+.program dl { padding: .7rem 1rem 0; display: grid; gap: .3rem; }
+.program dl div { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+.program dt { font-weight: 600; }
+.program dt::after { content: ':'; }
+.program__sheets { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.program > li > .program__sheets { padding: .3rem 1rem .8rem; }
+.program__sheets a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+.pack { padding: clamp(3rem, 7vw, 7rem) var(--gutter) 0; display: grid; gap: 1.6rem 5vw; }
+.pack > div { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+@media (min-width: 60rem) {
+  .program > li { grid-template-columns: 9.5rem minmax(0, 7fr) minmax(0, 3.4fr) 9rem; }
+  .program__min { grid-row: 1; padding-block: 1.6rem; }
+  .program__what { padding: 1.1rem 1.6rem 1.6rem; }
+  .program dl { padding: 1.5rem 1.4rem; border-left: var(--line); align-content: start; gap: .8rem; }
+  .program dl div { display: block; }
+  .program > li > .program__sheets { flex-direction: column; border-left: var(--line); padding: 1rem 1.2rem; }
+  .pack { grid-template-columns: 6fr 6fr; }
+}
+
+.lesson { padding: clamp(1rem, 2.4vw, 2.4rem) var(--gutter) 0; }
+.lesson__head { display: grid; gap: .6rem; padding-bottom: clamp(1.4rem, 3vw, 3rem); }
+.lesson__head .label a { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: .6rem; }
+.lesson__head h1 { max-width: 15em; font-size: clamp(2.2rem, 1.5rem + 3.2vw, 5.6rem); line-height: 1.02; }
+.field { border-top: var(--line); padding: 1rem 0 1.5rem; display: grid; gap: .6rem 4vw; }
+.field > h2 { font: 700 1.0625rem/1.4 var(--text); font-stretch: 100%; word-spacing: 0; }
+.field > ul, .field > div { display: grid; gap: .6rem; justify-items: start; }
+.field > ul > li { padding-left: 1.4rem; position: relative; }
+.field > ul > li::before { content: ''; position: absolute; left: 0; top: .72em; width: .7rem; border-top: 2px solid var(--ink); }
+.lesson__room { display: inline-block; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 3.2rem); min-height: var(--tap); }
+.steps { display: grid; gap: 1.8rem; }
+.steps li { display: grid; gap: .5rem; max-width: none; }
+.steps svg { width: 100%; height: 1rem; }
+.steps__all { fill: none; }
+.steps svg { border-block: 1px solid var(--rule); }
+.steps__now { fill: var(--ink); }
+.steps h3 .typed { font-weight: 400; font-stretch: 100%; font-size: 1.0625rem; white-space: nowrap; }
+.lesson__date { border-top: var(--line); padding-top: .8rem; max-width: none; }
+@media (min-width: 60rem) { .field { grid-template-columns: 3fr 9fr; } }
+
+/* The sheet lies on a manila desk, so what is paper and what is not is plain to see. */
+.desk { background: var(--folder); padding: .6rem var(--gutter) clamp(2rem, 4vw, 4rem); border-bottom: 1.5px solid #17203d; }
+.desk__tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.4rem; max-width: 54rem; margin: 0 auto .8rem; color: #17203d; }
+.desk__tools a { display: inline-flex; align-items: center; min-height: 3rem; color: #17203d; }
+.desk__tools button { background: #fff; border-color: #17203d; }
+.desk :focus-visible { outline-color: #17203d; }
+.quiz { max-width: 54rem; margin-inline: auto; padding: clamp(1.2rem, 4vw, 3.4rem); background: #fff; color: #17203d; display: grid; gap: 1.1rem; }
+.quiz h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); }
+.quiz__who { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; max-width: none; }
+.quiz__who span { flex: 1 1 9rem; border-bottom: 1.5px solid #17203d; padding-bottom: .1rem; min-height: 2.2rem; }
+.quiz__who span:first-child { flex: 3 1 14rem; }
+.quiz__items { counter-reset: q; display: grid; gap: 1.2rem; }
+.quiz__items > li { counter-increment: q; position: relative; padding-left: 2rem; display: grid; gap: .5rem; max-width: none; break-inside: avoid; }
+.quiz__items > li::before { content: counter(q) '.'; position: absolute; left: 0; font-weight: 800; }
+.quiz__ask { font-weight: 600; max-width: none; }
+.quiz__opts { display: grid; gap: .3rem; }
+.quiz__opts li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .6rem; max-width: none; }
+.quiz__right { display: flex; align-items: center; gap: .6rem; }
+.quiz__right svg { flex: none; width: 1.3rem; height: 1.3rem; }
+.quiz__lines { width: 100%; height: 10rem; }
+.quiz__lines path { stroke: #17203d; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
+.quiz__foot { border-top: 1px solid #17203d; padding-top: .5rem; max-width: none; }
+@media (forced-colors: active) { .steps__now { fill: CanvasText; } .quiz { border: 1.5px solid; } .quiz__lines path { stroke: CanvasText; } }
+@page { margin: 13mm 15mm; }
+@media print {
+  html { font-size: 10.5pt; }
+  body { background: #fff; }
+  body:has(.quiz) :is(.top, .foot, .desk__tools), body:has(.lesson) :is(.top, .foot) { display: none; }
+  .desk { background: none; border: 0; padding: 0; }
+  .quiz { padding: 0; max-width: none; gap: .8rem; }
+  .quiz h1 { font-size: 20pt; }
+  .quiz__items { gap: .85rem; }
+  .quiz__items > li { gap: .3rem; }
+  .quiz__opts { gap: .1rem; }
+  .quiz__lines { height: 34mm; }
+  .lesson { padding: 0; }
+  .lesson__head h1 { font-size: 24pt; }
+  .field { grid-template-columns: 3fr 9fr; padding: .6rem 0 .8rem; }
+  .steps { gap: .9rem; }
+  .steps li, .field > ul { break-inside: avoid; }
+}

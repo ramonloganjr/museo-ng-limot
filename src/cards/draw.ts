@@ -17,7 +17,7 @@ import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, caseById, content, deeds, exhibits, featured, floors, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
+import { anySample, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
 import { formatDate, formatNumber, peso } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -218,6 +218,17 @@ const draw: Record<string, (lang: Lang) => string> = {
     const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${deeds.length} people who did not look away.`, 'narrow', 440, 300, 84, 50);
     return frame(lang, anySample, body + `<rect x="650" y="${TOP + 22}" width="8" height="420" fill="${INK}"/>` + block(700, TOP + 22, people, 'narrow'));
   },
+  // The schedule on the classroom door.
+  klase: (lang) => {
+    const rows = lessons.slice(0, 3);
+    const h = Math.floor(450 / rows.length);
+    const body = rows.map((l, i) => {
+      const y = TOP + 16 + i * h;
+      const f = fit(plain(l.title[lang]), 'narrow', 820, h - 24, 92, 40);
+      return `<rect x="${PAD}" y="${y}" width="${W - PAD * 2}" height="${i ? 3 : 10}" fill="${INK}"/><text x="${PAD}" y="${y + 104}" font-size="112" fill="${INK}" ${attrs('narrow')}>${l.minutes}</text><text x="${PAD + 116}" y="${y + 104}" font-size="28" fill="${INK}" ${attrs('text')}>min</text>` + block(310, y + Math.round((h - f.lines.length * f.size) / 2) + 6, f, 'narrow');
+    }).join('');
+    return frame(lang, anySample, body + `<rect x="270" y="${TOP + 16}" width="3" height="${h * rows.length}" fill="${INK}"/>`);
+  },
   'palusot-bingo': (lang) => {
     const says = palusot!.items.slice(0, 8).map((x) => plain(x.says[lang]));
     const [cw, ch, top] = [300, 160, 234];
@@ -290,7 +301,7 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
+  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'klase' && !lessons.length) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
   ...years.map((y) => `wrapped-${y.year}`),
   ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),

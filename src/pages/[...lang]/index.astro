@@ -90,7 +90,9 @@ const limits = ui(lang)('scope');
   .tricks .typed { vertical-align: super; font-weight: 400; }
   .form__note { margin-top: 1rem; }
   @media (min-width: 60rem) {
-    .form__grid { grid-template-columns: 5fr 8.5fr 4.5fr; }
+    .form__grid { grid-template-columns: 4.4fr 5.4fr 8.2fr; }
+    .rooms { columns: 2; column-gap: 1.6rem; }
+    .rooms li { break-inside: avoid; }
     .cell { border-bottom: 0; border-right: var(--line); min-height: 18rem; padding: .9rem 1.3rem 1.6rem; }
     .cell:last-child { border-right: 0; }
   }

@@ -1,0 +1,53 @@
+---
+/** Classroom Mode. The class schedule on the door: how long, what question, which room. Then a pack for a school with no signal. */
+import '../../../styles/class.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import T from '../../../components/T.astro';
+import { contentDate, exhibits, lessons } from '../../../data/site.ts';
+import { formatDate } from '../../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (lessons.length ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const room = (id: string) => exhibits.find((x) => x.id === id)!;
+---
+<Base lang={lang} path="/klase/" tab="room" card="klase" surface="paper"
+  title={fil ? 'Klase sa museo' : 'The museum in class'}
+  description={fil ? `${lessons.length} aralin na may plano, pagsusulit, at susi. May kopyang gumagana nang walang signal.` : `${lessons.length} lessons with a plan, a quiz, and an answer key. There is a copy that works without a signal.`}>
+  <div class="class sheet-head" data-from="room">
+    <header class="class__head">
+      <h1><span>{fil ? `${lessons.length} aralin.` : `${lessons.length} lessons.`} </span><span>{fil ? 'Hindi kailangan ng signal.' : 'No signal needed.'}</span></h1>
+      <p>{fil ? 'Para sa high school. May plano, isang pahinang pagsusulit, at susi ang bawat aralin.' : 'For high school. Each lesson has a plan, a one-page quiz, and an answer key.'}</p>
+    </header>
+    <ol class="program">
+      {lessons.map((l) => (
+        <li>
+          <p class="program__min"><b class="cut nums">{l.minutes}</b> <span class="label">{fil ? 'minuto' : 'minutes'}</span></p>
+          <div class="program__what">
+            <h2><a href={href(`/klase/${l.id}/`, lang)}><T text={l.title} lang={lang} /></a></h2>
+            <p><T text={l.question} lang={lang} /></p>
+          </div>
+          <dl>
+            <div><dt>{fil ? 'Asignatura' : 'Subject'}</dt><dd><T text={l.subject} lang={lang} /></dd></div>
+            <div><dt>{fil ? 'Silid' : 'Room'}</dt><dd><T text={room(l.exhibitId).name} lang={lang} /></dd></div>
+          </dl>
+          <p class="program__sheets"><a href={href(`/klase/${l.id}/pagsusulit/`, lang)}>{fil ? 'Pagsusulit' : 'Quiz'}<span class="hidden">: {plain(l.title[lang])}</span></a> <a href={href(`/klase/${l.id}/susi/`, lang)}>{fil ? 'Susi' : 'Answer key'}<span class="hidden">: {plain(l.title[lang])}</span></a></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <section class="pack" data-online>
+    <div>
+      <h2>{fil ? 'Dalhin sa klase' : 'Bring it to class'}</h2>
+      <p>{fil ? `Nasa isang file ang lahat ng aralin at ang buong museo sa Filipino. Para ito sa laptop at projector. I-extract ang file, saka pindutin ang "BUKSAN-ITO".` : `One file holds every lesson and the whole museum in English. It is for a laptop and projector. Extract the file, then click "OPEN-THIS".`}</p>
+      <a class="pull" href={`/klase/museo-klase-${lang}.zip`} download>{fil ? `I-download (%PACK_KB% KB)` : `Download (%PACK_KB% KB)`}</a>
+    </div>
+    <div>
+      <p>{fil ? `Nilalaman hanggang ${formatDate(contentDate, lang)}. Hindi kusang nagbabago ang kopya. Kapag may itinama ang museo, mag-download ulit.` : `Content up to ${formatDate(contentDate, lang)}. The copy does not update itself. When the museum corrects something, download it again.`}</p>
+      <p>{fil ? 'Sa phone, mas madaling i-save ang mismong silid. Nasa dulo ng bawat silid ang button.' : 'On a phone, it is easier to save the room itself. The button is at the end of each room.'}</p>
+      <p><strong>{fil ? 'Hindi pa ito naitutugma sa opisyal na kurikulum.' : 'These lessons are not yet matched to the official curriculum.'}</strong> {fil ? 'Kailangan pa ng gurong magsusuri nito.' : 'A teacher still has to do that.'}</p>
+    </div>
+  </section>
+  <FiveMinutes id="philgeps-bukas" lang={lang} />
+</Base>
