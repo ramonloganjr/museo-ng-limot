@@ -1,0 +1,291 @@
+{
+  "id": "pork-barrel",
+  "isSample": true,
+  "status": "published",
+  "caseId": "binhi",
+  "title": {
+    "fil": "Ang Silid ng [[en:Pork Barrel]]",
+    "en": "The Pork Barrel Room"
+  },
+  "lead": {
+    "fil": "Isang piso ang susundan mo. Galing ito sa buwis, para sa binhi ng mga magsasaka. Bilangin mo ang matitira.",
+    "en": "Follow one peso. It came from taxes and was meant for farmers' seeds. Count what is left."
+  },
+  "lastVerified": "2026-12-01",
+  "journey": {
+    "totalAmountId": "a-binhi-total",
+    "stops": [
+      {
+        "id": "ahensiya",
+        "office": {
+          "fil": "Kawanihan",
+          "en": "Bureau"
+        },
+        "amountId": "a-binhi-ahensiya",
+        "note": {
+          "fil": "\"[[en:Management fee]]\" ang tawag dito. Kinuha ito bago pa may bumili ng kahit isang butil.",
+          "en": "It was called a management fee. It was taken before anyone bought a single grain."
+        }
+      },
+      {
+        "id": "ngo",
+        "office": {
+          "fil": "Foundation",
+          "en": "Foundation"
+        },
+        "amountId": "a-binhi-ngo",
+        "note": {
+          "fil": "Naiwan sa isang foundation na walang opisina at walang tauhan.",
+          "en": "It stayed with a foundation that had no office and no staff."
+        }
+      },
+      {
+        "id": "supplier",
+        "office": {
+          "fil": "Supplier",
+          "en": "Supplier"
+        },
+        "amountId": "a-binhi-supplier",
+        "note": {
+          "fil": "Doble ang presyo ng bawat sako. Ang sobra, naiwan sa nagbenta.",
+          "en": "Every sack was billed at double the price. The seller kept the difference."
+        }
+      },
+      {
+        "id": "ahente",
+        "office": {
+          "fil": "Ahente",
+          "en": "Agent"
+        },
+        "amountId": "a-binhi-ahente",
+        "note": {
+          "fil": "Bayad sa taong nagpakilala sa kanilang lahat.",
+          "en": "Payment for the person who introduced them all."
+        }
+      },
+      {
+        "id": "tanggapan",
+        "office": {
+          "fil": "Tanggapan ng mambabatas",
+          "en": "Legislator's office"
+        },
+        "amountId": "a-binhi-tanggapan",
+        "note": {
+          "fil": "Dito bumalik ang pinakamalaking piraso. Ito ang tinatawag na [[en:kickback]].",
+          "en": "The largest piece came back here. This is what a kickback is."
+        }
+      }
+    ],
+    "arrived": {
+      "office": {
+        "fil": "Bukid",
+        "en": "Fields"
+      },
+      "amountId": "a-binhi-umabot",
+      "note": {
+        "fil": "Ito ang natira para sa binhi.",
+        "en": "This is what was left for seeds."
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "piso",
+      "title": {
+        "fil": "Buo pa ang piso.",
+        "en": "The peso is still whole."
+      },
+      "body": [
+        {
+          "fil": "Bawat taon, may bahagi ng badyet na puwedeng ituro ng isang mambabatas. Sasabihin niya kung anong proyekto at saan. Ang tawag dito, [[en:pork barrel]].",
+          "en": "Every year, part of the budget goes where one legislator points it. The legislator names the project and the place. This is called pork barrel."
+        },
+        {
+          "fil": "Sa kasong ito, ₱200 milyon ang inilabas para sa binhi. Isipin mong piso lang lahat iyon. Buo pa siya ngayon.",
+          "en": "In this case, ₱200 million was released for seeds. Think of it all as a single peso. For now, it is whole."
+        }
+      ],
+      "plain": {
+        "fil": "Pera mo ito. Isang tao ang nagtuturo kung saan pupunta, at kakaunti ang nagbabantay.",
+        "en": "This is your money. One person decides where it goes, and few people are watching."
+      },
+      "claimIds": [
+        "k-binhi-badyet"
+      ],
+      "details": []
+    },
+    {
+      "id": "pirma",
+      "title": {
+        "fil": "Isang pirma ang nagbukas ng lahat.",
+        "en": "One signature opened everything."
+      },
+      "body": [
+        {
+          "fil": "Pitong liham ang ipinadala sa kawanihan. Iba-iba ang petsa. Iisa ang hinihiling: ibigay ang pondo sa iisang foundation.",
+          "en": "Seven letters went to the bureau. The dates differed. The request did not: give the money to one foundation."
+        },
+        {
+          "fil": "Walang bidding. Walang paliwanag kung bakit sila ang napili.",
+          "en": "There was no bidding. Nobody explained why it was chosen."
+        }
+      ],
+      "plain": {
+        "fil": "Dapat pinagkukumpara ang mga puwedeng gumawa ng proyekto. Kapag may pangalan na agad sa liham, tapos na ang pagpili bago pa magsimula.",
+        "en": "Groups that could do the work should be compared. When a letter already carries a name, the choice was made before it began."
+      },
+      "claimIds": [
+        "k-binhi-liham"
+      ],
+      "details": [
+        {
+          "fil": "Hinihiling ko na ipagkaloob ang pondo sa Halimbawang Ani Foundation.",
+          "en": "I request that the funds be granted to the Sample Harvest Foundation."
+        },
+        {
+          "fil": "Walang binanggit na ibang grupo.",
+          "en": "No other group is mentioned."
+        },
+        {
+          "fil": "Magkakapareho ang salita ng pitong liham.",
+          "en": "All seven letters use the same wording."
+        }
+      ]
+    },
+    {
+      "id": "ruta",
+      "title": {
+        "fil": "Limang kamay bago ang bukid.",
+        "en": "Five hands before the fields."
+      },
+      "body": [
+        {
+          "fil": "Hindi dumiretso ang piso sa magsasaka. Dumaan ito sa limang tanggapan at tao. Bawat isa, may pinunit.",
+          "en": "The peso did not go straight to farmers. It passed through five offices and people. Each one tore off a piece."
+        }
+      ],
+      "plain": {
+        "fil": "Mas maraming dinaraanan, mas maraming pagkakataong mabawasan.",
+        "en": "The more hands it passes through, the more chances to take a cut."
+      },
+      "claimIds": [
+        "k-binhi-ruta",
+        "k-binhi-11"
+      ],
+      "details": []
+    },
+    {
+      "id": "ngo",
+      "title": {
+        "fil": "May foundation sa papel. Sa address, bakanteng lote.",
+        "en": "A foundation on paper. At its address, a vacant lot."
+      },
+      "body": [
+        {
+          "fil": "Pinuntahan ng mga awditor ang address. Damo ang nakita nila.",
+          "en": "Auditors went to the address. They found grass."
+        },
+        {
+          "fil": "Walong buwan pa lang itong nakarehistro nang matanggap ang pondo. Wala pa itong natatapos na proyekto.",
+          "en": "It had been registered for eight months when it got the money. It had never finished a project."
+        }
+      ],
+      "plain": {
+        "fil": "Ang pekeng NGO ay pangalan lang sa papel. Ginagamit ito para magmukhang may gumagawa ng trabaho.",
+        "en": "A fake NGO is only a name on paper. It is there to make it look as if someone is doing the work."
+      },
+      "claimIds": [
+        "k-binhi-lote",
+        "k-binhi-walong",
+        "k-binhi-testigo"
+      ],
+      "details": [
+        {
+          "fil": "Bagong rehistro, malaki agad ang pondo",
+          "en": "Newly registered, large funding at once"
+        },
+        {
+          "fil": "Walang tao o karatula sa address",
+          "en": "No people or sign at the address"
+        },
+        {
+          "fil": "Walang naipakitang tapos na proyekto",
+          "en": "No finished project to show"
+        },
+        {
+          "fil": "Iisang tao ang pumirma sa maraming papel",
+          "en": "One person signed many of the papers"
+        }
+      ]
+    },
+    {
+      "id": "resibo",
+      "title": {
+        "fil": "Kumpleto ang resibo. Iyon ang problema.",
+        "en": "The receipts are complete. That is the problem."
+      },
+      "body": [
+        {
+          "fil": "Tatlumpu't isang resibo. Magkakalayo ang petsa, pero magkakasunod ang numero. Parang sabay-sabay sinulat.",
+          "en": "Thirty-one receipts. The dates are months apart, but the numbers run in a row, as if written in one sitting."
+        },
+        {
+          "fil": "At doble ang presyo ng bawat sako.",
+          "en": "And every sack cost double."
+        }
+      ],
+      "plain": {
+        "fil": "Hindi patunay ang resibo na may dumating. Tingnan ang numero, ang petsa, at ang presyo sa palengke.",
+        "en": "A receipt does not prove anything arrived. Check the number, the date, and the market price."
+      },
+      "claimIds": [
+        "k-binhi-resibo",
+        "k-binhi-presyo"
+      ],
+      "details": []
+    },
+    {
+      "id": "bukid",
+      "title": {
+        "fil": "Ito ang umabot sa bukid.",
+        "en": "This is what reached the fields."
+      },
+      "body": [
+        {
+          "fil": "640 magsasaka ang nasa listahan. 71 ang nagsabing may natanggap sila.",
+          "en": "There were 640 farmers on the list. 71 said they received anything."
+        }
+      ],
+      "plain": {
+        "fil": "Ang ninakaw ay hindi lang pera. Isang taniman din iyon na hindi natamnan.",
+        "en": "What was taken was more than money. It was a season nobody could plant."
+      },
+      "claimIds": [
+        "k-binhi-11",
+        "k-binhi-magsasaka"
+      ],
+      "details": []
+    },
+    {
+      "id": "hukuman",
+      "title": {
+        "fil": "Pitong kaso. Apat na tao. Magkakaiba ang kinahinatnan.",
+        "en": "Seven charges. Four people. Different endings."
+      },
+      "body": [
+        {
+          "fil": "Hindi iisa ang sagot sa tanong na \"nakulong ba sila?\" Tingnan ang bawat kaso ng bawat tao.",
+          "en": "There is no single answer to \"were they jailed?\" Look at each charge against each person."
+        }
+      ],
+      "plain": {
+        "fil": "Puwedeng mahatulan ang isang tao sa isang kaso at mapawalang-sala sa iba. Habang may apela, hindi pa tapos.",
+        "en": "A person can be convicted on one charge and acquitted on another. While an appeal is pending, it is not over."
+      },
+      "claimIds": [
+        "k-binhi-hatol"
+      ],
+      "details": []
+    }
+  ]
+}

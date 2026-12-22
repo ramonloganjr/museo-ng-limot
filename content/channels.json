@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ombudsman-info",
+    "office": "Office of the Ombudsman",
+    "action": {
+      "fil": "Humingi ng impormasyon tungkol sa isang reklamo o kaso",
+      "en": "Ask for information about a complaint or case"
+    },
+    "steps": [
+      {
+        "fil": "Buksan ang pahina ng Ombudsman para sa \"[[en:Request for Complaint/Case Information]]\".",
+        "en": "Open the Ombudsman page called \"Request for Complaint/Case Information\"."
+      },
+      {
+        "fil": "Isulat ang pangalan ng kaso o opisyal na gusto mong tanungin.",
+        "en": "Write the case or official you want to ask about."
+      },
+      {
+        "fil": "Ipadala, at itago ang kopya ng iyong hiling.",
+        "en": "Send it, and keep a copy of your request."
+      }
+    ],
+    "minutes": 5,
+    "url": "https://www.ombudsman.gov.ph/?page_id=129259",
+    "verifiedOn": "2026-12-22"
+  },
+  {
+    "id": "philgeps-bukas",
+    "office": "PhilGEPS",
+    "action": {
+      "fil": "Tingnan ang isang bukás na bidding sa lugar mo",
+      "en": "Look at one open bid in your area"
+    },
+    "steps": [
+      {
+        "fil": "Buksan ang listahan ng mga bukás na bidding sa PhilGEPS.",
+        "en": "Open the list of open bids on PhilGEPS."
+      },
+      {
+        "fil": "Hanapin ang ahensiya o bayan mo.",
+        "en": "Look for your agency or town."
+      },
+      {
+        "fil": "Basahin ang isang proyekto: magkano, at hanggang kailan puwedeng sumali?",
+        "en": "Read one project: how much is it, and how long is it open?"
+      }
+    ],
+    "minutes": 5,
+    "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/SplashOpenOpportunitiesUI.aspx?ClickFrom=OpenOpp&menuIndex=3",
+    "verifiedOn": "2026-12-22"
+  }
+]

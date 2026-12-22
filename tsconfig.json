@@ -1,0 +1,13 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "exactOptionalPropertyTypes": false,
+    "types": ["node"]
+  },
+  "include": [".astro/types.d.ts", "src", "scripts", "tests", "*.ts"],
+  "exclude": ["dist", "node_modules"]
+}

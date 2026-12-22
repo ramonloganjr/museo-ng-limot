@@ -1,0 +1,21 @@
+[
+  {
+    "id": "w-001",
+    "isSample": true,
+    "record": "case:upuan",
+    "path": "/kaso/mga-upuang-walang-paa/",
+    "oldText": {
+      "fil": "Sa 48,000 upuan, 43,100 ang walang paa.",
+      "en": "Of 48,000 chairs, 43,100 had no legs."
+    },
+    "newText": {
+      "fil": "Sa 48,000 upuan, 41,300 ang walang paa.",
+      "en": "Of 48,000 chairs, 41,300 had no legs."
+    },
+    "reason": {
+      "fil": "Nagkabaligtad ang dalawang numero sa pagkopya mula sa pahina 11 ng audit.",
+      "en": "Two digits were swapped when copying from page 11 of the audit."
+    },
+    "date": "2026-10-30"
+  }
+]

@@ -1,0 +1,290 @@
+{
+  "case": {
+    "id": "upuan",
+    "isSample": true,
+    "status": "published",
+    "slug": "mga-upuang-walang-paa",
+    "title": {
+      "fil": "Mga Upuang Walang Paa",
+      "en": "Chairs Without Legs"
+    },
+    "summary": {
+      "fil": "48,000 upuan ang binayaran para sa mga paaralan. Dumating ang mga ito nang walang paa. Ibinasura ang lahat ng kaso makalipas ang sampung taon.",
+      "en": "48,000 school chairs were paid for. They arrived without legs. Ten years later, every charge was dismissed."
+    },
+    "era": "2000s",
+    "dateRanges": [
+      {
+        "from": "2002-05",
+        "to": "2004-03"
+      }
+    ],
+    "tricks": [
+      "tinipid-na-materyales",
+      "overpricing"
+    ],
+    "inclusionReason": {
+      "fil": "May pinal na audit at pormal na kasong isinampa sa hukuman.",
+      "en": "It has a final audit and formal charges filed in court."
+    },
+    "lastVerified": "2026-10-30",
+    "sourceRefs": [
+      {
+        "sourceId": "src-upuan-resolusyon",
+        "page": "1"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-leandro",
+      "isSample": true,
+      "name": "Leandro Bali-Balita",
+      "kind": "public-official",
+      "role": {
+        "fil": "Pangalawang Kalihim, Kagawaran ng Halimbawang Aralin",
+        "en": "Undersecretary, Department of Sample Lessons"
+      },
+      "roleDates": {
+        "from": "2001-03",
+        "to": "2004-06"
+      },
+      "reply": {
+        "text": {
+          "fil": "Sabi niya, sinunod niya ang lahat ng patakaran sa pagbili.",
+          "en": "He says he followed every purchasing rule."
+        },
+        "date": "2016-10-20"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "id": "p-ofelia",
+      "isSample": true,
+      "name": "Ofelia Kuro-Kuro",
+      "kind": "public-official",
+      "role": {
+        "fil": "Hepe ng pagbili, Kagawaran ng Halimbawang Aralin",
+        "en": "Head of purchasing, Department of Sample Lessons"
+      },
+      "roleDates": {
+        "from": "2000",
+        "to": "2005"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "2"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-upuan-1",
+      "isSample": true,
+      "caseId": "upuan",
+      "personId": "p-leandro",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0055",
+      "filingDate": "2006-07-03",
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "id": "c-upuan-2",
+      "isSample": true,
+      "caseId": "upuan",
+      "personId": "p-ofelia",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0056",
+      "filingDate": "2006-07-03",
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "3"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "o-upuan-1",
+      "isSample": true,
+      "chargeId": "c-upuan-1",
+      "result": "dismissed",
+      "date": "2016-10-12",
+      "finality": "final",
+      "finalOn": "2016-10-28",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "id": "o-upuan-2",
+      "isSample": true,
+      "chargeId": "c-upuan-2",
+      "result": "dismissed",
+      "date": "2016-10-12",
+      "finality": "final",
+      "finalOn": "2016-10-28",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "9"
+        }
+      ]
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a-upuan-audit",
+      "isSample": true,
+      "caseId": "upuan",
+      "label": {
+        "fil": "Binayaran para sa upuan",
+        "en": "Paid for chairs"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 96000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2004",
+      "overlapGroup": "upuan-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-audit",
+          "page": "8"
+        }
+      ]
+    },
+    {
+      "id": "a-upuan-komisyon",
+      "isSample": true,
+      "caseId": "upuan",
+      "label": {
+        "fil": "Sinasabing komisyon",
+        "en": "Alleged commission"
+      },
+      "value": {
+        "kind": "unknown"
+      },
+      "currency": "PHP",
+      "type": "alleged",
+      "date": "2003",
+      "overlapGroup": null,
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-testimonya",
+          "page": "5"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-upuan-1",
+      "isSample": true,
+      "caseId": "upuan",
+      "statement": {
+        "fil": "Sa 48,000 upuang binilang ng awdit, 41,300 ang walang paa.",
+        "en": "Of 48,000 chairs counted by the audit, 41,300 had no legs."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-audit",
+          "page": "11"
+        }
+      ]
+    },
+    {
+      "id": "k-upuan-2",
+      "isSample": true,
+      "caseId": "upuan",
+      "statement": {
+        "fil": "Ibinasura ang mga kaso dahil sa sobrang tagal ng paglilitis.",
+        "en": "The charges were dismissed because the proceedings took too long."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-resolusyon",
+          "page": "8"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-upuan-audit",
+      "isSample": true,
+      "title": "Halimbawang Ulat ng Awdit: Mga Upuan sa Paaralan",
+      "publisher": "Tanggapan ng Halimbawang Awditor (kathang-isip)",
+      "type": "audit",
+      "date": "2005-01-21",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-upuan-testimonya",
+      "isSample": true,
+      "title": "Halimbawang Sinumpaang Salaysay ng Saksi Blg. 1",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "testimony",
+      "date": "2007-02-14",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-upuan-resolusyon",
+      "isSample": true,
+      "title": "Halimbawang Resolusyon, HALIMBAWA-0055 at 0056",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-ruling-final",
+      "date": "2016-10-12",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

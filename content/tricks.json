@@ -1,0 +1,177 @@
+[
+  {
+    "id": "ghost-project",
+    "name": {
+      "fil": "[[en:Ghost project]]",
+      "en": "Ghost project"
+    },
+    "plain": {
+      "fil": "Bayad na ang proyekto pero wala ito, o hindi natapos.",
+      "en": "The project is paid for, but it is missing or unfinished."
+    },
+    "signs": [
+      {
+        "fil": "May karatula pero walang ginagawa",
+        "en": "There is a sign but no work"
+      },
+      {
+        "fil": "\"Tapos na\" sa ulat, wala sa lugar",
+        "en": "Reported complete, absent on site"
+      },
+      {
+        "fil": "Lumang litrato ang patunay",
+        "en": "The proof is an old photo"
+      }
+    ]
+  },
+  {
+    "id": "pekeng-ngo",
+    "name": {
+      "fil": "Pekeng NGO",
+      "en": "Fake NGO"
+    },
+    "plain": {
+      "fil": "Isang grupong nasa papel lang ang tumatanggap ng pondo.",
+      "en": "A group that exists only on paper receives the money."
+    },
+    "signs": [
+      {
+        "fil": "Bagong rehistro, malaki agad ang pondo",
+        "en": "Newly registered, large funding at once"
+      },
+      {
+        "fil": "Walang tao sa address",
+        "en": "Nobody at the address"
+      },
+      {
+        "fil": "Walang natapos na proyekto",
+        "en": "No finished project"
+      }
+    ]
+  },
+  {
+    "id": "overpricing",
+    "name": {
+      "fil": "[[en:Overpricing]]",
+      "en": "Overpricing"
+    },
+    "plain": {
+      "fil": "Mas mataas ang binayaran kaysa presyo sa palengke.",
+      "en": "The government paid more than the market price."
+    },
+    "signs": [
+      {
+        "fil": "Malayo sa presyo ng ibang bayan",
+        "en": "Far from what other towns paid"
+      },
+      {
+        "fil": "Walang brand o sukat sa kontrata",
+        "en": "No brand or size in the contract"
+      },
+      {
+        "fil": "Hinati ang bili sa maliliit",
+        "en": "One purchase split into small ones"
+      }
+    ]
+  },
+  {
+    "id": "lutong-bidding",
+    "name": {
+      "fil": "Lutong bidding",
+      "en": "Rigged bidding"
+    },
+    "plain": {
+      "fil": "May nanalo na bago pa magsimula ang bidding.",
+      "en": "The winner is chosen before the bidding starts."
+    },
+    "signs": [
+      {
+        "fil": "Pare-pareho ang sumasali, salit-salitan ang nananalo",
+        "en": "The same bidders take turns winning"
+      },
+      {
+        "fil": "Iisa ang may-ari ng mga magkalaban",
+        "en": "Rival bidders share an owner"
+      },
+      {
+        "fil": "Masyadong maikli ang panahon para sumali",
+        "en": "Too little time to submit a bid"
+      }
+    ]
+  },
+  {
+    "id": "kickback",
+    "name": {
+      "fil": "[[en:Kickback]]",
+      "en": "Kickback"
+    },
+    "plain": {
+      "fil": "May parte ng bayad na ibinabalik nang palihim sa nag-apruba.",
+      "en": "Part of the payment goes secretly back to whoever approved it."
+    },
+    "signs": [
+      {
+        "fil": "Laging iisang kontratista ang pinipili",
+        "en": "The same contractor is always picked"
+      },
+      {
+        "fil": "Mataas ang presyo, mahina ang gawa",
+        "en": "High price, poor work"
+      },
+      {
+        "fil": "May \"ahente\" na walang malinaw na trabaho",
+        "en": "An \"agent\" with no clear job"
+      }
+    ]
+  },
+  {
+    "id": "ghost-employee",
+    "name": {
+      "fil": "[[en:Ghost employee]]",
+      "en": "Ghost employee"
+    },
+    "plain": {
+      "fil": "May sumusuweldo na hindi totoong nagtatrabaho.",
+      "en": "Someone who does not really work there is on the payroll."
+    },
+    "signs": [
+      {
+        "fil": "Pangalang walang nakakakilala sa opisina",
+        "en": "A name nobody in the office knows"
+      },
+      {
+        "fil": "Iisang tao ang kumukuha ng maraming suweldo",
+        "en": "One person collects several salaries"
+      },
+      {
+        "fil": "Magkakapareho ang pirma",
+        "en": "Matching signatures"
+      }
+    ]
+  },
+  {
+    "id": "tinipid-na-materyales",
+    "name": {
+      "fil": "Tinipid na materyales",
+      "en": "Substandard materials"
+    },
+    "plain": {
+      "fil": "Buo ang bayad pero mahina o kulang ang ginamit.",
+      "en": "The full price was paid for weak or missing materials."
+    },
+    "signs": [
+      {
+        "fil": "Mabilis masira",
+        "en": "It breaks quickly"
+      },
+      {
+        "fil": "Iba ang dumating sa nasa kontrata",
+        "en": "What arrived differs from the contract"
+      },
+      {
+        "fil": "Walang ulat ng inspeksiyon",
+        "en": "No inspection report"
+      }
+    ]
+  }
+]

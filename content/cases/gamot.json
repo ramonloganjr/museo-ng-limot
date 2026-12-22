@@ -1,0 +1,259 @@
+{
+  "case": {
+    "id": "gamot",
+    "isSample": true,
+    "status": "published",
+    "slug": "gamot-na-expired",
+    "title": {
+      "fil": "Gamot na Expired",
+      "en": "Expired Medicine"
+    },
+    "summary": {
+      "fil": "Binili ang gamot isang buwan bago ito mag-expire. May isang kaso sa hukuman at isang reklamong hindi pa naisasampa.",
+      "en": "The medicine was bought one month before it expired. One charge is in court and one complaint has not been filed there."
+    },
+    "era": "2020s",
+    "dateRanges": [
+      {
+        "from": "2020-10",
+        "to": "2022-04"
+      }
+    ],
+    "tricks": [
+      "lutong-bidding",
+      "kickback"
+    ],
+    "inclusionReason": {
+      "fil": "May pormal na kasong isinampa sa hukuman.",
+      "en": "It has a formal charge filed in court."
+    },
+    "lastVerified": "2026-07-05",
+    "sourceRefs": [
+      {
+        "sourceId": "src-gamot-info",
+        "page": "1"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-honorata",
+      "isSample": true,
+      "name": "Honorata Tsismis",
+      "kind": "public-official",
+      "role": {
+        "fil": "Direktor, Halimbawang Ospital ng Pangarap",
+        "en": "Director, Sample Hospital of Pangarap"
+      },
+      "roleDates": {
+        "from": "2019-02",
+        "to": null
+      },
+      "reply": {
+        "text": {
+          "fil": "Sabi niya, wala pa siyang natatanggap na kopya ng reklamo.",
+          "en": "She says she has not yet received a copy of the complaint."
+        },
+        "date": "2024-03-01"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-reklamo",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "id": "p-simeon",
+      "isSample": true,
+      "name": "Simeon Likhang-Isip",
+      "kind": "formally-charged",
+      "role": {
+        "fil": "Supplier ng gamot",
+        "en": "Medicine supplier"
+      },
+      "roleDates": {
+        "from": "2018",
+        "to": null
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-info",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-gamot-1",
+      "isSample": true,
+      "caseId": "gamot",
+      "personId": "p-honorata",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "complaint",
+      "court": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "docket": "HALIMBAWA-R-0009",
+      "filingDate": "2024-02-12",
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-reklamo",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "id": "c-gamot-2",
+      "isSample": true,
+      "caseId": "gamot",
+      "personId": "p-simeon",
+      "offense": {
+        "fil": "Panunuhol [[en:(corruption of public officials)]]",
+        "en": "Corruption of public officials"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0177",
+      "filingDate": "2024-11-05",
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-info",
+          "page": "2"
+        }
+      ]
+    }
+  ],
+  "outcomes": [],
+  "amounts": [
+    {
+      "id": "a-gamot-kaso",
+      "isSample": true,
+      "caseId": "gamot",
+      "label": {
+        "fil": "Halaga ng kontratang nasa kaso",
+        "en": "Contract value named in the charge"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 31000000
+      },
+      "currency": "PHP",
+      "type": "charged",
+      "date": "2024",
+      "overlapGroup": "gamot-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-info",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "id": "a-gamot-suhol",
+      "isSample": true,
+      "caseId": "gamot",
+      "label": {
+        "fil": "Sinasabing suhol",
+        "en": "Alleged bribe"
+      },
+      "value": {
+        "kind": "unknown"
+      },
+      "currency": "PHP",
+      "type": "alleged",
+      "date": "2022",
+      "overlapGroup": null,
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-reklamo",
+          "page": "4"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-gamot-1",
+      "isSample": true,
+      "caseId": "gamot",
+      "statement": {
+        "fil": "Itinapon ang 9,000 kahon ng gamot nang hindi nabubuksan.",
+        "en": "9,000 boxes of medicine were thrown away unopened."
+      },
+      "attribution": {
+        "fil": "Ayon sa magkahiwalay na ulat ng dalawang pahayagan",
+        "en": "According to separate reports by two newspapers"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-balita1",
+          "paragraph": "4"
+        },
+        {
+          "sourceId": "src-gamot-balita2",
+          "paragraph": "2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-gamot-reklamo",
+      "isSample": true,
+      "title": "Halimbawang Reklamo, HALIMBAWA-R-0009",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "official-record",
+      "date": "2024-02-12",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-gamot-info",
+      "isSample": true,
+      "title": "Halimbawang Impormasyon, HALIMBAWA-0177",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "court-record",
+      "date": "2024-11-05",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-gamot-balita1",
+      "isSample": true,
+      "title": "Mga kahon ng gamot, natagpuan sa tambakan (halimbawa)",
+      "publisher": "Pahayagang Kathang-Isip",
+      "type": "reporting",
+      "date": "2022-06-02",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-gamot-balita2",
+      "isSample": true,
+      "title": "Gamot na hindi nabuksan, itinapon (halimbawa)",
+      "publisher": "Ang Guniguni Araw-Araw",
+      "type": "reporting",
+      "date": "2022-06-03",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

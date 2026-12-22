@@ -1,0 +1,272 @@
+{
+  "case": {
+    "id": "parola",
+    "isSample": true,
+    "status": "published",
+    "slug": "parola-sa-gitna-ng-bukid",
+    "title": {
+      "fil": "Ang Parola sa Gitna ng Bukid",
+      "en": "The Lighthouse in the Rice Field"
+    },
+    "summary": {
+      "fil": "Isang parola ang itinayo 60 kilometro mula sa dagat. May resibo para sa ilaw. Walang ilaw.",
+      "en": "A lighthouse was built 60 kilometres from the sea. There is a receipt for the lamp. There is no lamp."
+    },
+    "era": "2010s",
+    "dateRanges": [
+      {
+        "from": "2017-03",
+        "to": "2019-05"
+      }
+    ],
+    "tricks": [
+      "ghost-project",
+      "overpricing"
+    ],
+    "inclusionReason": {
+      "fil": "May pinal na audit at pormal na kasong isinampa sa hukuman.",
+      "en": "It has a final audit and formal charges filed in court."
+    },
+    "lastVerified": "2026-12-10",
+    "sourceRefs": [
+      {
+        "sourceId": "src-parola-audit",
+        "page": "2"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-gaudencio",
+      "isSample": true,
+      "name": "Gaudencio Kuwentong-Kutsero",
+      "kind": "public-official",
+      "role": {
+        "fil": "Alkalde, bayan ng Pangarap",
+        "en": "Mayor, town of Pangarap"
+      },
+      "roleDates": {
+        "from": "2016-06",
+        "to": "2022-06"
+      },
+      "reply": {
+        "text": {
+          "fil": "Umapela siya. Sabi niya, para sa turismo ang parola.",
+          "en": "He has appealed. He says the lighthouse was for tourism."
+        },
+        "date": "2025-09-10"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-info",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "id": "p-perla",
+      "isSample": true,
+      "name": "Perla Di-Umano",
+      "kind": "public-official",
+      "role": {
+        "fil": "Inhinyero ng bayan ng Pangarap",
+        "en": "Town engineer of Pangarap"
+      },
+      "roleDates": {
+        "from": "2015",
+        "to": "2021"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-info",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-parola-1",
+      "isSample": true,
+      "caseId": "parola",
+      "personId": "p-gaudencio",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0140",
+      "filingDate": "2021-09-27",
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-info",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "id": "c-parola-2",
+      "isSample": true,
+      "caseId": "parola",
+      "personId": "p-perla",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0141",
+      "filingDate": "2021-09-27",
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-info",
+          "page": "3"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "o-parola-1",
+      "isSample": true,
+      "chargeId": "c-parola-1",
+      "result": "convicted",
+      "date": "2025-08-29",
+      "finality": "not-final",
+      "finalOn": null,
+      "appeal": "pending",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-desisyon",
+          "page": "51"
+        }
+      ]
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a-parola-audit",
+      "isSample": true,
+      "caseId": "parola",
+      "label": {
+        "fil": "Kontratang kinuwestiyon ng awdit",
+        "en": "Contract questioned by the audit"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 58400000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2019",
+      "overlapGroup": "parola-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-audit",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "id": "a-parola-reklamo",
+      "isSample": true,
+      "caseId": "parola",
+      "label": {
+        "fil": "Halagang nasa reklamo",
+        "en": "Amount in the complaint"
+      },
+      "value": {
+        "kind": "range",
+        "min": 61000000,
+        "max": 74000000
+      },
+      "currency": "PHP",
+      "type": "alleged",
+      "date": "2020",
+      "overlapGroup": "parola-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-reklamo",
+          "page": "4"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-parola-1",
+      "isSample": true,
+      "caseId": "parola",
+      "statement": {
+        "fil": "Binayaran ang ilaw ng parola, pero walang nakitang ilaw ang mga awditor.",
+        "en": "The lamp was paid for, but auditors found no lamp."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-parola-audit",
+          "page": "8"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-parola-audit",
+      "isSample": true,
+      "title": "Halimbawang Ulat ng Awdit: Parola ng Pangarap",
+      "publisher": "Tanggapan ng Halimbawang Awditor (kathang-isip)",
+      "type": "audit",
+      "date": "2020-02-17",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-parola-reklamo",
+      "isSample": true,
+      "title": "Halimbawang Reklamo sa Parola ng Pangarap",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "official-record",
+      "date": "2020-08-03",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-parola-info",
+      "isSample": true,
+      "title": "Halimbawang Impormasyon, HALIMBAWA-0140 at 0141",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "court-record",
+      "date": "2021-09-27",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-parola-desisyon",
+      "isSample": true,
+      "title": "Halimbawang Desisyon, HALIMBAWA-0140",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-record",
+      "date": "2025-08-29",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

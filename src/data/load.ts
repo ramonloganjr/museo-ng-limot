@@ -1,0 +1,66 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { z } from 'zod';
+import { recordHash } from './hash.ts';
+import { CaseFile, Channel, Correction, Cpi, Lobby, Review, Room, Trick } from './schema.ts';
+
+export type Unit = { key: string; file: string; isSample: boolean; status: 'draft' | 'published'; hash: string };
+
+export type Content = {
+  files: CaseFile[];
+  rooms: Room[];
+  lobby: Lobby;
+  tricks: Trick[];
+  channels: Channel[];
+  corrections: Correction[];
+  reviews: Review[];
+  cpi: Cpi;
+  /** Everything that needs two approvals before it can be released. */
+  units: Unit[];
+};
+
+export const contentRoot = () => resolve(process.env['MUSEO_CONTENT_DIR'] ?? 'content');
+
+function read<T extends z.ZodType>(schema: T, file: string): z.infer<T> {
+  let json: unknown;
+  try {
+    json = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (cause) {
+    throw new Error(`${file} is not valid JSON`, { cause });
+  }
+  const parsed = schema.safeParse(json);
+  if (!parsed.success) throw new Error(`${file} does not match its schema\n${z.prettifyError(parsed.error)}`);
+  return parsed.data;
+}
+
+function readFolder<T extends z.ZodType>(schema: T, folder: string): { file: string; data: z.infer<T> }[] {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => ({ file: join(folder, f), data: read(schema, join(folder, f)) }));
+}
+
+export function loadContent(root = contentRoot()): Content {
+  const cases = readFolder(CaseFile, join(root, 'cases'));
+  const rooms = readFolder(Room, join(root, 'rooms'));
+  const lobby = read(Lobby, join(root, 'lobby.json'));
+  const unit = (key: string, file: string, data: unknown, meta: { isSample: boolean; status: 'draft' | 'published' }): Unit => ({
+    key, file, isSample: meta.isSample, status: meta.status, hash: recordHash(data),
+  });
+  return {
+    files: cases.map((c) => c.data),
+    rooms: rooms.map((r) => r.data),
+    lobby,
+    tricks: read(z.array(Trick), join(root, 'tricks.json')),
+    channels: read(z.array(Channel), join(root, 'channels.json')),
+    corrections: read(z.array(Correction), join(root, 'corrections.json')),
+    reviews: readFolder(z.array(Review), join(root, 'reviews')).flatMap((r) => r.data),
+    cpi: read(Cpi, join(root, 'reference', 'cpi.json')),
+    units: [
+      ...cases.map((c) => unit(`case:${c.data.case.id}`, c.file, c.data, c.data.case)),
+      ...rooms.map((r) => unit(`room:${r.data.id}`, r.file, r.data, r.data)),
+      unit('lobby', join(root, 'lobby.json'), lobby, lobby),
+    ],
+  };
+}

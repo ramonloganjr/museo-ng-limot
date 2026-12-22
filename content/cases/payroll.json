@@ -1,0 +1,255 @@
+{
+  "case": {
+    "id": "payroll",
+    "isSample": true,
+    "status": "published",
+    "slug": "multo-sa-payroll",
+    "title": {
+      "fil": "Multo sa Payroll",
+      "en": "Ghosts on the Payroll"
+    },
+    "summary": {
+      "fil": "Tatlong taon na sumuweldo ang 118 empleyadong walang nakakita kailanman.",
+      "en": "For three years, 118 employees nobody had ever seen drew a salary."
+    },
+    "era": "1980s",
+    "dateRanges": [
+      {
+        "from": "1988-07",
+        "to": "1991-06"
+      }
+    ],
+    "tricks": [
+      "ghost-employee"
+    ],
+    "inclusionReason": {
+      "fil": "May pinal na desisyon ng hukuman sa lahat ng kaso.",
+      "en": "Every charge has a final court decision."
+    },
+    "lastVerified": "2026-08-15",
+    "sourceRefs": [
+      {
+        "sourceId": "src-payroll-desisyon",
+        "page": "2"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-crispulo",
+      "isSample": true,
+      "name": "Crispulo Bulung-Bulungan",
+      "kind": "public-official",
+      "role": {
+        "fil": "Ingat-yaman ng lungsod ng Halimbawa",
+        "en": "City treasurer of Halimbawa"
+      },
+      "roleDates": {
+        "from": "1987",
+        "to": "1992"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "id": "p-rosalinda",
+      "isSample": true,
+      "name": "Rosalinda Sabi-Sabi",
+      "kind": "public-official",
+      "role": {
+        "fil": "Hepe ng tauhan, lungsod ng Halimbawa",
+        "en": "Personnel chief, city of Halimbawa"
+      },
+      "roleDates": {
+        "from": "1986",
+        "to": "1993"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "3"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-payroll-1",
+      "isSample": true,
+      "caseId": "payroll",
+      "personId": "p-crispulo",
+      "offense": {
+        "fil": "Paglustay ng pondo ng bayan [[en:(malversation of public funds)]]",
+        "en": "Malversation of public funds"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0007",
+      "filingDate": "1993-02-01",
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "id": "c-payroll-2",
+      "isSample": true,
+      "caseId": "payroll",
+      "personId": "p-rosalinda",
+      "offense": {
+        "fil": "Palsipikasyon ng dokumentong pampubliko [[en:(falsification of public documents)]]",
+        "en": "Falsification of public documents"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0008",
+      "filingDate": "1993-02-01",
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "4"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "o-payroll-1",
+      "isSample": true,
+      "chargeId": "c-payroll-1",
+      "result": "convicted",
+      "date": "2009-11-16",
+      "finality": "final",
+      "finalOn": "2009-12-04",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "44"
+        }
+      ]
+    },
+    {
+      "id": "o-payroll-2",
+      "isSample": true,
+      "chargeId": "c-payroll-2",
+      "result": "acquitted",
+      "date": "2009-11-16",
+      "finality": "final",
+      "finalOn": "2009-11-16",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "47"
+        }
+      ]
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a-payroll-audit",
+      "isSample": true,
+      "caseId": "payroll",
+      "label": {
+        "fil": "Suweldong walang tumanggap na tao",
+        "en": "Salaries with no real recipient"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 8200000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "1991",
+      "overlapGroup": "payroll-suweldo",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-audit",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "id": "a-payroll-hukuman",
+      "isSample": true,
+      "caseId": "payroll",
+      "label": {
+        "fil": "Halagang pinatunayan sa hukuman",
+        "en": "Amount proven in court"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 7900000
+      },
+      "currency": "PHP",
+      "type": "court-established",
+      "date": "2009",
+      "overlapGroup": "payroll-suweldo",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-desisyon",
+          "page": "45"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-payroll-1",
+      "isSample": true,
+      "caseId": "payroll",
+      "statement": {
+        "fil": "118 pangalan sa payroll ang walang katapat na tao.",
+        "en": "118 names on the payroll matched no real person."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-audit",
+          "page": "5"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-payroll-audit",
+      "isSample": true,
+      "title": "Halimbawang Ulat ng Awdit: Payroll ng Halimbawa",
+      "publisher": "Tanggapan ng Halimbawang Awditor (kathang-isip)",
+      "type": "audit",
+      "date": "1992-03-10",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-payroll-desisyon",
+      "isSample": true,
+      "title": "Halimbawang Desisyon, HALIMBAWA-0007 at 0008",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-ruling-final",
+      "date": "2009-11-16",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

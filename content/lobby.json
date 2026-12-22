@@ -1,0 +1,15 @@
+{
+  "id": "lobby",
+  "isSample": true,
+  "status": "published",
+  "roomId": "pork-barrel",
+  "claimId": "k-binhi-11",
+  "fact": {
+    "fil": "Sa bawat piso, 11 sentimo lang ang umabot sa bukid.",
+    "en": "Of every peso, only 11 centavos reached the fields."
+  },
+  "context": {
+    "fil": "₱200 milyon ang para sa binhi ng mga magsasaka ng Kathambuhay. Ang may tinta sa barya ang natira.",
+    "en": "₱200 million was meant for seeds for the farmers of Kathambuhay. The inked part of the coin is what was left."
+  }
+}

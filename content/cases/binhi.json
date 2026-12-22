@@ -1,0 +1,890 @@
+{
+  "case": {
+    "id": "binhi",
+    "isSample": true,
+    "status": "published",
+    "slug": "binhing-hindi-dumating",
+    "title": {
+      "fil": "Ang Binhing Hindi Dumating",
+      "en": "The Seeds That Never Came"
+    },
+    "summary": {
+      "fil": "₱200 milyon ang inilaan para sa binhi ng mga magsasaka ng Kathambuhay. Ayon sa audit, ₱22 milyon lang ang napunta sa binhi.",
+      "en": "₱200 million was set aside for seeds for the farmers of Kathambuhay. According to the audit, only ₱22 million was spent on seeds."
+    },
+    "era": "2000s",
+    "dateRanges": [
+      {
+        "from": "2009-02",
+        "to": "2011-11"
+      }
+    ],
+    "tricks": [
+      "pekeng-ngo",
+      "ghost-project",
+      "overpricing",
+      "kickback"
+    ],
+    "inclusionReason": {
+      "fil": "May pinal na audit at pormal na kasong isinampa sa hukuman.",
+      "en": "It has a final audit and formal charges filed in court."
+    },
+    "lastVerified": "2026-12-01",
+    "sourceRefs": [
+      {
+        "sourceId": "src-binhi-audit",
+        "page": "3"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-teofilo",
+      "isSample": true,
+      "name": "Teofilo Kathang-Isip",
+      "kind": "public-official",
+      "role": {
+        "fil": "Kinatawan, Ikalawang Distrito ng Kathambuhay",
+        "en": "Representative, Second District of Kathambuhay"
+      },
+      "roleDates": {
+        "from": "2007-06",
+        "to": "2013-06"
+      },
+      "reply": {
+        "text": {
+          "fil": "Itinatanggi niya ang lahat ng paratang. Sabi ng abogado niya, pineke ang pirma sa mga liham.",
+          "en": "He denies every allegation. His lawyer says the signatures on the letters were forged."
+        },
+        "date": "2024-07-01"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "id": "p-purita",
+      "isSample": true,
+      "name": "Purita Halimbawa",
+      "kind": "public-official",
+      "role": {
+        "fil": "Direktor, Kawanihan ng Halimbawang Pananim",
+        "en": "Director, Bureau of Sample Crops"
+      },
+      "roleDates": {
+        "from": "2008-01",
+        "to": "2012-08"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "id": "p-wenceslao",
+      "isSample": true,
+      "name": "Wenceslao Di-Totoo",
+      "kind": "formally-charged",
+      "role": {
+        "fil": "Pangulo, Halimbawang Ani Foundation",
+        "en": "President, Sample Harvest Foundation"
+      },
+      "roleDates": {
+        "from": "2008-10",
+        "to": "2012-01"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "id": "p-eufemia",
+      "isSample": true,
+      "name": "Eufemia Inimbento",
+      "kind": "formally-charged",
+      "role": {
+        "fil": "Ahente ng supplier",
+        "en": "Agent for the supplier"
+      },
+      "roleDates": {
+        "from": "2009-01",
+        "to": "2011-12"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "3"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-binhi-1",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-teofilo",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0101",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-2",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-teofilo",
+      "offense": {
+        "fil": "Paglustay ng pondo ng bayan [[en:(malversation of public funds)]]",
+        "en": "Malversation of public funds"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0102",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-3",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-purita",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0103",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-4",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-purita",
+      "offense": {
+        "fil": "Paglustay ng pondo ng bayan [[en:(malversation of public funds)]]",
+        "en": "Malversation of public funds"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0104",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-5",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-wenceslao",
+      "offense": {
+        "fil": "Paglustay ng pondo ng bayan [[en:(malversation of public funds)]]",
+        "en": "Malversation of public funds"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0105",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-6",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-wenceslao",
+      "offense": {
+        "fil": "Palsipikasyon ng dokumentong pampubliko [[en:(falsification of public documents)]]",
+        "en": "Falsification of public documents"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0106",
+      "filingDate": "2014-03-18",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "id": "c-binhi-7",
+      "isSample": true,
+      "caseId": "binhi",
+      "personId": "p-eufemia",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0107",
+      "filingDate": "2015-05-04",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info2",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "o-binhi-1",
+      "isSample": true,
+      "chargeId": "c-binhi-1",
+      "result": "convicted",
+      "date": "2024-06-14",
+      "finality": "not-final",
+      "finalOn": null,
+      "appeal": "pending",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "88"
+        }
+      ]
+    },
+    {
+      "id": "o-binhi-2",
+      "isSample": true,
+      "chargeId": "c-binhi-2",
+      "result": "acquitted",
+      "date": "2024-06-14",
+      "finality": "final",
+      "finalOn": "2024-06-14",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "91"
+        }
+      ]
+    },
+    {
+      "id": "o-binhi-3",
+      "isSample": true,
+      "chargeId": "c-binhi-3",
+      "result": "acquitted",
+      "date": "2024-06-14",
+      "finality": "final",
+      "finalOn": "2024-06-14",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "95"
+        }
+      ]
+    },
+    {
+      "id": "o-binhi-4",
+      "isSample": true,
+      "chargeId": "c-binhi-4",
+      "result": "dismissed",
+      "date": "2019-02-11",
+      "finality": "final",
+      "finalOn": "2019-03-01",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-resolusyon",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "id": "o-binhi-5",
+      "isSample": true,
+      "chargeId": "c-binhi-5",
+      "result": "convicted",
+      "date": "2024-06-14",
+      "finality": "final",
+      "finalOn": "2024-07-02",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "102"
+        }
+      ]
+    },
+    {
+      "id": "o-binhi-6",
+      "isSample": true,
+      "chargeId": "c-binhi-6",
+      "result": "convicted",
+      "date": "2024-06-14",
+      "finality": "final",
+      "finalOn": "2024-07-02",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "104"
+        }
+      ]
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a-binhi-total",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Inilabas para sa binhi",
+        "en": "Released for seeds"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 200000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-ahensiya",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "[[en:Management fee]] ng kawanihan",
+        "en": "Management fee kept by the bureau"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 10000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "11"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-ngo",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Naiwan sa foundation",
+        "en": "Kept by the foundation"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 38000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "12"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-supplier",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Patong sa presyo ng supplier",
+        "en": "Overprice charged by the supplier"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 20000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "13"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-ahente",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Bayad sa ahente",
+        "en": "Paid to the agent"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 20000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "13"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-tanggapan",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Ibinalik sa tanggapan ng mambabatas",
+        "en": "Returned to the legislator's office"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 90000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "14"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-umabot",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Binhing totoong naihatid",
+        "en": "Seeds actually delivered"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 22000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "2011",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": false,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "14"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-kaso",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Halagang nakasaad sa mga kaso",
+        "en": "Amount named in the charges"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 178000000
+      },
+      "currency": "PHP",
+      "type": "charged",
+      "date": "2014",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-testigo",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Halagang sinabi ng testigo",
+        "en": "Amount given by a witness"
+      },
+      "value": {
+        "kind": "range",
+        "min": 120000000,
+        "max": 140000000
+      },
+      "currency": "PHP",
+      "type": "alleged",
+      "date": "2013",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-testimonya",
+          "page": "22"
+        }
+      ]
+    },
+    {
+      "id": "a-binhi-hukuman",
+      "isSample": true,
+      "caseId": "binhi",
+      "label": {
+        "fil": "Ipinasasauli ng hukuman sa foundation",
+        "en": "Ordered returned by the foundation"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 38000000
+      },
+      "currency": "PHP",
+      "type": "court-established",
+      "date": "2024",
+      "overlapGroup": "binhi-pera",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "110"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-binhi-11",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Sa bawat pisong inilabas para sa binhi, 11 sentimo ang napunta sa binhing naihatid.",
+        "en": "Of every peso released for seeds, 11 centavos went to seeds that were delivered."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "14"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-badyet",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "₱200,000,000 ang inilabas para sa binhi mula 2009 hanggang 2011.",
+        "en": "₱200,000,000 was released for seeds from 2009 to 2011."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-ruta",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Limang bawas ang nakita ng audit bago umabot ang pera sa bukid.",
+        "en": "The audit found five deductions before the money reached the fields."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "11 hanggang 14"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-liham",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Pitong liham mula sa tanggapan ng kinatawan ang nagturo sa iisang foundation.",
+        "en": "Seven letters from the representative's office named the same foundation."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "18"
+        },
+        {
+          "sourceId": "src-binhi-desisyon",
+          "page": "41"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-lote",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Bakanteng lote ang nasa address ng foundation.",
+        "en": "The foundation's registered address is a vacant lot."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "21"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-walong",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Walong buwan pa lang nakarehistro ang foundation nang matanggap nito ang pondo.",
+        "en": "The foundation had been registered for eight months when it received the money."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "22"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-resibo",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Tatlumpu't isang resibo ang may magkakasunod na numero kahit magkakaibang buwan ang petsa.",
+        "en": "Thirty-one receipts carry consecutive numbers although their dates are months apart."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "26"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-presyo",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "₱2,400 kada sako ang siningil. ₱1,200 ang presyo sa parehong bayan noong buwang iyon.",
+        "en": "The bill was ₱2,400 a sack. The price in the same town that month was ₱1,200."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "27"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-magsasaka",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Sa 640 magsasakang nasa listahan, 71 ang nagsabing may natanggap sila.",
+        "en": "Of 640 farmers on the list, 71 said they received anything."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-audit",
+          "page": "31"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-testigo",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Dinala raw ang pera sa mga sako ng bigas.",
+        "en": "The money was carried in rice sacks."
+      },
+      "attribution": {
+        "fil": "Ayon sa sinumpaang testimonya ng dating bookkeeper ng foundation",
+        "en": "According to sworn testimony by the foundation's former bookkeeper"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-testimonya",
+          "page": "24"
+        }
+      ]
+    },
+    {
+      "id": "k-binhi-hatol",
+      "isSample": true,
+      "caseId": "binhi",
+      "statement": {
+        "fil": "Pitong kaso ang isinampa laban sa apat na tao.",
+        "en": "Seven charges were filed against four people."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-info",
+          "page": "1"
+        },
+        {
+          "sourceId": "src-binhi-info2",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-binhi-audit",
+      "isSample": true,
+      "title": "Halimbawang Ulat ng Awdit: Pondo para sa Binhi, Kathambuhay, 2009 hanggang 2011",
+      "publisher": "Tanggapan ng Halimbawang Awditor (kathang-isip)",
+      "type": "audit",
+      "date": "2012-10-05",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-binhi-info",
+      "isSample": true,
+      "title": "Halimbawang Impormasyon, HALIMBAWA-0101 hanggang 0106",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "court-record",
+      "date": "2014-03-18",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-binhi-info2",
+      "isSample": true,
+      "title": "Halimbawang Impormasyon, HALIMBAWA-0107",
+      "publisher": "Tanggapan ng Halimbawang Tagausig (kathang-isip)",
+      "type": "court-record",
+      "date": "2015-05-04",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-binhi-testimonya",
+      "isSample": true,
+      "title": "Halimbawang Sinumpaang Salaysay ng Saksi Blg. 3",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "testimony",
+      "date": "2013-09-12",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-binhi-resolusyon",
+      "isSample": true,
+      "title": "Halimbawang Resolusyon, HALIMBAWA-0104",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-record",
+      "date": "2019-02-11",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-binhi-desisyon",
+      "isSample": true,
+      "title": "Halimbawang Desisyon, HALIMBAWA-0101 hanggang 0106",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-record",
+      "date": "2024-06-14",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

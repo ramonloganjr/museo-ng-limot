@@ -1,0 +1,383 @@
+{
+  "case": {
+    "id": "tulay",
+    "isSample": true,
+    "status": "published",
+    "slug": "tulay-na-walang-ilog",
+    "title": {
+      "fil": "Ang Tulay na Walang Ilog",
+      "en": "The Bridge With No River"
+    },
+    "summary": {
+      "fil": "Isang tulay ang itinayo sa patag na lupa sa bayan ng Guniguni. Tatlo ang sumali sa bidding. Iisa ang may-ari ng tatlo.",
+      "en": "A bridge was built on flat land in the town of Guniguni. Three companies joined the bidding. One person owned all three."
+    },
+    "era": "1990s",
+    "dateRanges": [
+      {
+        "from": "1995",
+        "to": "1997-08"
+      }
+    ],
+    "tricks": [
+      "lutong-bidding",
+      "overpricing"
+    ],
+    "inclusionReason": {
+      "fil": "May pinal na desisyon ng hukuman sa lahat ng kaso.",
+      "en": "Every charge has a final court decision."
+    },
+    "lastVerified": "2026-11-20",
+    "sourceRefs": [
+      {
+        "sourceId": "src-tulay-pinal",
+        "page": "2"
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "p-anselmo",
+      "isSample": true,
+      "name": "Anselmo Haka-Haka",
+      "kind": "public-official",
+      "role": {
+        "fil": "Gobernador, Lalawigan ng Kathambuhay",
+        "en": "Governor, Province of Kathambuhay"
+      },
+      "roleDates": {
+        "from": "1992-06",
+        "to": "1998-06"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "id": "p-milagros",
+      "isSample": true,
+      "name": "Milagros Guniguni",
+      "kind": "public-official",
+      "role": {
+        "fil": "Tagapangulo ng komite sa bidding",
+        "en": "Chair of the bidding committee"
+      },
+      "roleDates": {
+        "from": "1994",
+        "to": "1998"
+      },
+      "reply": {
+        "text": {
+          "fil": "Matagal na niyang sinabi na nilabanan niya ang award. Kinatigan siya ng hukuman.",
+          "en": "She had long said she objected to the award. The court agreed with her."
+        },
+        "date": "2012-03-05"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "id": "p-dalisay",
+      "isSample": true,
+      "name": "Dalisay Alamat-Lamang",
+      "kind": "formally-charged",
+      "role": {
+        "fil": "May-ari ng mga kontratista",
+        "en": "Owner of the contractors"
+      },
+      "roleDates": {
+        "from": "1993",
+        "to": "1997"
+      },
+      "reply": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "4"
+        }
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "c-tulay-1",
+      "isSample": true,
+      "caseId": "tulay",
+      "personId": "p-anselmo",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0021",
+      "filingDate": "1999-08-09",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "id": "c-tulay-2",
+      "isSample": true,
+      "caseId": "tulay",
+      "personId": "p-milagros",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0022",
+      "filingDate": "1999-08-09",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "id": "c-tulay-3",
+      "isSample": true,
+      "caseId": "tulay",
+      "personId": "p-dalisay",
+      "offense": {
+        "fil": "Graft at katiwalian [[en:(graft and corrupt practices)]]",
+        "en": "Graft and corrupt practices"
+      },
+      "stage": "filed",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "docket": "HALIMBAWA-0023",
+      "filingDate": "1999-08-09",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "6"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "o-tulay-1a",
+      "isSample": true,
+      "chargeId": "c-tulay-1",
+      "result": "convicted",
+      "date": "2008-05-20",
+      "finality": "not-final",
+      "finalOn": null,
+      "appeal": "resolved",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-desisyon",
+          "page": "60"
+        }
+      ]
+    },
+    {
+      "id": "o-tulay-1b",
+      "isSample": true,
+      "chargeId": "c-tulay-1",
+      "result": "convicted",
+      "date": "2012-02-28",
+      "finality": "final",
+      "finalOn": "2012-02-28",
+      "appeal": "resolved",
+      "court": "Kataas-taasang Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "31"
+        }
+      ]
+    },
+    {
+      "id": "o-tulay-2a",
+      "isSample": true,
+      "chargeId": "c-tulay-2",
+      "result": "convicted",
+      "date": "2008-05-20",
+      "finality": "not-final",
+      "finalOn": null,
+      "appeal": "resolved",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-desisyon",
+          "page": "62"
+        }
+      ]
+    },
+    {
+      "id": "o-tulay-2b",
+      "isSample": true,
+      "chargeId": "c-tulay-2",
+      "result": "acquitted",
+      "date": "2012-02-28",
+      "finality": "final",
+      "finalOn": "2012-02-28",
+      "appeal": "resolved",
+      "court": "Kataas-taasang Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "36"
+        }
+      ]
+    },
+    {
+      "id": "o-tulay-3",
+      "isSample": true,
+      "chargeId": "c-tulay-3",
+      "result": "dismissed",
+      "date": "2005-04-04",
+      "finality": "final",
+      "finalOn": "2005-04-19",
+      "appeal": "none",
+      "court": "Hukumang Halimbawa (kathang-isip)",
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-desisyon",
+          "page": "12"
+        }
+      ]
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a-tulay-audit",
+      "isSample": true,
+      "caseId": "tulay",
+      "label": {
+        "fil": "Kontratang kinuwestiyon ng awdit",
+        "en": "Contract questioned by the audit"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 52000000
+      },
+      "currency": "PHP",
+      "type": "audited",
+      "date": "1998",
+      "overlapGroup": "tulay-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-audit",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "id": "a-tulay-hukuman",
+      "isSample": true,
+      "caseId": "tulay",
+      "label": {
+        "fil": "Lugi ng gobyerno ayon sa hukuman",
+        "en": "Loss to government found by the court"
+      },
+      "value": {
+        "kind": "exact",
+        "pesos": 46500000
+      },
+      "currency": "PHP",
+      "type": "court-established",
+      "date": "2012",
+      "overlapGroup": "tulay-kontrata",
+      "countInTotals": true,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "40"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "k-tulay-1",
+      "isSample": true,
+      "caseId": "tulay",
+      "statement": {
+        "fil": "Iisa ang may-ari ng tatlong kompanyang sumali sa bidding.",
+        "en": "One person owned all three companies in the bidding."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-pinal",
+          "page": "14"
+        }
+      ]
+    },
+    {
+      "id": "k-tulay-2",
+      "isSample": true,
+      "caseId": "tulay",
+      "statement": {
+        "fil": "Walang ilog sa loob ng dalawang kilometro mula sa tulay.",
+        "en": "There is no river within two kilometres of the bridge."
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-tulay-audit",
+          "page": "10"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-tulay-audit",
+      "isSample": true,
+      "title": "Halimbawang Ulat ng Awdit: Tulay ng Guniguni",
+      "publisher": "Tanggapan ng Halimbawang Awditor (kathang-isip)",
+      "type": "audit",
+      "date": "1998-11-30",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-tulay-desisyon",
+      "isSample": true,
+      "title": "Halimbawang Desisyon, HALIMBAWA-0021 hanggang 0023",
+      "publisher": "Hukumang Halimbawa (kathang-isip)",
+      "type": "court-record",
+      "date": "2008-05-20",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    },
+    {
+      "id": "src-tulay-pinal",
+      "isSample": true,
+      "title": "Halimbawang Pinal na Desisyon, HALIMBAWA-0021 at 0022",
+      "publisher": "Kataas-taasang Hukumang Halimbawa (kathang-isip)",
+      "type": "court-ruling-final",
+      "date": "2012-02-28",
+      "url": null,
+      "archiveUrl": null,
+      "accessedOn": null,
+      "sha256": null,
+      "archiveException": "Kathang-isip na dokumento. Walang totoong file."
+    }
+  ]
+}

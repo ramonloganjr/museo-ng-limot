@@ -1,0 +1,68 @@
+import type { AmountType, Source } from '../data/schema.ts';
+import type { LegalStatus } from '../data/legal.ts';
+import type { Lang } from './text.ts';
+
+const dict = {
+  siteName: { fil: 'Museo ng Limot', en: 'Museo ng Limot' },
+  siteLine: { fil: 'Museo ng dokumentadong korapsyon sa Pilipinas', en: 'A museum of documented corruption in the Philippines' },
+  skip: { fil: 'Lumaktaw sa nilalaman', en: 'Skip to content' },
+  sampleShort: { fil: 'SAMPLE DATA', en: 'SAMPLE DATA' },
+  sampleLong: { fil: 'Kathang-isip ang lahat ng tao, lugar, at halaga rito.', en: 'Every person, place, and amount here is fictional.' },
+  otherLang: { fil: 'English', en: 'Filipino' },
+  lite: { fil: 'Lite', en: 'Lite' },
+  liteHint: { fil: 'Tipid sa data: walang galaw, walang dagdag na larawan', en: 'Saves data: no motion, no extra images' },
+  navLabel: { fil: 'Mga folder', en: 'Folders' },
+  navRoom: { fil: 'Pork Barrel', en: 'Pork Barrel' },
+  navLife: { fil: 'Panahon', en: 'Lifetime' },
+  navClock: { fil: 'Orasan', en: 'Clock' },
+  navTricks: { fil: 'Paraan', en: 'Tricks' },
+  navMethod: { fil: 'Metodo', en: 'Method' },
+  search: { fil: 'Hanapin', en: 'Search' },
+  scope: { fil: 'Piling dokumentadong kaso lang ang nasa museo. Hindi nito sinusukat ang lahat ng korapsyon.', en: 'The museum covers selected documented cases. It does not measure all corruption.' },
+  contentDate: { fil: 'Petsa ng nilalaman', en: 'Content date' },
+  offline: { fil: 'Offline ka. Ang binabasa mo ay mula noong', en: 'You are offline. You are reading the version from' },
+  updated: { fil: 'May bagong bersiyon ang pahinang ito.', en: 'This page has a newer version.' },
+  reload: { fil: 'Buksan ang bago', en: 'Open the new one' },
+  sources: { fil: 'Buksan ang mga pinagmulan', en: 'Open the sources' },
+  plainLabel: { fil: 'Sa madaling salita', en: 'In plain words' },
+  verified: { fil: 'Huling sinuri', en: 'Last verified' },
+  stale: { fil: 'Luma na: mahigit 90 araw nang hindi nasusuri', en: 'Stale: not checked for more than 90 days' },
+  final: { fil: 'Pinal na', en: 'Final' },
+  notFinal: { fil: 'Hindi pa pinal', en: 'Not final' },
+  onAppeal: { fil: 'Hindi pa pinal: may apela', en: 'Not final: on appeal' },
+  appealOpen: { fil: 'Hindi pa pinal: puwede pang iapela', en: 'Not final: can still be appealed' },
+  pending: { fil: 'Wala pang desisyon', en: 'No decision yet' },
+  of: { fil: 'sa', en: 'of' },
+  placeholderArt: { fil: 'Pansamantalang guhit. Hinihintay ang ilustrador.', en: 'Placeholder drawing. Waiting for an illustrator.' },
+  noLink: { fil: 'Kathang-isip na dokumento, kaya walang link.', en: 'Fictional document, so there is no link.' },
+  archive: { fil: 'Naka-archive na kopya', en: 'Archived copy' },
+  opened: { fil: 'Binuksan namin noong', en: 'We opened it on' },
+} satisfies Record<string, Record<Lang, string>>;
+
+export type UiKey = keyof typeof dict;
+export const ui = (lang: Lang) => (key: UiKey): string => dict[key][lang];
+
+/** Everyday word first, then the exact legal term. Both always appear. */
+export const STATUS: Record<LegalStatus, { word: Record<Lang, string>; term: Record<Lang, string> }> = {
+  accused: { word: { fil: 'Inaakusahan', en: 'Accused' }, term: { fil: '[[en:Complaint only]]. Wala pa sa hukuman.', en: 'Complaint only. Not yet in court.' } },
+  charged: { word: { fil: 'Kinasuhan', en: 'Charged' }, term: { fil: '[[en:Information filed]]. Nasa hukuman na.', en: 'Information filed in court.' } },
+  convicted: { word: { fil: 'Nahatulan', en: 'Convicted' }, term: { fil: '[[en:Convicted: found guilty.]]', en: 'Found guilty.' } },
+  acquitted: { word: { fil: 'Napawalang-sala', en: 'Acquitted' }, term: { fil: '[[en:Acquitted: found not guilty.]]', en: 'Found not guilty.' } },
+  dismissed: { word: { fil: 'Ibinasura ang kaso', en: 'Case dismissed' }, term: { fil: '[[en:Dismissed.]] Walang hatol na ibinaba.', en: 'Ended without a verdict.' } },
+};
+
+export const AMOUNT: Record<AmountType, { word: Record<Lang, string>; means: Record<Lang, string> }> = {
+  alleged: { word: { fil: 'Paratang', en: 'Alleged' }, means: { fil: 'Sinabi sa reklamo o testimonya. Hindi pa napapatunayan.', en: 'Stated in a complaint or testimony. Not proven.' } },
+  audited: { word: { fil: 'Ayon sa audit', en: 'Audited' }, means: { fil: 'Nasa opisyal na ulat ng awditor.', en: 'Found in an official audit report.' } },
+  charged: { word: { fil: 'Nakasaad sa kaso', en: 'Charged' }, means: { fil: 'Halagang isinulat sa kasong isinampa sa hukuman.', en: 'Written in the charge filed in court.' } },
+  'court-established': { word: { fil: 'Pinagtibay ng hukuman', en: 'Established by a court' }, means: { fil: 'Nasa desisyon ng hukuman.', en: 'Found in a court decision.' } },
+};
+
+export const SOURCE_TYPE: Record<Source['type'], Record<Lang, string>> = {
+  'court-ruling-final': { fil: 'Pinal na desisyon ng hukuman', en: 'Final court ruling' },
+  'court-record': { fil: 'Rekord ng hukuman', en: 'Court record' },
+  audit: { fil: 'Opisyal na audit', en: 'Official audit' },
+  'official-record': { fil: 'Opisyal na rekord', en: 'Official record' },
+  testimony: { fil: 'Sinumpaang testimonya', en: 'Sworn testimony' },
+  reporting: { fil: 'Balita', en: 'News report' },
+};
