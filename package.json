@@ -48,6 +48,7 @@
     "archive": "tsx scripts/archive.ts",
     "secrets": "tsx scripts/secrets.ts",
     "shots": "tsx scripts/shots.ts",
+    "review:shots": "tsx scripts/review-shots.ts",
     "review:hash": "tsx scripts/review-hash.ts",
     "fonts": "tsx scripts/build-fonts.ts",
     "data:cpi": "tsx scripts/fetch-cpi.ts"
