@@ -16,11 +16,12 @@ test.beforeEach(async () => {
 });
 test.afterEach(async () => { await site.close(); rmSync(dir, { recursive: true, force: true }); });
 
-const ready = (page: import('@playwright/test').Page) => page.waitForFunction(async () => {
+/** Polls from here. waitForFunction does not wait for an async check: the promise itself counts as a yes. */
+const ready = (page: import('@playwright/test').Page) => expect.poll(() => page.evaluate(async () => {
   await navigator.serviceWorker.ready;
   const c = await caches.open('museo-pages');
   return !!(await c.match(location.pathname)) && !!navigator.serviceWorker.controller;
-});
+}), { message: 'the page is kept on the phone', timeout: 15_000 }).toBe(true);
 
 test('a saved room opens offline, with its content date', async ({ page, context }) => {
   await page.goto(site.url + ROOM);

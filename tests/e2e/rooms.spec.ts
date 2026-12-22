@@ -202,10 +202,11 @@ test('the unbuilt drawings are drawn by reading, and are simply there when nothi
     await page.locator('.level').first().evaluate((e, block) => e.scrollIntoView({ block: block as ScrollLogicalPosition }), info.project.name === 'phone' ? 'start' : 'center');
     await expect.poll(async () => (await clip()).replace(/ 0%|0px|0%/g, '0').replace(/[^\d.]+/g, ' ').trim().split(' ').every((n) => Number(n) === 0)).toBe(true);
   }
+  // A scroll-driven animation lets go on the next frame, not in the same instant.
   await page.locator('#lite').click();
-  expect(await clip()).toBe('none');
+  await expect.poll(clip).toBe('none');
   await page.emulateMedia({ media: 'print' });
-  expect(await clip()).toBe('none');
+  await expect.poll(clip).toBe('none');
 });
 test('a trick diagram can be replayed, and the button is gone when there is nothing to replay', async ({ page }) => {
   await page.goto(TRICK);

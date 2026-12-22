@@ -1,7 +1,8 @@
+import type { Page } from '@playwright/test';
 import { expect, ROOM, sideways, test, tier } from './helpers.ts';
 
 const SCENES = 7;
-const readable = async (page: import('@playwright/test').Page) => {
+const readable = async (page: Page) => {
   await expect(page.locator('main h2')).toHaveCount(SCENES + 1);
   // Nothing with words in it may be hidden or see-through, wherever the visitor is.
   const hidden = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main h1, main h2, main h3, main p, main li, main dt, main dd')]
@@ -10,7 +11,7 @@ const readable = async (page: import('@playwright/test').Page) => {
     .map((e) => e.textContent!.trim().slice(0, 40)));
   expect(hidden).toEqual([]);
 };
-const walk = async (page: import('@playwright/test').Page) => {
+const walk = async (page: Page) => {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 450) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(40); }
 };
@@ -176,6 +177,19 @@ test.describe('Full', () => {
 });
 
 test.describe('Enhanced', () => {
+  const cores = (page: Page, n: number) => page.addInitScript((n) => { Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => n }); }, n);
+  // The site refuses this tier on a weak device, and GitHub's computers have two cores.
+  test.beforeEach(({ page }) => cores(page, 8));
+  test('a phone with two cores is never sent the shader', async ({ page }) => {
+    let asked = false;
+    page.on('request', (r) => { asked ||= /\/_astro\/ink-worker/.test(r.url()); });
+    await cores(page, 2);
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page), { timeout: 15_000 }).toBe('full');
+    await walk(page);
+    expect(await tier(page)).toBe('full');
+    expect(asked).toBe(false);
+  });
   test('one shader canvas at a time, and it cleans up after itself', async ({ page }) => {
     await page.addInitScript(() => { new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-force-shader', ''); o.disconnect(); } }).observe(document, { childList: true }); });
     // Waking the graphics chip froze the page for up to 0.4 seconds, so the page itself must never do it.

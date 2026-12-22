@@ -12,7 +12,9 @@ export default defineConfig({
   retries: 0,
   timeout: 30_000,
   reporter: [['list', { printSteps: false }]],
-  use: { baseURL: `http://127.0.0.1:${PORT}`, locale: 'fil-PH', timezoneId: 'Asia/Manila', trace: 'retain-on-failure',
+  use: { baseURL: `http://127.0.0.1:${PORT}`, locale: 'fil-PH', timezoneId: 'Asia/Manila', 
+    // Pictures, but no copy of the whole page after every step. On the long Tanong page those copies turned 1 second into 15.
+    trace: { mode: 'retain-on-failure', screenshots: true, snapshots: false, sources: false },
     // Requests made by a service worker cannot be blocked or delayed by a test. offline.spec.ts turns it on.
     serviceWorkers: 'block' },
   webServer: { command: `npx tsx scripts/serve.ts dist ${PORT}`, url: `http://127.0.0.1:${PORT}/`, reuseExistingServer: false },

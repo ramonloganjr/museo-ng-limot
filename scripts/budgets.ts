@@ -4,6 +4,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import type { ServerResponse } from 'node:http';
+import { availableParallelism } from 'node:os';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { serve } from './serve.ts';
 
@@ -17,10 +18,20 @@ const NETWORKS = [
   { name: '400 Kbps, 400 ms', down: 4e5, latency: 400, lcp: 4000 },
 ];
 const RUNS = 3;
+/** Pages measured side by side. On a small computer they would slow each other down and spoil the timings. */
+const SIDE_BY_SIDE = Math.max(1, Math.min(8, Math.floor(availableParallelism() / 2)));
 type Row = { what: string; got: number; limit: number; unit: 'KB' | 'ms' | '' };
 const rows: Row[] = [];
 const notes: string[] = [];
 const isMotion = (p: string) => /\/_astro\/(gsap|room|receipts|flood|ink-shader|ink-worker)[.-]/.test(p);
+async function each<T, R>(items: readonly T[], work: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: SIDE_BY_SIDE }, async () => {
+    for (let i = next++; i < items.length; i = next++) out[i] = await work(items[i]!);
+  }));
+  return out;
+}
 const median = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
 async function weigh(browser: Browser, path: string, scroll = false, workers = false, best?: string) {
@@ -32,7 +43,8 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   }));
   const context = await browser.newContext({ ...PHONE, serviceWorkers: workers ? 'allow' : 'block' });
   const page = await context.newPage();
-  if (scroll) await page.addInitScript(() => { new MutationObserver((_, o) => { document.documentElement?.setAttribute('data-force-shader', ''); if (document.documentElement) o.disconnect(); }).observe(document, { childList: true }); });
+  // The site keeps its heaviest effect from weak devices, and GitHub's computers have two cores. This weighs what a strong phone gets.
+  if (scroll) await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => 8 }); new MutationObserver((_, o) => { document.documentElement?.setAttribute('data-force-shader', ''); if (document.documentElement) o.disconnect(); }).observe(document, { childList: true }); });
   await page.goto(site.url + path, { waitUntil: 'networkidle' });
   if (workers) await page.waitForTimeout(2500);
   if (scroll) {
@@ -44,6 +56,7 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   const sum = (keep: (p: string) => boolean) => sent.filter((s) => keep(s.path)).reduce((n, s) => n + s.bytes, 0) / KB;
   return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/(gsap|room|receipts|flood)[.-]/.test(p)), shader: sum((p) => /\/ink-(shader|worker)[.-]/.test(p)), requests: sent.length };
 }
+type Weight = Awaited<ReturnType<typeof weigh>>;
 async function scrollAll(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 260) { await page.mouse.wheel(0, 260); await page.waitForTimeout(16); }
@@ -103,10 +116,9 @@ async function interact(browser: Browser, url: string) {
 }
 
 const browser = await chromium.launch();
-const [weights, rooms, visitWithWorker, roomWithWorker] = await Promise.all([
-  Promise.all(PAGES.map(async (p) => ({ p, ...(await weigh(browser, p)) }))),
-  Promise.all(Object.entries(ROOMS).map(async ([name, [path, best]]) => ({ name, ...(await weigh(browser, path, true, false, best)) }))), weigh(browser, '/', false, true), weigh(browser, '/silid/pork-barrel/', false, true),
-]);
+const weights = await each(PAGES, async (p) => ({ p, ...(await weigh(browser, p)) }));
+const rooms = await each(Object.entries(ROOMS), async ([name, [path, best]]) => ({ name, ...(await weigh(browser, path, true, false, best)) }));
+const [visitWithWorker, roomWithWorker] = (await each(['/', '/silid/pork-barrel/'], (p) => weigh(browser, p, false, true))) as [Weight, Weight];
 const lobby = weights[0]!;
 const room = rooms[0]!;
 const roomFirst = weights[1]!;
@@ -127,17 +139,16 @@ notes.push(`The offline worker adds its own downloads in the background, after t
 const site = await serve('dist');
 const jobs = NETWORKS.flatMap((n) => PAGES.flatMap((path) => Array.from({ length: RUNS }, () => ({ n, path }))));
 const seen = new Map<string, { lcp: number[]; cls: number[] }>();
-await Promise.all(Array.from({ length: 8 }, async () => {
-  for (let j = jobs.shift(); j; j = jobs.shift()) {
-    const r = await visit(browser, site.url, j.path, j.n);
-    const key = `${j.n.name}|${j.path}`;
-    const s = seen.get(key) ?? { lcp: [], cls: [] };
-    s.lcp.push(r.lcp); s.cls.push(r.cls);
-    seen.set(key, s);
-  }
-}));
+await each(jobs, async (j) => {
+  const r = await visit(browser, site.url, j.path, j.n);
+  const key = `${j.n.name}|${j.path}`;
+  const s = seen.get(key) ?? { lcp: [], cls: [] };
+  s.lcp.push(r.lcp); s.cls.push(r.cls);
+  seen.set(key, s);
+});
 for (const n of NETWORKS) for (const p of PAGES) rows.push({ what: `LCP ${p} at ${n.name}`, got: median(seen.get(`${n.name}|${p}`)!.lcp), limit: n.lcp, unit: 'ms' });
-rows.push({ what: 'CLS, worst page, read to the end', got: Math.max(...[...seen.values()].flatMap((s) => s.cls)), limit: 0.05, unit: '' });
+const shifts = [...seen].map(([key, s]) => ({ page: key.split('|')[1]!, cls: Math.max(...s.cls) })).sort((a, b) => b.cls - a.cls);
+rows.push({ what: `CLS, worst page (${shifts[0]!.page}), read to the end`, got: shifts[0]!.cls, limit: 0.05, unit: '' });
 rows.push({ what: 'Slowest tap in the lab, a stand-in for INP', got: await interact(browser, site.url), limit: 200, unit: 'ms' });
 await site.close();
 await browser.close();
