@@ -127,6 +127,9 @@
   .wordmark { margin-right: auto; font-family: var(--narrow); font-stretch: 62%; font-weight: 800; font-size: 1.5rem; word-spacing: .07em; line-height: var(--tap); color: var(--ink); text-decoration: none; }
   .top__tool { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); justify-content: center; gap: .45rem; font-size: .9375rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
   a.top__tool { text-decoration: underline; }
+  /* The switch keeps its place until its script lands. Otherwise the language link beside it jumps on every page. */
+  .top__tool[data-wait] { visibility: hidden; }
+  @media (scripting: none) { .top__tool[data-wait] { display: none; } }
   .switch { width: 2.1rem; height: 1.15rem; border: var(--line); padding: 1px; }
   .switch::before { content: ''; display: block; width: 50%; height: 100%; background: var(--ink); opacity: .45; }
   [aria-pressed='true'] .switch { background: var(--folder); }

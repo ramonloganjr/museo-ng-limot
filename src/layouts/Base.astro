@@ -80,7 +80,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
       <div class="top__row">
         <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}>{t('siteName')}</a>
         <a class="top__tool" href={href(lost ? '/' : path, other)} lang={other} hreflang={other}>{t('otherLang')}</a>
-        <button class="top__tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" hidden><span class="switch"></span>{t('lite')}</button>
+        <button class="top__tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" data-wait><span class="switch"></span>{t('lite')}</button>
         <span class="hidden" id="lite-hint">{t('liteHint')}</span>
       </div>
       <nav class="tabs" aria-label={t('navLabel')}>

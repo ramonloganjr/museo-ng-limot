@@ -8,7 +8,7 @@ const root = document.documentElement;
 const lite = document.getElementById('lite') as HTMLButtonElement | null;
 if (lite) {
   const show = () => lite.setAttribute('aria-pressed', String(root.hasAttribute('data-lite')));
-  lite.hidden = false;
+  lite.removeAttribute('data-wait');
   show();
   lite.addEventListener('click', () => {
     const on = lite.getAttribute('aria-pressed') !== 'true';
