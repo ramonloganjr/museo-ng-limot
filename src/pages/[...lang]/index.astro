@@ -47,7 +47,7 @@ const limits = ui(lang)('scope');
       <li class="cell cell--trick">
         <h3>{fil ? '2. Paraan ng pagkuha' : '2. How it was taken'}</h3>
         <ul class="tricks">
-          {tricks.map((x) => <li><a href={`${href('/paraan/', lang)}#${x.id}`}><T text={x.name} lang={lang} /></a> <span class="typed">{x.n}<span class="hidden"> {fil ? 'kaso' : x.n === 1 ? 'case' : 'cases'}</span></span></li>)}
+          {tricks.map((x) => <li><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a> <span class="typed">{x.n}<span class="hidden"> {fil ? 'kaso' : x.n === 1 ? 'case' : 'cases'}</span></span></li>)}
         </ul>
       </li>
       <li class="cell cell--room">

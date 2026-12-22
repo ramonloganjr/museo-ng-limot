@@ -19,7 +19,7 @@ const tagOf = (f: (typeof published)[number]) => {
 const groups = [
   { name: fil ? 'Mga silid' : 'Rooms', items: [...rooms.map((r) => ({ path: `/silid/${r.id}/`, text: r.title[lang], tag: fil ? `${r.scenes.length} eksena` : `${r.scenes.length} scenes` })), { path: '/panahon/', text: 'Sa Panahon Mo', tag: `1950-${thisYear}` }, { path: '/orasan/', text: 'Orasan ng Hustisya', tag: fil ? `${published.length} orasan` : `${published.length} clocks` }] },
   { name: fil ? 'Mga kaso' : 'Cases', items: published.map((f) => ({ path: `/kaso/${f.case.slug}/`, text: f.case.title[lang], tag: tagOf(f) })) },
-  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/#${x.id}`, text: x.name[lang], tag: `${published.filter((f) => f.case.tricks.includes(x.id)).length} ${fil ? 'sa' : 'of'} ${published.length}` })) },
+  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/${x.id}/`, text: x.name[lang], tag: `${published.filter((f) => f.case.tricks.includes(x.id)).length} ${fil ? 'sa' : 'of'} ${published.length}` })) },
   { name: fil ? 'Mga memo' : 'Memos', items: memos.map((m) => ({ path: `/metodo/${m.id.split('/')[1]}/`, text: m.data.subject, tag: `Memo ${String(m.data.order).padStart(2, '0')}` })) },
 ];
 ---

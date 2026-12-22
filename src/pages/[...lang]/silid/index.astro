@@ -1,0 +1,28 @@
+---
+/** Every room, as folders standing in one drawer. A withdrawn room is simply not in the drawer. */
+import '../../../styles/drawer.css';
+import T from '../../../components/T.astro';
+import { exhibits } from '../../../data/site.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+---
+<Base lang={lang} path="/silid/" tab="room" card="silid" surface="paper"
+  title={fil ? 'Mga silid ng museo' : 'Rooms of the museum'}
+  description={fil ? `${exhibits.length} silid. Pumili ng isa, at may magagawa ka sa dulo.` : `${exhibits.length} rooms. Pick one. Most end with something you can do.`}>
+  <div class="cabinet">
+    <h1>{fil ? 'Aling folder ang bubuksan mo?' : 'Which folder will you open?'}</h1>
+    <ul class="folders">
+      {exhibits.map((x) => (
+        <li>
+          <a class="folder" href={href(x.path, lang)}>
+            <span class="folder__tab cut"><T text={x.name} lang={lang} /></span>
+            <span class="folder__does"><T text={x.does} lang={lang} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

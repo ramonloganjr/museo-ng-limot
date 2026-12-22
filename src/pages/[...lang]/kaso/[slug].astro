@@ -80,7 +80,7 @@ const cpiYear = Math.max(...Object.keys(content.cpi.values).map(Number));
 
   <section class="sheet" aria-labelledby="paraan">
     <h2 id="paraan">{fil ? 'Ang paraan' : 'The tricks'}</h2>
-    <ul class="case-tricks">{tricks.map((x) => <li><a class="cut" href={`${href('/paraan/', lang)}#${x.id}`}><T text={x.name} lang={lang} /></a><p><T text={x.plain} lang={lang} /></p></li>)}</ul>
+    <ul class="case-tricks">{tricks.map((x) => <li><a class="cut" href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a><p><T text={x.plain} lang={lang} /></p></li>)}</ul>
   </section>
 
   {fixes.length > 0 && (

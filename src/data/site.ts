@@ -42,9 +42,6 @@ export type Exhibit = { id: string; path: string; name: Text; does: Text };
 const T = (fil: string, en: string): Text => ({ fil, en });
 export const exhibits: Exhibit[] = [
   ...rooms.map((r) => ({ id: r.id, path: `/silid/${r.id}/`, name: r.title, does: T('Sundan ang piso hanggang sa bukid.', 'Follow one peso to the farm.') })),
-  ...(story ? [{ id: 'engineer', path: '/silid/ikaw-ang-engineer/', name: story.title, does: T('May sobre. Ikaw ang magpapasya.', 'There is an envelope. You decide.') }] : []),
-  ...(prices.length ? [{ id: 'magkano', path: '/silid/magkano-dapat/', name: T('Magkano Dapat?', 'How Much Should It Cost?'), does: T('Hulaan ang tamang presyo, saka buksan ang resibo.', 'Guess the fair price, then open the receipt.') }] : []),
-  ...(floors.length ? [{ id: 'hindi-naitayo', path: '/silid/hindi-naitayo/', name: T('Ang Hindi Naitayo', 'The Unbuilt Wing'), does: T('Tingnan ang puwedeng naipatayo ng pera.', 'See what the money could have built.') }] : []),
   { id: 'nasaan', path: '/nasaan-na-sila/', name: T('Nasaan Na Sila?', 'Where Are They Now?'), does: T('Hanapin ang nangyari sa bawat charge.', 'Look up what happened to every charge.') },
   { id: 'panahon', path: '/panahon/', name: T('Sa Panahon Mo', 'In Your Lifetime'), does: T('Isulat ang taon mo sa libro.', 'Write your year in the book.') },
   { id: 'orasan', path: '/orasan/', name: T('Orasan ng Hustisya', 'The Justice Clock'), does: T('Bilangin ang mga araw na wala pang desisyon.', 'Count the days without a decision.') },

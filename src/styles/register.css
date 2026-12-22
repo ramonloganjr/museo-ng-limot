@@ -1,0 +1,97 @@
+/* A register with a thumb index cut into its edge. */
+.reg { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) 0; display: grid; gap: clamp(1.6rem, 4vw, 4rem); }
+.reg__head { display: grid; gap: .8rem; }
+.reg__head h1 { font-size: clamp(3.2rem, 17vw, 13rem); line-height: .9; margin-left: -.03em; }
+.reg__lead { font-size: 1.25rem; font-weight: 700; }
+
+/* Browsers that cannot filter with CSS get the whole list and no controls that do nothing. */
+.thumbs { display: none; }
+.thumbs fieldset { border: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.75rem), 1fr)); gap: .35rem; }
+.thumbs legend { padding: 0 0 .5rem; font-weight: 600; }
+.thumb { position: relative; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: .1rem .45rem; min-height: var(--tap); padding: .4rem .5rem .5rem; border: var(--line); font-size: .9375rem; font-weight: 600; line-height: 1.15; cursor: pointer; }
+.thumb .typed { grid-column: 2; font-size: .875rem; }
+.thumb input + span, .thumb input + span + .typed { grid-column: 1 / -1; }
+.thumb input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.thumb svg { flex: none; width: 1.15rem; height: 1.15rem; }
+.thumb .typed { font-weight: 400; white-space: nowrap; }
+.thumb:hover { text-decoration: underline; }
+.thumb:has(:checked) { background: var(--folder); color: #17203d; box-shadow: inset 0 -.28rem 0 #17203d; }
+.thumb:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+
+.reg__list { display: grid; gap: clamp(2.4rem, 5vw, 5rem); align-content: start; }
+.rcase { border-top: .5rem solid var(--ink); padding-top: .8rem; display: grid; }
+.rcase__head { padding-bottom: 1rem; }
+.rcase__head { display: grid; gap: .1rem; }
+.rcase__head h2 { font: 700 1.125rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
+.rcase__head a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.who { display: grid; gap: .5rem; padding: 1.4rem 0 1.6rem; border-top: 1px solid var(--rule); }
+.who h3 { font-size: clamp(2rem, 1.5rem + 2.4vw, 4rem); }
+.who__tally { font-weight: 700; }
+.who__reply { border-left: 2px solid var(--ink); padding-left: .8rem; }
+.slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.8rem 2.4rem; margin-top: .8rem; }
+.slip { display: grid; align-content: start; justify-items: start; gap: .5rem; max-width: 26rem; }
+.slip__offense { font-weight: 600; }
+.slip__src summary { min-height: var(--tap); display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; color: var(--link); }
+.slip__src ul { display: grid; gap: .6rem; padding-bottom: .6rem; }
+.reg__none { display: none; font-size: 1.25rem; font-weight: 700; }
+.reg__end { border-top: var(--line); padding-top: .8rem; }
+
+@supports selector(:has(a)) {
+  .thumbs { display: grid; gap: 1.2rem; align-content: start; }
+  /* Written out one by one on purpose: each line hides what the two choices rule out, and nothing else. */
+  .reg:has([name='r'][value='accused']:checked) .slip:not([data-r='accused']),
+  .reg:has([name='r'][value='charged']:checked) .slip:not([data-r='charged']),
+  .reg:has([name='r'][value='convicted']:checked) .slip:not([data-r='convicted']),
+  .reg:has([name='r'][value='acquitted']:checked) .slip:not([data-r='acquitted']),
+  .reg:has([name='r'][value='dismissed']:checked) .slip:not([data-r='dismissed']),
+  .reg:has([name='e'][value='final']:checked) .slip:not([data-e='final']),
+  .reg:has([name='e'][value='open']:checked) .slip:not([data-e='open']),
+  .reg:has([name='r'][value='accused']:checked) :is(.who, .rcase):not(:has([data-r='accused'])),
+  .reg:has([name='r'][value='accused']:checked):has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-r='accused'][data-e='final'])),
+  .reg:has([name='r'][value='accused']:checked):has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-r='accused'][data-e='open'])),
+  .reg:has([name='r'][value='charged']:checked) :is(.who, .rcase):not(:has([data-r='charged'])),
+  .reg:has([name='r'][value='charged']:checked):has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-r='charged'][data-e='final'])),
+  .reg:has([name='r'][value='charged']:checked):has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-r='charged'][data-e='open'])),
+  .reg:has([name='r'][value='convicted']:checked) :is(.who, .rcase):not(:has([data-r='convicted'])),
+  .reg:has([name='r'][value='convicted']:checked):has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-r='convicted'][data-e='final'])),
+  .reg:has([name='r'][value='convicted']:checked):has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-r='convicted'][data-e='open'])),
+  .reg:has([name='r'][value='acquitted']:checked) :is(.who, .rcase):not(:has([data-r='acquitted'])),
+  .reg:has([name='r'][value='acquitted']:checked):has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-r='acquitted'][data-e='final'])),
+  .reg:has([name='r'][value='acquitted']:checked):has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-r='acquitted'][data-e='open'])),
+  .reg:has([name='r'][value='dismissed']:checked) :is(.who, .rcase):not(:has([data-r='dismissed'])),
+  .reg:has([name='r'][value='dismissed']:checked):has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-r='dismissed'][data-e='final'])),
+  .reg:has([name='r'][value='dismissed']:checked):has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-r='dismissed'][data-e='open'])),
+  .reg:has([name='e'][value='final']:checked) :is(.who, .rcase):not(:has([data-e='final'])),
+  .reg:has([name='e'][value='open']:checked) :is(.who, .rcase):not(:has([data-e='open'])) { display: none; }
+  .reg:has([name='r'][value='accused']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='accused-final'],
+  .reg:has([name='r'][value='accused']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='accused-open'],
+  .reg:has([name='r'][value='accused']:checked):has([name='e'][value='any']:checked) .reg__none[data-none~='accused-any'],
+  .reg:has([name='r'][value='charged']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='charged-final'],
+  .reg:has([name='r'][value='charged']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='charged-open'],
+  .reg:has([name='r'][value='charged']:checked):has([name='e'][value='any']:checked) .reg__none[data-none~='charged-any'],
+  .reg:has([name='r'][value='convicted']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='convicted-final'],
+  .reg:has([name='r'][value='convicted']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='convicted-open'],
+  .reg:has([name='r'][value='convicted']:checked):has([name='e'][value='any']:checked) .reg__none[data-none~='convicted-any'],
+  .reg:has([name='r'][value='acquitted']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='acquitted-final'],
+  .reg:has([name='r'][value='acquitted']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='acquitted-open'],
+  .reg:has([name='r'][value='acquitted']:checked):has([name='e'][value='any']:checked) .reg__none[data-none~='acquitted-any'],
+  .reg:has([name='r'][value='dismissed']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='dismissed-final'],
+  .reg:has([name='r'][value='dismissed']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='dismissed-open'],
+  .reg:has([name='r'][value='dismissed']:checked):has([name='e'][value='any']:checked) .reg__none[data-none~='dismissed-any'],
+  .reg:has([name='r'][value='any']:checked):has([name='e'][value='final']:checked) .reg__none[data-none~='any-final'],
+  .reg:has([name='r'][value='any']:checked):has([name='e'][value='open']:checked) .reg__none[data-none~='any-open'] { display: block; }
+}
+
+@media (min-width: 60rem) {
+  .reg { grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 5vw; }
+  .reg__head { grid-column: 1 / -1; }
+  /* The index sits on the outer edge, like the cut steps of a register. */
+  .thumbs { grid-column: 2; grid-row: 2; position: sticky; top: 1.2rem; align-self: start; margin-right: calc(var(--gutter) * -1); }
+  .thumbs fieldset { grid-template-columns: 1fr; gap: 0; }
+  .thumb { display: flex; gap: .5rem; font-size: 1rem; border-right: 0; margin-bottom: -1.5px; border-radius: .5rem 0 0 .5rem; padding-right: var(--gutter); }
+  .thumb .typed { margin-left: auto; }
+  .reg__list { grid-column: 1; grid-row: 2; }
+}
+@supports not selector(:has(a)) { .thumbs { display: none; } }
+@media print { .thumbs { display: none; } }
+@media (forced-colors: active) { .thumb:has(:checked) { outline: 3px solid Highlight; } }

@@ -9,10 +9,11 @@ import { join, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { Resvg } from '@resvg/resvg-js';
 import { engraving, wedges } from '../art/coin.ts';
+import { TRICK_ART } from '../art/tricks.ts';
 import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, caseById, content, featured, lifetimeCases, published, rooms, today, yearOf } from '../data/site.ts';
+import { anySample, caseById, content, exhibits, featured, lifetimeCases, published, rooms, today, tricks, yearOf } from '../data/site.ts';
 import { formatDate, formatNumber } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -148,6 +149,26 @@ const draw: Record<string, (lang: Lang) => string> = {
     for (const u of used) { const f = fit(u.name, 'narrow', 1072, 190, Math.round(60 + 110 * (u.n / most)), 40); body += block(PAD, y, f, 'narrow'); y += f.size * f.lines.length * 0.98 + 8; if (y > 500) break; }
     return frame(lang, anySample, body, FOLDER);
   },
+  silid: (lang) => {
+    const step = Math.min(96, 430 / exhibits.length);
+    const tabs = exhibits.map((x, i) => {
+      const text = plain(x.name[lang]);
+      const size = Math.round(step * 0.66);
+      const w = (width(text, 'narrow') * size) / 100 + 60;
+      const left = PAD + (i % 3) * 230;
+      const y = TOP + 26 + i * step;
+      return `<path d="M0 ${y + step}H${left}V${y + 14}q0-12 12-12H${left + w - 12}q12 0 12 12V${y + step}H${W}V${H}H0Z" fill="${FOLDER}" stroke="${INK}" stroke-width="3"/><text x="${left + 26}" y="${Math.round(y + step * 0.76)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${esc(text)}</text>`;
+    }).join('');
+    return frame(lang, anySample, tabs);
+  },
+  nasaan: (lang) => {
+    const fil = lang === 'fil';
+    const states = published.flatMap((f) => f.charges.map((c) => chargeState(c, f.outcomes)));
+    const done = states.filter((s) => s.final).length;
+    const text = fil ? `${done} sa ${states.length} charge ang may pinal na resulta.` : `${done} of ${states.length} charges have a final result.`;
+    const head = fit(fil ? 'Nasaan na sila?' : 'Where are they now?', 'narrow', 1072, 230, 210, 90);
+    return frame(lang, anySample, block(PAD, TOP + 26, head, 'narrow') + `<rect x="${PAD}" y="336" width="1072" height="8" fill="${INK}"/>` + block(PAD, 372, fit(text, 'narrow', 1072, 160, 80, 44), 'narrow'));
+  },
   metodo: (lang) => {
     const fil = lang === 'fil';
     const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
@@ -165,6 +186,14 @@ function yearCard(lang: Lang, year: number | null): string {
   const f = fit(lead, 'narrow', 1072, 200, 104, 56);
   const note = fil ? `Mula noong ${year}. ${l.cases.length} sa ${published.length} piling kaso sa museo.` : `Since ${year}. ${l.cases.length} of ${published.length} selected cases in the museum.`;
   return frame(lang, anySample, boxes + block(PAD, 280, f, 'narrow') + block(PAD, bottom(280, f) + 14, fit(note, 'text', 1072, 44, 30, 22), 'text'), FOLDER);
+}
+
+function trickCard(lang: Lang, id: string): string {
+  const x = tricks.find((t) => t.id === id)!;
+  const head = fit(plain(x.name[lang]), 'narrow', 440, 250, 120, 54);
+  const what = fit(plain(x.plain[lang]), 'text', 430, 200, 32, 22);
+  const art = `<g transform="translate(540 112) scale(1.68)" color="${INK}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${attrs('narrow').replace('word-spacing="6"', '')}>${TRICK_ART[id]}</g>`;
+  return frame(lang, anySample, block(PAD, TOP + 30, head, 'narrow') + block(PAD, bottom(TOP + 30, head) + 24, what, 'text') + art, FOLDER);
 }
 
 function caseCard(lang: Lang, slug: string): string {
@@ -189,10 +218,11 @@ function caseCard(lang: Lang, slug: string): string {
 
 export const cardNames = (): string[] => [
   ...Object.keys(draw).filter((n) => n !== 'pork-barrel' || rooms.some((r) => r.id === n)),
+  ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),
   ...Array.from({ length: yearOf(today) - FIRST_YEAR + 1 }, (_, i) => `panahon-${FIRST_YEAR + i}`),
 ];
-export const cardSvg = (name: string, lang: Lang): string => (draw[name] ? draw[name](lang) : name.startsWith('kaso-') ? caseCard(lang, name.slice(5)) : yearCard(lang, Number(name.slice(8))));
+export const cardSvg = (name: string, lang: Lang): string => (draw[name] ? draw[name](lang) : name.startsWith('kaso-') ? caseCard(lang, name.slice(5)) : name.startsWith('paraan-') ? trickCard(lang, name.slice(7)) : yearCard(lang, Number(name.slice(8))));
 
 /** Unchanged cards are reused between builds. The key covers the drawing and the fonts. */
 const cache = resolve('node_modules/.cache/museo-cards');

@@ -12,7 +12,7 @@ const dict = {
   lite: { fil: 'Lite', en: 'Lite' },
   liteHint: { fil: 'Tipid sa data: walang galaw, walang dagdag na larawan', en: 'Saves data: no motion, no extra images' },
   navLabel: { fil: 'Mga folder', en: 'Folders' },
-  navRoom: { fil: 'Pork Barrel', en: 'Pork Barrel' },
+  navRoom: { fil: 'Silid', en: 'Rooms' },
   navLife: { fil: 'Panahon', en: 'Lifetime' },
   navClock: { fil: 'Orasan', en: 'Clock' },
   navTricks: { fil: 'Paraan', en: 'Tricks' },
@@ -49,6 +49,15 @@ export const STATUS: Record<LegalStatus, { word: Record<Lang, string>; term: Rec
   convicted: { word: { fil: 'Nahatulan', en: 'Convicted' }, term: { fil: '[[en:Convicted: found guilty.]]', en: 'Found guilty.' } },
   acquitted: { word: { fil: 'Napawalang-sala', en: 'Acquitted' }, term: { fil: '[[en:Acquitted: found not guilty.]]', en: 'Found not guilty.' } },
   dismissed: { word: { fil: 'Ibinasura ang kaso', en: 'Case dismissed' }, term: { fil: '[[en:Dismissed.]] Walang hatol na ibinaba.', en: 'Ended without a verdict.' } },
+};
+
+/** For a running count of one person's charges, as in "3 charge: 1 nahatulan, 2 napawalang-sala". */
+export const TALLY: Record<LegalStatus, Record<Lang, string>> = {
+  accused: { fil: 'reklamo pa lang', en: 'complaint only' },
+  charged: { fil: 'wala pang desisyon', en: 'with no decision yet' },
+  convicted: { fil: 'nahatulan', en: 'convicted' },
+  acquitted: { fil: 'napawalang-sala', en: 'acquitted' },
+  dismissed: { fil: 'ibinasura', en: 'dismissed' },
 };
 
 export const AMOUNT: Record<AmountType, { word: Record<Lang, string>; means: Record<Lang, string> }> = {

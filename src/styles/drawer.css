@@ -1,0 +1,28 @@
+/* Folders standing in a drawer. Each tab sits a step further along than the one in front, as in a real cabinet. */
+.cabinet { padding: clamp(1.6rem, 4vw, 4rem) 0 0; }
+.cabinet h1 { padding-inline: var(--gutter); max-width: 10em; font-size: clamp(2.4rem, 1.7rem + 3.4vw, 5.4rem); }
+.folders { margin-top: clamp(1.6rem, 4vw, 4rem); border-bottom: .9rem solid var(--ink); }
+.folders li { max-width: none; }
+.folder { display: block; color: #17203d; text-decoration: none; }
+.folder__tab { display: block; width: fit-content; max-width: calc(100% - var(--gutter)); padding: .7rem 1.2rem .35rem; background: var(--folder); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: .7rem .7rem 0 0; font-size: clamp(1.7rem, 1.2rem + 2.2vw, 3.6rem); position: relative; margin-bottom: -1.5px; }
+.folder__does { display: block; padding: .8rem var(--gutter) 1.6rem; background: var(--folder); border-top: 1.5px solid var(--ink); font-size: 1.0625rem; }
+.folders li:nth-child(3n+1) .folder__tab { margin-left: calc(var(--gutter) - .6rem); }
+.folders li:nth-child(3n+2) .folder__tab { margin-left: calc(var(--gutter) + min(8vw, 100vw - 21rem)); }
+.folders li:nth-child(3n) .folder__tab { margin-left: calc(var(--gutter) + min(18vw, 100vw - 20.5rem)); }
+/* The folder behind shows on both sides of the next tab. */
+.folders li + li { background: var(--folder); }
+.folder:hover .folder__tab, .folder:focus-visible .folder__tab { text-decoration: underline; text-decoration-thickness: .06em; }
+.folder:focus-visible { outline-offset: -6px; outline-color: #17203d; }
+@media (prefers-reduced-motion: no-preference) {
+  .folder { transition: translate var(--turn) var(--ease-paper); }
+  .folder:hover { translate: 0 -.5rem; }
+}
+@media (max-width: 24rem) { .folders li:nth-child(n) .folder__tab { margin-left: calc(var(--gutter) - .6rem); } .folders li:nth-child(even) .folder__tab { margin-left: calc(var(--gutter) + .6rem); } }
+@media (min-width: 60rem) {
+  .folders li:nth-child(3n+2) .folder__tab { margin-left: 32vw; }
+  .folders li:nth-child(3n) .folder__tab { margin-left: 60vw; max-width: calc(40vw - var(--gutter)); }
+  .folders li:nth-child(3n+2) .folder__does { padding-left: calc(32vw + 1.2rem); }
+  .folders li:nth-child(3n) .folder__does { padding-left: calc(60vw + 1.2rem); }
+  .folders li:nth-child(3n+1) .folder__does { padding-left: calc(var(--gutter) + .6rem); }
+}
+@media (forced-colors: active) { .folder__tab { border: 1.5px solid; } }

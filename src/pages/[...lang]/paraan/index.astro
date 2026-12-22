@@ -1,15 +1,14 @@
 ---
 /** The "by trick" way in. A name is printed larger the more cases use it, so the page shows what keeps coming back. */
-import '../../styles/tricks.css';
-import FiveMinutes from '../../components/FiveMinutes.astro';
-import T from '../../components/T.astro';
-import { content, published } from '../../data/site.ts';
-import { href, langPaths, type Lang } from '../../i18n/text.ts';
-import Base from '../../layouts/Base.astro';
+import '../../../styles/tricks.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import T from '../../../components/T.astro';
+import { published, tricks } from '../../../data/site.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
-const tricks = content.tricks.map((x) => ({ ...x, cases: published.filter((f) => f.case.tricks.includes(x.id)) })).filter((x) => x.cases.length > 0).sort((a, b) => b.cases.length - a.cases.length);
 const most = tricks[0]!.cases.length;
 ---
 <Base lang={lang} path="/paraan/" tab="tricks" card="paraan"
@@ -22,7 +21,7 @@ const most = tricks[0]!.cases.length;
   <ul class="index">
     {tricks.map((x) => (
       <li id={x.id} class="trick" data-size={Math.max(1, Math.round((x.cases.length / most) * 4))}>
-        <h2><T text={x.name} lang={lang} /></h2>
+        <h2><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a></h2>
         <p class="trick__plain"><T text={x.plain} lang={lang} /></p>
         <div class="trick__signs">
           <h3>{fil ? 'Paano ito mapapansin' : 'How to notice it'}</h3>
