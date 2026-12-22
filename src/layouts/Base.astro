@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import archivo from '../assets/fonts/archivo.woff2?url';
-import { anySample, contentDate, release } from '../data/site.ts';
+import { anySample, contentDate, release, rooms } from '../data/site.ts';
 import { formatDate } from '../i18n/format.ts';
 import { href, plain, type Lang } from '../i18n/text.ts';
 import { ui } from '../i18n/ui.ts';
@@ -29,7 +29,7 @@ const full = path === '/' ? `${t('siteName')}: ${plain(title)}` : `${plain(title
 const lost = path === '/404/';
 const noindex = release === 'preview' || !index;
 const tabs = [
-  { id: 'room', path: '/silid/pork-barrel/', name: t('navRoom') },
+  ...(rooms.some((r) => r.id === 'pork-barrel') ? [{ id: 'room', path: '/silid/pork-barrel/', name: t('navRoom') }] : []),
   { id: 'life', path: '/panahon/', name: t('navLife') },
   { id: 'clock', path: '/orasan/', name: t('navClock') },
   { id: 'tricks', path: '/paraan/', name: t('navTricks') },

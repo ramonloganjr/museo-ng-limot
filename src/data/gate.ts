@@ -120,6 +120,11 @@ export function checkContent(content: Content): Issue[] {
   if (!lobbyRoom) add('integrity', 'unknown-room', 'lobby', `Room "${content.lobby.roomId}" does not exist`);
   else if (!byCase.get(lobbyRoom.caseId)?.claims.some((c) => c.id === content.lobby.claimId)) add('integrity', 'unknown-claim', 'lobby', 'The lobby fact is not backed by a claim');
 
+  if (content.lobby.status === 'published' && lobbyRoom && lobbyRoom.status !== 'published')
+    add('integrity', 'draft-room', 'lobby', 'The lobby leads with a draft room. Set the lobby to draft too, and it will open without a case');
+  if (!content.files.some((f) => f.case.status === 'published' && f.charges.some((c) => c.stage === 'filed')))
+    add('integrity', 'empty', 'cases', 'No published case has a charge in court, so there is nothing to show');
+
   // 6. Release rules.
   for (const u of content.units) {
     if (u.status !== 'published') continue;

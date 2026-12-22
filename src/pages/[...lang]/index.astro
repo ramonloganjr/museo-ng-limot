@@ -2,36 +2,36 @@
 import Coin from '../../components/Coin.astro';
 import Refs from '../../components/Refs.astro';
 import T from '../../components/T.astro';
-import { caseById, content, published, rooms } from '../../data/site.ts';
+import { content, featured, published, rooms } from '../../data/site.ts';
 import { langPaths, href, plain, type Lang } from '../../i18n/text.ts';
+import { ui } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 const { lobby } = content;
-const room = rooms.find((r) => r.id === lobby.roomId)!;
-const file = caseById(room.caseId);
-const claim = file.claims.find((c) => c.id === lobby.claimId)!;
-const pesos = (id: string) => { const v = file.amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
-const arrived = pesos(room.journey.arrived.amountId) / pesos(room.journey.totalAmountId);
+const pesos = (id: string) => { const v = featured!.file.amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
+const arrived = featured ? pesos(featured.room.journey.arrived.amountId) / pesos(featured.room.journey.totalAmountId) : 0;
 // A number stays on the same line as the thing it counts.
 const together = (s: string) => s.replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
 const fact = { fil: together(lobby.fact.fil), en: together(lobby.fact.en) };
 const tricks = content.tricks.map((x) => ({ ...x, n: published.filter((f) => f.case.tricks.includes(x.id)).length })).filter((x) => x.n > 0);
+const about = `${ui(lang)('siteLine')}.`;
+const limits = ui(lang)('scope');
 ---
-<Base lang={lang} path="/" title={plain(lobby.fact[lang])} description={plain(lobby.context[lang])} card="lobby">
-  <section class="hero">
+<Base lang={lang} path="/" title={featured ? plain(lobby.fact[lang]) : about} description={featured ? plain(lobby.context[lang]) : limits} card="lobby">
+  {featured ? <section class="hero">
     <Coin id="lobby" share={arrived} start={0.6} class="hero__coin" />
     <div class="hero__text">
       <h1><T text={fact} lang={lang} /></h1>
       <p><T text={lobby.context} lang={lang} /></p>
-      <a class="pull" href={href(`/silid/${room.id}/`, lang)}>{fil ? 'Sundan ang piso' : 'Follow the peso'}</a>
+      <a class="pull" href={href(`/silid/${featured.room.id}/`, lang)}>{fil ? 'Sundan ang piso' : 'Follow the peso'}</a>
       <details class="drawer hero__source">
         <summary>{fil ? 'Saan galing ito?' : 'Where is this from?'}</summary>
-        <div class="drawer__in"><Refs refs={claim.sourceRefs} lang={lang} /></div>
+        <div class="drawer__in"><Refs refs={featured.claim.sourceRefs} lang={lang} /></div>
       </details>
     </div>
-  </section>
+  </section> : <section class="hero hero--plain"><div class="hero__text"><h1>{about}</h1><p>{limits}</p></div></section>}
 
   <section class="form" aria-labelledby="pasok">
     <h2 id="pasok">{fil ? 'Tatlong paraan ng pagpasok' : 'Three ways in'}</h2>
@@ -53,7 +53,7 @@ const tricks = content.tricks.map((x) => ({ ...x, n: published.filter((f) => f.c
       <li class="cell cell--room">
         <h3>{fil ? '3. Silid' : '3. Room'}</h3>
         <ul class="rooms">
-          <li><a href={href('/silid/pork-barrel/', lang)}><T text={room.title} lang={lang} /></a></li>
+          {rooms.map((r) => <li><a href={href(`/silid/${r.id}/`, lang)}><T text={r.title} lang={lang} /></a></li>)}
           <li><a href={href('/orasan/', lang)} lang="fil">Orasan ng Hustisya</a></li>
         </ul>
       </li>
@@ -64,6 +64,8 @@ const tricks = content.tricks.map((x) => ({ ...x, n: published.filter((f) => f.c
 
 <style is:global>
   .hero { position: relative; overflow: hidden; padding-inline: var(--gutter); }
+  .hero.hero--plain { min-height: 0; }
+  .hero--plain .hero__text { padding-top: clamp(2.5rem, 9svh, 7rem); }
   .hero__coin { position: absolute; color: var(--carbon); max-width: none; width: 128vw; left: 14vw; top: calc(11.5rem - 128vw); }
   .hero__text { position: relative; padding-top: 12rem; display: grid; justify-items: start; gap: 1rem; }
   .hero h1 { max-width: 8.4em; font-size: clamp(2.6rem, 14.2vw, 4.6rem); }

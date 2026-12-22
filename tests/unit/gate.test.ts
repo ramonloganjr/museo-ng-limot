@@ -91,6 +91,12 @@ describe('integrity, in every build', () => {
     ['journey', (c: Content) => { first(c).amounts[1]!.value = { kind: 'exact', pesos: 11_000_000 }; }],
     ['mixed-sample', (c: Content) => { first(c).people[0]!.isSample = false; }],
     ['ruling-after-final', (c: Content) => { const o = c.files.find((f) => f.case.id === 'tulay')!.outcomes[0]!; o.finality = 'final'; o.finalOn = o.date; }],
+    ['draft-case', (c: Content) => { first(c).case.status = 'draft'; }],
+    ['draft-room', (c: Content) => { c.rooms[0]!.status = 'draft'; }],
+    ['empty', (c: Content) => { for (const f of c.files) f.case.status = 'draft'; }],
     ['duplicate-id', (c: Content) => { first(c).claims[1]!.id = first(c).claims[0]!.id; }],
   ])('catches %s', (code, change) => expect(integrity(sample(change))).toContain(code));
+  it('lets the featured case be withdrawn, once the room and the lobby are withdrawn with it', () => {
+    expect(integrity(sample((c) => { first(c).case.status = 'draft'; c.rooms[0]!.status = 'draft'; c.lobby.status = 'draft'; }))).toEqual([]);
+  });
 });

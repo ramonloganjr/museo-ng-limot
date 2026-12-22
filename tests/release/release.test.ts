@@ -1,6 +1,7 @@
 /** Proves the promise with the real command: production refuses samples, and opens for reviewed records. */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { releasableFixture } from '../helpers/fixture.ts';
@@ -58,5 +59,30 @@ describe('astro build in production', () => {
     expect(readFileSync(join(r.dir, 'robots.txt'), 'utf8')).toContain('Sitemap: https://museo.ph/sitemap.xml');
     expect(readFileSync(join(r.dir, '_headers'), 'utf8')).not.toContain('X-Robots-Tag');
     expect(readdirSync(join(r.dir, 'datos')).some((n) => n.includes('SAMPLE'))).toBe(false);
+  });
+  it('takes down the featured case with no new approvals, and leaves no trace of it', async () => {
+    const f = releasableFixture(2);
+    const edit = (file: string, change: (o: Record<string, any>) => void) => { const p = join(f.dir, file); const o = JSON.parse(readFileSync(p, 'utf8')); change(o); writeFileSync(p, JSON.stringify(o)); };
+    edit('cases/binhi.json', (o) => { o.case.status = 'draft'; });
+    edit('rooms/pork-barrel.json', (o) => { o.status = 'draft'; });
+    edit('lobby.json', (o) => { o.status = 'draft'; });
+    const binhi = JSON.parse(readFileSync(join(f.dir, 'cases/binhi.json'), 'utf8')) as { people: { name: string }[]; case: { slug: string; title: { fil: string; en: string } }; charges: { docket: string }[] };
+    const r = await build({ SITE_URL: 'https://museo.ph', MUSEO_CONTENT_DIR: f.dir });
+    f.cleanup();
+    expect(r.log).toContain('Complete!');
+    expect(r.code).toBe(0);
+    expect(existsSync(join(r.dir, 'silid'))).toBe(false);
+    const words = [binhi.case.slug, binhi.case.title.fil, binhi.case.title.en, ...binhi.people.map((p) => p.name), ...binhi.charges.map((c) => c.docket)];
+    const files = readdirSync(r.dir, { recursive: true, encoding: 'utf8' });
+    const text = files.filter((n) => /\.(html|js|css|json|csv|xml|txt|svg|webmanifest)$/.test(n));
+    expect(text.length).toBeGreaterThan(150);
+    // The template's own script and stylesheet stay, and the search below reads them too.
+    // Share cards are pictures, so their names are checked. The search index is compressed, so it is opened first.
+    expect(files.filter((n) => n.includes(binhi.case.slug) || (n.includes('pork-barrel') && !n.startsWith('_astro')))).toEqual([]);
+    const index = files.filter((n) => /\.pf_fragment$/.test(n)).map((n) => gunzipSync(readFileSync(join(r.dir, n))).toString('utf8'));
+    expect(index.length).toBeGreaterThan(5);
+    expect(words.filter((w) => index.some((body) => body.includes(w)))).toEqual([]);
+    const left = text.flatMap((n) => { const body = readFileSync(join(r.dir, n), 'utf8'); return words.filter((w) => n.includes(w) || body.includes(w)).map((w) => `${w} in ${n}`); });
+    expect(left).toEqual([]);
   });
 });

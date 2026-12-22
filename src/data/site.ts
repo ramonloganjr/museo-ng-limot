@@ -20,6 +20,14 @@ export const caseById = (id: string): CaseFile => {
   if (!f) throw new Error(`No case "${id}"`);
   return f;
 };
+/** What the lobby leads with. Null once an editor withdraws it, and then the lobby opens without a case. */
+export const featured = (() => {
+  const { lobby } = content;
+  const room = rooms.find((r) => r.id === lobby.roomId);
+  if (lobby.status !== 'published' || !room) return null;
+  const file = caseById(room.caseId);
+  return { room, file, claim: file.claims.find((c) => c.id === lobby.claimId)! };
+})();
 const sources = new Map(content.files.flatMap((f) => f.sources).map((s) => [s.id, s]));
 export const sourceById = (id: string): Source => sources.get(id)!;
 export const yearOf = (date: string): number => Number(date.slice(0, 4));

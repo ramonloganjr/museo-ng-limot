@@ -11,7 +11,8 @@ import { Resvg } from '@resvg/resvg-js';
 import { engraving, wedges } from '../art/coin.ts';
 import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
-import { anySample, caseById, content, lifetimeCases, published, rooms, today, yearOf } from '../data/site.ts';
+import type { Room } from '../data/schema.ts';
+import { anySample, caseById, content, featured, lifetimeCases, published, rooms, today, yearOf } from '../data/site.ts';
 import { formatDate, formatNumber } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -106,8 +107,7 @@ function coin(x: number, y: number, r: number, share: number, start: number): st
   const [w] = wedges([share, 1 - share], start, 217);
   return `<g transform="translate(${x} ${y}) scale(${r / 100})" color="${BLUE}"><g opacity=".24">${engraving()}</g><clipPath id="w"><path d="${w!.d}"/></clipPath><g clip-path="url(#w)">${engraving()}</g></g>`;
 }
-const arrived = () => {
-  const room = rooms.find((r) => r.id === content.lobby.roomId)!;
+const arrived = (room: Room) => {
   const file = caseById(room.caseId);
   const pesos = (id: string) => { const v = file.amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
   return pesos(room.journey.arrived.amountId) / pesos(room.journey.totalAmountId);
@@ -115,13 +115,14 @@ const arrived = () => {
 
 const draw: Record<string, (lang: Lang) => string> = {
   lobby: (lang) => {
+    if (!featured) return frame(lang, anySample, block(PAD, TOP + 26, fit(ui(lang)('siteLine'), 'narrow', 1072, 400, 140, 60), 'narrow'));
     const head = fit(plain(content.lobby.fact[lang]), 'narrow', 600, 400, 116, 60);
-    return frame(lang, content.lobby.isSample, coin(960, 360, 300, arrived(), 0.6) + block(PAD, TOP + 26, head, 'narrow'));
+    return frame(lang, content.lobby.isSample, coin(960, 360, 300, arrived(featured.room), 0.6) + block(PAD, TOP + 26, head, 'narrow'));
   },
   'pork-barrel': (lang) => {
-    const room = rooms[0]!;
+    const room = rooms.find((r) => r.id === 'pork-barrel')!;
     const head = fit(plain(room.title[lang]), 'narrow', 1072, 250, 210, 90);
-    const share = arrived();
+    const share = arrived(room);
     const y = 372;
     const strip = `<rect x="0" y="${y}" width="${W}" height="96" fill="none" stroke="${INK}" stroke-width="2"/><rect x="0" y="${y}" width="${Math.round(W * share)}" height="96" fill="${FOLDER}" stroke="${INK}" stroke-width="2"/>`;
     const pieces = lang === 'fil' ? `₱${share.toFixed(2)} ang dumating sa bukid` : `₱${share.toFixed(2)} reached the farm`;
@@ -187,7 +188,7 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw),
+  ...Object.keys(draw).filter((n) => n !== 'pork-barrel' || rooms.some((r) => r.id === n)),
   ...published.map((f) => `kaso-${f.case.slug}`),
   ...Array.from({ length: yearOf(today) - FIRST_YEAR + 1 }, (_, i) => `panahon-${FIRST_YEAR + i}`),
 ];

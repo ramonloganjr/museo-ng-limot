@@ -18,7 +18,8 @@ import { caseById, rooms } from '../../../data/site.ts';
 import { formatNumber, peso } from '../../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
-export const getStaticPaths = langPaths;
+// Withdrawn rooms have no page at all.
+export const getStaticPaths = () => (rooms.some((r) => r.id === 'pork-barrel') ? langPaths() : []);
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 const room = rooms.find((r) => r.id === 'pork-barrel')!;
