@@ -5,13 +5,13 @@
 @font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/courier-prime.woff2') format('woff2'); font-display: swap; }
 /* Courier Prime has no peso sign. Archivo's is used, so the glyph never comes from an unknown font. */
 @font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/peso.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+20B1; }
-/* Stand-ins with measured widths, so the page does not move when the real fonts land. The tabs need their own,
+/* Stand-ins with our font's measured width and height, so the page does not move when the real fonts land. The tabs need their own,
    or they wrap to a second row on a small phone and push the whole page down. */
-@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 400 500; size-adjust: 98%; }
-@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 600 900; size-adjust: 96%; }
-@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 50% 76%; size-adjust: 69%; }
-@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 77% 90%; size-adjust: 79%; }
-@font-face { font-family: 'Museo Narrow Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; size-adjust: 61%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 400 500; size-adjust: 98%; ascent-override: 89.6%; descent-override: 21.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 600 900; size-adjust: 96%; ascent-override: 91.5%; descent-override: 21.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 50% 76%; size-adjust: 69%; ascent-override: 127.2%; descent-override: 30.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; font-stretch: 77% 90%; size-adjust: 79%; ascent-override: 111.1%; descent-override: 26.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Narrow Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; size-adjust: 69.5%; ascent-override: 126.3%; descent-override: 30.2%; line-gap-override: 0%; }
 
 @layer reset {
   *, ::before, ::after { box-sizing: border-box; }
@@ -122,6 +122,7 @@
   .tab:hover { text-decoration: underline; }
   .tab[aria-current] { min-height: calc(var(--tap) + .55rem); border-bottom-color: var(--folder); font-weight: 800; }
   [data-surface='paper'] .tab[aria-current] { background: var(--paper); color: var(--ink); border-bottom-color: var(--paper); }
+  @media (max-width: 21.5rem) { .tabs { gap: 0 .1rem; } .tab { padding-inline: .27rem; } }
   @media (min-width: 48rem) { .tabs { gap: 0 .5rem; } .tab { padding-inline: 1.25rem; font-size: 1.0625rem; font-stretch: 80%; } }
 
   /* The main action is a folder tab that sticks out of the sheet's left edge. */
