@@ -38,6 +38,17 @@ Each case is one file in `content/cases/`. Copy an existing one and change every
 - If two amounts describe the same money, give them the same `overlapGroup` and count only one per type.
 - An acquittal gets the same care as a charge. Its stamp is the same size and colour.
 
+### Prices, for Magkano Dapat?
+
+Add an item to `prices` in the case file only when you have **both** documents:
+
+| Field | It must come from |
+|---|---|
+| `paid`, `paidRefs` | An official audit that states the price paid for one item |
+| `fair`, `fairRefs` | An audit or an official record, such as a price list, from the same period and for the same kind of item |
+
+Compare like with like: same unit, same size, same year. Say in `note` what the two prices do not account for, such as delivery. If you cannot find a fair price, leave the item out. The build stops if either document is the wrong kind.
+
 ### Sources
 
 | Field | How to fill it |
@@ -69,6 +80,14 @@ npm run serve
 
 Then read the page on a phone. Read the English and the Filipino.
 
+## Change the shared files
+
+| File | What to remember |
+|---|---|
+| `content/unit-costs.json` | The cost of one classroom, health centre, or well. Use an official cost list, and write the year it is for. The Unbuilt Wing uses only amounts established by a court or found by an audit |
+| `content/story/engineer.json` | Fiction. Never base a page on a real person, town, or project. The build stops if a road loops, stops early, or has no honest ending, or if there are fewer than four endings |
+| `content/tricks.json` | Describe what an outsider can see. Never write how to do it. Every sign needs one question to ask |
+
 ## Approve a record
 
 Two people must approve, and neither may be the person who wrote it.
@@ -89,7 +108,7 @@ npm run review:hash -- case:binhi
 
 The approval belongs to one exact version. **If anyone changes one letter afterwards, both approvals are void.** To object, use `"decision": "request-changes"`.
 
-Approval is also needed for `lobby`, `tricks`, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
+Approval is also needed for `lobby`, `tricks`, `unit-costs`, `story:engineer`, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
 
 > The build counts names in a file. It cannot tell who typed them. The proof that two different people approved comes from GitHub: two approving reviews on a protected branch, with signed commits.
 

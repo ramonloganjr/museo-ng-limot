@@ -17,6 +17,7 @@ One page. Reviewed 2026-12-22 against the code in this repository. **Built** mea
 ## Visitors
 
 - The birth year stays on the phone. It appears in a link only if the visitor presses Share, and the page says so.
+- Choices in Ikaw ang Engineer are written only after the # in the address, which browsers do not send. They stay in the browser's own history. A price guess is never written anywhere.
 - No cookies, accounts, analytics, or outside requests. Lite Mode, ink, and saved pages are kept on the device, with one button to erase them.
 - The host still sees IP addresses, as every host does. Keep its logs and analytics off or short.
 - A shared phone can show saved pages. The privacy page has the erase button for this reason.
@@ -24,6 +25,7 @@ One page. Reviewed 2026-12-22 against the code in this repository. **Built** mea
 ## What this does not solve
 
 - **The approvals file is not proof of identity.** One person could type two names. Only GitHub's protected branch stops that, so do not publish before it is on.
+- **The story is fiction, but someone could read a real person into it.** Two reviewers approve it like a case, and it must never borrow a real name, town, or project.
 - **Changes to page templates are not covered by the content hash.** They rely on code review.
 - **A public repository shows drafts to everyone.** Keep real drafts in a private one.
 - **A government order to a host or registrar** is a legal matter. Ask the lawyer in advance.

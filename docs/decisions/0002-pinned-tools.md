@@ -16,4 +16,7 @@ Every version in `package.json` is exact, and install scripts are off (`.npmrc`)
 | **Fallback fonts are resized to match** | Text used to jump when the real font arrived on a slow network (layout shift 0.32, now 0.05 or less). Lite Mode uses only these |
 | **The ink shader runs in a worker** | Starting the graphics chip on the page froze it for up to 0.4 seconds, on a fast laptop. A browser without `OffscreenCanvas` keeps the ordinary ink |
 | **Lighthouse runs three times and uses the middle run** | One cold start is too noisy. It also hid the problem above once |
+| **What the rooms share of GSAP is one file** | Split into small files it compressed worse, and the Pork Barrel bundle went over 60 KB. A second room now downloads only its own few KB |
+| **SplitText was replaced by 20 lines of our own** | It cost 5 KB to move one sentence. The brief allows it for one line per room and does not require it. The words are split only while they land, then put back |
+| **Moderate warnings about `css-what` are accepted for now** | Found by `npm audit` on 2026-12-22. It reads CSS selectors while Astro builds, from our own files only, and never reaches a visitor. The offered fix goes back two major versions of Astro. CI still fails on high and critical. Check again when Astro updates |
 | **GSAP is not open source** | Its own terms apply. They are recorded in `THIRD-PARTY-LICENSES.txt`, and its notices stay in the shipped file. Read the terms again before upgrading |

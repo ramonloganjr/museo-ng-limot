@@ -1,5 +1,7 @@
 # Design review
 
+Phase 1 pages first, then the [Phase 2 rooms](#phase-2-rooms).
+
 Done on 2026-12-22 by the engineer who built the site. **This is a self-review, so treat it as a first opinion.** Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. Rebuild them with `npm run review:shots`.
 
 ## The swap test
@@ -52,3 +54,43 @@ Dark mode, Lite Mode, English, Windows-style high contrast (light and dark), and
 - **There is no paper texture,** because it must come from real scans. See the [art briefs](../art-briefs.md).
 - **The room's opening screen on a large monitor is mostly empty colour.** It is deliberate, but an owner may disagree.
 - **No visitor has tested any of this.** Watch five people use it on their own phones before launch.
+
+# Phase 2 rooms
+
+Also a self-review, on 2026-12-22.
+
+## The swap test
+
+| Page | Answer | Why |
+|---|---|---|
+| [Directory of rooms](silid.png) | No | A drawer of folders, each tab in its own place. It would fail without the folder tabs |
+| [One trick](paraan-ghost.png) | No | A diagram of the trick, then each sign beside the question to ask |
+| [Ikaw ang Engineer](engineer.png), [an ending](engineer-wakas.png) | No | A cut through the river, to scale. The dashed line is the wall that was paid for |
+| [Magkano Dapat?](magkano.png) | No | Receipts on a rail. The ruler on each one is also the scale of the two bars |
+| [Ang Hindi Naitayo](hindi-naitayo.png) | No | A blueprint with one floor per case, drawn from the sum printed under it |
+| [Nasaan Na Sila?](nasaan.png) | Closest to failing | It is a filtered list. The stamps, and the tally that no filter can hide, tie it to the records |
+
+## Found while checking, and fixed
+
+| Problem | Why it mattered |
+|---|---|
+| **Sa Panahon Mo had no five-minute action,** since Phase 1 | The brief asks for one in every room. A test now checks every room |
+| The Unbuilt Wing counted an amount that was only charged | It drew buildings from money nobody has proven missing. Only court and audit amounts count now |
+| "6 times the fair price" was really 5.97 | A rounded figure now says "about" |
+| In high contrast, the trick diagram was white on white | It could not be read at all. The Unbuilt Wing had the same problem on light themes |
+| In the story, "Skip to content" closed the open page and went back to page one | A keyboard user lost their place |
+| The Pork Barrel animation bundle grew to 61.4 KB when rooms began to share code | Over the 60 KB budget. It is 58.5 KB now |
+| Three links on the Playbook index were 35 pixels tall | Too small for a thumb. They are at least 44 now |
+| Magkano Dapat scrolled sideways with 200% text | One long price pushed the page wide |
+
+## How it was checked
+
+Each new room was run with no script, in Lite Mode, with reduced motion, in dark mode, in high contrast, at 200% text, and at 280 to 3840 pixels wide. The keyboard test walks 14 pages with real Tab presses. The story test follows every road to every ending, with and without a script. **No screen reader was used by a person.** The structure was checked by tools only.
+
+## Still weak
+
+- **Every room opens with a very large headline at top left.** The colour and what follows differ, but the first second feels alike.
+- **On a laptop, the first choice in Ikaw ang Engineer is below the fold.** The river fills the first screen. Later pages open on the picture and the text together.
+- **Nasaan Na Sila is long:** about ten screens with only six cases. With fifty cases it will need pages, or a list that starts closed.
+- **The Filipino was written by the engineer.** A native editor should read it aloud, above all the story.
+- **The river, the houses, and the diagrams are placeholders** drawn by code. See the [art briefs](../art-briefs.md).

@@ -2,15 +2,21 @@
 
 An online museum of documented corruption in the Philippines. Filipino first, with a full English version.
 
-**Status: Phase 1, preview only.** Every person, place, case, and amount in it is fictional and labelled SAMPLE DATA. Nothing has been published.
+**Status: Phase 2, preview only.** Every person, place, case, and amount in it is fictional and labelled SAMPLE DATA. Nothing has been published.
 
 | Page | What a visitor does there |
 |---|---|
 | `/` | Learns one sourced fact and picks a way in |
 | `/silid/pork-barrel/` | Follows one peso through seven scenes, then does one five-minute action |
+| `/silid/` | Sees every room as a drawer of folders |
+| `/silid/ikaw-ang-engineer/` | Plays a fictional engineer who is handed an envelope. Five endings, and the river remembers each choice |
+| `/silid/magkano-dapat/` | Guesses a fair price, then opens the receipt |
+| `/silid/hindi-naitayo/` | Sees what the money in each case could have built, with the sum printed |
+| `/nasaan-na-sila/` | Looks up what happened to every charge, per person |
 | `/panahon/` | Enters a birth year and sees the cases of their lifetime. The year never leaves the phone |
 | `/orasan/` | Sees how many days each case has waited for a final decision |
-| `/paraan/`, `/kaso/<slug>/`, `/hanap/` | Browses by trick, opens a case folder, searches |
+| `/paraan/`, `/paraan/<trick>/` | Browses by trick, then learns the signs of one and what to ask |
+| `/kaso/<slug>/`, `/hanap/` | Opens a case folder, searches |
 | `/metodo/` | Checks how the museum works: criteria, amounts, corrections, right of reply, data, privacy |
 
 The English version is the same address under `/en/`.
@@ -48,14 +54,14 @@ npm run serve
 | `npm run test:release` | Runs the real production build and proves it refuses and opens correctly |
 | `npm run test:e2e` | Browser tests on the built preview. Run `build:preview` first |
 | `npm run budgets` | Measures size and speed, and rewrites [docs/measurements.md](docs/measurements.md) |
-| `npm run lighthouse` | Lighthouse on four pages. Set `CHROME_PATH` if Chrome is not installed |
+| `npm run lighthouse` | Lighthouse on eight pages. Set `CHROME_PATH` if Chrome is not installed |
 | `npm run review:hash` | Lists every record, its hash, and the approvals it still needs |
 | `npm run archive` | Packs the finished site. Add `-- drill` to restore it and check every file |
 | `npm run secrets` | Looks for passwords and keys before you commit |
 | `npm run review:shots` | Screenshots of every page at five widths, into [docs/review](docs/review/README.md) |
 | `npm run fonts` / `licenses` / `data:cpi` | Rebuild the fonts, the licence file, and the price index |
 
-Browser tests need the test browsers once: `npx playwright install chromium firefox webkit`.
+Browser tests need the test browsers once: `npx playwright install chromium firefox webkit`. To run two parts at the same time, give each its own port with `E2E_PORT`.
 
 ## How it is built
 
@@ -87,7 +93,7 @@ Two rules hold the design together. **No derived fact is typed by hand:** a stat
 - [Editor guide](docs/editor-guide.md): add, review, correct, and publish a record
 - [Threat model](docs/threat-model.md) and [deployment guide](docs/deployment.md)
 - [Measurements](docs/measurements.md) and [design review with screenshots](docs/review/README.md)
-- [Plan](docs/plan.md), [design directions](docs/design/directions.md), [decisions](docs/decisions/), and [briefs for the illustrator](docs/art-briefs.md)
+- [Phase 1 plan](docs/plan.md), [Phase 2 plan](docs/plan-phase-2.md), [design directions](docs/design/directions.md), [decisions](docs/decisions/), and [briefs for the illustrator](docs/art-briefs.md)
 - [Third-party licences](THIRD-PARTY-LICENSES.txt), including GSAP's own terms
 
 No licence has been chosen yet for this code or for the dataset. Until the owner picks one, assume no permission to reuse.
