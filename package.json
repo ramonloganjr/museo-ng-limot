@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "description": "Museo ng Limot: isang online na museo ng dokumentadong korapsyon sa Pilipinas.",
+  "author": "Ramon Logan Jr.",
+  "license": "MIT",
   "engines": {
     "node": ">=22.23.4"
   },

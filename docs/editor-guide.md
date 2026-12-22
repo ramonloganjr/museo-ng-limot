@@ -179,7 +179,7 @@ Follow the promise on the [right of reply page](../content/method/en/sagot.mdx).
 ## Publish
 
 1. Replace or remove every sample record. Set `replyEmail` in `content/museum.json` to an address that a person reads.
-2. Choose a data licence and write it in `dataset.license`. Raise `dataset.version`.
+2. The data licence in `dataset.license` is MIT. Ask the lawyer if it still suits real records about real people. Raise `dataset.version`.
 3. Follow the [deployment guide](deployment.md).
 
 ## What needs a lawyer

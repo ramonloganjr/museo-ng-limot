@@ -8,7 +8,7 @@ test('every dataset file downloads, carries SAMPLE in its name, and parses', asy
     const res = await request.get(f);
     expect(res.status(), f).toBe(200);
     const body = await res.text();
-    if (f.endsWith('.json')) expect(JSON.parse(body)).toMatchObject({ sample: true, version: '0.3.0' });
+    if (f.endsWith('.json')) expect(JSON.parse(body)).toMatchObject({ sample: true, version: '0.3.1', license: 'MIT' });
     else expect(body.split('\r\n').length, f).toBeGreaterThan(2);
   }
 });

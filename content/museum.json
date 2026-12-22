@@ -1,11 +1,11 @@
 {
   "replyEmail": null,
   "dataset": {
-    "version": "0.3.0",
-    "license": null,
+    "version": "0.3.1",
+    "license": "MIT",
     "changes": {
-      "fil": "Idinagdag ang talaan ng mga ginawa ng saksi, awditor, at reporter. Kathang-isip pa rin ang lahat ng tala.",
-      "en": "Added the table of what witnesses, auditors, and reporters did. Every record is still fictional."
+      "fil": "MIT na ang lisensiya. Walang nagbago sa mga tala, at kathang-isip pa rin ang lahat.",
+      "en": "The licence is now MIT. No record changed, and every record is still fictional."
     }
   }
 }
