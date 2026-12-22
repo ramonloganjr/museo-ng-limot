@@ -8,6 +8,7 @@ import Ink from '../../../components/room/Ink.astro';
 import Journey from '../../../components/room/Journey.astro';
 import Plain from '../../../components/room/Plain.astro';
 import Strip from '../../../components/room/Strip.astro';
+import SaveRoom from '../../../components/SaveRoom.astro';
 import Sources from '../../../components/Sources.astro';
 import T from '../../../components/T.astro';
 import Verified from '../../../components/Verified.astro';
@@ -64,7 +65,7 @@ const official = file.people[0]!;
     <h1><T text={room.title} lang={lang} /></h1>
     <div class="room-head__foot">
       <p><T text={room.lead} lang={lang} /></p>
-      <Verified date={room.lastVerified} lang={lang} />
+      <div><Verified date={room.lastVerified} lang={lang} /><SaveRoom path="/silid/pork-barrel/" lang={lang} /></div>
     </div>
   </header>
 

@@ -1,0 +1,73 @@
+---
+/** Nearly empty on purpose. One number, then one line per case on a shared scale of years. */
+import '../../styles/clock.css';
+import FiveMinutes from '../../components/FiveMinutes.astro';
+import Verified from '../../components/Verified.astro';
+import T from '../../components/T.astro';
+import { caseClock, daysBetween } from '../../data/legal.ts';
+import { published, today, yearOf } from '../../data/site.ts';
+import { formatDate, formatNumber } from '../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../i18n/text.ts';
+import Base from '../../layouts/Base.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const clocks = published
+  .map((f) => ({ f, clock: caseClock(f.charges, f.outcomes, today)!, complaints: f.charges.filter((c) => c.stage === 'complaint').length }))
+  .filter((x) => x.clock)
+  .sort((a, b) => Number(b.clock.running) - Number(a.clock.running) || b.clock.days - a.clock.days);
+const top = clocks[0]!;
+const unfiled = published.filter((f) => !f.charges.some((c) => c.stage === 'filed')).length;
+const first = `${Math.floor(Math.min(...clocks.map((x) => yearOf(x.clock.startedOn))) / 10) * 10}-01-01`;
+const span = daysBetween(first, today);
+const at = (d: string) => (daysBetween(first, d) / span) * 1000;
+const decades = Array.from({ length: Math.floor((yearOf(today) - yearOf(first)) / 10) + 1 }, (_, i) => yearOf(first) + i * 10);
+const running = clocks.filter((x) => x.clock.running).length;
+---
+<Base lang={lang} path="/orasan/" tab="clock" card="orasan" surface="paper"
+  title="Orasan ng Hustisya"
+  description={fil ? `${formatNumber(top.clock.days)} araw na mula nang isampa ang kasong ${plain(top.f.case.title.fil)}.${top.clock.running ? ' Wala pa ring pinal na desisyon.' : ''}` : `${formatNumber(top.clock.days)} days since the case ${plain(top.f.case.title.en)} was filed.${top.clock.running ? ' There is still no final decision.' : ''}`}>
+  <section class="clock">
+    <h1>
+      <span class="clock__n nums" data-days-from={top.clock.running ? top.clock.startedOn : undefined}>{formatNumber(top.clock.days)}</span>
+      {' '}<span class="clock__what">{top.clock.running ? (fil ? 'araw na, wala pa ring pinal na desisyon.' : 'days, and still no final decision.') : fil ? 'araw bago natapos ang kaso.' : 'days before the case ended.'}</span>
+    </h1>
+    <p>{fil ? <>Isinampa ang <a href={href(`/kaso/${top.f.case.slug}/`, lang)}><T text={top.f.case.title} lang={lang} /></a> noong {formatDate(top.clock.startedOn, lang)}. Binibilang ito ayon sa petsa sa Maynila.</> : <><a href={href(`/kaso/${top.f.case.slug}/`, lang)}><T text={top.f.case.title} lang={lang} /></a> was filed on {formatDate(top.clock.startedOn, lang)}. Days are counted by the date in Manila.</>}</p>
+  </section>
+
+  <section class="cards" aria-labelledby="lahat">
+    <h2 id="lahat">{fil ? 'Pasok at labas' : 'In and out'}</h2>
+    <p>{fil ? `IN ang araw na isinampa sa hukuman ang unang charge. OUT ang araw na naging pinal ang huli. ${running} sa ${clocks.length} orasan ang tumatakbo pa. Hindi humihinto ang orasan habang may apela.` : `IN is the day the first charge was filed in court. OUT is the day the last one became final. ${running} of ${clocks.length} clocks are still running. An appeal keeps the clock running.`}{unfiled > 0 && (fil ? ` ${unfiled} kaso ang wala pa sa hukuman, kaya wala pang orasan.` : ` ${unfiled} cases have not reached a court, so they have no clock yet.`)}</p>
+    <div class="scale typed" aria-hidden="true">
+      <svg viewBox="0 0 1000 10" preserveAspectRatio="none">{decades.map((y) => <rect x={at(`${y}-01-01`)} y="0" width="1.2" height="10" />)}</svg>
+      <p>{decades[0]} <span>{yearOf(today)}</span></p>
+    </div>
+    <ol>
+      {clocks.map(({ f, clock, complaints }) => {
+        const a = at(clock.startedOn);
+        const b = clock.stoppedOn ? at(clock.stoppedOn) : 1000;
+        return (
+          <li class="card" data-running={clock.running ? '' : undefined}>
+            <h3><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></h3>
+            <p class="card__days"><b class="cut nums" data-days-from={clock.running ? clock.startedOn : undefined}>{formatNumber(clock.days)}</b> {fil ? 'araw' : 'days'}</p>
+            <svg class="card__line" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+              {decades.map((y) => <rect class="card__tick" x={at(`${y}-01-01`)} y="0" width="1.2" height="24" />)}
+              <rect x={a} y="8" width={Math.max(2, b - a)} height="8" />
+              <rect x={a} y="0" width="3" height="24" />
+              {clock.stoppedOn && <rect x={b - 3} y="0" width="3" height="24" />}
+            </svg>
+            <dl class="punch typed">
+              <div><dt>IN</dt><dd>{formatDate(clock.startedOn, lang)}</dd></div>
+              <div><dt>OUT</dt><dd>{clock.stoppedOn ? formatDate(clock.stoppedOn, lang) : fil ? 'wala pa' : 'not yet'}</dd></div>
+            </dl>
+            <div class="card__state">
+              <p>{clock.onAppeal ? (fil ? 'May apela sa desisyon. Tumatakbo pa ang orasan.' : 'A decision is on appeal. The clock keeps running.') : clock.running ? (fil ? 'Wala pang pinal na desisyon.' : 'No final decision yet.') : fil ? 'Huminto na ang orasan. Pinal na ang lahat ng charge.' : 'The clock has stopped. Every charge is final.'} {fil ? `${clock.finalCount} sa ${clock.total} charge ang pinal na.` : `${clock.finalCount} of ${clock.total} charges ${clock.finalCount === 1 ? 'is' : 'are'} final.`}{complaints > 0 && (fil ? ` May ${complaints} pang reklamong wala pa sa hukuman.` : ` ${complaints} more ${complaints === 1 ? 'complaint has' : 'complaints have'} not reached a court.`)}</p>
+              <Verified date={f.case.lastVerified} lang={lang} />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+  <FiveMinutes id="ombudsman-info" lang={lang} />
+</Base>

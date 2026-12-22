@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AMOUNT_TYPES } from './terms.ts';
 
 /** Every published sentence exists in both languages. `[[en:...]]` marks a language switch. */
 export const Text = z.strictObject({ fil: z.string().min(1), en: z.string().min(1) });
@@ -121,8 +122,7 @@ export const AmountValue = z.discriminatedUnion('kind', [
 ]);
 export type AmountValue = z.infer<typeof AmountValue>;
 
-export const AMOUNT_TYPES = ['alleged', 'audited', 'charged', 'court-established'] as const;
-export type AmountType = (typeof AMOUNT_TYPES)[number];
+export { AMOUNT_TYPES, type AmountType } from './terms.ts';
 
 export const Amount = z.strictObject({
   id: Id,
@@ -246,6 +246,13 @@ export const Channel = z.strictObject({
   verifiedOn: Day,
 });
 export type Channel = z.infer<typeof Channel>;
+
+export const Museum = z.strictObject({
+  /** Where a named person sends a reply. Null until a real, monitored address exists. A production build refuses null. */
+  replyEmail: z.email().nullable(),
+  dataset: z.strictObject({ version: z.string().regex(/^\d+\.\d+\.\d+$/), changes: Text }),
+});
+export type Museum = z.infer<typeof Museum>;
 
 export const Cpi = z.strictObject({
   publisher: z.string(),

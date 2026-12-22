@@ -1,0 +1,224 @@
+/**
+ * Share cards, 1200 by 630. Drawn from the records at build time, never edited by hand.
+ * A card for sample records always carries the SAMPLE DATA band, because a card travels without its page.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { join, resolve } from 'node:path';
+import { Worker } from 'node:worker_threads';
+import { Resvg } from '@resvg/resvg-js';
+import { engraving, wedges } from '../art/coin.ts';
+import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
+import { caseClock, chargeState } from '../data/legal.ts';
+import { anySample, caseById, content, lifetimeCases, published, rooms, today, yearOf } from '../data/site.ts';
+import { formatDate, formatNumber } from '../i18n/format.ts';
+import { LANGS, plain, type Lang } from '../i18n/text.ts';
+import { STATUS, ui } from '../i18n/ui.ts';
+
+const W = 1200;
+const H = 630;
+const INK = '#17203d';
+const PAPER = '#f7f8f5';
+const FOLDER = '#e6c987';
+const BLUE = '#2b4ba0';
+const RED = '#9e1b1b';
+const FAMILY = 'Archivo SemiBold';
+const FONTS = ['archivo-condensed', 'archivo-text', 'peso-condensed', 'peso-text'].map((f) => resolve('src/cards/fonts', `${f}.ttf`));
+const options = { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: FAMILY } };
+
+type Cut = 'narrow' | 'text';
+const attrs = (cut: Cut) => (cut === 'narrow' ? `font-family="${FAMILY}" font-weight="800" font-stretch="extra-condensed" word-spacing="6"` : `font-family="${FAMILY}" font-weight="500" font-stretch="normal"`);
+const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+
+/** Advance widths read straight from the font file, which is far quicker than asking the renderer. */
+function advances(name: string): (ch: string) => number | undefined {
+  const b = readFileSync(resolve('src/cards/fonts', `${name}.ttf`));
+  const at = (tag: string) => { for (let i = 0; i < b.readUInt16BE(4); i++) if (b.toString('latin1', 12 + i * 16, 16 + i * 16) === tag) return b.readUInt32BE(20 + i * 16); throw new Error(`${name} has no ${tag} table`); };
+  const [cmap, hhea, hmtx, head] = [at('cmap'), at('hhea'), at('hmtx'), at('head')];
+  const longs = b.readUInt16BE(hhea + 34);
+  const em = b.readUInt16BE(head + 18);
+  let sub = -1;
+  for (let i = 0; i < b.readUInt16BE(cmap + 2); i++) { const o = cmap + b.readUInt32BE(cmap + 8 + i * 8); if (b.readUInt16BE(o) === 4) sub = o; }
+  if (sub < 0) throw new Error(`${name} has no usable character map`);
+  const n = b.readUInt16BE(sub + 6);
+  return (ch) => {
+    const code = ch.codePointAt(0)!;
+    for (let i = 0; i < n; i += 2) {
+      if (code > b.readUInt16BE(sub + 14 + i)) continue;
+      const first = b.readUInt16BE(sub + 16 + n + i);
+      if (code < first) return undefined;
+      const delta = b.readUInt16BE(sub + 16 + n * 2 + i);
+      const slot = sub + 16 + n * 3 + i;
+      const range = b.readUInt16BE(slot);
+      const glyph = range === 0 ? (code + delta) & 0xffff : (b.readUInt16BE(slot + range + (code - first) * 2) + delta) & 0xffff;
+      return glyph === 0 ? undefined : (b.readUInt16BE(hmtx + Math.min(glyph, longs - 1) * 4) * 100) / em;
+    }
+    return undefined;
+  };
+}
+const FACES: Record<Cut, ((ch: string) => number | undefined)[]> = { narrow: [advances('archivo-condensed'), advances('peso-condensed')], text: [advances('archivo-text'), advances('peso-text')] };
+/** Width at 100px. A character no card font can draw stops the build. */
+function width(text: string, cut: Cut): number {
+  let sum = 0;
+  for (const ch of text) {
+    const w = FACES[cut][0]!(ch) ?? FACES[cut][1]!(ch);
+    if (w === undefined) throw new Error(`Share cards cannot draw "${ch}" in "${text}"`);
+    sum += w;
+  }
+  return sum;
+}
+function wrap(text: string, cut: Cut, size: number, max: number): string[] {
+  const space = cut === 'narrow' ? 26 : 26;
+  const lines: string[] = [];
+  let line: string[] = [];
+  let used = 0;
+  for (const word of text.split(' ')) {
+    const w = width(word, cut);
+    if (line.length && ((used + space + w) * size) / 100 > max) { lines.push(line.join(' ')); line = []; used = 0; }
+    used += (line.length ? space : 0) + w;
+    line.push(word);
+  }
+  if (line.length) lines.push(line.join(' '));
+  return lines;
+}
+/** The largest size at which the text fits the box. */
+function fit(text: string, cut: Cut, max: number, height: number, from: number, to: number, leading = cut === 'narrow' ? 1 : 1.35) {
+  for (let size = from; size >= to; size -= 2) {
+    const lines = wrap(text, cut, size, max);
+    if (lines.length * size * leading <= height && lines.every((l) => (l.split(' ').reduce((n, w) => n + width(w, cut) + 26, -26) * size) / 100 <= max)) return { lines, size, leading };
+  }
+  throw new Error(`A share card cannot fit this text: "${text}"`);
+}
+const block = (x: number, y: number, f: ReturnType<typeof fit>, cut: Cut, fill = INK) =>
+  f.lines.map((l, i) => `<text x="${x}" y="${Math.round(y + f.size * 0.76 + i * f.size * f.leading)}" font-size="${f.size}" fill="${fill}" ${attrs(cut)}>${esc(l)}</text>`).join('');
+const bottom = (y: number, f: ReturnType<typeof fit>) => y + f.lines.length * f.size * f.leading;
+
+const PAD = 64;
+const TOP = 74;
+function frame(lang: Lang, sample: boolean, body: string, background = PAPER): string {
+  const t = ui(lang);
+  const band = sample ? `<rect width="${W}" height="54" fill="${INK}"/><text x="${PAD}" y="37" font-size="29" fill="${PAPER}" ${attrs('text')}><tspan font-weight="800">${t('sampleShort')}.</tspan> ${esc(t('sampleLong'))}</text>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${background}"/>${body}${band}<text x="${PAD}" y="${H - 34}" font-size="38" fill="${INK}" ${attrs('narrow')}>Museo ng Limot</text></svg>`;
+}
+
+function coin(x: number, y: number, r: number, share: number, start: number): string {
+  const [w] = wedges([share, 1 - share], start, 217);
+  return `<g transform="translate(${x} ${y}) scale(${r / 100})" color="${BLUE}"><g opacity=".24">${engraving()}</g><clipPath id="w"><path d="${w!.d}"/></clipPath><g clip-path="url(#w)">${engraving()}</g></g>`;
+}
+const arrived = () => {
+  const room = rooms.find((r) => r.id === content.lobby.roomId)!;
+  const file = caseById(room.caseId);
+  const pesos = (id: string) => { const v = file.amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
+  return pesos(room.journey.arrived.amountId) / pesos(room.journey.totalAmountId);
+};
+
+const draw: Record<string, (lang: Lang) => string> = {
+  lobby: (lang) => {
+    const head = fit(plain(content.lobby.fact[lang]), 'narrow', 600, 400, 116, 60);
+    return frame(lang, content.lobby.isSample, coin(960, 360, 300, arrived(), 0.6) + block(PAD, TOP + 26, head, 'narrow'));
+  },
+  'pork-barrel': (lang) => {
+    const room = rooms[0]!;
+    const head = fit(plain(room.title[lang]), 'narrow', 1072, 250, 210, 90);
+    const share = arrived();
+    const y = 372;
+    const strip = `<rect x="0" y="${y}" width="${W}" height="96" fill="none" stroke="${INK}" stroke-width="2"/><rect x="0" y="${y}" width="${Math.round(W * share)}" height="96" fill="${FOLDER}" stroke="${INK}" stroke-width="2"/>`;
+    const pieces = lang === 'fil' ? `₱${share.toFixed(2)} ang dumating sa bukid` : `₱${share.toFixed(2)} reached the farm`;
+    return frame(lang, room.isSample, block(PAD, TOP + 14, head, 'narrow') + strip + block(Math.round(W * share) + 28, y + 18, fit(pieces, 'narrow', 960, 70, 62, 40), 'narrow'));
+  },
+  panahon: (lang) => yearCard(lang, null),
+  orasan: (lang) => {
+    const clocks = published.map((f) => ({ f, c: caseClock(f.charges, f.outcomes, today) })).filter((x) => x.c).sort((a, b) => Number(b.c!.running) - Number(a.c!.running) || b.c!.days - a.c!.days);
+    const { f, c } = clocks[0]!;
+    const fil = lang === 'fil';
+    const n = formatNumber(c!.days);
+    const size = Math.min(372, (1072 / width(n, 'narrow')) * 100);
+    const what = c!.running ? (fil ? 'araw na, wala pa ring pinal na desisyon.' : 'days, and still no final decision.') : fil ? 'araw bago natapos ang kaso.' : 'days before the case ended.';
+    // The count is dated, because a card can be shared long after it was drawn.
+    const when = `${plain(f.case.title[lang])}. ${fil ? 'Bilang noong' : 'Counted on'} ${formatDate(today, lang)}.`;
+    return frame(lang, f.case.isSample, `<text x="${PAD - 8}" y="${Math.round(TOP + 16 + size * 0.72)}" font-size="${Math.round(size)}" fill="${INK}" ${attrs('narrow')}>${n}</text>` + block(PAD, 428, fit(what, 'narrow', 1072, 60, 58, 40), 'narrow') + block(PAD, 496, fit(when, 'text', 1072, 44, 30, 22), 'text'));
+  },
+  paraan: (lang) => {
+    const used = content.tricks.map((x) => ({ name: plain(x.name[lang]), n: published.filter((f) => f.case.tricks.includes(x.id)).length })).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 4);
+    const most = used[0]!.n;
+    let y = TOP + 18;
+    let body = '';
+    for (const u of used) { const f = fit(u.name, 'narrow', 1072, 190, Math.round(60 + 110 * (u.n / most)), 40); body += block(PAD, y, f, 'narrow'); y += f.size * f.lines.length * 0.98 + 8; if (y > 500) break; }
+    return frame(lang, anySample, body, FOLDER);
+  },
+  metodo: (lang) => {
+    const fil = lang === 'fil';
+    const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
+    return frame(lang, false, `<text x="${PAD}" y="70" font-size="30" fill="${INK}" ${attrs('text')}>MEMORANDUM</text><rect x="${PAD}" y="92" width="1072" height="5" fill="${INK}"/>` + block(PAD, 122, title, 'narrow') + block(PAD, 122 + title.lines.length * title.size + 26, fit(fil ? 'Paano pinipili ang kaso, kinukuwenta ang halaga, at itinatama ang mali.' : 'How cases are chosen, amounts are calculated, and mistakes are corrected.', 'text', 900, 100, 34, 24), 'text'));
+  },
+};
+
+function yearCard(lang: Lang, year: number | null): string {
+  const fil = lang === 'fil';
+  const digits = year === null ? ['', '', '', ''] : String(year).split('');
+  const boxes = digits.map((d, i) => `<rect x="${PAD + i * 118}" y="${TOP + 26}" width="118" height="150" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="${PAD + i * 118 + 59}" y="${TOP + 141}" text-anchor="middle" font-size="124" fill="${BLUE}" ${attrs('narrow')}>${d}</text>`).join('');
+  if (year === null) return frame(lang, anySample, boxes + block(PAD, 288, fit(fil ? 'Ilang taon ka noon?' : 'How old were you then?', 'narrow', 1072, 210, 190, 90), 'narrow'), FOLDER);
+  const l = lifetime(year, lifetimeCases(lang));
+  const lead = l.charges === 0 ? (fil ? `Wala pang kaso sa museo mula noong ${year}.` : `The museum has no case yet from ${year} onward.`) : fil ? `${l.finalConvictions} sa ${l.charges} charge ang nauwi sa pinal na hatol na may-sala.` : `${l.finalConvictions} of ${l.charges} charges ended in a final conviction.`;
+  const f = fit(lead, 'narrow', 1072, 200, 104, 56);
+  const note = fil ? `Mula noong ${year}. ${l.cases.length} sa ${published.length} piling kaso sa museo.` : `Since ${year}. ${l.cases.length} of ${published.length} selected cases in the museum.`;
+  return frame(lang, anySample, boxes + block(PAD, 280, f, 'narrow') + block(PAD, bottom(280, f) + 14, fit(note, 'text', 1072, 44, 30, 22), 'text'), FOLDER);
+}
+
+function caseCard(lang: Lang, slug: string): string {
+  const f = published.find((x) => x.case.slug === slug)!;
+  const head = fit(plain(f.case.title[lang]), 'narrow', 1072, 240, 150, 70);
+  // Every kind of result is listed at one size and in one color.
+  const states = f.charges.map((c) => chargeState(c, f.outcomes));
+  const lines = (Object.keys(STATUS) as (keyof typeof STATUS)[]).map((s) => ({ s, n: states.filter((x) => x.status === s).length, open: states.filter((x) => x.status === s && x.current && !x.final).length })).filter((x) => x.n);
+  const fil = lang === 'fil';
+  let y = Math.max(330, TOP + 26 + head.lines.length * head.size + 26);
+  let body = '';
+  const step = Math.min(58, (540 - y) / lines.length);
+  for (const x of lines) {
+    const not = x.open ? (fil ? ` (${x.open} hindi pa pinal)` : ` (${x.open} not final)`) : '';
+    const filed = states.filter((v) => v.status !== 'accused').length;
+    const lead = x.s === 'accused' ? (fil ? `${x.n} reklamo` : `${x.n} complaint${x.n === 1 ? '' : 's'}`) : fil ? `${x.n} sa ${filed} charge` : `${x.n} of ${filed} charge${filed === 1 ? '' : 's'}`;
+    body += `<text x="${PAD}" y="${Math.round(y + step * 0.72)}" font-size="${Math.round(step * 0.74)}" fill="${RED}" ${attrs('narrow')}>${lead}: ${esc(STATUS[x.s].word[lang])}${not}</text>`;
+    y += step;
+  }
+  return frame(lang, f.case.isSample, `<rect y="0" width="${W}" height="${Math.max(312, TOP + 26 + head.lines.length * head.size + 10)}" fill="${FOLDER}"/>` + block(PAD, TOP + 22, head, 'narrow') + body);
+}
+
+export const cardNames = (): string[] => [
+  ...Object.keys(draw),
+  ...published.map((f) => `kaso-${f.case.slug}`),
+  ...Array.from({ length: yearOf(today) - FIRST_YEAR + 1 }, (_, i) => `panahon-${FIRST_YEAR + i}`),
+];
+export const cardSvg = (name: string, lang: Lang): string => (draw[name] ? draw[name](lang) : name.startsWith('kaso-') ? caseCard(lang, name.slice(5)) : yearCard(lang, Number(name.slice(8))));
+
+/** Unchanged cards are reused between builds. The key covers the drawing and the fonts. */
+const cache = resolve('node_modules/.cache/museo-cards');
+const fontKey = createHash('sha256');
+for (const f of FONTS) fontKey.update(readFileSync(f));
+const fontHash = fontKey.digest('hex');
+const fileFor = (svg: string) => join(cache, `${createHash('sha256').update(fontHash).update(svg).digest('hex')}.png`);
+export function cardPng(name: string, lang: Lang): Uint8Array<ArrayBuffer> {
+  const svg = cardSvg(name, lang);
+  const file = fileFor(svg);
+  if (!existsSync(file)) {
+    mkdirSync(cache, { recursive: true });
+    writeFileSync(file, new Resvg(svg, options).render().asPng());
+  }
+  return new Uint8Array(readFileSync(file));
+}
+/** Draws every missing card on a few threads, so a cold build takes seconds and not a minute. */
+export async function warm(): Promise<void> {
+  mkdirSync(cache, { recursive: true });
+  const jobs = LANGS.flatMap((lang) => cardNames().map((n) => cardSvg(n, lang))).map((svg) => ({ svg, file: fileFor(svg), options })).filter((j) => !existsSync(j.file));
+  const threads = Math.min(8, jobs.length, Math.max(1, Math.floor(availableParallelism() / 2)));
+  await Promise.all(Array.from({ length: threads }, () => new Promise<void>((done, fail) => {
+    const worker = new Worker(resolve('src/cards/worker.mjs'));
+    const next = () => { const job = jobs.pop(); if (job) worker.postMessage(job); else void worker.terminate().then(() => done()); };
+    worker.on('message', next);
+    worker.on('error', fail);
+    next();
+  })));
+}
+export { LANGS };

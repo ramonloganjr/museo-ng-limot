@@ -1,0 +1,7 @@
+---
+import { AMOUNT_TYPES } from '../../data/terms.ts';
+import type { Lang } from '../../i18n/text.ts';
+import { AMOUNT } from '../../i18n/ui.ts';
+const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
+---
+<dl class="kinds">{AMOUNT_TYPES.map((t) => <div><dt>{AMOUNT[t].word[lang]}</dt><dd>{AMOUNT[t].means[lang]}</dd></div>)}</dl>

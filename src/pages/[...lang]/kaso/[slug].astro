@@ -1,0 +1,92 @@
+---
+/** An open case folder. Labels sit in the margin and the record sits beside them, like a legal form. */
+import '../../../styles/case.css';
+import Docket from '../../../components/Docket.astro';
+import Refs from '../../../components/Refs.astro';
+import Sources from '../../../components/Sources.astro';
+import T from '../../../components/T.astro';
+import Verified from '../../../components/Verified.astro';
+import { adjustForInflation } from '../../../data/money.ts';
+import { AMOUNT_TYPES } from '../../../data/terms.ts';
+import { content, published, rooms } from '../../../data/site.ts';
+import type { CaseFile } from '../../../data/schema.ts';
+import { between, formatAmount, formatDate, peso } from '../../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
+import { AMOUNT } from '../../../i18n/ui.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => langPaths().flatMap((p) => published.map((f) => ({ params: { ...p.params, slug: f.case.slug }, props: { ...p.props, file: f } })));
+const { lang, file } = Astro.props as { lang: Lang; file: CaseFile };
+const fil = lang === 'fil';
+const c = file.case;
+const room = rooms.find((r) => r.caseId === c.id);
+const fixes = content.corrections.filter((x) => x.record === `case:${c.id}`);
+const tricks = c.tricks.map((id) => content.tricks.find((x) => x.id === id)!);
+const groups = AMOUNT_TYPES.map((type) => ({ type, items: file.amounts.filter((a) => a.type === type) })).filter((g) => g.items.length > 0);
+const when = c.dateRanges.map((r) => between(formatDate(r.from, lang), r.to ? formatDate(r.to, lang) : fil ? 'ngayon' : 'the present', lang)).join('; ');
+const cpiYear = Math.max(...Object.keys(content.cpi.values).map(Number));
+---
+<Base lang={lang} path={`/kaso/${c.slug}/`} card={`kaso-${c.slug}`} isSample={c.isSample} title={c.title[lang]} description={c.summary[lang]}>
+  <header class="sheet-head on-folder case-head">
+    <h1><T text={c.title} lang={lang} /></h1>
+    <p class="case-head__sum"><T text={c.summary} lang={lang} /></p>
+    <dl class="typed">
+      <div><dt>{fil ? 'Kailan' : 'When'}</dt><dd>{when}</dd></div>
+      <div><dt>{fil ? 'Bakit nasa museo' : 'Why it is here'}</dt><dd><T text={c.inclusionReason} lang={lang} /></dd></div>
+    </dl>
+    <Verified date={c.lastVerified} lang={lang} />
+    {room && <a class="pull" href={href(`/silid/${room.id}/`, lang)}>{fil ? 'Pumasok sa silid nito' : 'Enter its room'}</a>}
+  </header>
+
+  <section class="sheet" aria-labelledby="bawat-tao">
+    <h2 id="bawat-tao">{fil ? 'Bawat tao, bawat charge' : 'Each person, each charge'}</h2>
+    <div><Docket file={file} lang={lang} /></div>
+  </section>
+
+  <section class="sheet" aria-labelledby="pera">
+    <h2 id="pera">{fil ? 'Ang pera' : 'The money'}</h2>
+    <div class="money">
+      {groups.map((g) => (
+        <div class="money__group">
+          <h3>{AMOUNT[g.type].word[lang]}</h3>
+          <p>{AMOUNT[g.type].means[lang]}</p>
+          <ul>
+            {g.items.map((a) => {
+              const adj = adjustForInflation(a.value, a.date, content.cpi);
+              return (
+                <li>
+                  <span><T text={a.label} lang={lang} />{!a.countInTotals && <small> {fil ? 'Bahagi na ng halagang nabilang.' : 'Part of an amount already counted.'}</small>}</span>
+                  <b class="typed nums">{formatAmount(a.value, lang)}</b>
+                  {adj && <small class="money__now">{fil ? `Sa presyo ng ${adj.toYear}:` : `In ${adj.toYear} prices:`} {between(peso(adj.min), peso(adj.max), lang)}</small>}
+                </li>
+              );
+            })}
+          </ul>
+          <details class="docket__src"><summary>{fil ? 'Pinagmulan' : 'Source'}<span class="hidden">: {AMOUNT[g.type].word[lang]}</span></summary><Refs refs={[...new Map(g.items.flatMap((a) => a.sourceRefs).map((r) => [JSON.stringify(r), r])).values()]} lang={lang} /></details>
+        </div>
+      ))}
+      <p class="label">{fil ? `Ang halaga sa presyo ng ${cpiYear} ay tantiya gamit ang CPI ng PSA (${content.cpi.baseYear} = 100).` : `Amounts in ${cpiYear} prices are estimates from the PSA consumer price index (${content.cpi.baseYear} = 100).`} <a href={href('/metodo/halaga/', lang)}>{fil ? 'Paano kinukuwenta' : 'How it is worked out'}</a></p>
+    </div>
+  </section>
+
+  {file.claims.length > 0 && (
+    <section class="sheet" aria-labelledby="tala">
+      <h2 id="tala">{fil ? 'Ano ang nasa rekord' : 'What the record says'}</h2>
+      <div>
+        <ul class="facts">{file.claims.map((k) => <li><T text={k.statement} lang={lang} />{k.attribution && <small><T text={k.attribution} lang={lang} />.</small>}</li>)}</ul>
+        <Sources claims={file.claims} lang={lang} context={plain(c.title[lang])} />
+      </div>
+    </section>
+  )}
+
+  <section class="sheet" aria-labelledby="paraan">
+    <h2 id="paraan">{fil ? 'Ang paraan' : 'The tricks'}</h2>
+    <ul class="case-tricks">{tricks.map((x) => <li><a class="cut" href={`${href('/paraan/', lang)}#${x.id}`}><T text={x.name} lang={lang} /></a><p><T text={x.plain} lang={lang} /></p></li>)}</ul>
+  </section>
+
+  {fixes.length > 0 && (
+    <section class="sheet" aria-labelledby="wasto">
+      <h2 id="wasto">{fil ? 'Itinama namin' : 'What we corrected'}</h2>
+      <ul class="facts">{fixes.map((x) => <li><del><T text={x.oldText} lang={lang} /></del> <ins><T text={x.newText} lang={lang} /></ins><small>{formatDate(x.date, lang)}. <T text={x.reason} lang={lang} /></small></li>)}</ul>
+    </section>
+  )}
+</Base>

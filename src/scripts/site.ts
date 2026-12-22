@@ -1,5 +1,9 @@
-/** Runs on every page: the Lite switch. Offline support is added in offline.ts. */
-export {};
+/** Runs on every page: dates, the Lite switch, and offline support. */
+import { refreshDates } from './dates.ts';
+import { offline } from './offline.ts';
+
+refreshDates();
+offline();
 const root = document.documentElement;
 const lite = document.getElementById('lite') as HTMLButtonElement | null;
 if (lite) {

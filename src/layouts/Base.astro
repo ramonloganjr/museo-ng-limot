@@ -26,6 +26,7 @@ const t = ui(lang);
 const other: Lang = lang === 'fil' ? 'en' : 'fil';
 const abs = (p: string) => new URL(p, Astro.site).href;
 const full = path === '/' ? `${t('siteName')}: ${plain(title)}` : `${plain(title)} | ${t('siteName')}`;
+const lost = path === '/404/';
 const noindex = release === 'preview' || !index;
 const tabs = [
   { id: 'room', path: '/silid/pork-barrel/', name: t('navRoom') },
@@ -50,10 +51,12 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
     <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#10162b" media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={abs(href(path, lang))} />
-    <link rel="alternate" hreflang="fil" href={abs(path)} />
-    <link rel="alternate" hreflang="en" href={abs(href(path, 'en'))} />
-    <link rel="alternate" hreflang="x-default" href={abs(path)} />
+    {!lost && <Fragment>
+      <link rel="canonical" href={abs(href(path, lang))} />
+      <link rel="alternate" hreflang="fil" href={abs(path)} />
+      <link rel="alternate" hreflang="en" href={abs(href(path, 'en'))} />
+      <link rel="alternate" hreflang="x-default" href={abs(path)} />
+    </Fragment>}
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="museo:content-date" content={contentDate} />
@@ -75,7 +78,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
     <header class="top">
       <div class="top__row">
         <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}>{t('siteName')}</a>
-        <a class="top__tool" href={href(path, other)} lang={other} hreflang={other}>{t('otherLang')}</a>
+        <a class="top__tool" href={href(lost ? '/' : path, other)} lang={other} hreflang={other}>{t('otherLang')}</a>
         <button class="top__tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" hidden><span class="switch"></span>{t('lite')}</button>
         <span class="hidden" id="lite-hint">{t('liteHint')}</span>
       </div>
@@ -83,7 +86,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
         {tabs.map((x) => <a class="tab" data-to={x.id} href={href(x.path, lang)} aria-current={x.id === tab ? 'page' : undefined}>{x.name}</a>)}
       </nav>
     </header>
-    <main id="laman"><slot /></main>
+    <main id="laman" data-pagefind-body={index ? '' : undefined}><slot /></main>
     <footer class="foot">
       <div>
         <p><strong>{t('siteLine')}.</strong></p>

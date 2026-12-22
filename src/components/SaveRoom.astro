@@ -1,0 +1,23 @@
+---
+/** Offers to keep a room on the phone. The size and file list are written in after the build, from the real files. */
+import { href, type Lang } from '../i18n/text.ts';
+interface Props { path: string; lang: Lang }
+const { path, lang } = Astro.props;
+const fil = lang === 'fil';
+const here = href(path, lang);
+---
+<div class="save" data-save={here} data-urls={`%SAVE_URLS:${here}%`} data-wait
+  data-saved={fil ? 'Naka-save na. Mababasa mo ito kahit walang signal.' : 'Saved. You can read it without a signal.'}
+  data-removed={fil ? 'Inalis na sa phone na ito.' : 'Removed from this phone.'}
+  data-failed={fil ? 'Hindi na-save. Subukan ulit kapag mas malakas ang signal.' : 'It was not saved. Try again with a stronger signal.'}
+  data-remove={fil ? 'Alisin sa phone na ito' : 'Remove from this phone'}
+  data-keep={fil ? `I-save ang silid na ito (%SAVE_KB:${here}% KB)` : `Save this room (%SAVE_KB:${here}% KB)`}>
+  <button class="plainbtn" type="button">{fil ? `I-save ang silid na ito (%SAVE_KB:${here}% KB)` : `Save this room (%SAVE_KB:${here}% KB)`}</button>
+  <p role="status"></p>
+</div>
+<script>import '../scripts/save.ts';</script>
+<style is:global>
+  .save { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
+  /* Holds its place until the script knows whether this phone can save, so nothing jumps. */
+  .save[data-wait] { visibility: hidden; }
+</style>

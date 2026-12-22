@@ -1,0 +1,10 @@
+---
+/** Until a monitored address exists this says so plainly. A production build cannot get this far without one. */
+import { content } from '../../data/site.ts';
+import type { Lang } from '../../i18n/text.ts';
+const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
+const fil = lang === 'fil';
+const mail = content.museum.replyEmail;
+---
+{mail ? <p class="reply">{fil ? 'Ipadala sa' : 'Send it to'} <a href={`mailto:${mail}`}>{mail}</a></p>
+  : <p class="reply"><strong>{fil ? 'Wala pang address ang museo.' : 'The museum has no address yet.'}</strong> {fil ? 'Preview pa lang ito. Hindi mailalathala ang museo hangga\'t walang address na binabantayan ng tao.' : 'This is only a preview. The museum cannot be published until there is an address that a person watches.'}</p>}

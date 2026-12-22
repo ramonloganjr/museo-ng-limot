@@ -121,6 +121,10 @@
   /* The main action is a folder tab that sticks out of the sheet's left edge. */
   .pull { display: inline-flex; align-items: center; min-height: 3.5rem; padding: .7rem 2.3rem .7rem var(--gutter); margin-left: calc(var(--gutter) * -1); background: var(--folder); color: var(--folder-ink); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 .6rem .6rem 0; font-family: var(--narrow); font-stretch: 72%; font-weight: 800; font-size: 1.45rem; line-height: 1.1; text-decoration: none; transition: padding var(--turn) var(--ease-paper); cursor: pointer; }
   .pull:hover { padding-right: 3.2rem; text-decoration: underline; }
+  .on-folder .pull { background: #fff; }
+
+  .plainbtn { min-height: 3rem; padding: .4rem 1.1rem; background: none; border: var(--line); font-weight: 600; cursor: pointer; }
+  .plainbtn:hover { text-decoration: underline; }
 
   .drawer { border-block: var(--line); }
   .drawer + .drawer { border-top: 0; }

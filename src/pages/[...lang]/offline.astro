@@ -1,0 +1,46 @@
+---
+/** Shown when there is no signal and this page was never opened before. */
+import '../../styles/find.css';
+import { langPaths, type Lang } from '../../i18n/text.ts';
+import Base from '../../layouts/Base.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+---
+<Base lang={lang} path="/offline/" index={false} isSample={false} surface="paper" title={fil ? 'Walang signal' : 'No signal'} description={fil ? 'Hindi pa naka-save ang pahinang ito.' : 'This page is not saved yet.'}>
+  <section class="find">
+    <h1>{fil ? 'Wala pa sa phone mo ang pahinang ito' : 'This page is not on your phone yet'}</h1>
+    <p>{fil ? 'Walang signal, at hindi mo pa ito nabuksan dati. Mababasa mo ang mga pahinang nabuksan mo na.' : 'There is no signal, and you have not opened this page before. You can still read pages you have opened.'}</p>
+    <div data-kept hidden>
+      <h2>{fil ? 'Nasa phone mo na' : 'Already on your phone'}</h2>
+      <ul class="toc"></ul>
+    </div>
+  </section>
+</Base>
+<script>
+  /** Lists what can really be read right now, using each saved page's own title. */
+  const box = document.querySelector<HTMLElement>('[data-kept]');
+  if (box && 'caches' in window) {
+    const seen = new Map<string, string>();
+    for (const name of ['museo-saved', 'museo-pages']) {
+      if (!(await caches.has(name))) continue;
+      const cache = await caches.open(name);
+      for (const r of await cache.keys()) {
+        const path = new URL(r.url).pathname;
+        if (path.startsWith('/_astro/') || path.includes('/offline/') || seen.has(path)) continue;
+        const html = await (await cache.match(r))!.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        if (doc.documentElement.lang === document.documentElement.lang) seen.set(path, doc.title.replace(/ \| Museo ng Limot$/, ''));
+      }
+    }
+    for (const [path, title] of seen) {
+      const a = document.createElement('a');
+      a.href = path;
+      a.textContent = title;
+      const li = document.createElement('li');
+      li.append(a);
+      box.querySelector('ul')!.append(li);
+    }
+    box.hidden = seen.size === 0;
+  }
+</script>

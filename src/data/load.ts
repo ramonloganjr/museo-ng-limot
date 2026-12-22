@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import { recordHash } from './hash.ts';
-import { CaseFile, Channel, Correction, Cpi, Lobby, Review, Room, Trick } from './schema.ts';
+import { CaseFile, Channel, Correction, Cpi, Lobby, Museum, Review, Room, Trick } from './schema.ts';
 
 export type Unit = { key: string; file: string; isSample: boolean; status: 'draft' | 'published'; hash: string };
 
@@ -15,6 +15,7 @@ export type Content = {
   corrections: Correction[];
   reviews: Review[];
   cpi: Cpi;
+  museum: Museum;
   /** Everything that needs two approvals before it can be released. */
   units: Unit[];
 };
@@ -56,6 +57,7 @@ export function loadContent(root = contentRoot()): Content {
     channels: read(z.array(Channel), join(root, 'channels.json')),
     corrections: read(z.array(Correction), join(root, 'corrections.json')),
     reviews: readFolder(z.array(Review), join(root, 'reviews')).flatMap((r) => r.data),
+    museum: read(Museum, join(root, 'museum.json')),
     cpi: read(Cpi, join(root, 'reference', 'cpi.json')),
     units: [
       ...cases.map((c) => unit(`case:${c.data.case.id}`, c.file, c.data, c.data.case)),

@@ -1,0 +1,38 @@
+---
+/** The list below is complete without a script. The search index loads only when someone searches. */
+import '../../styles/find.css';
+import { getCollection } from 'astro:content';
+import { content, published, rooms } from '../../data/site.ts';
+import { href, langPaths, plain, type Lang } from '../../i18n/text.ts';
+import Base from '../../layouts/Base.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const memos = (await getCollection('method', (m) => m.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+const used = content.tricks.filter((x) => published.some((f) => f.case.tricks.includes(x.id)));
+const groups = [
+  { name: fil ? 'Mga silid' : 'Rooms', items: [...rooms.map((r) => ({ path: `/silid/${r.id}/`, text: r.title[lang] })), { path: '/panahon/', text: 'Sa Panahon Mo' }, { path: '/orasan/', text: 'Orasan ng Hustisya' }] },
+  { name: fil ? 'Mga kaso' : 'Cases', items: published.map((f) => ({ path: `/kaso/${f.case.slug}/`, text: f.case.title[lang] })) },
+  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/#${x.id}`, text: x.name[lang] })) },
+  { name: fil ? 'Mga memo' : 'Memos', items: memos.map((m) => ({ path: `/metodo/${m.id.split('/')[1]}/`, text: m.data.subject })) },
+];
+---
+<Base lang={lang} path="/hanap/" index={false} surface="paper" title={fil ? 'Hanapin' : 'Search'} description={fil ? 'Listahan ng lahat ng nasa museo.' : 'A list of everything in the museum.'}>
+  <section class="find" data-search data-lang={lang}
+    data-none={fil ? 'Walang tumugma sa "%q". Subukan ang mas maikling salita, o tingnan ang listahan sa ibaba.' : 'Nothing matches "%q". Try a shorter word, or use the list below.'}
+    data-some={fil ? '%n pahina ang may "%q"' : '%n pages mention "%q"'}
+    data-one={fil ? '1 pahina ang may "%q"' : '1 page mentions "%q"'}
+    data-failed={fil ? 'Hindi ma-load ang paghahanap. Nasa ibaba pa rin ang buong listahan.' : 'Search could not load. The full list is still below.'}>
+    <h1>{fil ? 'Talaan ng museo' : 'Index of the museum'}</h1>
+    <form action="#listahan" hidden>
+      <label for="q">{fil ? 'Salita, pangalan, o lugar' : 'A word, name, or place'}</label>
+      <div><input id="q" type="search" autocomplete="off" enterkeyhint="search" /><button class="plainbtn" type="submit">{fil ? 'Hanapin' : 'Search'}</button></div>
+      <p role="status"></p>
+      <ol class="hits"></ol>
+    </form>
+    <div id="listahan" class="toc-groups">
+      {groups.map((g) => <section><h2>{g.name}</h2><ul class="toc">{g.items.map((i) => { const [p, hash] = i.path.split('#'); return <li><a href={`${href(p!, lang)}${hash ? `#${hash}` : ''}`}>{plain(i.text)}</a></li>; })}</ul></section>)}
+    </div>
+  </section>
+</Base>
+<script>import '../../scripts/search.ts';</script>

@@ -17,3 +17,12 @@ const fil = lang === 'fil';
   <a class="pull" href={c.url} rel="noopener noreferrer">{fil ? `Pumunta sa site ng ${c.office}` : `Go to the ${c.office} site`}</a>
   <p class="label">{fil ? 'Opisyal na site ito ng gobyerno, hindi sa museo.' : 'This is an official government site, not part of the museum.'} {ui(lang)('opened')} {formatDate(c.verifiedOn, lang)}.</p>
 </section>
+<style is:global>
+  .five { margin: clamp(5rem, 11vw, 12rem) var(--gutter) 0; padding: clamp(1.4rem, 4vw, 4rem); border: 1.5px solid #17203d; display: grid; gap: 1.2rem; }
+  .five h2 { max-width: 12em; }
+  .five ol { counter-reset: s; display: grid; gap: .7rem; }
+  .five li { counter-increment: s; padding-left: 2.2rem; position: relative; }
+  .five li::before { content: counter(s) '.'; position: absolute; left: 0; font-weight: 800; }
+  .five .pull { margin-left: calc(clamp(1.4rem, 4vw, 4rem) * -1); padding-left: clamp(1.4rem, 4vw, 4rem); background: #17203d; color: #f7f8f5; border-color: #17203d; justify-self: start; }
+  @media (min-width: 60rem) { .five { margin-left: 24vw; } }
+</style>

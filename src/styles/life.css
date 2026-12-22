@@ -1,0 +1,71 @@
+/* A bound ledger: ruled lines, one double line, and one blank column. */
+.life-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) .6rem; display: grid; gap: 1rem; }
+.life-head h1 { font-size: clamp(3.5rem, min(16.5vw, 26svh), 17rem); line-height: .98; max-width: 7em; }
+.life-head p { font-size: clamp(1.0625rem, 1rem + .4vw, 1.4rem); max-width: 40ch; }
+
+.life { display: grid; }
+.life__top { padding: 1.2rem var(--gutter) 1.8rem; border-bottom: 1.5px solid #17203d; }
+.life__form { display: grid; gap: .5rem; justify-items: start; }
+.life__form label { font-weight: 600; }
+.life__say { min-height: 3.2em; }
+.life__byhand { display: none; font-weight: 600; }
+@media (scripting: none) { .life__form { display: none; } .life__byhand { display: block; } }
+/* Four boxes, like a government form. One field, so typing and pasting work as usual. */
+.years { --box: clamp(3.4rem, 15vw, 5rem); width: calc(var(--box) * 4); max-width: 100%; height: calc(var(--box) * 1.25); padding: 0 0 0 calc(var(--box) / 2 - .3em); border: 1.5px solid #17203d; border-radius: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--box) - 1.5px), #17203d calc(var(--box) - 1.5px) var(--box)), #fff; color: #2b4ba0; font: 700 calc(var(--box) * .72)/1 'Courier New', monospace; letter-spacing: calc(var(--box) - .6em); overflow: hidden; }
+.years[aria-invalid] { outline: 3px solid #9e1b1b; outline-offset: 2px; }
+
+.life__sum { padding: clamp(2rem, 4vw, 4rem) var(--gutter) 1rem; display: grid; gap: 1.1rem; align-content: start; }
+.life__sum h2 { font: 700 1.25rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
+.life__sum h2:focus { outline: 0; }
+.life__sum h2:focus-visible { outline: 3px solid var(--link); }
+.life__big { display: grid; gap: .3rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.life__big .cut { font-size: clamp(5rem, 27vw, 9.5rem); line-height: .86; }
+.life__lead { max-width: 44ch; }
+.life__sum h3 { font: 700 1.0625rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; margin-top: .6rem; }
+.sums { border-top: var(--line); }
+.sums > div { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.sums dt { font-weight: 600; }
+.sums dd.typed { text-align: right; font-size: 1.0625rem; }
+.sums__note { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.45; }
+.life__warn { font-weight: 600; }
+.life__share { display: grid; gap: .4rem; justify-items: start; padding-top: .6rem; }
+.life__share p { font-size: .9375rem; }
+
+.life__book { padding: clamp(2rem, 4vw, 4rem) var(--gutter) 0; scroll-margin-top: 0; }
+.life__book table { width: 100%; }
+.life__book caption { text-align: left; font: 800 clamp(2.1rem, 1.6rem + 2vw, 3.6rem)/1.02 var(--narrow); font-stretch: 62%; word-spacing: .07em; padding-bottom: .8rem; }
+.life__book thead th { text-align: left; vertical-align: bottom; font-size: .875rem; font-weight: 600; line-height: 1.2; padding: .4rem .8rem .4rem 0; border-block: var(--line); }
+.life__book tbody tr { border-bottom: 1px solid var(--rule); }
+.life__book tbody th { width: 4.2rem; font-weight: 400; text-align: left; vertical-align: baseline; padding: .28rem .8rem .28rem 0; }
+.life__book td { vertical-align: baseline; padding: .28rem 0 .28rem .8rem; }
+.life__book .age, .life__book thead th:nth-child(2) { width: 4.6rem; padding: .28rem .8rem .28rem .6rem; border-inline: 3px double var(--rule); }
+.life__book thead th:nth-child(3) { padding-left: .8rem; }
+.life__book .age { font: 700 1.25rem/1.2 var(--typed); color: var(--link); text-align: right; font-variant-numeric: tabular-nums; }
+.life__book a.cut { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; padding-block: .45rem; min-height: var(--tap); font-size: clamp(1.7rem, 1.4rem + 1.4vw, 3rem); }
+.life__book small { font: 400 .9375rem/1.4 var(--text); font-stretch: 100%; word-spacing: 0; color: var(--ink); }
+.life__case { padding-bottom: .5rem; }
+.life__case p { font-size: .9375rem; line-height: 1.4; }
+.ditto { display: inline-flex; gap: .8rem; align-items: baseline; padding-left: 1.2rem; }
+.ditto [aria-hidden] { font: 800 1.5rem/.9 var(--narrow); }
+.is-birth { border-top: 4px solid var(--link); }
+.is-birth td:last-child { font-weight: 700; }
+.life__gap { font-weight: 400; }
+.life__book .label { margin-top: 1rem; }
+
+@media (min-width: 60rem) {
+  .life__form { grid-template-columns: auto 1fr; column-gap: 2.4rem; align-items: center; }
+  .life__form label { grid-column: 1 / -1; }
+  .life__say { min-height: 0; }
+  .life__form .pull { grid-row: 3; grid-column: 1 / -1; margin-top: .8rem; }
+  /* The book stays full width until there is a life to set beside it. */
+  .life[data-born] { grid-template-columns: minmax(24rem, 5fr) 7fr; align-items: start; }
+  .life[data-born] .life__top { grid-column: 1 / -1; }
+  .life[data-born] .life__sum { position: sticky; top: 0; padding-right: 0; }
+  .life[data-born] .life__book { padding-left: 5vw; }
+  .life__big .cut { font-size: clamp(6rem, 11.5vw, 15rem); }
+  .life:not([data-born]) .life__case { display: grid; grid-template-columns: 1fr 24rem; gap: 2rem; align-items: baseline; padding: 0; }
+  .life__book tbody th, .life__book thead th:first-child { width: 6rem; }
+  .life__book .age, .life__book thead th:nth-child(2) { width: 6.4rem; }
+}
+/* A short or zoomed window must be able to scroll past the summary. */
+@media (min-width: 60rem) and (max-height: 62rem) { .life[data-born] .life__sum { position: static; } }

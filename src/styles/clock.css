@@ -1,0 +1,32 @@
+/* Almost nothing on the page but the count. */
+.clock { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 7vw, 8rem); display: grid; align-content: space-between; gap: 2rem; min-height: min(86svh, 80rem); }
+.clock h1 { display: grid; font-size: inherit; line-height: 1; }
+.clock__n { font-size: clamp(6rem, min(45vw, 68svh), 78rem); line-height: .8; margin-left: -.03em; letter-spacing: -.01em; padding-bottom: .1em; }
+.clock__what { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 4.4rem); max-width: 14em; margin-top: 1.1rem; }
+.clock > p { justify-self: end; max-width: 34ch; }
+
+.cards { padding: 0 var(--gutter); }
+.cards > p { margin-top: .8rem; }
+.scale { margin-top: 2.4rem; }
+.scale svg { width: 100%; height: .6rem; fill: currentColor; }
+.scale p { display: flex; justify-content: space-between; max-width: none; }
+.card { max-width: none; padding: 1.2rem 0 2rem; border-top: var(--line); display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: end; }
+.card h3 a { color: inherit; display: inline-flex; align-items: center; min-height: var(--tap); }
+.card__days { text-align: right; }
+.card__days b { font-size: clamp(2.6rem, 2rem + 3.4vw, 6.4rem); line-height: .86; }
+/* A line per case on one shared scale. An open clock runs off the edge of the page. */
+.card__line { grid-column: 1 / -1; width: 100%; height: 1.5rem; fill: var(--ink); overflow: visible; }
+.card[data-running] .card__line { width: calc(100% + var(--gutter)); max-width: none; }
+.card__tick { fill: var(--rule); }
+.punch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 2.4rem; }
+.punch div { display: flex; gap: .7rem; }
+.punch dt { font-weight: 700; }
+.card__state { grid-column: 1 / -1; display: grid; gap: .3rem; }
+@media (min-width: 60rem) {
+  .cards > ol { margin-top: .4rem; }
+  .card { grid-template-columns: 5fr 5fr auto; }
+  .card h3 { align-self: center; }
+  .card__days { grid-column: 3; grid-row: 1; }
+  .punch { grid-column: 1; align-self: start; }
+  .card__state { grid-column: 2 / -1; }
+}

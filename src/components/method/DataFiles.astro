@@ -1,0 +1,19 @@
+---
+import { gzipSync } from 'node:zlib';
+import { dataFiles } from '../../data/dataset.ts';
+import { anySample, content, today } from '../../data/site.ts';
+import { formatDate } from '../../i18n/format.ts';
+import type { Lang } from '../../i18n/text.ts';
+import T from '../T.astro';
+const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
+const fil = lang === 'fil';
+const files = dataFiles(content, today);
+const kb = (s: string) => `${Math.max(1, Math.round(gzipSync(s).length / 1024))} KB`;
+const { version, changes } = content.museum.dataset;
+---
+<p class="typed">{fil ? 'Bersiyon' : 'Version'} {version}, {formatDate(today, lang)}. <T text={changes} lang={lang} /></p>
+{anySample && <p><strong>{fil ? 'Nakasulat ang SAMPLE sa pangalan ng bawat file, dahil kathang-isip pa ang laman.' : 'Every file name says SAMPLE, because the contents are still fictional.'}</strong></p>}
+<table class="files">
+  <thead><tr><th scope="col">{fil ? 'Laman' : 'Contents'}</th><th scope="col">{fil ? 'Uri' : 'Type'}</th><th scope="col">{fil ? 'Laki' : 'Size'}</th></tr></thead>
+  <tbody>{files.map((f) => <tr><th scope="row"><a href={`/datos/${f.file}`} download>{f.label[lang]}</a></th><td>{f.file.split('.').at(-1)!.toUpperCase()}</td><td>{kb(f.body)}</td></tr>)}</tbody>
+</table>

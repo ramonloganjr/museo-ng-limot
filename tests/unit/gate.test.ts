@@ -20,7 +20,12 @@ const integrity = (c: Content) => [...new Set(checkContent(c).filter((i) => i.le
 
 describe('release gate', () => {
   it('refuses the sample content in production', () => {
-    expect(codes(loadContent('content'))).toEqual(['approvals', 'sample']);
+    expect(codes(loadContent('content'))).toEqual(['approvals', 'reply-address', 'sample']);
+  });
+  it('refuses a release with no address for the right of reply', () => {
+    const c = fixture().load();
+    c.museum.replyEmail = null;
+    expect(codes(c)).toEqual(['reply-address']);
   });
   it('allows the sample content in a preview', () => {
     expect(codes(loadContent('content'), 'preview', undefined)).toEqual([]);

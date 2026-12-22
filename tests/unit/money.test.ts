@@ -53,7 +53,7 @@ describe('Sa Panahon Mo', () => {
   });
   it('gives final convictions with their denominators', () => {
     const l = lifetime(1988, all);
-    expect({ cases: l.cases.length, convictedCases: l.casesWithFinalConviction, charges: l.charges, final: l.finalConvictions }).toEqual({ cases: 6, convictedCases: 3, charges: 18, final: 4 });
+    expect({ cases: l.cases.length, convictedCases: l.casesWithFinalConviction, charges: l.charges, complaints: l.complaints, final: l.finalConvictions }).toEqual({ cases: 6, convictedCases: 3, charges: 17, complaints: 1, final: 4 });
   });
   it('does not count a conviction that is on appeal', () => {
     expect(lifetime(2018, all).finalConvictions).toBe(0);

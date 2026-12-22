@@ -137,10 +137,3 @@
 .s-hukuman { margin-top: clamp(5rem, 11vw, 12rem); border-top: var(--line); padding: clamp(2.5rem, 6vw, 6rem) var(--gutter) 0; display: grid; gap: 2rem; }
 .s-hukuman h2 { font-size: clamp(2.7rem, 1.6rem + 4.6vw, 7rem); max-width: 9em; }
 
-.five { margin: clamp(5rem, 11vw, 12rem) var(--gutter) 0; padding: clamp(1.4rem, 4vw, 4rem); border: 1.5px solid #17203d; display: grid; gap: 1.2rem; }
-.five h2 { max-width: 12em; }
-.five ol { counter-reset: s; display: grid; gap: .7rem; }
-.five li { counter-increment: s; padding-left: 2.2rem; position: relative; }
-.five li::before { content: counter(s) '.'; position: absolute; left: 0; font-weight: 800; }
-.five .pull { margin-left: calc(clamp(1.4rem, 4vw, 4rem) * -1); padding-left: clamp(1.4rem, 4vw, 4rem); background: #17203d; color: #f7f8f5; border-color: #17203d; justify-self: start; }
-@media (min-width: 60rem) { .five { margin-left: 24vw; } }

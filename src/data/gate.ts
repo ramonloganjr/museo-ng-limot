@@ -134,6 +134,7 @@ export function checkContent(content: Content): Issue[] {
       add('release', 'approvals', u.key, `Has ${approvals} of ${REQUIRED_APPROVALS} approvals for this exact version${outdated ? ` (${outdated} approved an older version)` : ''}`);
     }
   }
+  if (!content.museum.replyEmail) add('release', 'reply-address', 'museum', 'Has no address for the right of reply. Named people must be able to answer before anything is published');
   for (const c of content.corrections) if (c.isSample) add('release', 'sample', c.id, 'Is a sample correction');
   return issues;
 }
