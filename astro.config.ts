@@ -13,7 +13,12 @@ export default defineConfig({
   integrations: [preact(), mdx(), museum()],
   devToolbar: { enabled: false },
   vite: {
-    build: { assetsInlineLimit: 0, cssTarget: ['chrome111', 'firefox114', 'safari16.4'] },
+    build: {
+      assetsInlineLimit: 0,
+      cssTarget: ['chrome111', 'firefox114', 'safari16.4'],
+      // GSAP's terms ask that its notices stay in the file people receive.
+      rolldownOptions: { output: { comments: { legal: true, annotation: false, jsdoc: false } } },
+    },
     ssr: { external: ['@resvg/resvg-js', 'sharp'] },
   },
 });

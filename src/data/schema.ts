@@ -214,7 +214,7 @@ export const Trick = z.strictObject({ id: Id, name: Text, plain: Text, signs: z.
 export type Trick = z.infer<typeof Trick>;
 
 export const Review = z.strictObject({
-  /** `case:<id>`, `room:<id>`, or `lobby`. */
+  /** A key printed by `npm run review:hash`, such as `case:<id>`, `room:<id>`, `memo:<name>`, or `channels`. */
   record: z.string().min(1),
   recordHash: z.string().regex(/^[a-f0-9]{64}$/),
   reviewer: z.string().min(1),
@@ -250,7 +250,7 @@ export type Channel = z.infer<typeof Channel>;
 export const Museum = z.strictObject({
   /** Where a named person sends a reply. Null until a real, monitored address exists. A production build refuses null. */
   replyEmail: z.email().nullable(),
-  dataset: z.strictObject({ version: z.string().regex(/^\d+\.\d+\.\d+$/), changes: Text }),
+  dataset: z.strictObject({ version: z.string().regex(/^\d+\.\d+\.\d+$/), changes: Text, /** For example "CC BY 4.0". Null until the owner chooses one. The data page says so. */ license: z.string().min(1).nullable() }),
 });
 export type Museum = z.infer<typeof Museum>;
 

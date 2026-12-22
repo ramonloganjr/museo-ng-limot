@@ -50,6 +50,18 @@ describe('release gate', () => {
     expect(issues[0]).toMatchObject({ code: 'approvals', record: 'case:tulay' });
     expect(issues[0]!.message).toContain('2 approved an older version');
   });
+  it('voids approvals when a reporting link is swapped for another one', () => {
+    const f = fixture();
+    const file = join(f.dir, 'channels.json');
+    const channels = JSON.parse(readFileSync(file, 'utf8'));
+    channels[0].url = 'https://fixture.invalid/hotline';
+    writeFileSync(file, JSON.stringify(channels));
+    expect(blocking(f.load(), 'production', URL).map((i) => `${i.code} ${i.record}`)).toEqual(['approvals channels']);
+  });
+  it('needs approval for everything a visitor relies on, not only the cases', () => {
+    const waiting = blocking(fixture(1).load(), 'production', URL).map((i) => i.record);
+    for (const key of ['tricks', 'channels', 'corrections', 'museum', 'cpi', 'memo:pagpili', 'memo:sagot', 'memo:privacy']) expect(waiting).toContain(key);
+  });
   it('lets a reviewer withdraw an approval', () => {
     const c = fixture().load();
     const r = c.reviews.find((r) => r.record === 'lobby' && r.reviewer === 'reviewer-1')!;

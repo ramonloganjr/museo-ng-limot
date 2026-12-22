@@ -122,7 +122,7 @@ export const toCsv = (t: Pick<Table, 'columns' | 'rows'>): string => `\ufeff${[t
 export function dataFiles(content: Content, builtOn: string): { file: string; label: { fil: string; en: string }; body: string }[] {
   const tables = dataset(content);
   const sample = tables.some((t) => t.rows.some((r) => r['is_sample'] === true));
-  const { version, changes } = content.museum.dataset;
+  const { version, changes, license } = content.museum.dataset;
   const name = (part: string, ext: string) => `museo-ng-limot-${sample ? 'SAMPLE-' : ''}${version}-${part}.${ext}`;
   const dictionary = { columns: ['table', 'column', 'type', 'about'].map((n) => ({ name: n, type: 'text', about: '' })), rows: tables.flatMap((t) => t.columns.map((c) => ({ table: t.name, column: c.name, type: c.type, about: c.about }))) };
   const label: Record<string, { fil: string; en: string }> = {
@@ -130,7 +130,7 @@ export function dataFiles(content: Content, builtOn: string): { file: string; la
     amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },
   };
   return [
-    { file: name('all', 'json'), label: { fil: 'Lahat, sa isang JSON', en: 'Everything, in one JSON' }, body: JSON.stringify({ name: 'Museo ng Limot', version, builtOn, sample, notice: sample ? 'SAMPLE DATA. Every record is fictional.' : 'Selected documented cases. This does not measure all corruption.', changes, tables: tables.map((t) => ({ name: t.name, about: t.about, columns: t.columns, rows: t.rows })) }, null, 1) },
+    { file: name('all', 'json'), label: { fil: 'Lahat, sa isang JSON', en: 'Everything, in one JSON' }, body: JSON.stringify({ name: 'Museo ng Limot', version, license: license ?? 'None chosen yet', builtOn, sample, notice: sample ? 'SAMPLE DATA. Every record is fictional.' : 'Selected documented cases. This does not measure all corruption.', changes, tables: tables.map((t) => ({ name: t.name, about: t.about, columns: t.columns, rows: t.rows })) }, null, 1) },
     { file: name('dictionary', 'csv'), label: { fil: 'Diksiyonaryo ng datos', en: 'Data dictionary' }, body: toCsv(dictionary) },
     ...tables.map((t) => ({ file: name(t.name, 'csv'), label: label[t.name]!, body: toCsv(t) })),
   ];

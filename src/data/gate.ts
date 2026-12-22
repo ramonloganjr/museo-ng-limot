@@ -123,7 +123,7 @@ export function checkContent(content: Content): Issue[] {
   // 6. Release rules.
   for (const u of content.units) {
     if (u.status !== 'published') continue;
-    if (u.isSample) add('release', 'sample', u.key, 'Is sample data');
+    if (u.isSample) add('release', 'sample', u.key, u.key === 'corrections' ? 'Holds a sample correction' : 'Is sample data');
     const latest = new Map<string, (typeof content.reviews)[number]>();
     for (const r of content.reviews.filter((r) => r.record === u.key).sort((a, b) => a.date.localeCompare(b.date))) latest.set(r.reviewer.trim().toLowerCase(), r);
     const current = [...latest.values()].filter((r) => r.recordHash === u.hash);
@@ -135,7 +135,6 @@ export function checkContent(content: Content): Issue[] {
     }
   }
   if (!content.museum.replyEmail) add('release', 'reply-address', 'museum', 'Has no address for the right of reply. Named people must be able to answer before anything is published');
-  for (const c of content.corrections) if (c.isSample) add('release', 'sample', c.id, 'Is a sample correction');
   return issues;
 }
 
