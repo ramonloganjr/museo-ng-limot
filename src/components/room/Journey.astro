@@ -1,7 +1,7 @@
 ---
 /** The peso's journey. As a still, every office holds the piece it tore off. In motion, you watch it happen. */
 import { engraving, wedges } from '../../art/coin.ts';
-import { route, STAGE } from '../../art/route.ts';
+import { COIN, route, STAGE } from '../../art/route.ts';
 import type { Amount, Room } from '../../data/schema.ts';
 import { formatAmount, share } from '../../i18n/format.ts';
 import { plain, type Lang } from '../../i18n/text.ts';
@@ -16,13 +16,13 @@ let left = 1;
 const steps = stops.map((s, i) => { const last = i === stops.length - 1; if (!last) left -= s.share; return { ...s, last, left: Math.round(left * 100) / 100 }; });
 const r = route(room.journey.stops.length);
 const pieces = wedges(stops.map((s) => s.share), 0.02, 11);
-const SCALE = 0.46;
-/** Where a torn piece rests: pushed outward along its own middle, turned a little. */
-const rest = pieces.map((p, i) => {
-  const a = (p.mid - 0.25) * Math.PI * 2;
+/** At rest, a torn piece fans outward from the office that kept it. */
+const held = pieces.map((p, i) => {
   const n = r.nodes[i + 1]!;
-  const last = i === pieces.length - 1;
-  return { x: n.x + (last ? 0 : Math.cos(a) * 5), y: n.y + (last ? 0 : Math.sin(a) * 5), turn: last ? 0 : i % 2 ? -9 : 8 };
+  const right = n.x > STAGE.w / 2;
+  const turn = ((right ? 0.25 : 0.75) - p.mid) * 360;
+  const half = COIN * Math.sin(Math.min(0.5, steps[i]!.share) * Math.PI);
+  return { n, right, turn: Math.round(((turn + 540) % 360) - 180), nameY: Math.round(n.y - Math.max(half, 12) - 9) };
 });
 ---
 <div class="journey" data-journey data-at={r.at.map((n) => n.toFixed(4)).join(' ')} data-balance={['₱1.00', ...steps.map((s) => share(s.left))].join(' ')}>
@@ -35,17 +35,18 @@ const rest = pieces.map((p, i) => {
       </defs>
       <path class="journey__trail" d={r.d} />
       <path class="journey__route" id="jr-route" d={r.d} />
-      {r.nodes.map((n, i) => <circle class="journey__node" cx={n.x} cy={n.y} r={i === 0 ? 5 : 4} />)}
+      <circle class="journey__was" cx={r.nodes[0]!.x} cy={r.nodes[0]!.y} r={COIN} />
       {pieces.map((_, i) => (
-        <g class="journey__piece" data-piece={i} data-turn={rest[i]!.turn} data-dx={(rest[i]!.x - r.nodes[i + 1]!.x).toFixed(1)} data-dy={(rest[i]!.y - r.nodes[i + 1]!.y).toFixed(1)} transform={`translate(${rest[i]!.x.toFixed(1)} ${rest[i]!.y.toFixed(1)}) rotate(${rest[i]!.turn})`}>
-          <g transform={`scale(${SCALE})`} clip-path={`url(#jr-w${i})`}><circle r="103" class="journey__paper" /><use href="#jr-coin" /></g>
+        <g data-piece={i} transform={`translate(${held[i]!.n.x} ${held[i]!.n.y})`}>
+          <g data-turn={held[i]!.turn} transform={`rotate(${held[i]!.turn})`}>
+            <g transform={`scale(${(COIN / 100).toFixed(2)})`} clip-path={`url(#jr-w${i})`}><circle r="103" class="journey__paper" /><use href="#jr-coin" /></g>
+          </g>
         </g>
       ))}
+      {r.nodes.map((n) => <circle class="journey__node" cx={n.x} cy={n.y} r="4" />)}
       <g class="journey__names">
-        <text x="74" y="22" text-anchor="middle">{fil ? 'Badyet' : 'Budget'}</text>
-        {steps.map((s, i) => { const n = r.nodes[i + 1]!; const right = n.x > STAGE.w / 2; const words = plain(s.office[lang]); const two = words.length > 15; const cut = two ? words.lastIndexOf(' ') : words.length; const x = right ? STAGE.w - 6 : 6; return (
-          <text x={x} y={n.y + (i === 4 ? 62 : 60)} text-anchor={right ? 'end' : 'start'}>{two ? <Fragment><tspan>{words.slice(0, cut)}</tspan><tspan x={x} dy="16">{words.slice(cut + 1)}</tspan></Fragment> : words}</text>
-        ); })}
+        <text x={r.nodes[0]!.x + COIN + 12} y="34">{fil ? 'Badyet' : 'Budget'} <tspan class="journey__sum">₱1.00</tspan></text>
+        {steps.map((s, i) => <text x={held[i]!.right ? STAGE.w - 6 : 6} y={held[i]!.nameY} text-anchor={held[i]!.right ? 'end' : 'start'}>{plain(s.office[lang])} <tspan class="journey__sum">{share(s.share)}</tspan></text>)}
       </g>
     </svg>
   </div>

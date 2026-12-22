@@ -140,7 +140,7 @@
 
   .stamp { --turned: -1.6deg; display: inline-grid; grid-template-columns: auto 1fr; gap: 0 .55rem; align-items: center; width: fit-content; max-width: 100%; padding: .4rem .7rem .45rem; color: var(--stamp); border: 2.5px solid currentColor; rotate: var(--turned); }
   .stamp svg { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; }
-  .stamp b { font-family: var(--narrow); font-stretch: 70%; font-weight: 800; font-size: 1.32rem; line-height: 1.05; }
+  .stamp b { font-family: var(--narrow); font-stretch: 70%; font-weight: 800; font-size: 1.5rem; line-height: 1.05; }
   .stamp span { font-size: .875rem; line-height: 1.25; }
   /* One frame per status, so the shape alone tells them apart. */
   .stamp[data-status='accused'] { border-style: dashed; border-width: 2px; }

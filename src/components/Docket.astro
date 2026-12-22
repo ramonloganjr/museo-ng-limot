@@ -1,0 +1,56 @@
+---
+/** Outcomes per person, then per charge. There is deliberately no overall label for a person. */
+import { chargeState } from '../data/legal.ts';
+import type { CaseFile } from '../data/schema.ts';
+import { formatDate } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { STATUS } from '../i18n/ui.ts';
+import Refs from './Refs.astro';
+import Stamp from './Stamp.astro';
+import T from './T.astro';
+interface Props { file: CaseFile; lang: Lang; level?: 'h3' | 'h2' }
+const { file, lang, level: Tag = 'h3' } = Astro.props;
+const fil = lang === 'fil';
+const people = file.people.map((p) => ({ p, charges: file.charges.filter((c) => c.personId === p.id).map((c) => ({ c, state: chargeState(c, file.outcomes) })) }));
+---
+<ul class="docket">
+  {people.map(({ p, charges }) => (
+    <li class="docket__person">
+      <div class="docket__who">
+        <Tag>{p.name}</Tag>
+        <p><T text={p.role} lang={lang} />, {formatDate(p.roleDates.from, lang)} {fil ? 'hanggang' : 'to'} {p.roleDates.to ? formatDate(p.roleDates.to, lang) : fil ? 'ngayon' : 'present'}</p>
+        {p.reply && <p class="docket__reply"><strong>{fil ? 'Ang sagot' : 'The reply'} ({formatDate(p.reply.date, lang)}):</strong> <T text={p.reply.text} lang={lang} /></p>}
+      </div>
+      <ul class="docket__charges">
+        {charges.map(({ c, state }) => (
+          <li>
+            <div>
+              <p class="docket__offense"><T text={c.offense} lang={lang} /></p>
+              <p class="typed">{c.docket}. {c.stage === 'filed' ? (fil ? 'Isinampa' : 'Filed') : (fil ? 'Inireklamo' : 'Complaint made')}: {formatDate(c.filingDate, lang)}.</p>
+              {state.earlier.map((o) => <p class="typed">{fil ? 'Naunang desisyon' : 'Earlier ruling'}: {STATUS[o.result].word[lang]}, {formatDate(o.date, lang)}.</p>)}
+              <details class="docket__src"><summary>{fil ? 'Pinagmulan' : 'Source'}<span class="hidden">: {p.name}, {c.docket}</span></summary><Refs refs={[...c.sourceRefs, ...(state.current?.sourceRefs ?? [])]} lang={lang} /></details>
+            </div>
+            <div class="docket__mark"><Stamp state={state} lang={lang} /></div>
+          </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ul>
+<style is:global>
+  .docket__person { border-top: var(--line); padding: 1.3rem 0 2.2rem; display: grid; gap: 1.2rem; max-width: none; }
+  .docket__who { display: grid; gap: .4rem; align-content: start; }
+  .docket__reply { border-left: 2px solid var(--ink); padding-left: .8rem; margin-top: .4rem; }
+  .docket__charges { display: grid; }
+  .docket__charges > li { display: grid; gap: .9rem; padding: 1rem 0; max-width: none; }
+  .docket__charges > li + li { border-top: 1px solid var(--rule); }
+  .docket__offense { font-weight: 600; }
+  .docket__mark { display: grid; gap: .5rem; justify-items: start; align-content: start; }
+  .docket__src summary { min-height: var(--tap); display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; color: var(--link); }
+  .docket__src ul { display: grid; gap: .6rem; padding-bottom: .6rem; }
+  @media (min-width: 60rem) {
+    .docket__person { grid-template-columns: 4fr 8fr; column-gap: 4vw; }
+    .docket__charges > li { grid-template-columns: 1fr 19rem; column-gap: 2rem; }
+    .docket__charges > li:first-child { padding-top: 0; }
+  }
+</style>

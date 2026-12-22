@@ -19,7 +19,7 @@ void main(){
   float wet=smoothstep(.16,.0,abs(edge-.03))*step(.001,ink)*step(ink,.995);
   float line=texture2D(art,v).a;
   float a=line*mix(.24,1.,soaked)*mix(1.,.82+.36*fibre,soaked);
-  a=clamp(a+line*wet*.25+wet*.05*fibre,0.,1.);
+  a=clamp(a+line*wet*.25,0.,1.);
   gl_FragColor=vec4(color*a,a);
 }`;
 
@@ -89,6 +89,11 @@ export function shaderFor(jobs: InkJob[]): { stop: () => void } | null {
       program.uniforms['ink']!.value = amount;
       if (!queued && !document.hidden) queued = requestAnimationFrame(draw);
     };
+    // A drawing can be wider than its frame and centred in it, so the canvas follows the drawing.
+    const at = svg.getBoundingClientRect();
+    const frame = job.figure.getBoundingClientRect();
+    canvas.style.left = `${at.left - frame.left}px`;
+    canvas.style.top = `${at.top - frame.top}px`;
     svg.after(canvas);
     job.figure.classList.add('is-shaded');
     renderer.render({ scene });

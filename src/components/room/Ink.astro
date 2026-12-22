@@ -6,8 +6,8 @@
 import { rubbing } from '../../art/drawings.ts';
 import type { Lang } from '../../i18n/text.ts';
 import { ui } from '../../i18n/ui.ts';
-interface Props { id: string; viewBox: [number, number, number, number]; rows: number; lang: Lang; class?: string }
-const { id, viewBox, rows, lang, class: className } = Astro.props;
+interface Props { id: string; viewBox: [number, number, number, number]; rows: number; lang: Lang; class?: string; /** Off for drawings that are charts, which need no illustrator. */ note?: boolean }
+const { id, viewBox, rows, lang, class: className, note = true } = Astro.props;
 const [x, y, w, h] = viewBox;
 const art = await Astro.slots.render('default');
 ---
@@ -16,11 +16,11 @@ const art = await Astro.slots.render('default');
     <defs>
       <g id={`art-${id}`} set:html={art} />
       <mask id={`rub-${id}`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
-        <path class="ink__rub" d={rubbing(x, y, w, h, rows)} fill="none" stroke="#fff" stroke-width={(h / rows) * 1.75} stroke-linejoin="round" />
+        <path class="ink__rub" d={rubbing(x, y, w, h, rows)} fill="none" stroke="#fff" stroke-width={(h / rows) * 1.22} stroke-linejoin="round" />
       </mask>
     </defs>
     <use class="ink__faded" href={`#art-${id}`} />
     <g class="ink__full"><use href={`#art-${id}`} /></g>
   </svg>
-  <figcaption class="label">{ui(lang)('placeholderArt')}</figcaption>
+  {note && <figcaption class="label">{ui(lang)('placeholderArt')}</figcaption>}
 </figure>

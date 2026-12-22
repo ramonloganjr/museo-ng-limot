@@ -9,7 +9,8 @@ export function rubbing(x: number, y: number, w: number, h: number, rows: number
   let d = `M${f(x)} ${f(y + h * 0.04)}`;
   for (let i = 0; i <= rows; i++) {
     const right = i % 2 === 0;
-    const at = y + (h * (i + 0.5)) / rows + (rand() - 0.5) * (h / rows) * 0.5;
+    // Strokes slant and miss a little, so bare paper shows between them until the end.
+    const at = y + (h * (i + (right ? 0.15 : 0.95))) / rows + (rand() - 0.5) * (h / rows) * 0.6;
     d += `L${f(right ? x + w + rand() * 8 : x - rand() * 8)} ${f(at)}`;
   }
   return d;
@@ -21,10 +22,10 @@ export function vacantLot(): { ground: string; grass: string; stakes: string; mi
   let ground = 'M0 292';
   for (let x = 60; x <= 1200; x += 60) ground += `Q${x - 30} ${f(288 + rand() * 9)} ${x} ${f(290 + rand() * 5)}`;
   let grass = '';
-  for (let i = 0; i < 170; i++) {
+  for (let i = 0; i < 230; i++) {
     const x = rand() * 1200;
-    const base = 292 + rand() * rand() * 62;
-    const tall = 9 + rand() * 22 * (0.6 + (base - 292) / 60);
+    const base = 293 + rand() * 16;
+    const tall = 8 + rand() * rand() * 46;
     grass += `M${f(x)} ${f(base)}q${f((rand() - 0.5) * 6)}-${f(tall * 0.6)} ${f((rand() - 0.5) * 14)}-${f(tall)}`;
   }
   const at = [310, 520, 730, 940];

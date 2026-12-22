@@ -1,10 +1,12 @@
 import { gsap } from 'gsap';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { remember, restored, type InkJob } from './ink.ts';
 import { EASE, TIME, VIEWS } from './tokens.ts';
 
-gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, SplitText);
 
 /** A late script never touches what the visitor can already see. */
 export const isAhead = (el: Element) => el.getBoundingClientRect().top >= innerHeight;
@@ -40,9 +42,87 @@ function inkReturns(jobs: InkJob[]) {
       onUpdate: (self) => gsap.to(job, { amount: self.progress, duration: TIME.follow, ease: EASE.paper, overwrite: true, onUpdate: () => job.paint(job.amount), onComplete: () => { if (job.amount > 0.995) finish(); } }),
     });
     jobs.push(job);
-    // matchMedia calls this when the layout changes or motion is switched off.
-    gsap.context(() => () => { full.removeAttribute('mask'); job.onDone?.(); });
   }
+}
+
+/**
+ * The one scene that holds still while the page moves. It uses CSS sticky, so native scrolling
+ * is untouched, and it lasts less than three screen heights.
+ */
+function journey(wide: boolean) {
+  const box = document.querySelector<HTMLElement>('[data-journey]');
+  if (!box || !isAhead(box)) return;
+  const svg = box.querySelector<SVGSVGElement>('svg')!;
+  const route = box.querySelector<SVGPathElement>('.journey__route')!;
+  const left = box.querySelector<HTMLElement>('[data-left]')!;
+  const pieces = [...box.querySelectorAll<SVGGElement>('[data-piece]')];
+  const turns = [...box.querySelectorAll<SVGGElement>('[data-turn]')];
+  const at = box.dataset['at']!.split(' ').map(Number);
+  const balance = box.dataset['balance']!.split(' ');
+  const still = [...pieces, ...turns].map((el) => [el, el.getAttribute('transform')!] as const);
+  const stillLeft = left.textContent;
+
+  box.classList.add('is-live');
+  const first = route.getPointAtLength(0);
+  gsap.set(pieces, { x: first.x, y: first.y });
+  gsap.set(turns, { rotation: 0, svgOrigin: '0 0' });
+  gsap.set(route, { drawSVG: '0%' });
+
+  let shown = -1;
+  const say = (stop: number) => {
+    if (stop === shown) return;
+    shown = stop;
+    left.textContent = balance[stop]!;
+  };
+  const steps = box.querySelector('.journey__steps')!;
+  const LEG = 1;
+  const HOLD = 0.7;
+  const tl = gsap.timeline({
+    defaults: { ease: EASE.read },
+    scrollTrigger: { trigger: steps, start: wide ? 'top 75%' : 'top 90%', end: wide ? 'bottom 100%' : 'bottom 104%', scrub: TIME.follow, invalidateOnRefresh: true },
+    // Counts a piece as gone once it has begun to turn away from the coin.
+    onUpdate: () => say(Math.min(at.length - 1, Math.floor((tl.time() + HOLD * 0.8) / (LEG + HOLD)))),
+  });
+  for (let i = 1; i < at.length; i++) {
+    const t = (i - 1) * (LEG + HOLD);
+    tl.to(pieces.slice(i - 1), { motionPath: { path: route, start: at[i - 1]!, end: at[i]! }, duration: LEG, ease: 'power1.inOut' }, t);
+    tl.to(route, { drawSVG: `0% ${at[i]! * 100}%`, duration: LEG, ease: 'power1.inOut' }, t);
+    tl.to(turns[i - 1]!, { rotation: Number(turns[i - 1]!.dataset['turn']), svgOrigin: '0 0', duration: HOLD * 0.7, ease: EASE.paper }, t + LEG);
+  }
+  // The map is taller than the window it is seen through, so it slides up with the coin.
+  const spare = () => Math.min(0, svg.parentElement!.clientHeight - svg.clientHeight - 24);
+  tl.to(svg, { y: spare, duration: tl.duration() * 0.72 }, tl.duration() * 0.14);
+  say(0);
+  return () => {
+    box.classList.remove('is-live');
+    left.textContent = stillLeft;
+    // GSAP clears SVG transforms when it reverts. Put the still map back exactly as it was printed.
+    queueMicrotask(() => { for (const [el, transform] of still) el.setAttribute('transform', transform); });
+  };
+}
+
+function papers() {
+  const sign = document.querySelector('[data-sign]');
+  if (sign && isAhead(sign)) gsap.from(sign, { drawSVG: '0%', duration: 1.1, ease: 'power1.inOut', scrollTrigger: { trigger: sign, start: 'top 78%', once: true } });
+
+  const ticks = all('[data-tick]');
+  if (ticks[0] && isAhead(ticks[0])) gsap.from(ticks, { drawSVG: '0%', duration: 0.22, ease: EASE.paper, stagger: 0.28, scrollTrigger: { trigger: ticks[0], start: 'top 75%', once: true } });
+
+  const receipt = document.querySelector('[data-receipt]');
+  if (receipt && isAhead(receipt)) gsap.from(receipt, { yPercent: -62, ease: EASE.read, scrollTrigger: { trigger: receipt.parentElement, start: 'top 88%', end: 'top 30%', scrub: TIME.follow } });
+
+  for (const piece of all('.strip[data-torn="both"] .strip__piece')) if (isAhead(piece)) gsap.from(piece, { xPercent: 100, ease: EASE.paper, duration: TIME.tear, scrollTrigger: { trigger: piece, start: 'top 72%', once: true } });
+
+  // The one line in the room that arrives word by word. SplitText keeps the sentence whole for screen readers.
+  const line = document.querySelector<HTMLElement>('[data-words]');
+  let split: SplitText | null = null;
+  if (line && isAhead(line)) {
+    split = SplitText.create(line, { type: 'words' });
+    gsap.from(split.words, { opacity: 0, scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, scrollTrigger: { trigger: line, start: 'top 72%', once: true }, onComplete: () => split?.revert() });
+  }
+
+  for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { opacity: 0, scale: 1.4, duration: TIME.press, ease: EASE.press, clearProps: 'transform,opacity', scrollTrigger: { trigger: stamp, start: 'top 84%', once: true } });
+  return () => split?.revert();
 }
 
 export function start() {
@@ -50,10 +130,16 @@ export function start() {
   const jobs: InkJob[] = [];
   let shader: { stop: () => void } | null = null;
   const mm = gsap.matchMedia();
-  mm.add({ narrow: VIEWS.narrow, wide: VIEWS.wide }, () => {
+  mm.add({ narrow: VIEWS.narrow, wide: VIEWS.wide }, (context) => {
     jobs.length = 0;
+    // The journey changes the page height, so it goes first and the other scenes measure after it.
+    const undo = [journey(context.conditions?.['wide'] === true), papers()];
     inkReturns(jobs);
-    return () => { for (const j of jobs) j.onDone?.(); };
+    ScrollTrigger.sort();
+    return () => {
+      for (const j of jobs) { j.onDone?.(); j.figure.querySelector('.ink__full')?.removeAttribute('mask'); }
+      for (const u of undo) u?.();
+    };
   });
   root.dataset['tier'] = 'full';
 

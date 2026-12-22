@@ -1,9 +1,11 @@
 /** The peso's route: a pen line through every office, and how far along it each one sits. */
 export type Point = { x: number; y: number };
-export const STAGE = { w: 360, h: 470 };
+export const STAGE = { w: 360, h: 640 };
+/** Radius of the travelling coin, in stage units. */
+export const COIN = 62;
 /** Budget, five hands, fields. */
 const NODES: Point[] = [
-  { x: 74, y: 52 }, { x: 262, y: 84 }, { x: 88, y: 152 }, { x: 276, y: 212 }, { x: 84, y: 268 }, { x: 246, y: 342 }, { x: 82, y: 418 },
+  { x: 84, y: 82 }, { x: 268, y: 150 }, { x: 92, y: 240 }, { x: 268, y: 322 }, { x: 92, y: 400 }, { x: 262, y: 494 }, { x: 92, y: 590 },
 ];
 
 const cubic = (a: Point, b: Point, c: Point, d: Point, t: number): Point => {
@@ -21,9 +23,9 @@ export function route(stops: number) {
   for (let i = 1; i < NODES.length; i++) {
     const a = NODES[i - 1]!;
     const e = NODES[i]!;
-    const side = i % 2 ? 1 : -1;
-    const b = { x: a.x + side * 96, y: a.y - 22 };
-    const c = { x: e.x + side * 46, y: e.y - 74 };
+    const across = e.x - a.x;
+    const b = { x: Math.round(a.x + across * 0.5), y: Math.round(a.y + (i % 2 ? -26 : 12)) };
+    const c = { x: Math.round(e.x - across * 0.16), y: Math.round(a.y + (e.y - a.y) * 0.22) };
     d += `C${b.x} ${b.y} ${c.x} ${c.y} ${e.x} ${e.y}`;
     let length = 0;
     let last = a;

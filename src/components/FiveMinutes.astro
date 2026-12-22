@@ -1,0 +1,19 @@
+---
+/** Every room ends with one thing a visitor can do in under five minutes, through an official channel we opened. */
+import { content } from '../data/site.ts';
+import { formatDate } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { ui } from '../i18n/ui.ts';
+import T from './T.astro';
+interface Props { id: string; lang: Lang }
+const { id, lang } = Astro.props;
+const c = content.channels.find((x) => x.id === id)!;
+const fil = lang === 'fil';
+---
+<section class="five on-folder" aria-labelledby={`gawin-${c.id}`}>
+  <p class="label">{fil ? `Magagawa mo ito sa loob ng ${c.minutes} minuto` : `You can do this in ${c.minutes} minutes`}</p>
+  <h2 id={`gawin-${c.id}`}><T text={c.action} lang={lang} /></h2>
+  <ol>{c.steps.map((s) => <li><T text={s} lang={lang} /></li>)}</ol>
+  <a class="pull" href={c.url} rel="noopener noreferrer">{fil ? `Pumunta sa site ng ${c.office}` : `Go to the ${c.office} site`}</a>
+  <p class="label">{fil ? 'Opisyal na site ito ng gobyerno, hindi sa museo.' : 'This is an official government site, not part of the museum.'} {ui(lang)('opened')} {formatDate(c.verifiedOn, lang)}.</p>
+</section>
