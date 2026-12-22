@@ -3,7 +3,7 @@
 .clock h1 { display: grid; font-size: inherit; line-height: 1; }
 .clock__n { font-size: clamp(min(6rem, 44vw), min(45vw, 68svh), 78rem); line-height: .8; margin-left: -.03em; letter-spacing: -.01em; padding-bottom: .1em; }
 .clock__what { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 4.4rem); max-width: 14em; margin-top: 1.1rem; }
-.clock > p { justify-self: end; max-width: 34ch; }
+.clock > p { justify-self: end; max-width: 19.5em; }
 
 .cards { padding: 0 var(--gutter); }
 .cards > p { margin-top: .8rem; }

@@ -1,7 +1,7 @@
 /* The page sinks. Each band of water is darker than the one above it, and its surface is the shape of the sound. */
 .tide__sky { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) 0; display: grid; gap: .8rem; }
-.tide__sky p { font-size: 1.1875rem; font-weight: 600; max-width: 36ch; }
-.tide__sky p + p { font-size: 1rem; font-weight: 400; max-width: 52ch; }
+.tide__sky p { font-size: 1.1875rem; font-weight: 600; max-width: 20.7em; }
+.tide__sky p + p { font-size: 1rem; font-weight: 400; max-width: 29.8em; }
 /* The title stands in the water. */
 .tide__sky h1 { justify-self: end; text-align: right; margin-top: clamp(1.6rem, 9svh, 8rem); max-width: 5.2em; font-size: clamp(3.6rem, 1.6rem + 11vw, 15rem); line-height: .88; }
 .band { --deep: #2b4ba0; position: relative; color: #f7f8f5; --ink: #f7f8f5; --link: #f7f8f5; --rule: color-mix(in srgb, #f7f8f5 30%, transparent); --line: 1.5px solid #f7f8f5; background: linear-gradient(var(--deep) 0 0) 0 100% / 100% calc(100% - var(--rise)) no-repeat; --rise: clamp(5.5rem, 13vw, 15rem); margin-top: calc(var(--rise) * -.62); }

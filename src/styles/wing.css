@@ -3,7 +3,7 @@
 .wing { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 7vw, 7rem); }
 .wing__head { display: grid; gap: 1rem; }
 .wing__head h1 { max-width: 6em; font-size: clamp(3rem, 1.4rem + 9.4vw, 12rem); line-height: .92; }
-.wing__head > p { font-size: 1.1875rem; font-weight: 600; max-width: 36ch; }
+.wing__head > p { font-size: 1.1875rem; font-weight: 600; max-width: 20.7em; }
 .wing__pick { display: none; margin-top: 1rem; }
 .wing__pick fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .wing__pick legend { padding: 0 0 .5rem; font-weight: 600; }

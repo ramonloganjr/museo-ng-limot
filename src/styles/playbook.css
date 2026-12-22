@@ -2,7 +2,7 @@
 .play__sheet { padding: clamp(1.4rem, 4vw, 4rem) var(--gutter) clamp(1.8rem, 4vw, 4rem); border-bottom: 1.5px solid #17203d; display: grid; gap: 1.4rem; }
 .play__sheet header { display: grid; gap: .9rem; align-content: start; }
 .play__sheet h1 { overflow-wrap: normal; font-size: clamp(min(2.8rem, 13vw), 13.4vw, 5rem); }
-.play__plain { font-size: 1.1875rem; font-weight: 600; max-width: 30ch; }
+.play__plain { font-size: 1.1875rem; font-weight: 600; max-width: 17.2em; }
 .play__show { display: grid; gap: .8rem; justify-items: start; }
 .diagram { width: 100%; height: auto; overflow: visible; font-family: var(--narrow); }
 #ulit[data-wait] { visibility: hidden; }

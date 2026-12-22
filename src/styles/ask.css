@@ -4,7 +4,7 @@
 .window__glass { position: relative; background: var(--paper); margin: clamp(.7rem, 2vw, 2.4rem) clamp(.7rem, 2.6vw, 4rem) 0; padding: clamp(1.1rem, 3vw, 3.4rem) clamp(.9rem, 3vw, 4rem) clamp(4.4rem, 9vw, 11rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
 .window__glass h1 { flex: 1 1 3.5em; font-size: clamp(2.6rem, .6rem + 14vw, 6.6rem); line-height: .86; }
 .window__glass p { flex: 1 0 100%; font-weight: 600; }
-.window__glass p { max-width: 34ch; }
+.window__glass p { max-width: 19.5em; }
 /* The slot the slip goes through. */
 .window__glass::after { content: ''; position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(74%, 62rem); height: clamp(2.4rem, 5.6vw, 7rem); background: #17203d; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 @media (prefers-color-scheme: dark) { .window__glass::after { background: #060a17; } }

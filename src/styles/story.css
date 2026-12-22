@@ -2,7 +2,7 @@
 .intro { padding: clamp(1.4rem, 3.4vw, 3.4rem) var(--gutter) clamp(1.4rem, 3vw, 3rem); display: grid; gap: 1rem 5vw; }
 .intro h1 { font-size: clamp(2.7rem, 1.5rem + 6.4vw, 8.4rem); line-height: .94; }
 .intro div { display: grid; gap: .7rem; align-content: end; justify-items: start; }
-.intro__lead { font-size: 1.125rem; font-weight: 600; max-width: 38ch; }
+.intro__lead { font-size: 1.125rem; font-weight: 600; max-width: 21.8em; }
 
 .leaf:focus { outline: none; }
 .leaf__scene { border-block: 1.5px solid var(--ink); }
@@ -29,7 +29,7 @@
 .choice:focus-visible { outline-color: #17203d; outline-offset: -6px; }
 
 .after { padding: clamp(1.8rem, 4vw, 4rem) var(--gutter) 0; display: grid; gap: 1.6rem; }
-.after__meaning { font-size: 1.25rem; font-weight: 700; max-width: 34ch; }
+.after__meaning { font-size: 1.25rem; font-weight: 700; max-width: 19.5em; }
 .after__go { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2.4rem; }
 .after__go a:not(.pull) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .3em; min-height: var(--tap); }
 

@@ -3,7 +3,7 @@
 .class__head { display: grid; gap: .9rem; }
 .class__head h1 { font-size: clamp(2.6rem, 1.7rem + 4.4vw, 7rem); }
 .class__head h1 span { display: block; }
-.class__head p { font-size: 1.1875rem; font-weight: 600; max-width: 38ch; }
+.class__head p { font-size: 1.1875rem; font-weight: 600; max-width: 21.8em; }
 .program { container-type: inline-size; margin-top: clamp(1.6rem, 4vw, 4rem); border: var(--line); border-top-width: .5rem; }
 .program > li { max-width: none; display: grid; grid-template-columns: minmax(4.4rem, 5.4rem) minmax(0, 1fr); }
 .program > li + li { border-top: var(--line); }

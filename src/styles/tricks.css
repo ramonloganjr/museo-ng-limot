@@ -1,6 +1,8 @@
 /* An index printed by frequency, like the back of a book that keeps losing the same argument. */
 .tricks-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 1.8rem; border-bottom: 1.5px solid #17203d; display: grid; gap: 1rem; }
 .tricks-head h1 { max-width: 7em; }
+/* On a narrow phone the Filipino title is within a hair of one line. Two lines from the start, or it re-wraps when our font lands. */
+@media (max-width: 23rem) { .tricks-head h1 { max-width: 6.7em; } }
 .index { padding: 0 var(--gutter); }
 .trick { max-width: none; padding: clamp(1.4rem, 3vw, 3rem) 0; border-bottom: var(--line); display: grid; gap: 1rem; scroll-margin-top: 1rem; }
 .trick h2 { overflow-wrap: normal; hyphens: manual; }
@@ -11,7 +13,7 @@
 .trick[data-size='3'] h2 { font-size: clamp(min(3.3rem, 14.5vw), 14.5vw, 10.5rem); }
 .trick[data-size='4'] h2 { font-size: clamp(min(4rem, 18.5vw), 18.5vw, 15rem); line-height: .94; }
 .trick:target h2 { text-decoration: underline; text-decoration-color: var(--folder); text-decoration-thickness: .12em; }
-.trick__plain { font-size: 1.1875rem; font-weight: 600; max-width: 32ch; }
+.trick__plain { font-size: 1.1875rem; font-weight: 600; max-width: 18.4em; }
 .trick h3 { font: 600 .9375rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; margin-bottom: .3rem; }
 .trick__signs li { padding: .45rem 0 .45rem 2rem; border-top: 1px solid var(--rule); position: relative; }
 .trick__signs li::before { content: ''; position: absolute; left: 0; top: .72rem; width: 1.05rem; height: 1.05rem; border: var(--line); }

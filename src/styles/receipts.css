@@ -2,7 +2,7 @@
 .till { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 6vw, 6rem); border-bottom: 1.5px solid #17203d; }
 .till__head { display: grid; gap: .8rem; }
 .till__head h1 { max-width: 7em; font-size: clamp(2.9rem, 1.5rem + 8vw, 10rem); line-height: .94; }
-.till__head p { font-size: 1.1875rem; font-weight: 600; max-width: 32ch; }
+.till__head p { font-size: 1.1875rem; font-weight: 600; max-width: 18.4em; }
 .receipts { margin-top: clamp(1.6rem, 4vw, 4rem); border-top: .5rem solid #17203d; display: grid; gap: 2.2rem 1.6rem; align-items: start; }
 .receipt { position: relative; max-width: 30rem; width: 100%; padding: 1.1rem 1rem 1.4rem; background: #fff; display: grid; gap: .5rem; align-content: start; }
 /* The torn edge. */

@@ -2,7 +2,7 @@
 .bingo { display: grid; }
 .bingo__head { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) 1.2rem; display: grid; gap: .6rem 4vw; align-items: end; }
 .bingo__head h1 { font-size: clamp(2.7rem, 15.4vw, 6rem); }
-.bingo__head p { font-weight: 600; max-width: 40ch; }
+.bingo__head p { font-weight: 600; max-width: 23em; }
 .bingo__card ul { display: grid; grid-template-columns: repeat(3, 1fr); border-top: .35rem solid var(--ink); }
 .spot { max-width: none; border-bottom: var(--line); border-right: var(--line); }
 .spot:nth-child(3n) { border-right: 0; }
