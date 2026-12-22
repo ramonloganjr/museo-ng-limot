@@ -80,3 +80,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run archive && npm run archive -- drill
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      # Which page was slow, and why. Hidden, because Lighthouse writes into a folder that starts with a dot.
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: lighthouse, path: .lighthouseci/reports, include-hidden-files: true, if-no-files-found: ignore, retention-days: 7 }
