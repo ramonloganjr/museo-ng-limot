@@ -14,8 +14,10 @@ import * as pagefind from 'pagefind';
 import { GLYPHS } from '../../scripts/glyphs.ts';
 import { releaseMode } from '../data/gate.ts';
 import { loadContent } from '../data/load.ts';
+import { ask, exam } from '../data/site.ts';
 import { formatDate } from '../i18n/format.ts';
-import type { Lang } from '../i18n/text.ts';
+import { plain, type Lang } from '../i18n/text.ts';
+import { STATUS } from '../i18n/ui.ts';
 import { packEntries, zip } from './pack.ts';
 
 type Page = { path: string; file: string; html: string };
@@ -114,6 +116,17 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
       else if (anchor && target.endsWith('/') && !ids.get(target)?.has(anchor)) problems.push(`${p.path}: links to ${to}, but nothing there has that id`);
     }
   }
+  // Every line Tanong sa Museo can say must be printed on the page it cites. Spaces are ignored, because tags split words.
+  const bare = (s: string) => s.replace(/\s+/g, '');
+  const printed = new Map<string, string>();
+  const on = (path: string) => {
+    if (!printed.has(path)) printed.set(path, bare(decode((pages.find((p) => p.path === path)?.html ?? '').replace(/^[\s\S]*?<main/, '<main').replace(/<\/footer>[\s\S]*$/, '').replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ''))));
+    return printed.get(path)!;
+  };
+  for (const lang of ['fil', 'en'] as Lang[]) for (const c of ask?.cards[lang] ?? []) for (const l of c.lines) {
+    const path = c.printed ?? c.entry.path.split('#')[0]!;
+    for (const x of [l.lead, l.say, l.figure, l.note, ...(l.state ? [STATUS[l.state.status].word[lang], STATUS[l.state.status].term[lang]] : [])]) if (x && !on(path).includes(bare(plain(x)))) problems.push(`Tanong sa Museo (${lang}) would say "${plain(x)}" and cite ${path}, but that page does not print it`);
+  }
   if (problems.length) {
     for (const x of [...new Set(problems)].slice(0, 40)) logger.error(x);
     throw new Error(`${problems.length} problem(s) in the finished pages.`);
@@ -182,5 +195,8 @@ ${search('/pagefind/*')}
     writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${open.join('')}</urlset>\n`);
     writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   }
+  if (ask) logger.info(`Tanong sa Museo passed all ${ask.tested} questions of its test, in both languages.`);
+  else if (content.tanong.status === 'published') for (const x of [`Tanong sa Museo stays closed: ${exam.wrong.length} problem(s) in its test.`, ...exam.wrong.slice(0, 20)]) logger.warn(x);
+  for (const x of ask ? exam.reasons.slice(0, 20) : []) logger.warn(`Tanong sa Museo declined for another reason than its test expects. ${x}`);
   logger.info(`${pages.length} pages checked. Version ${version}. ${Object.entries(rooms).map(([p, u]) => `${p} saves ${u.length} files`).join(', ')}.`);
 }

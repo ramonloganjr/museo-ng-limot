@@ -1,5 +1,7 @@
 /** One read of the content per build, plus the small lookups pages need. */
 import { statSync } from 'node:fs';
+import { buildCards, entriesOf } from '../ask/cards.ts';
+import { examine } from '../ask/test.ts';
 import { releaseMode } from './gate.ts';
 import { chargeState, manilaToday } from './legal.ts';
 import { FIRST_YEAR, type LifetimeCase } from './lifetime.ts';
@@ -69,6 +71,12 @@ export const exhibits: Exhibit[] = [
 /** A lesson needs its room, so it leaves the schedule when the room is withdrawn. */
 export const lessons = content.lessons.filter((l) => l.status === 'published' && exhibits.some((x) => x.id === l.exhibitId)).sort((a, b) => a.order - b.order);
 if (lessons.length) exhibits.push({ id: 'klase', path: '/klase/', name: T('Klase sa museo', 'The museum in class'), does: T('Kunin ang aralin, pagsusulit, at susi.', 'Take a lesson, its quiz, and the answer key.'), tag: T(`${lessons.length} aralin`, `${lessons.length} lesson${lessons.length === 1 ? '' : 's'}`) });
+/** Tanong sa Museo opens only after it passes its test in this build. Until then no page, card, or link to it exists. */
+const cards = (lang: Lang) => buildCards({ files: published, tricks, notes: content.tanong.notes, exhibits, today }, lang);
+const answers = { fil: cards('fil'), en: cards('en') };
+export const exam = examine(content.tanong.questions, { fil: entriesOf(answers.fil), en: entriesOf(answers.en) }, published);
+export const ask = content.tanong.status === 'published' && exam.ready ? { cards: answers, questions: content.tanong.questions, tested: exam.tested } : null;
+if (ask) exhibits.push({ id: 'tanong', path: '/tanong/', name: T('Tanong sa Museo', 'Ask the Museum'), does: T('Magtanong. Rekord lang ang isasagot sa iyo.', 'Ask. Only the record answers.'), tag: T(`${ask.cards.fil.length} sagot`, `${ask.cards.en.length} answers`) });
 export const sourceById = (id: string): Source => sources.get(id)!;
 
 export const lifetimeCases = (lang: Lang): LifetimeCase[] =>

@@ -1,0 +1,29 @@
+---
+/** One printed answer. The window copies it whole, so what is shown is always what was checked. */
+import type { Card } from '../../ask/cards.ts';
+import type { Lang } from '../../i18n/text.ts';
+import Refs from '../Refs.astro';
+import Stamp from '../Stamp.astro';
+import T from '../T.astro';
+interface Props { card: Card; lang: Lang }
+const { card, lang } = Astro.props;
+const fil = lang === 'fil';
+const e = card.entry;
+const keys = (x: typeof e) => ({ 'data-kind': x.kind, 'data-case': x.case, 'data-title': x.title, 'data-path': x.path, 'data-topic': x.topic.join(' '), 'data-words': x.words.join(' '), 'data-phrases': x.phrases.join('|') });
+const told = new Set<string>();
+const first = (id: string) => !told.has(id) && Boolean(told.add(id));
+---
+<article class="says" data-card={e.id} {...keys(e)}>
+  {card.about !== '' && <h3>{card.about ?? e.title}</h3>}
+  {card.lines.map((l) => (
+    <div class="says__line" data-part={l.part?.id} {...(l.part && first(l.part.id) ? keys(l.part) : {})}>
+      {l.lead && <p class="says__lead"><T text={l.lead} lang={lang} /></p>}
+      {l.note && <p class="says__note"><T text={l.note} lang={lang} /></p>}
+      {l.figure && <p class="says__figure cut nums">{l.figure}</p>}
+      {l.say && <p class="says__say"><T text={l.say} lang={lang} /></p>}
+      {l.state && <div class="says__mark"><Stamp state={l.state} lang={lang} /></div>}
+    </div>
+  ))}
+  {card.refs.length > 0 && <details class="says__src"><summary>{fil ? 'Pinagmulan' : 'Source'}<span class="hidden">: {e.title}</span></summary><Refs refs={card.refs} lang={lang} /></details>}
+  <p class="says__go"><a href={e.path}>{e.kind === 'room' ? (fil ? 'Puntahan' : 'Go there') : fil ? 'Basahin sa pahina' : 'Read it on the page'}<span class="hidden">: {e.title}</span></a></p>
+</article>

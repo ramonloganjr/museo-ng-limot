@@ -17,7 +17,7 @@ import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
+import { anySample, ask, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
 import { formatDate, formatNumber, peso } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -239,6 +239,13 @@ const draw: Record<string, (lang: Lang) => string> = {
     }).join('');
     return frame(lang, false, cells + `<rect y="${top + ch * 2}" width="${W}" height="${H}" fill="${INK}"/>` + block(PAD, 40, fit('Palusot Bingo', 'narrow', 1072, 180, 190, 90), 'narrow'), PAPER, PAPER);
   },
+  tanong: (lang) => {
+    const fil = lang === 'fil';
+    const ring = [[0, 1], [20, 6], [40, 12]].flatMap(([r, n]) => Array.from({ length: n! }, (_, i) => `<circle cx="${1000 + r! * 1.5 * Math.cos((i * 2 * Math.PI) / n!)}" cy="${196 + r! * 1.5 * Math.sin((i * 2 * Math.PI) / n!)}" r="8" fill="${INK}"/>`)).join('');
+    const wall = `<rect y="${TOP - 20}" width="${W}" height="${H}" fill="${INK}"/><rect x="40" y="${TOP + 18}" width="1120" height="330" fill="${PAPER}"/><ellipse cx="600" cy="${TOP + 348}" rx="400" ry="96" fill="${INK}"/><rect y="${TOP + 348}" width="${W}" height="10" fill="#b8984f"/><rect y="${TOP + 358}" width="${W}" height="${H}" fill="${FOLDER}"/>`;
+    const slip = `<rect x="190" y="${TOP + 306}" width="820" height="120" fill="#fff" stroke="${INK}" stroke-width="3"/>` + block(220, TOP + 330, fit(fil ? 'Magtanong. Rekord lang ang isasagot sa iyo.' : 'Ask. Only the record answers.', 'text', 760, 80, 36, 26), 'text');
+    return frame(lang, anySample, wall + ring + block(76, TOP + 40, fit(fil ? 'Tanong sa Museo' : 'Ask the Museum', 'narrow', 800, 240, 230, 100), 'narrow') + slip, FOLDER);
+  },
   metodo: (lang) => {
     const fil = lang === 'fil';
     const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
@@ -301,7 +308,7 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'klase' && !lessons.length) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
+  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'klase' && !lessons.length) && !(n === 'tanong' && !ask) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
   ...years.map((y) => `wrapped-${y.year}`),
   ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),

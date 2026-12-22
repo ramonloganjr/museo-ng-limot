@@ -392,9 +392,9 @@ export const Tanong = z.strictObject({
   /** `say` must be printed, word for word, on the page at `path`. The build checks. `words` are what people call it. */
   notes: z.array(z.strictObject({ id: Id, path: z.string().regex(/^\/.*\/$/), title: Text, words: z.array(z.string().min(2)).min(1), say: z.array(Text).min(1) })),
   questions: z.array(z.union([
-    /** `from`: records the answer must cite. */
-    z.strictObject({ q: z.string().min(1), from: z.array(z.string()).min(1), show: z.boolean().optional() }),
-    z.strictObject({ q: z.string().min(1), decline: z.enum(DECLINES), show: z.boolean().optional() }),
+    /** `from`: the cards the answer must be. `show`: printed on that language's page as an example. */
+    z.strictObject({ q: z.string().min(1), from: z.array(z.string()).min(1), show: z.enum(['fil', 'en']).optional() }),
+    z.strictObject({ q: z.string().min(1), decline: z.enum(DECLINES), show: z.enum(['fil', 'en']).optional() }),
   ])),
 });
 export type Tanong = z.infer<typeof Tanong>;

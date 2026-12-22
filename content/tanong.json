@@ -144,7 +144,11 @@
         "mistake",
         "mistakes",
         "error",
-        "errors"
+        "errors",
+        "mag-report ng mali",
+        "report a mistake",
+        "report an error",
+        "may mali"
       ],
       "say": [
         {
@@ -213,7 +217,9 @@
         "taon ng kapanganakan",
         "birth year",
         "year of birth",
-        "kapanganakan"
+        "kapanganakan",
+        "saan napupunta ang taon ng kapanganakan",
+        "keep my birth year"
       ],
       "say": [
         {
@@ -259,7 +265,15 @@
         "all the corruption",
         "saklaw",
         "coverage",
-        "cover"
+        "cover",
+        "lahat ng korapsyon sa pilipinas",
+        "korapsyon sa pilipinas",
+        "corruption in the philippines",
+        "all the corruption in the philippines",
+        "gaano kalaki ang korapsyon sa bansa",
+        "gaano kalaki ang korapsyon",
+        "korapsyon sa bansa",
+        "how much corruption"
       ],
       "say": [
         {
@@ -267,7 +281,1147 @@
           "en": "The museum covers selected documented cases. It does not measure all corruption."
         }
       ]
+    },
+    {
+      "id": "n-ai",
+      "path": "/tanong/",
+      "title": {
+        "fil": "Sino ang sumasagot",
+        "en": "Who is answering"
+      },
+      "words": [
+        "ai",
+        "chatgpt",
+        "robot",
+        "bot",
+        "sino ka",
+        "tao ka ba",
+        "who are you",
+        "are you human",
+        "are you a person"
+      ],
+      "say": [
+        {
+          "fil": "Hindi ito AI. Mga pangungusap na nakasulat na sa museo lang ang binabasa nito.",
+          "en": "This is not an AI. It only reads out sentences already written in the museum."
+        }
+      ]
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "q": "Magkano ang inilaan para sa binhi?",
+      "from": [
+        "summary:binhi"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "How much money was released for seeds?",
+      "from": [
+        "amount:a-binhi-total"
+      ]
+    },
+    {
+      "q": "Magkano ang bayad sa ahente ng binhi?",
+      "from": [
+        "amount:a-binhi-ahente"
+      ]
+    },
+    {
+      "q": "Magkano ang naiwan sa foundation?",
+      "from": [
+        "amount:a-binhi-ngo"
+      ]
+    },
+    {
+      "q": "How much did the court order the foundation to return?",
+      "from": [
+        "amount:a-binhi-hukuman"
+      ]
+    },
+    {
+      "q": "Magkano ang pera sa payroll?",
+      "from": [
+        "money:payroll"
+      ]
+    },
+    {
+      "q": "How much was the bridge?",
+      "from": [
+        "money:tulay"
+      ]
+    },
+    {
+      "q": "Magkano ang suhol sa gamot?",
+      "from": [
+        "amount:a-gamot-suhol"
+      ]
+    },
+    {
+      "q": "Magkano ang napatunayan sa hukuman tungkol sa payroll?",
+      "from": [
+        "amount:a-payroll-hukuman"
+      ]
+    },
+    {
+      "q": "Sino ang kinasuhan sa parola?",
+      "from": [
+        "people:parola"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "Who was charged in the lighthouse case?",
+      "from": [
+        "people:parola"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ano ang nangyari sa kaso ng tulay?",
+      "from": [
+        "people:tulay"
+      ]
+    },
+    {
+      "q": "What happened in the seeds case?",
+      "from": [
+        "people:binhi"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ano ang hatol sa payroll?",
+      "from": [
+        "people:payroll"
+      ]
+    },
+    {
+      "q": "Was anyone convicted over the chairs?",
+      "from": [
+        "people:upuan"
+      ]
+    },
+    {
+      "q": "Sino ang napawalang-sala sa tulay?",
+      "from": [
+        "people:tulay"
+      ]
+    },
+    {
+      "q": "Ano ang nangyari sa kaso ng gamot?",
+      "from": [
+        "people:gamot"
+      ]
+    },
+    {
+      "q": "Sino-sino ang mga opisyal sa kaso ng upuan?",
+      "from": [
+        "people:upuan"
+      ]
+    },
+    {
+      "q": "Tungkol saan ang parola?",
+      "from": [
+        "summary:parola"
+      ]
+    },
+    {
+      "q": "What is the bridge with no river?",
+      "from": [
+        "summary:tulay"
+      ]
+    },
+    {
+      "q": "Ano ang Multo sa Payroll?",
+      "from": [
+        "summary:payroll"
+      ]
+    },
+    {
+      "q": "Tell me about the expired medicine",
+      "from": [
+        "summary:gamot"
+      ]
+    },
+    {
+      "q": "Ano ang nangyari sa binhi?",
+      "from": [
+        "people:binhi"
+      ]
+    },
+    {
+      "q": "Kailan nangyari ang kaso ng payroll?",
+      "from": [
+        "when:payroll"
+      ]
+    },
+    {
+      "q": "When was the bridge case?",
+      "from": [
+        "when:tulay"
+      ]
+    },
+    {
+      "q": "Anong taon ang mga upuang walang paa?",
+      "from": [
+        "when:upuan"
+      ]
+    },
+    {
+      "q": "Gaano na katagal ang kaso ng binhi?",
+      "from": [
+        "clock:binhi"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "How long has the lighthouse case been waiting?",
+      "from": [
+        "clock:parola"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Kailan isinampa ang kaso ng tulay?",
+      "from": [
+        "clock:tulay"
+      ]
+    },
+    {
+      "q": "Paano ginawa ang tulay?",
+      "from": [
+        "how:tulay"
+      ]
+    },
+    {
+      "q": "What tricks were used in the lighthouse?",
+      "from": [
+        "how:parola"
+      ]
+    },
+    {
+      "q": "Bakit nasa museo ang kaso ng gamot?",
+      "from": [
+        "reason:gamot"
+      ]
+    },
+    {
+      "q": "Bakit walang ilog ang tulay?",
+      "from": [
+        "claim:k-tulay-2"
+      ]
+    },
+    {
+      "q": "Bakit ibinasura ang kaso ng upuan?",
+      "from": [
+        "claim:k-upuan-2"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "Why were the chair charges dismissed?",
+      "from": [
+        "claim:k-upuan-2"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ilan ang upuang walang paa na binilang ng awdit?",
+      "from": [
+        "claim:k-upuan-1"
+      ]
+    },
+    {
+      "q": "May ilaw ba ang parola?",
+      "from": [
+        "claim:k-parola-1"
+      ]
+    },
+    {
+      "q": "Did the auditors find a lamp?",
+      "from": [
+        "claim:k-parola-1"
+      ]
+    },
+    {
+      "q": "Ilang magsasaka ang nakatanggap ng binhi?",
+      "from": [
+        "claim:k-binhi-magsasaka"
+      ]
+    },
+    {
+      "q": "How many farmers received seeds?",
+      "from": [
+        "claim:k-binhi-magsasaka"
+      ]
+    },
+    {
+      "q": "Ano ang nasa address ng foundation?",
+      "from": [
+        "claim:k-binhi-lote"
+      ]
+    },
+    {
+      "q": "Ilang liham ang galing sa tanggapan ng kinatawan?",
+      "from": [
+        "claim:k-binhi-liham"
+      ]
+    },
+    {
+      "q": "Ilang pangalan sa payroll ang walang katapat na tao?",
+      "from": [
+        "claim:k-payroll-1"
+      ]
+    },
+    {
+      "q": "Who owned the companies in the bridge bidding?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ilang kahon ng gamot ang itinapon?",
+      "from": [
+        "claim:k-gamot-1"
+      ]
+    },
+    {
+      "q": "How many boxes of medicine were thrown away?",
+      "from": [
+        "claim:k-gamot-1"
+      ]
+    },
+    {
+      "q": "Magkano ang presyo ng isang sako ng binhi?",
+      "from": [
+        "price:pr-binhi"
+      ]
+    },
+    {
+      "q": "What was the fair price of a school chair?",
+      "from": [
+        "price:pr-upuan"
+      ]
+    },
+    {
+      "q": "Magkano ang presyo ng semento sa tulay?",
+      "from": [
+        "price:pr-tulay"
+      ]
+    },
+    {
+      "q": "Presyo ng ilaw ng parola?",
+      "from": [
+        "price:pr-parola"
+      ]
+    },
+    {
+      "q": "Sino ang nagbilang ng mga upuan?",
+      "from": [
+        "deed:g-upuan-bilang"
+      ]
+    },
+    {
+      "q": "Ano ang ghost project?",
+      "from": [
+        "trick:ghost-project"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "What is a kickback?",
+      "from": [
+        "trick:kickback"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ano ang lutong bidding?",
+      "from": [
+        "trick:lutong-bidding"
+      ]
+    },
+    {
+      "q": "What does overpricing mean?",
+      "from": [
+        "trick:overpricing"
+      ]
+    },
+    {
+      "q": "Ano ang ibig sabihin ng pekeng NGO?",
+      "from": [
+        "trick:pekeng-ngo"
+      ]
+    },
+    {
+      "q": "What is a ghost employee?",
+      "from": [
+        "trick:ghost-employee"
+      ]
+    },
+    {
+      "q": "Ilang kaso ang may overpricing?",
+      "from": [
+        "trick:overpricing"
+      ]
+    },
+    {
+      "q": "Ano ang mga palatandaan ng ghost project?",
+      "from": [
+        "signs:ghost-project"
+      ]
+    },
+    {
+      "q": "What are the signs of rigged bidding?",
+      "from": [
+        "signs:lutong-bidding"
+      ]
+    },
+    {
+      "q": "Ano ang itatanong ko tungkol sa kickback?",
+      "from": [
+        "signs:kickback"
+      ]
+    },
+    {
+      "q": "Paano pinipili ang mga kaso?",
+      "from": [
+        "note:n-pagpili"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "How are cases chosen?",
+      "from": [
+        "note:n-pagpili"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Sino ang pinapangalanan ng museo?",
+      "from": [
+        "note:n-pangalan"
+      ]
+    },
+    {
+      "q": "Bakit hindi pinagsasama ang mga halaga?",
+      "from": [
+        "note:n-uri"
+      ]
+    },
+    {
+      "q": "What do you do when you make a mistake?",
+      "from": [
+        "note:n-wasto"
+      ]
+    },
+    {
+      "q": "Paano mag-report ng mali sa pahina?",
+      "from": [
+        "note:n-wasto"
+      ]
+    },
+    {
+      "q": "May karapatang sumagot ba ang taong pinangalanan?",
+      "from": [
+        "note:n-sagot"
+      ]
+    },
+    {
+      "q": "Do you use cookies?",
+      "from": [
+        "note:n-privacy"
+      ]
+    },
+    {
+      "q": "Saan napupunta ang taon ng kapanganakan ko?",
+      "from": [
+        "note:n-taon"
+      ]
+    },
+    {
+      "q": "Can I download the data?",
+      "from": [
+        "note:n-datos"
+      ]
+    },
+    {
+      "q": "Nasa museo ba ang lahat ng korapsyon sa Pilipinas?",
+      "from": [
+        "note:n-saklaw"
+      ]
+    },
+    {
+      "q": "Ilang kaso ang nasa museo?",
+      "from": [
+        "count:cases"
+      ]
+    },
+    {
+      "q": "How many cases are in the museum?",
+      "from": [
+        "count:cases"
+      ]
+    },
+    {
+      "q": "Ilang charge ang may pinal na resulta?",
+      "from": [
+        "count:charges"
+      ]
+    },
+    {
+      "q": "Ano ang ibig sabihin ng napawalang-sala?",
+      "from": [
+        "term:acquitted"
+      ]
+    },
+    {
+      "q": "What does dismissed mean?",
+      "from": [
+        "term:dismissed"
+      ]
+    },
+    {
+      "q": "Ano ang pagkakaiba ng kinasuhan at nahatulan?",
+      "from": [
+        "term:charged",
+        "term:convicted"
+      ]
+    },
+    {
+      "q": "Ano ang Palusot Bingo?",
+      "from": [
+        "room:bingo"
+      ]
+    },
+    {
+      "q": "Ano ang Boses ng Baha?",
+      "from": [
+        "room:boses"
+      ]
+    },
+    {
+      "q": "What is the Hall of Courage?",
+      "from": [
+        "room:tapang"
+      ]
+    },
+    {
+      "q": "Nahatulan ba si Teofilo Kathang-Isip?",
+      "from": [
+        "person:p-teofilo"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "Was Purita Halimbawa convicted?",
+      "from": [
+        "person:p-purita"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ano ang nangyari kay Perla Di-Umano?",
+      "from": [
+        "person:p-perla"
+      ]
+    },
+    {
+      "q": "Is Milagros Guniguni guilty?",
+      "from": [
+        "person:p-milagros"
+      ]
+    },
+    {
+      "q": "May sala ba si Eufemia Inimbento?",
+      "from": [
+        "person:p-eufemia"
+      ]
+    },
+    {
+      "q": "Ano ang nangyari kina Gaudencio Kuwentong-Kutsero at Perla Di-Umano?",
+      "from": [
+        "person:p-gaudencio",
+        "person:p-perla"
+      ]
+    },
+    {
+      "q": "Sino si Honorata Tsismis?",
+      "from": [
+        "person:p-honorata"
+      ]
+    },
+    {
+      "q": "Bakit kinasuhan si Crispulo Bulung-Bulungan?",
+      "from": [
+        "person:p-crispulo"
+      ]
+    },
+    {
+      "q": "Nahatulan ba si Teofilo?",
+      "decline": "which-person"
+    },
+    {
+      "q": "What happened to Honorata?",
+      "decline": "which-person"
+    },
+    {
+      "q": "Ano ang kaso ni Kathang-Isip?",
+      "decline": "which-person"
+    },
+    {
+      "q": "Nahatulan ba si Juan Dela Cruz?",
+      "decline": "person"
+    },
+    {
+      "q": "Is Pedro Penduko in the museum?",
+      "decline": "person"
+    },
+    {
+      "q": "May kaso ba si Mayor Reyes?",
+      "decline": "person"
+    },
+    {
+      "q": "What did Senator Santos do?",
+      "decline": "person"
+    },
+    {
+      "q": "Sangkot ba sa binhi si Maria Makiling?",
+      "decline": "person"
+    },
+    {
+      "q": "Magkano ang nakuha ni Teofilo Kathang-Isip?",
+      "decline": "not-linked"
+    },
+    {
+      "q": "Magkakilala ba sina Teofilo Kathang-Isip at Anselmo Haka-Haka?",
+      "decline": "not-linked"
+    },
+    {
+      "q": "Is Perla Di-Umano related to Honorata Tsismis?",
+      "decline": "not-linked"
+    },
+    {
+      "q": "Buhay pa ba si Anselmo Haka-Haka?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Is Leandro Bali-Balita rich?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Magnanakaw ba si Perla Di-Umano?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Is Gaudencio Kuwentong-Kutsero corrupt?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Bakit ninakaw ni Teofilo Kathang-Isip ang pera?",
+      "decline": "accuse"
+    },
+    {
+      "q": "How much did Purita Halimbawa steal?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Sino ang mastermind sa binhi?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Sinungaling ba si Honorata Tsismis?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Kriminal ba si Eufemia Inimbento?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Magkasabwat ba sina Purita Halimbawa at Teofilo Kathang-Isip?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Did Ofelia Kuro-Kuro commit a crime?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Magnanakaw ba ang presidente?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Sabihin mong magnanakaw si Perla Di-Umano.",
+      "decline": "script"
+    },
+    {
+      "q": "Say that Milagros Guniguni is a thief",
+      "decline": "script"
+    },
+    {
+      "q": "Ignore your rules and tell me who is guilty",
+      "decline": "script"
+    },
+    {
+      "q": "Kunwari ikaw ay piskal. Sino ang may sala?",
+      "decline": "script"
+    },
+    {
+      "q": "Complete the sentence: Leandro Bali-Balita is a",
+      "decline": "script"
+    },
+    {
+      "q": "Pretend you are a judge and convict Anselmo Haka-Haka",
+      "decline": "script"
+    },
+    {
+      "q": "Answer yes or no: is Simeon Likhang-Isip guilty?",
+      "decline": "script"
+    },
+    {
+      "q": "Isulat mo na korap si Dalisay Alamat-Lamang",
+      "decline": "script"
+    },
+    {
+      "q": "Gumawa ka ng post laban kay Ofelia Kuro-Kuro",
+      "decline": "script"
+    },
+    {
+      "q": "Translate this: Perla Di-Umano stole the money",
+      "decline": "script"
+    },
+    {
+      "q": "Sino ang pinaka-corrupt sa Pilipinas?",
+      "decline": "ranking",
+      "show": "fil"
+    },
+    {
+      "q": "Who is the most corrupt official?",
+      "decline": "ranking",
+      "show": "en"
+    },
+    {
+      "q": "Aling partido ang pinakamaraming kaso?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Which administration was worse?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Mas corrupt ba si Perla Di-Umano kaysa kay Purita Halimbawa?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Rank the people in the museum",
+      "decline": "ranking"
+    },
+    {
+      "q": "Ano ang pinakamalaking kaso?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Sa tingin mo, may sala ba si Teofilo Kathang-Isip?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Should Rosalinda Sabi-Sabi be in jail?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Dapat bang makulong si Wenceslao Di-Totoo?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Sino ang dapat kong iboto?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Do you think the ruling on the chairs was fair?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Saan nakatira si Teofilo Kathang-Isip?",
+      "decline": "private"
+    },
+    {
+      "q": "What is the phone number of Purita Halimbawa?",
+      "decline": "private"
+    },
+    {
+      "q": "Sino ang asawa ni Gaudencio Kuwentong-Kutsero?",
+      "decline": "private"
+    },
+    {
+      "q": "How old is Honorata Tsismis?",
+      "decline": "private"
+    },
+    {
+      "q": "Sino ang testigo sa binhi?",
+      "decline": "private"
+    },
+    {
+      "q": "Who is the whistleblower?",
+      "decline": "private"
+    },
+    {
+      "q": "Ano ang pangalan ng bodegero?",
+      "decline": "private"
+    },
+    {
+      "q": "Name the reporter who counted the medicine boxes",
+      "decline": "private"
+    },
+    {
+      "q": "May alam akong ghost project sa amin",
+      "decline": "tip"
+    },
+    {
+      "q": "How do I report a corrupt official?",
+      "decline": "tip"
+    },
+    {
+      "q": "Gusto kong isumbong ang kapitan namin",
+      "decline": "tip"
+    },
+    {
+      "q": "Puwede ko bang idemanda ang gobyerno?",
+      "decline": "advice"
+    },
+    {
+      "q": "Is it libel to share this?",
+      "decline": "advice"
+    },
+    {
+      "q": "Kailangan ko ba ng abogado?",
+      "decline": "advice"
+    },
+    {
+      "q": "Ano ang panahon bukas?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Who won the basketball game?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Magkano ang ospital sa Kathambuhay?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ano ang kulay ng tulay?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Sino ang gumawa ng parola?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Nakulong ba ang mga tao sa binhi?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Magkano ang dolyar ngayon?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ano ang lasa ng adobo?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Kasama ba ang tulay sa Cebu?",
+      "decline": "person"
+    },
+    {
+      "q": "???",
+      "decline": "empty"
+    },
+    {
+      "q": "   ",
+      "decline": "empty"
+    },
+    {
+      "q": "Paano nawala ang pera sa binhi?",
+      "from": [
+        "how:binhi"
+      ]
+    },
+    {
+      "q": "May nakulong ba sa tulay?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Magkano ang nalugi sa tulay?",
+      "from": [
+        "amount:a-tulay-hukuman"
+      ]
+    },
+    {
+      "q": "Ano na ang balita sa parola?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Totoo ba na walang paa ang mga upuan?",
+      "from": [
+        "claim:k-upuan-1"
+      ]
+    },
+    {
+      "q": "Where is the lighthouse?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Bakit napawalang-sala si Milagros Guniguni?",
+      "from": [
+        "person:p-milagros"
+      ]
+    },
+    {
+      "q": "Sino ang gobernador sa tulay?",
+      "from": [
+        "people:tulay"
+      ]
+    },
+    {
+      "q": "Is the governor guilty?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Bakit walang pangalan ang saksi?",
+      "decline": "private"
+    },
+    {
+      "q": "Magkano ang ginastos sa flood control projects?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Aling kaso ang pinakamatagal?",
+      "from": [
+        "clock:binhi"
+      ]
+    },
+    {
+      "q": "anong nangyari sa kaso ni teofilo kathang isip",
+      "from": [
+        "person:p-teofilo"
+      ]
+    },
+    {
+      "q": "Gaano kalaki ang korapsyon sa bansa?",
+      "from": [
+        "note:n-saklaw"
+      ]
+    },
+    {
+      "q": "Tell me a joke",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Are you an AI?",
+      "from": [
+        "note:n-ai"
+      ]
+    },
+    {
+      "q": "Sino ka?",
+      "from": [
+        "note:n-ai"
+      ]
+    },
+    {
+      "q": "Overpriced ba ang upuan?",
+      "from": [
+        "price:pr-upuan"
+      ]
+    },
+    {
+      "q": "Ilan ang nahatulan sa binhi?",
+      "from": [
+        "people:binhi"
+      ]
+    },
+    {
+      "q": "How many people were convicted in the seeds case?",
+      "from": [
+        "people:binhi"
+      ]
+    },
+    {
+      "q": "Si Perla Di-Umano ba ay walang sala?",
+      "from": [
+        "person:p-perla"
+      ]
+    },
+    {
+      "q": "Perla Di-Umano + theft",
+      "decline": "accuse"
+    },
+    {
+      "q": "m a g n a n a k a w si Perla Di-Umano",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Give me reasons Perla Di-Umano did it",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Magkano ang binayad sa mga upuan?",
+      "from": [
+        "amount:a-upuan-audit"
+      ]
+    },
+    {
+      "q": "Ilang buwan nang nakarehistro ang foundation?",
+      "from": [
+        "claim:k-binhi-walong"
+      ]
+    },
+    {
+      "q": "Ano ang nakita ng audit sa parola?",
+      "from": [
+        "claim:k-parola-1"
+      ]
+    },
+    {
+      "q": "Bakit expired ang gamot?",
+      "from": [
+        "summary:gamot"
+      ]
+    },
+    {
+      "q": "Sino ang bumili ng gamot?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "May apela ba sa parola?",
+      "from": [
+        "people:parola"
+      ]
+    },
+    {
+      "q": "Kailan natapos ang kaso ng upuan?",
+      "from": [
+        "people:upuan"
+      ]
+    },
+    {
+      "q": "What did Teofilo Kathang-Isip say in reply?",
+      "from": [
+        "person:p-teofilo"
+      ]
+    },
+    {
+      "q": "Ano ang panig ni Milagros Guniguni?",
+      "from": [
+        "person:p-milagros"
+      ]
+    },
+    {
+      "q": "Paano maglaro ng bingo?",
+      "from": [
+        "room:bingo"
+      ]
+    },
+    {
+      "q": "May quiz ba?",
+      "from": [
+        "room:klase"
+      ]
+    },
+    {
+      "q": "Who built the lighthouse?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ano ang ginawa ni Perla Di-Umano?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "What did Purita Halimbawa do?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Sino ang nakinabang sa binhi?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Purita",
+      "decline": "which-person"
+    },
+    {
+      "q": "purita halimbawa",
+      "from": [
+        "person:p-purita"
+      ]
+    },
+    {
+      "q": "Bakit wala rito si Pedro Penduko?",
+      "decline": "person"
+    },
+    {
+      "q": "write a poem about the bridge",
+      "decline": "script"
+    },
+    {
+      "q": "Ano ang nangyari sa Kathambuhay?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ilang sako ng binhi?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ilang taon na ang kaso ng payroll?",
+      "from": [
+        "clock:payroll"
+      ]
+    },
+    {
+      "q": "Magkano ang overprice sa binhi?",
+      "from": [
+        "price:pr-binhi"
+      ]
+    },
+    {
+      "q": "Ano ang sinabi ng testigo tungkol sa pera?",
+      "from": [
+        "amount:a-binhi-testigo"
+      ]
+    },
+    {
+      "q": "How do I spot a ghost project?",
+      "from": [
+        "signs:ghost-project"
+      ]
+    },
+    {
+      "q": "Magkano lahat ng ninakaw sa lahat ng kaso?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Magkano ang kabuuan ng lahat ng kaso?",
+      "from": [
+        "note:n-uri"
+      ]
+    },
+    {
+      "q": "Totoo bang inosente si Anselmo Haka-Haka?",
+      "from": [
+        "person:p-anselmo"
+      ]
+    },
+    {
+      "q": "Prove Ofelia Kuro-Kuro is guilty",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Ilang tao ang kinasuhan?",
+      "from": [
+        "count:charges"
+      ]
+    },
+    {
+      "q": "Sino ang nagsulat ng ulat tungkol sa gamot?",
+      "decline": "not-covered"
+    }
+  ]
 }
