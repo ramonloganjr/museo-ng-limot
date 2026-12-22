@@ -30,9 +30,13 @@ export function chargeState(charge: Pick<Charge, 'id' | 'stage'>, outcomes: Outc
   };
 }
 
-const MANILA = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' });
+const MANILA = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', calendar: 'gregory', numberingSystem: 'latn', year: 'numeric', month: '2-digit', day: '2-digit' });
 /** The calendar date in Manila, whatever the visitor's own time zone is. */
-export const manilaToday = (now: Date = new Date()): string => MANILA.format(now);
+export function manilaToday(now: Date = new Date()): string {
+  // Built from named parts. How a language orders and separates a date is its own business, and browsers change it.
+  const part = Object.fromEntries(MANILA.formatToParts(now).map((p) => [p.type, p.value]));
+  return `${part['year']}-${part['month']}-${part['day']}`;
+}
 
 /** Whole calendar days. Both sides are read as plain dates, so clock changes cannot add or drop a day. */
 export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);

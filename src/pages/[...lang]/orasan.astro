@@ -6,7 +6,7 @@ import Verified from '../../components/Verified.astro';
 import T from '../../components/T.astro';
 import { caseClock, daysBetween } from '../../data/legal.ts';
 import { published, today, yearOf } from '../../data/site.ts';
-import { formatDate, formatNumber } from '../../i18n/format.ts';
+import { formatDate, formatNumber, howMany, plural } from '../../i18n/format.ts';
 import { href, langPaths, plain, type Lang } from '../../i18n/text.ts';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
@@ -37,7 +37,7 @@ const running = clocks.filter((x) => x.clock.running).length;
 
   <section class="cards" aria-labelledby="lahat">
     <h2 id="lahat">{fil ? 'Pasok at labas' : 'In and out'}</h2>
-    <p>{fil ? `IN ang araw na isinampa sa hukuman ang unang charge. OUT ang araw na naging pinal ang huli. ${running} sa ${clocks.length} orasan ang tumatakbo pa. Hindi humihinto ang orasan habang may apela.` : `IN is the day the first charge was filed in court. OUT is the day the last one became final. ${running} of ${clocks.length} clocks are still running. An appeal keeps the clock running.`}{unfiled > 0 && (fil ? ` ${unfiled} kaso ang wala pa sa hukuman, kaya wala pang orasan.` : ` ${unfiled} cases have not reached a court, so they have no clock yet.`)}</p>
+    <p>{fil ? `IN ang araw na isinampa sa hukuman ang unang charge. OUT ang araw na naging pinal ang huli. ${running} sa ${clocks.length} orasan ang tumatakbo pa. Hindi humihinto ang orasan habang may apela.` : `IN is the day the first charge was filed in court. OUT is the day the last one became final. ${running} of ${clocks.length} clocks ${plural(running, 'is', 'are')} still running. An appeal keeps the clock running.`}{unfiled > 0 && (fil ? ` ${unfiled} kaso ang wala pa sa hukuman, kaya wala pang orasan.` : ` ${howMany(unfiled, 'case has', 'cases have')} not reached a court, so ${plural(unfiled, 'it has', 'they have')} no clock yet.`)}</p>
     <div class="scale typed" aria-hidden="true">
       <svg viewBox="0 0 1000 10" preserveAspectRatio="none">{decades.map((y) => <rect x={at(`${y}-01-01`)} y="0" width="1.2" height="10" />)}</svg>
       <p>{decades[0]} <span>{yearOf(today)}</span></p>
@@ -50,12 +50,12 @@ const running = clocks.filter((x) => x.clock.running).length;
           <li class="card" data-running={clock.running ? '' : undefined}>
             <h3><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></h3>
             <p class="card__days"><b class="cut nums" data-days-from={clock.running ? clock.startedOn : undefined}>{formatNumber(clock.days)}</b> {fil ? 'araw' : 'days'}</p>
-            <svg class="card__line" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+            <div class="card__line" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none">
               {decades.map((y) => <rect class="card__tick" x={at(`${y}-01-01`)} y="0" width="1.2" height="24" />)}
               <rect x={a} y="8" width={Math.max(2, b - a)} height="8" />
               <rect x={a} y="0" width="3" height="24" />
               {clock.stoppedOn && <rect x={b - 3} y="0" width="3" height="24" />}
-            </svg>
+            </svg></div>
             <dl class="punch typed">
               <div><dt>IN</dt><dd>{formatDate(clock.startedOn, lang)}</dd></div>
               <div><dt>OUT</dt><dd>{clock.stoppedOn ? formatDate(clock.stoppedOn, lang) : fil ? 'wala pa' : 'not yet'}</dd></div>

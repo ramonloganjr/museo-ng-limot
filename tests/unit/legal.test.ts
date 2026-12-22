@@ -59,6 +59,7 @@ describe('Manila dates', () => {
   it('turns over at midnight in Manila, not in the visitor’s zone', () => {
     expect(manilaToday(new Date('2026-12-21T15:59:59Z'))).toBe('2026-12-21');
     expect(manilaToday(new Date('2026-12-21T16:00:00Z'))).toBe('2026-12-22');
+    expect(manilaToday(new Date('2027-01-01T00:00:00Z'))).toBe('2027-01-01');
   });
   it('counts calendar days across leap years and foreign clock changes', () => {
     expect(daysBetween('2024-02-28', '2024-03-01')).toBe(2);

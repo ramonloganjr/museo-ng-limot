@@ -23,6 +23,23 @@ test.describe('Orasan', () => {
     await expect(appealed).toContainText('OUT');
     await expect(appealed.locator('.punch')).toContainText('wala pa');
   });
+  test('a phone whose clock is set to the past never shows fewer days than have gone by', async ({ page }) => {
+    const printed = /clock__n[^>]*>([\d,]+)</.exec(await (await page.request.get('/orasan/')).text())![1]!;
+    await page.clock.setFixedTime(new Date('2007-01-01T04:00:00Z'));
+    await page.goto('/orasan/');
+    await expect(page.locator('.clock__n')).toHaveText(printed);
+    expect(await page.locator('.card__days b').allTextContents()).not.toContainEqual(expect.stringContaining('-'));
+  });
+  test('every row is drawn on the same scale of years', async ({ page }) => {
+    await page.goto('/orasan/');
+    const scale = await page.locator('.scale svg rect').evaluateAll((r) => r.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(scale.length).toBeGreaterThan(1);
+    for (const row of await page.locator('.card').all()) expect(await row.locator('.card__tick').evaluateAll((r) => r.map((e) => Math.round(e.getBoundingClientRect().left)))).toEqual(scale);
+    // An open clock still runs off the edge of the page, without making it scroll sideways.
+    const line = page.locator('.card[data-running] .card__line').first();
+    const reach = await line.evaluate((e) => e.getBoundingClientRect().right + parseFloat(getComputedStyle(e, '::after').width) - document.documentElement.clientWidth);
+    expect(Math.abs(reach)).toBeLessThan(1);
+  });
   test('marks a record stale on day 91, not day 90', async ({ page }) => {
     const mark = page.locator('.card', { hasText: 'Ang Parola' }).locator('[data-stale]'); // verified 2026-12-10
     await page.clock.setFixedTime(new Date('2027-03-10T04:00:00Z'));

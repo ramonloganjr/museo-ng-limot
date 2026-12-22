@@ -14,9 +14,11 @@
 .card h3 a { color: inherit; display: inline-flex; align-items: center; min-height: var(--tap); }
 .card__days { text-align: right; }
 .card__days b { font-size: clamp(min(2.6rem, 14vw), 2rem + 3.4vw, 6.4rem); line-height: .86; }
-/* A line per case on one shared scale. An open clock runs off the edge of the page. */
-.card__line { grid-column: 1 / -1; width: 100%; height: 1.5rem; fill: var(--ink); overflow: visible; }
-.card[data-running] .card__line { width: calc(100% + var(--gutter)); max-width: none; }
+/* A line per case, every one as wide as the scale above it, so the same year sits at the same place in each row. */
+.card__line { grid-column: 1 / -1; position: relative; height: 1.5rem; }
+.card__line svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+/* An open clock runs off the edge of the page. The extra piece lies outside the scale. A border, because high-contrast mode hides backgrounds. */
+.card[data-running] .card__line::after { content: ''; position: absolute; left: 100%; top: .5rem; width: var(--gutter); border-top: .5rem solid; }
 .card__tick { fill: var(--rule); }
 .punch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 2.4rem; }
 .punch div { display: flex; gap: .7rem; }
