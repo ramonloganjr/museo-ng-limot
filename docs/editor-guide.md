@@ -1,0 +1,133 @@
+# Editor guide
+
+For the people who write and review records. You do not need to know how to code, but you do need a GitHub account with a passkey.
+
+## Before you write a real record
+
+1. A Philippine lawyer has cleared the approach. See [what needs a lawyer](#what-needs-a-lawyer).
+2. You have opened the source yourself. Never write a name, amount, date, or docket number from memory.
+3. The work happens in a **private** repository. `draft` keeps a record off the website, but anyone can read a draft in a public repository.
+
+## Does the case belong here?
+
+Use the [published criteria](../content/method/en/pagpili.mdx) and nothing else. Every case needs at least one of these: a final court decision, a charge filed in court, or a final official audit. The party and the administration are never a reason, and there is no field to store them.
+
+## Who may be named
+
+Only a public official, or a person formally charged in court. The build stops if a named person holds no public office and has no charge filed in court, or has no charge or complaint at all.
+
+Never write a home address, ID number, signature, contact detail, or a relative who is not part of the case. **The build cannot detect these. You are the check.**
+
+## Add a case
+
+Each case is one file in `content/cases/`. Copy an existing one and change everything in it.
+
+| Part | Remember |
+|---|---|
+| `case` | `lastVerified` is the day you last checked every fact. After 90 days the page says it is due for checking |
+| `people` | `reply` holds the person's answer, in their own words, or `null` |
+| `charges` | One entry per person **and** per charge. `complaint` means nothing is in court yet. `filed` means it is |
+| `outcomes` | One entry per ruling, in order. Add a new entry for an appeal result. Never edit the old one |
+| `amounts` | Choose the type honestly: `alleged`, `audited`, `charged`, or `court-established`. If nobody knows the amount, use `{ "kind": "unknown" }` |
+| `claims` | One sentence per claim. Testimony and news reports must also say who said it, in `attribution` |
+| `sources` | See below |
+
+- Write every sentence in both languages: `fil` and `en`.
+- Mark a language switch inside a sentence so screen readers say it correctly: `"Ang [[en:pork barrel]]"`.
+- Dates are `YYYY-MM-DD`. If the source gives only a year or a month, write only that.
+- If two amounts describe the same money, give them the same `overlapGroup` and count only one per type.
+- An acquittal gets the same care as a charge. Its stamp is the same size and colour.
+
+### Sources
+
+| Field | How to fill it |
+|---|---|
+| `type` | From strongest to weakest: `court-ruling-final`, `court-record`, `audit`, `official-record`, `testimony`, `reporting` |
+| `url`, `accessedOn` | The page you opened, and the day you opened it |
+| `sha256` | The fingerprint of the file you read. Use the command below |
+| `archiveUrl` | A saved copy, for example in the Internet Archive. If the law does not allow a copy, use `null` and explain in `archiveException` |
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\document.pdf
+```
+
+Write the hash in lowercase. Every fact also needs a `page` or a `paragraph`. If news reports are the only source, you need two independent publishers.
+
+## Check your work
+
+```powershell
+npm test
+```
+
+```powershell
+npm run build:preview
+```
+
+```powershell
+npm run serve
+```
+
+Then read the page on a phone. Read the English and the Filipino.
+
+## Approve a record
+
+Two people must approve, and neither may be the person who wrote it.
+
+1. Open every source and compare it with the page. Do not rely on the writer's summary.
+2. List what still needs approval, then print your review entry:
+
+```powershell
+npm run review:hash
+```
+
+```powershell
+npm run review:hash -- case:binhi
+```
+
+3. Fill in your name and put the entry in a file inside `content/reviews/`, as a list: `[ { ... } ]`.
+4. Approve the pull request on GitHub with your own account.
+
+The approval belongs to one exact version. **If anyone changes one letter afterwards, both approvals are void.** To object, use `"decision": "request-changes"`.
+
+Approval is also needed for `lobby`, `tricks`, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
+
+> The build counts names in a file. It cannot tell who typed them. The proof that two different people approved comes from GitHub: two approving reviews on a protected branch, with signed commits.
+
+## Correct a mistake
+
+1. Fix the record.
+2. Add an entry to `content/corrections.json` with the old text, the new text, the reason, and the date.
+3. Get two approvals again, for the record and for `corrections`.
+
+### Take a record down now
+
+If the mistake could harm someone, do not wait for the correction.
+
+1. In the case file, set `"status": "draft"`. This needs no approval.
+2. If the build says a room or the lobby still uses the case, set those to `draft` too. The lobby then opens without a featured case.
+3. Build and deploy. The pages, share cards, search results, and data files for that case are all gone.
+4. Then correct the record, log the correction, and get two approvals to bring it back.
+
+Phones that saved the page delete it the next time they are online. Copies in search engines, archives, and screenshots are outside our control, so ask the lawyer what else must be done.
+
+## Answer a named person
+
+Follow the promise on the [right of reply page](../content/method/en/sagot.mdx). Confirm that the message arrived, check that it is really from them, publish it in their words with the date, and correct the record if they are right. Never accept money or favours to add, change, or remove anything. Tell the other maintainers at once if anyone offers or threatens.
+
+## Publish
+
+1. Replace or remove every sample record. Set `replyEmail` in `content/museum.json` to an address that a person reads.
+2. Choose a data licence and write it in `dataset.license`. Raise `dataset.version`.
+3. Follow the [deployment guide](deployment.md).
+
+## What needs a lawyer
+
+This project has had **no legal review**. Ask a Philippine lawyer, at least, about:
+
+- **Cyberlibel and libel:** naming people who are only charged, testimony, translated summaries, headlines, share cards, and how long the risk lasts after publishing or correcting
+- **Data privacy:** publishing court and audit data about living people, acquitted people, people who have died, and a downloadable dataset
+- **Keeping an acquittal or dismissal on the page:** whether, how, and for how long
+- **Right of reply:** the wording, any deadline, and how proof of identity is stored and deleted
+- **Copyright:** archiving court records, audits, and news reports, and quoting them
+- **Pending cases:** what may be said while a court is still deciding
+- **The organisation:** who is legally the publisher, and insurance
