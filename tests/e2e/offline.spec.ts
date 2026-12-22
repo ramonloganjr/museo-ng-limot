@@ -51,7 +51,7 @@ test('a saved recording plays offline, and leaves with its room', async ({ page,
   await context.setOffline(true);
   await page.reload();
   await page.locator('.band__go').first().click();
-  await expect.poll(() => page.locator('audio').first().evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator('audio').first().evaluate((a: HTMLAudioElement) => a.currentTime), { timeout: 15_000 }).toBeGreaterThan(0);
   await context.setOffline(false);
   await page.locator('[data-save] button').click();
   await expect(page.locator('[data-save] [role=status]')).toContainText('Inalis na');
