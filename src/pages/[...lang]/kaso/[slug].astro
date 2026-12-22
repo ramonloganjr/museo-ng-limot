@@ -72,7 +72,7 @@ const cpiYear = Math.max(...Object.keys(content.cpi.values).map(Number));
     <section class="sheet" aria-labelledby="tala">
       <h2 id="tala">{fil ? 'Ano ang nasa rekord' : 'What the record says'}</h2>
       <div>
-        <ul class="facts">{file.claims.map((k) => <li><T text={k.statement} lang={lang} />{k.attribution && <small><T text={k.attribution} lang={lang} />.</small>}</li>)}</ul>
+        <ul class="facts">{file.claims.map((k) => <li><T text={k.statement} lang={lang} />{k.attribution && <>{' '}<small><T text={k.attribution} lang={lang} />.</small></>}</li>)}</ul>
         <Sources claims={file.claims} lang={lang} context={plain(c.title[lang])} />
       </div>
     </section>

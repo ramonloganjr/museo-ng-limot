@@ -27,6 +27,7 @@ const groups = [
     data-none={fil ? 'Walang tumugma sa "%q". Subukan ang mas maikling salita, o tingnan ang listahan sa ibaba.' : 'Nothing matches "%q". Try a shorter word, or use the list below.'}
     data-some={fil ? '%n pahina ang may "%q"' : '%n pages mention "%q"'}
     data-one={fil ? '1 pahina ang may "%q"' : '1 page mentions "%q"'}
+    data-busy={fil ? 'Hinahanap…' : 'Searching…'} data-more={fil ? 'Ipakita ang %n pa' : 'Show %n more'}
     data-failed={fil ? 'Hindi ma-load ang paghahanap. Nasa ibaba pa rin ang buong listahan.' : 'Search could not load. The full list is still below.'}>
     <h1>{fil ? 'Talaan ng museo' : 'Index of the museum'}</h1>
     <form action="#listahan">
@@ -34,6 +35,7 @@ const groups = [
       <div><input id="q" type="search" autocomplete="off" enterkeyhint="search" /><button class="plainbtn" type="submit">{fil ? 'Hanapin' : 'Search'}</button></div>
       <p role="status"></p>
       <ol class="hits"></ol>
+      <button class="plainbtn" type="button" data-more-button hidden></button>
     </form>
     <div id="listahan" class="toc-groups">
       {groups.map((g) => <section><h2>{g.name}</h2><ul class="toc">{g.items.map((i) => { const [p, hash] = i.path.split('#'); return <li><a href={`${href(p!, lang)}${hash ? `#${hash}` : ''}`}><span>{plain(i.text)}</span> <span class="typed">{i.tag}</span></a></li>; })}</ul></section>)}

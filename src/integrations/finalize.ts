@@ -133,8 +133,14 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
   }
 
   // 3. Search index, made from pages that opted in.
+  // On screen a label and its value stand apart because of the layout. Pagefind sees only the tags, and would index "PETSADisyembre"
+  // as one word nobody can find. So it gets a space wherever one element ends and the next begins.
   const { index } = await pagefind.createIndex({});
-  await index!.addDirectory({ path: dist });
+  for (const p of pages) {
+    if (!p.html.includes('data-pagefind-body')) continue;
+    const { errors } = await index!.addHTMLFile({ sourcePath: relative(dist, p.file).replaceAll('\\', '/'), content: p.html.replace(/(<\/[a-z][a-z0-9]*>)(?=<[a-z])/gi, '$1 ') });
+    if (errors.length) throw new Error(`The search index refused ${p.path}: ${errors.join('; ')}`);
+  }
   await index!.writeFiles({ outputPath: join(dist, 'pagefind') });
   await pagefind.close();
   // The museum has its own search page, so Pagefind's ready-made interfaces are not shipped.

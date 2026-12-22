@@ -7,6 +7,7 @@
 .find form div { display: flex; flex-wrap: wrap; gap: .6rem; }
 .find input { flex: 1 1 14rem; min-width: 0; max-width: 34rem; min-height: 3rem; padding: .3rem .8rem; border: var(--line); border-radius: 0; background: var(--bond); font-size: 1.125rem; }
 .hits { display: grid; gap: 1rem; }
+.find form > button { justify-self: start; }
 .hits a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: 1.1875rem; }
 .hits mark { background: var(--folder); color: var(--folder-ink); }
 /* Set like the index at the back of a book: narrow columns, no boxes. */
