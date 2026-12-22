@@ -1,6 +1,10 @@
 /* A bound ledger: ruled lines, one double line, and one blank column. */
 .life-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) .6rem; display: grid; gap: 1rem; }
 .life-head h1 { font-size: clamp(min(3.5rem, 16vw), min(16.5vw, 26svh), 17rem); line-height: .98; max-width: 7em; }
+/* On a laptop the question, the four boxes, and the button must fit in one window. */
+@media (min-width: 60rem) { .life-head { padding-top: clamp(1.8rem, 5svh, 5rem); } .life-head h1 { font-size: min(16.5vw, 19svh, 17rem); } }
+/* A shared year is about what comes after it. */
+.life-head--year h1 { font-size: clamp(min(2.6rem, 13vw), min(9vw, 13svh), 9rem); max-width: 13em; }
 .life-head p { font-size: clamp(1.0625rem, 1rem + .4vw, 1.4rem); max-width: 40ch; }
 
 .life { display: grid; }
@@ -23,15 +27,15 @@
 .life__lead { max-width: 44ch; }
 .life__sum h3 { font: 700 1.0625rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; margin-top: .6rem; }
 .sums { border-top: var(--line); }
-.sums > div { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.sums > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
 .sums dt { font-weight: 600; }
-.sums dd.typed { text-align: right; font-size: 1.0625rem; }
-.sums__note { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.45; }
+.sums dd.typed { margin-left: auto; text-align: right; font-size: 1.0625rem; }
+.sums__note { flex: 1 0 100%; font-size: .9375rem; line-height: 1.45; }
 .life__warn { font-weight: 600; }
 .life__share { display: grid; gap: .4rem; justify-items: start; padding-top: .6rem; }
 .life__share p { font-size: .9375rem; }
 
-.life__book { padding: clamp(2rem, 4vw, 4rem) var(--gutter) 0; scroll-margin-top: 0; }
+.life__book { container-type: inline-size; padding: clamp(2rem, 4vw, 4rem) var(--gutter) 0; scroll-margin-top: 0; }
 .life__book table { width: 100%; }
 /* The first two columns take what they need, up to a share of the page, so large text leaves room for the case. */
 .life__book caption { text-align: left; font: 800 clamp(2.1rem, 1.6rem + 2vw, 3.6rem)/1.02 var(--narrow); font-stretch: 62%; word-spacing: .07em; padding-bottom: .8rem; }
@@ -41,7 +45,7 @@
 .life__book td { overflow-wrap: anywhere; }
 .life__book tbody th { width: min(4.2rem, 20vw); font-weight: 400; text-align: left; vertical-align: baseline; padding: .28rem .8rem .28rem 0; }
 .life__book td { vertical-align: baseline; padding: .28rem 0 .28rem .8rem; }
-.life__book .age, .life__book thead th:nth-child(2) { width: min(4.6rem, 20vw); padding: .28rem min(.8rem, 2.5vw) .28rem min(.6rem, 2vw); border-inline: 3px double var(--rule); }
+.life__book .age, .life__book thead th:nth-child(2) { width: min(4.6rem, 27vw); padding: .28rem min(.8rem, 2.5vw) .28rem min(.6rem, 2vw); border-inline: 3px double var(--rule); }
 .life__book thead th:nth-child(3) { padding-left: .8rem; }
 .life__book thead th { overflow-wrap: anywhere; }
 .life__book .age { font: 700 min(1.25rem, 7vw)/1.2 var(--typed); color: var(--link); text-align: right; font-variant-numeric: tabular-nums; }
@@ -49,7 +53,7 @@
 .life__book small { font: 400 .9375rem/1.4 var(--text); font-stretch: 100%; word-spacing: 0; color: var(--ink); }
 .life__case { padding-bottom: .5rem; }
 .life__case p { font-size: .9375rem; line-height: 1.4; }
-.ditto { display: inline-flex; gap: .8rem; align-items: baseline; padding-left: 1.2rem; }
+.ditto { display: inline-flex; flex-wrap: wrap; gap: 0 .8rem; align-items: baseline; padding-left: min(1.2rem, 5vw); }
 .ditto [aria-hidden] { font: 800 1.5rem/.9 var(--narrow); }
 .is-birth { border-top: 4px solid var(--link); }
 .is-birth td:last-child { font-weight: 700; }
@@ -67,9 +71,18 @@
   .life[data-born] .life__sum { position: sticky; top: 0; padding-right: 0; }
   .life[data-born] .life__book { padding-left: 5vw; }
   .life__big .cut { font-size: clamp(6rem, 11.5vw, 15rem); }
-  .life:not([data-born]) .life__case { display: grid; grid-template-columns: 1fr 24rem; gap: 2rem; align-items: baseline; padding: 0; }
+  .life:not([data-born]) .life__case { display: grid; grid-template-columns: minmax(45%, 1fr) minmax(0, 24rem); gap: 2rem; align-items: baseline; padding: 0; }
   .life__book tbody th, .life__book thead th:first-child { width: 6rem; }
   .life__book .age, .life__book thead th:nth-child(2) { width: 6.4rem; }
 }
 /* A short or zoomed window must be able to scroll past the summary. */
 @media (min-width: 60rem) and (max-height: 62rem) { .life[data-born] .life__sum { position: static; } }
+
+:root[data-lite] .life__big .cut { font-size: min(21vw, 9.5rem); }
+
+/* rem here is the reader's own text size, so this answers to large text as well as to small phones. */
+@container (max-width: 15rem) {
+  .life__book tr { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .life__book tbody th, .life__book .age, .life__book thead th:nth-child(-n + 2) { flex: 1 0 40%; width: auto; }
+  .life__book thead th:nth-child(3), .life__book td:last-child { flex: 1 0 100%; padding-left: 0; }
+}

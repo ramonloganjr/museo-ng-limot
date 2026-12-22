@@ -15,7 +15,8 @@
 .strip__piece { background: repeating-linear-gradient(90deg, transparent 0 calc(10vw - 1px), #17203d4d calc(10vw - 1px) 10vw), var(--folder); }
 .strip[data-torn='right'] .strip__piece { clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 11%, calc(100% - 7px) 23%, calc(100% - 2px) 36%, calc(100% - 9px) 49%, calc(100% - 1px) 61%, calc(100% - 6px) 74%, calc(100% - 2px) 87%, calc(100% - 7px) 100%, 0 100%); }
 .strip[data-torn='both'] .strip__piece { clip-path: polygon(5px 0, calc(100% - 3px) 0, 100% 11%, calc(100% - 7px) 23%, calc(100% - 2px) 36%, calc(100% - 9px) 49%, calc(100% - 1px) 61%, calc(100% - 6px) 74%, calc(100% - 2px) 87%, calc(100% - 7px) 100%, 2px 100%, 8px 86%, 1px 72%, 6px 58%, 0 44%, 7px 30%, 2px 15%); }
-.strip__num { position: absolute; inset-block: 0; display: flex; align-items: center; gap: .16em; font-size: clamp(3.6rem, 9vw, 8.4rem); line-height: 1; color: var(--folder-ink); max-width: none; }
+.strip__num { position: absolute; inset-block: 0; display: flex; align-items: center; gap: .16em; font-size: clamp(min(3.6rem, 17vw), 9vw, 8.4rem); line-height: 1; color: var(--folder-ink); max-width: none; }
+.strip__num span { white-space: nowrap; }
 .strip__num small { font: 600 .9375rem/1.2 var(--text); max-width: 9em; word-spacing: 0; }
 .strip[data-place='on'] .strip__num { left: var(--gutter); }
 .strip[data-place='after'] .strip__num { position: static; padding-left: 1rem; color: var(--ink); }
@@ -43,9 +44,10 @@
 
 /* 2. The letter: a stack of seven sheets, read like evidence with notes in the margin. */
 .s-pirma { padding: 0 var(--gutter) clamp(5rem, 10vw, 11rem); display: grid; gap: 2.4rem; }
-.letters { position: relative; padding: 0 0 2.4rem; }
+.letters { container-type: inline-size; position: relative; padding: 0 0 2.4rem; }
 .letter { position: relative; z-index: 1; background: var(--bond); border: var(--line); padding: clamp(1.4rem, 4vw, 3.4rem) clamp(1rem, 4vw, 3.2rem) clamp(1.8rem, 4vw, 3rem); font-family: var(--typed); display: grid; gap: 1.1rem; font-size: 1rem; line-height: 1.5; box-shadow: 6px 6px 0 -1.5px var(--bond), 6px 6px 0 0 var(--ink), 12px 12px 0 -1.5px var(--bond), 12px 12px 0 0 var(--ink), 18px 18px 0 -1.5px var(--bond), 18px 18px 0 0 var(--ink), 24px 24px 0 -1.5px var(--bond), 24px 24px 0 0 var(--ink), 30px 30px 0 -1.5px var(--bond), 30px 30px 0 0 var(--ink), 36px 36px 0 -1.5px var(--bond), 36px 36px 0 0 var(--ink); margin-right: 38px; margin-bottom: 38px; }
-.letter dl { display: grid; grid-template-columns: auto 1fr; gap: .1rem 1rem; }
+.letter dl { display: grid; grid-template-columns: fit-content(38%) minmax(0, 1fr); gap: .1rem 1rem; }
+@container (max-width: 15rem) { .letter dl { grid-template-columns: minmax(0, 1fr); } .letter dt { margin-top: .6rem; } }
 .letter mark { background: var(--folder); color: var(--folder-ink); padding: .1em .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .letter__sign svg { width: 13rem; color: var(--carbon); }
 .notes { display: grid; gap: 1.2rem; }

@@ -12,4 +12,21 @@
 .toc-groups { columns: 17rem; column-gap: 4vw; column-rule: 1px solid var(--rule); }
 .toc-groups section { break-inside: avoid; padding-bottom: 1.8rem; }
 .toc-groups h2, .find h2 { font-size: 1.75rem; border-bottom: var(--line); padding-bottom: .3rem; }
-.toc a { display: flex; align-items: center; min-height: var(--tap); border-bottom: 1px solid var(--rule); }
+.toc a span:first-child { text-decoration: underline; }
+.toc .typed { flex: none; font-size: .875rem; color: var(--ink); }
+.toc a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .3rem; text-decoration: none; min-height: var(--tap); border-bottom: 1px solid var(--rule); }
+
+/* An OUT guide: the tab stands above the row of folders so a clerk sees the gap at once. */
+.out { padding: clamp(2rem, 5svh, 5rem) var(--gutter) 0; }
+.out__tab { width: max-content; max-width: 100%; margin: 0 0 -1.5px auto; padding: .16em .3em 0; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: .09em .09em 0 0; background: var(--folder); color: var(--folder-ink); font-size: clamp(min(7rem, 34vw), min(24vw, 30svh), 22rem); line-height: .8; position: relative; }
+.out__card { border: 1.5px solid var(--ink); background: var(--folder); color: var(--folder-ink); padding: clamp(1.2rem, 3vw, 3rem); display: grid; gap: 1.6rem; }
+.out__card h1 { font-size: clamp(min(2.4rem, 12vw), 1.6rem + 3vw, 5.4rem); max-width: 9em; }
+.out__side { display: grid; gap: 1.2rem; align-content: start; }
+.out__side dl { border-block: 1.5px solid #17203d; }
+.out__side dl div { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: .5rem 0; }
+.out__side dl div + div { border-top: 1px dashed #17203d; }
+.out__side dt { flex: 0 0 5.6rem; font-weight: 700; }
+.out__side dd { flex: 1 1 12rem; }
+.out__side .pull { margin-left: calc(clamp(1.2rem, 3vw, 3rem) * -1); padding-left: clamp(1.2rem, 3vw, 3rem); }
+@media (min-width: 60rem) { .out__card { grid-template-columns: 7fr 5fr; gap: 4vw; } }
+@media (min-width: 60rem) { .out__side .pull { margin-left: 0; border-left: 1.5px solid var(--ink); } }

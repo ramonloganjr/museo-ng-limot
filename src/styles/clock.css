@@ -30,3 +30,7 @@
   .punch { grid-column: 1; align-self: start; }
   .card__state { grid-column: 2 / -1; }
 }
+
+/* A number may never break across lines: "4,66" is a different fact. In Lite Mode the font is unknown, so the count is sized for the widest one. */
+.clock__n, .card__days b { white-space: nowrap; }
+:root[data-lite] .clock__n { font-family: system-ui, sans-serif; font-size: min(33vw, 48svh); }

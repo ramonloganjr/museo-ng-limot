@@ -65,6 +65,7 @@
   }
   /* Manila stays manila after dark, so it always takes the light-mode inks. */
   .on-folder {
+    --line: 1.5px solid #17203d;
     --ink: #17203d;
     --link: #2b4ba0;
     --stamp: #9e1b1b;
@@ -74,7 +75,9 @@
     color: var(--ink);
   }
   /* Lite Mode uses the phone's own fonts, which saves the largest download on the page. */
-  :root[data-lite] { --text: system-ui, sans-serif; --narrow: 'Roboto Condensed', 'Arial Narrow', sans-serif-condensed, system-ui, sans-serif; --typed: ui-monospace, monospace; }
+  /* The stand-ins are fonts the phone already has, so Lite Mode downloads nothing and keeps the same line breaks. */
+  :root[data-lite] .tab { font-size: 1.1rem; }
+  :root[data-lite] { --text: 'Museo Text Stand-in', system-ui, sans-serif; --narrow: 'Museo Narrow Stand-in', 'Roboto Condensed', 'Arial Narrow', sans-serif-condensed, system-ui, sans-serif; --typed: ui-monospace, monospace; }
 }
 
 @layer base {
@@ -123,10 +126,19 @@
   .tab[aria-current] { min-height: calc(var(--tap) + .55rem); border-bottom-color: var(--folder); font-weight: 800; }
   [data-surface='paper'] .tab[aria-current] { background: var(--paper); color: var(--ink); border-bottom-color: var(--paper); }
   @media (max-width: 21.5rem) { .tabs { gap: 0 .1rem; } .tab { padding-inline: .27rem; } }
+  /* A folded phone: one line each for the label, the name, and the tabs, so the page itself comes first. */
+  @media (max-width: 19rem) {
+    .sample { font-size: .8125rem; }
+    .top__row { gap: 0 .6rem; }
+    .wordmark { font-size: 1.25rem; }
+    .top__tool { font-size: .875rem; gap: .35rem; }
+    .tabs { gap: 0; }
+    .tab { padding-inline: .2rem; font-size: .9375rem; font-stretch: 62%; }
+  }
   @media (min-width: 48rem) { .tabs { gap: 0 .5rem; } .tab { padding-inline: 1.25rem; font-size: 1.0625rem; font-stretch: 80%; } }
 
   /* The main action is a folder tab that sticks out of the sheet's left edge. */
-  .pull { display: inline-flex; align-items: center; min-height: 3.5rem; padding: .7rem 2.3rem .7rem var(--gutter); margin-left: calc(var(--gutter) * -1); background: var(--folder); color: var(--folder-ink); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 .6rem .6rem 0; font-family: var(--narrow); font-stretch: 72%; font-weight: 800; font-size: 1.45rem; line-height: 1.1; text-decoration: none; transition: padding var(--turn) var(--ease-paper); cursor: pointer; }
+  .pull { text-align: left; display: inline-flex; align-items: center; min-height: 3.5rem; padding: .7rem 2.3rem .7rem var(--gutter); margin-left: calc(var(--gutter) * -1); background: var(--folder); color: var(--folder-ink); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 .6rem .6rem 0; font-family: var(--narrow); font-stretch: 72%; font-weight: 800; font-size: 1.45rem; line-height: 1.1; text-decoration: none; transition: padding var(--turn) var(--ease-paper); cursor: pointer; }
   .pull:hover { padding-right: 3.2rem; text-decoration: underline; }
   .on-folder .pull { background: #fff; }
 

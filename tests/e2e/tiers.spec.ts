@@ -54,6 +54,18 @@ test.describe('Core', () => {
     await readable(page);
     expect(await sideways(page)).toBeLessThanOrEqual(0);
   });
+  test('Lite Mode never breaks a number across two lines, whatever font the phone has', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('museo:lite', '1'));
+    for (const font of ['', 'Verdana, sans-serif']) {
+      for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.card__days b'], ['/panahon/1998/', '.life__big .cut']] as const) {
+        await page.goto(path);
+        if (font) await page.evaluate((f) => { document.documentElement.style.setProperty('--narrow', f); document.documentElement.style.setProperty('--text', f); }, font);
+        const lines = await page.locator(number).evaluateAll((els) => els.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; }));
+        expect(Math.max(...lines), `${number} in ${font || 'the usual font'}`).toBe(1);
+        expect(await sideways(page), path).toBeLessThanOrEqual(0);
+      }
+    }
+  });
   test('Lite Mode turns on by itself when the browser asks to save data', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
     await page.goto('/');

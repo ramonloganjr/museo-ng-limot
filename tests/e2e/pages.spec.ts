@@ -15,16 +15,32 @@ for (const path of PAGES) {
     const levels = await page.locator('h1,h2,h3,h4').evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
     levels.forEach((l, i) => i && expect(l - levels[i - 1]!, `heading ${i + 1} of ${path}`).toBeLessThanOrEqual(1));
 
+    // A squeezed column can stack a word one letter per line without ever overflowing.
+    const stacked = () => page.evaluate(() => {
+      const bad: string[] = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const text = n.textContent!.trim();
+        if (text.length < 5 || !n.parentElement!.checkVisibility() || n.parentElement!.closest('.hidden, svg, script, style')) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (lines > 1 && text.length / lines < 3) bad.push(`"${text.slice(0, 30)}" on ${lines} lines`);
+      }
+      return bad;
+    });
     // 280 is a folded phone. 320 is a 1280px window at 400% zoom.
     const widths = info.project.name === 'phone' ? [280, 320, 360, 600] : [768, 1024, 1440, 2560, 3840];
     for (const width of widths) {
       await page.setViewportSize({ width, height: width === 320 ? 256 : 800 });
       expect(await sideways(page), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
+      expect(await stacked(), `squeezed words at ${width}px`).toEqual([]);
     }
     await page.setViewportSize(info.project.use.viewport!);
     // Text at twice the size, on the narrowest phone we test for it.
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     expect(await sideways(page), 'sideways scroll with 200% text').toBeLessThanOrEqual(0);
+    expect(await stacked(), 'squeezed words with 200% text').toEqual([]);
     await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
 
     for (const colorScheme of ['light', 'dark'] as const) {

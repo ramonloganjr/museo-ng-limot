@@ -3,9 +3,10 @@
 .log-head h1 { max-width: 6em; }
 .log { width: calc(100% - var(--gutter) * 2); margin: 0 var(--gutter); }
 .log thead th { text-align: left; font-size: .875rem; padding: .6rem .8rem .6rem 0; border-bottom: var(--line); }
+.log thead th:last-child { text-align: right; padding-right: 0; }
 .log tbody tr { border-bottom: 1px solid var(--rule); }
 .log tbody th { text-align: left; font-weight: 400; padding: .8rem 1rem 1.2rem 0; }
-.log th, .files th, .tally th { overflow-wrap: anywhere; }
+.log tbody th, .files tbody th, .tally tbody th { overflow-wrap: anywhere; }
 .log td, .files td { white-space: nowrap; }
 .log td { vertical-align: top; padding: 1.25rem 1rem 0 0; }
 .log a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: clamp(1.8rem, 1.4rem + 1.9vw, 3.6rem); }
@@ -38,7 +39,7 @@
 .rank li { counter-increment: r; display: flex; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); font-weight: 600; }
 .rank li::before { content: counter(r); font: 700 1rem/1.5 var(--typed); }
 .tally, .files { width: 100%; }
-.tally th, .tally td, .files th, .files td { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.tally th, .tally td, .files th, .files td { text-align: left; padding: .45rem min(1rem, 2.4vw) .45rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
 .tally thead th, .files thead th { font-weight: 600; font-size: .875rem; border-bottom: var(--line); }
 .tally td:last-child { width: 55%; font: 800 1.4rem/1 var(--narrow); letter-spacing: .12em; }
 .files a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }

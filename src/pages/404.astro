@@ -1,12 +1,11 @@
 ---
-import '../styles/find.css';
+import OutCard from '../components/OutCard.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="fil" path="/404/" index={false} isSample={false} surface="paper" title="Wala rito ang pahinang iyan" description="Maaaring lumang link ito o may maling letra sa address.">
-  <section class="find">
-    <h1>Walang laman ang folder na ito</h1>
-    <p>Maaaring luma ang link o may maling letra sa address. Kung tala ito ng isang kaso na itinama namin, nasa <a href="/metodo/pagwawasto/">listahan ng pagwawasto</a> iyon.</p>
+  <OutCard title="Walang laman ang folder na ito" rows={[{ name: 'Dahilan', text: 'Luma ang link, o may maling letra sa address.' }]}>
+    <p>Kung tala ito ng isang kaso na itinama namin, nasa <a href="/metodo/pagwawasto/">listahan ng pagwawasto</a> iyon.</p>
     <p lang="en">There is nothing at this address. The link may be old or mistyped. If a record was corrected, it is in the <a href="/en/metodo/pagwawasto/">corrections log</a>.</p>
     <p><a class="pull" href="/hanap/">Hanapin sa museo</a></p>
-  </section>
+  </OutCard>
 </Base>

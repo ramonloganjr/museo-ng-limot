@@ -17,10 +17,14 @@
 .money { display: grid; gap: 2rem; }
 .money__group { border-top: var(--line); padding-top: .8rem; }
 .money__group ul { margin-top: .6rem; }
-.money__group li { max-width: none; display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
-.money__group b { text-align: right; font-size: 1.125rem; }
+.money__group li { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.2rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
+/* The amount drops to its own line when it is long, so the label is never squeezed. */
+.money__group li > span { flex: 1 1 45%; }
+.money__group li > small { flex: 1 0 100%; }
+.money__group b { margin-left: auto; text-align: right; font-size: 1.125rem; }
 .money__now { grid-column: 1 / -1; text-align: right; }
 .money small, .facts small { font-size: .9375rem; }
+.money li > :first-child small { display: block; }
 .facts li { padding: .8rem 0; border-top: 1px solid var(--rule); display: grid; gap: .2rem; }
 .facts li:first-child { border-top: var(--line); }
 .facts del { text-decoration-thickness: .1em; }

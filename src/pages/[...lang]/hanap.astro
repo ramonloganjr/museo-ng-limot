@@ -10,11 +10,17 @@ const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 const memos = (await getCollection('method', (m) => m.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 const used = content.tricks.filter((x) => published.some((f) => f.case.tricks.includes(x.id)));
+const thisYear = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Manila', year: 'numeric' }).format(new Date());
+const tagOf = (f: (typeof published)[number]) => {
+  const years = f.case.dateRanges.flatMap((d) => [d.from.slice(0, 4), d.to?.slice(0, 4) ?? thisYear]).sort();
+  return years[0] === years.at(-1) ? years[0]! : `${years[0]}-${years.at(-1)}`;
+};
+// Every line says what is inside, the way a records clerk labels a drawer.
 const groups = [
-  { name: fil ? 'Mga silid' : 'Rooms', items: [...rooms.map((r) => ({ path: `/silid/${r.id}/`, text: r.title[lang] })), { path: '/panahon/', text: 'Sa Panahon Mo' }, { path: '/orasan/', text: 'Orasan ng Hustisya' }] },
-  { name: fil ? 'Mga kaso' : 'Cases', items: published.map((f) => ({ path: `/kaso/${f.case.slug}/`, text: f.case.title[lang] })) },
-  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/#${x.id}`, text: x.name[lang] })) },
-  { name: fil ? 'Mga memo' : 'Memos', items: memos.map((m) => ({ path: `/metodo/${m.id.split('/')[1]}/`, text: m.data.subject })) },
+  { name: fil ? 'Mga silid' : 'Rooms', items: [...rooms.map((r) => ({ path: `/silid/${r.id}/`, text: r.title[lang], tag: fil ? `${r.scenes.length} eksena` : `${r.scenes.length} scenes` })), { path: '/panahon/', text: 'Sa Panahon Mo', tag: `1950-${thisYear}` }, { path: '/orasan/', text: 'Orasan ng Hustisya', tag: fil ? `${published.length} orasan` : `${published.length} clocks` }] },
+  { name: fil ? 'Mga kaso' : 'Cases', items: published.map((f) => ({ path: `/kaso/${f.case.slug}/`, text: f.case.title[lang], tag: tagOf(f) })) },
+  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/#${x.id}`, text: x.name[lang], tag: `${published.filter((f) => f.case.tricks.includes(x.id)).length} ${fil ? 'sa' : 'of'} ${published.length}` })) },
+  { name: fil ? 'Mga memo' : 'Memos', items: memos.map((m) => ({ path: `/metodo/${m.id.split('/')[1]}/`, text: m.data.subject, tag: `Memo ${String(m.data.order).padStart(2, '0')}` })) },
 ];
 ---
 <Base lang={lang} path="/hanap/" index={false} surface="paper" title={fil ? 'Hanapin' : 'Search'} description={fil ? 'Listahan ng lahat ng nasa museo.' : 'A list of everything in the museum.'}>
@@ -31,7 +37,7 @@ const groups = [
       <ol class="hits"></ol>
     </form>
     <div id="listahan" class="toc-groups">
-      {groups.map((g) => <section><h2>{g.name}</h2><ul class="toc">{g.items.map((i) => { const [p, hash] = i.path.split('#'); return <li><a href={`${href(p!, lang)}${hash ? `#${hash}` : ''}`}>{plain(i.text)}</a></li>; })}</ul></section>)}
+      {groups.map((g) => <section><h2>{g.name}</h2><ul class="toc">{g.items.map((i) => { const [p, hash] = i.path.split('#'); return <li><a href={`${href(p!, lang)}${hash ? `#${hash}` : ''}`}><span>{plain(i.text)}</span> <span class="typed">{i.tag}</span></a></li>; })}</ul></section>)}
     </div>
   </section>
 </Base>
