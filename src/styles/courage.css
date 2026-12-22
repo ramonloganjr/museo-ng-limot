@@ -1,0 +1,47 @@
+/* A hall with one word painted on each wall. The word fills the wall, and the work hangs under it. */
+.hall__ink { position: absolute; }
+.mark { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.hall__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 2rem; padding: 1.4rem var(--gutter) .9rem; }
+.hall__head h1 { font: 700 1.1875rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
+.deed { container-type: inline-size; padding: 0 var(--gutter); }
+.deed + .deed { margin-top: clamp(4.5rem, 10vw, 11rem); }
+.deed h2 { display: grid; gap: clamp(.9rem, 2vw, 2rem); border-top: .5rem solid var(--ink); padding-top: clamp(.8rem, 1.6vw, 1.8rem); }
+.deed__verb { display: block; font-size: min(var(--wide), 62svh); line-height: .84; white-space: nowrap; word-spacing: 0; padding-bottom: .1em; }
+.deed__verb[data-len='3'] { --wide: 73.7cqi; }
+.deed__verb[data-len='4'] { --wide: 55.3cqi; }
+.deed__verb[data-len='5'] { --wide: 44.2cqi; }
+.deed__verb[data-len='6'] { --wide: 36.9cqi; }
+.deed__verb[data-len='7'] { --wide: 31.6cqi; }
+.deed__verb[data-len='8'] { --wide: 27.7cqi; }
+.deed__verb[data-len='9'] { --wide: 24.6cqi; }
+.deed__verb[data-len='10'] { --wide: 22.1cqi; }
+.deed__verb[data-len='11'] { --wide: 20.1cqi; }
+.deed__verb[data-len='12'] { --wide: 18.4cqi; }
+.deed__verb[data-len='13'] { --wide: 17.0cqi; }
+.deed__verb[data-len='14'] { --wide: 15.8cqi; }
+.deed h2 span { font-size: clamp(1.6rem, 1.3rem + 1.6vw, 3.1rem); line-height: 1.08; max-width: 24em; }
+.deed__work { margin-top: clamp(1.4rem, 3vw, 3rem); display: grid; gap: .6rem; }
+.deed__work svg { width: 100%; height: auto; }
+.deed__rest { opacity: .42; }
+.deed__work figcaption { font-weight: 600; max-width: var(--measure); }
+.deed__say { margin-top: 1.6rem; display: grid; gap: .8rem; align-content: start; }
+.deed__who strong { display: block; font-size: 1.25rem; }
+.deed__case a { display: flex; align-items: center; width: fit-content; min-height: var(--tap); font-weight: 600; }
+.hall__why { margin-top: clamp(5rem, 10vw, 11rem); border-top: .5rem solid var(--ink); padding: clamp(1.4rem, 4vw, 4rem) var(--gutter) 0; display: grid; gap: 1.2rem 5vw; }
+.hall__why > div { display: grid; gap: .9rem; justify-items: start; }
+.hall__why p a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@container (min-width: 52rem) {
+  .deed__work { float: left; width: 56cqi; }
+  .deed__say { margin: clamp(1.4rem, 3vw, 3rem) 0 0 61cqi; }
+}
+.deed::after { content: ''; display: block; clear: both; }
+@media (min-width: 60rem) { .hall__why { grid-template-columns: 5fr 7fr; } .hall__why h2 { font-size: clamp(2.2rem, 3.4vw, 4rem); } }
+/* The marks are set down row by row, the way the work was done. Only the drawing moves, and the count is already printed. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root:not([data-lite]) .deed__work svg { animation: tallying linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  }
+}
+@keyframes tallying { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(0 0 0 0); } }
+@media print { .deed__work svg { animation: none !important; } .deed { break-inside: avoid; } }
+@media (forced-colors: active) { .mark { stroke: CanvasText; } .deed__rest { opacity: 1; } }

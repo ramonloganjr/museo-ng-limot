@@ -1,0 +1,62 @@
+---
+/**
+ * Palusot Bingo. The page is the card. General excuses only: the build stops if one names a person.
+ * Marks live in the page and nowhere else. Finished lines are found by CSS, so it plays without a script.
+ */
+import '../../../styles/bingo.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import SaveRoom from '../../../components/SaveRoom.astro';
+import T from '../../../components/T.astro';
+import { palusot } from '../../../data/site.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (palusot ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const items = palusot!.items;
+// The printed card spreads the list out, so the first card is not the first sixteen lines of the drawer below.
+const first = Array.from({ length: 16 }, (_, i) => items[(i * 7) % items.length]!);
+---
+<Base lang={lang} path="/silid/palusot-bingo/" tab="room" card="palusot-bingo" surface="paper" isSample={false}
+  title="Palusot Bingo"
+  description={fil ? `${items.length} palusot na maririnig sa hearing, at ang tanong na kasunod ng bawat isa. Walang pinatutungkulang tao.` : `${items.length} excuses heard at hearings, and the question that comes after each. None points to a person.`}>
+  <div class="bingo sheet-head" data-from="room">
+    <header class="bingo__head">
+      <h1>{fil ? 'Palusot Bingo' : 'Palusot Bingo'}</h1>
+      <p>{fil ? 'Buksan habang may hearing. Butasan ang palusot na marinig mo. Lalabas ang tanong na kasunod nito.' : 'Open this during a hearing. Punch the excuse you hear. The question that comes next will appear.'}</p>
+    </header>
+    <form class="bingo__card" aria-label={fil ? 'Ang card mo' : 'Your card'}>
+      <ul>
+        {first.map((x, i) => (
+          <li class="spot">
+            <label><input type="checkbox" value={i} autocomplete="off" /><span class="spot__says cut"><T text={x.says} lang={lang} /></span><span class="spot__hole" aria-hidden="true"></span></label>
+          </li>
+        ))}
+      </ul>
+      <p class="bingo__line"><strong class="cut">{fil ? 'Bingo. Wala pa ring sagot.' : 'Bingo. Still no answer.'}</strong></p>
+      <div class="bingo__tools" hidden><button class="plainbtn" type="button" data-new>{fil ? 'Ibang card' : 'Another card'}</button><button class="plainbtn" type="reset">{fil ? 'Burahin ang mga butas' : 'Clear the holes'}</button></div>
+      <p class="hidden" role="status" data-line={fil ? 'Bingo. Wala pa ring sagot.' : 'Bingo. Still no answer.'} data-fresh={fil ? 'Bagong card. Walang butas.' : 'New card. No holes.'}></p>
+    </form>
+    <section class="asks" aria-labelledby="itanong">
+      <h2 id="itanong">{fil ? 'Itanong ito' : 'Ask this'}</h2>
+      <p class="asks__none">{fil ? 'Wala ka pang binubutasan.' : 'Nothing punched yet.'}</p>
+      <ul>{first.map((x, i) => <li data-q={i}><span class="label">"<T text={x.says} lang={lang} />"</span><strong><T text={x.ask} lang={lang} /></strong></li>)}</ul>
+    </section>
+  </div>
+  <section class="bingo__all">
+    <h2>{fil ? 'Hindi sagot ang palusot. Hindi rin ito patunay.' : 'An excuse is not an answer. It is not proof either.'}</h2>
+    <div>
+      <p>{fil ? 'Puwedeng totoo ang sinasabi ng tao. Kaya tanong ang kasunod, hindi hatol. Walang binabanggit na tao, partido, o opisina ang card.' : 'What someone says may be true. That is why a question comes next, not a verdict. The card names no person, party, or office.'}</p>
+      <p>{fil ? 'Dalawang bagay ang sadyang wala rito: ang kalusugan ng isang tao, at ang pagtangging magsalita laban sa sarili. Karapatan ang ikalawa. Hindi ito palusot.' : 'Two things are left out on purpose: a person\'s health, and refusing to testify against oneself. The second is a right. It is not an excuse.'}</p>
+      <details class="drawer">
+        <summary>{fil ? `Lahat ng ${items.length} palusot at ang kasunod na tanong` : `All ${items.length} excuses and the question after each`}</summary>
+        <dl class="drawer__in excuses">{items.map((x) => <div data-item><dt>"<T text={x.says} lang={lang} />"</dt><dd><T text={x.ask} lang={lang} /></dd></div>)}</dl>
+      </details>
+      <p>{fil ? 'Walang ipinapadala at walang naka-save. Kapag isinara mo ang pahina, mawawala ang mga butas.' : 'Nothing is sent and nothing is kept. When you close the page, the holes are gone.'}</p>
+      <p><a href={href('/paraan/', lang)}>{fil ? 'Ang mga paraan sa likod ng mga palusot' : 'The tricks behind the excuses'}</a></p>
+      <SaveRoom path="/silid/palusot-bingo/" lang={lang} />
+    </div>
+  </section>
+  <FiveMinutes id="ombudsman-info" lang={lang} />
+</Base>
+<script>import '../../../scripts/bingo.ts';</script>

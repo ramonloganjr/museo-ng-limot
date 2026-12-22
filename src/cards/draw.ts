@@ -11,12 +11,13 @@ import { Resvg } from '@resvg/resvg-js';
 import { engraving, wedges } from '../art/coin.ts';
 import { ACROSS, BUILDING, SQUARE } from '../art/buildings.ts';
 import { BANK, fallen, HOUSES, PALM, planned, RAIN, water } from '../art/flood.ts';
+import { waterline } from '../art/waterline.ts';
 import { TRICK_ART } from '../art/tricks.ts';
 import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, caseById, content, exhibits, featured, floors, lifetimeCases, prices, published, rooms, story, today, tricks, yearOf } from '../data/site.ts';
+import { anySample, caseById, content, deeds, exhibits, featured, floors, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
 import { formatDate, formatNumber, peso } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -153,8 +154,9 @@ const draw: Record<string, (lang: Lang) => string> = {
     return frame(lang, anySample, body, FOLDER);
   },
   silid: (lang) => {
-    const step = Math.min(96, 430 / exhibits.length);
-    const tabs = exhibits.map((x, i) => {
+    // A card is read at a glance, so it shows the first folders in the drawer and leaves the rest inside.
+    const step = 72;
+    const tabs = exhibits.slice(0, 6).map((x, i) => {
       const text = plain(x.name[lang]);
       const size = Math.round(step * 0.66);
       const w = (width(text, 'narrow') * size) / 100 + 60;
@@ -201,6 +203,31 @@ const draw: Record<string, (lang: Lang) => string> = {
     const about = fit(`${plain(f.case.title[lang])}. ${fil ? 'Tantiya ito.' : 'This is an estimate.'}`, 'text', 1072, 44, 32, 22);
     return frame(lang, anySample, block(PAD, TOP + 26, lead, 'narrow', PAPER) + block(PAD, Math.round(bottom(TOP + 26, lead) + 14), about, 'text', PAPER) + `<g fill="none" stroke="${PAPER}" stroke-width="1">${drawn}</g>`, INK, PAPER);
   },
+  'boses-ng-baha': (lang) => {
+    const fil = lang === 'fil';
+    const f = fit(fil ? 'Boses ng Baha' : 'Voices of the Flood', 'narrow', 1072, 210, 230, 90);
+    const depth = [BLUE, '#213b80', '#1a2b5c'];
+    const water = voices.slice(0, 3).map((v, i) => `<g transform="translate(0 ${170 + i * 110}) scale(.75 .8)"><path d="${waterline(v.levels)}" fill="${depth[i]}" fill-opacity=".87"/><rect y="199" width="1600" height="900" fill="${depth[i]}"/></g>`).join('');
+    const none = voices.every((v) => v.consent === null);
+    return frame(lang, voices.some((v) => v.isSample), block(PAD, TOP + 14, f, 'narrow') + water + block(PAD, 470, fit(none ? (fil ? 'Tunog lang muna. Wala pang boses.' : 'Only sounds for now. No voices yet.') : fil ? 'Makinig, o basahin.' : 'Listen, or read.', 'narrow', 1072, 60, 56, 36), 'narrow', PAPER), PAPER, PAPER);
+  },
+  'bulwagan-ng-tapang': (lang) => {
+    let y = TOP + 10;
+    let body = '';
+    for (const { d } of deeds.slice(0, 4)) { const size = 118; body += `<text x="${PAD - 4}" y="${Math.round(y + size * 0.78)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${d.verb[lang]}</text>`; y += size * 0.95; }
+    const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${deeds.length} people who did not look away.`, 'narrow', 440, 300, 84, 50);
+    return frame(lang, anySample, body + `<rect x="650" y="${TOP + 22}" width="8" height="420" fill="${INK}"/>` + block(700, TOP + 22, people, 'narrow'));
+  },
+  'palusot-bingo': (lang) => {
+    const says = palusot!.items.slice(0, 8).map((x) => plain(x.says[lang]));
+    const [cw, ch, top] = [300, 160, 234];
+    const cells = says.map((s, i) => {
+      const [x, y] = [(i % 4) * cw, top + Math.floor(i / 4) * ch];
+      const hole = i === 1 || i === 6;
+      return `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="${INK}" stroke-width="3"/>` + block(x + 22, y + 18, fit(s, 'narrow', cw - 44, 84, 38, 26), 'narrow') + `<circle cx="${x + cw - 46}" cy="${y + ch - 42}" r="28" fill="${hole ? FOLDER : 'none'}" stroke="${INK}" stroke-width="3"${hole ? '' : ' stroke-dasharray="7 6"'}/>`;
+    }).join('');
+    return frame(lang, false, cells + `<rect y="${top + ch * 2}" width="${W}" height="${H}" fill="${INK}"/>` + block(PAD, 40, fit('Palusot Bingo', 'narrow', 1072, 180, 190, 90), 'narrow'), PAPER, PAPER);
+  },
   metodo: (lang) => {
     const fil = lang === 'fil';
     const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
@@ -218,6 +245,20 @@ function yearCard(lang: Lang, year: number | null): string {
   const f = fit(lead, 'narrow', 1072, 200, 104, 56);
   const note = fil ? `Mula noong ${year}. ${l.cases.length} sa ${published.length} piling kaso sa museo.` : `Since ${year}. ${l.cases.length} of ${published.length} selected cases in the museum.`;
   return frame(lang, anySample, boxes + block(PAD, 280, f, 'narrow') + block(PAD, bottom(280, f) + 14, fit(note, 'text', 1072, 44, 30, 22), 'text'), FOLDER);
+}
+
+function wrappedCard(lang: Lang, year: number): string {
+  const w = years.find((y) => y.year === year)!;
+  const fil = lang === 'fil';
+  const holes = Array.from({ length: 5 }, (_, i) => `<circle cx="${200 + i * 200}" cy="${TOP + 16}" r="9" fill="${FOLDER}"/>`).join('');
+  const n = formatNumber(w.rulings);
+  const size = 430;
+  const x = PAD + (width(n, 'narrow') * size) / 100 + 46;
+  const head = fit(fil ? `desisyon ng hukuman noong ${year}` : `court ruling${w.rulings === 1 ? '' : 's'} in ${year}`, 'narrow', W - x - PAD, 210, 104, 56);
+  const rest = fil ? `${w.charges} charge ang wala pang pinal na resulta noon.` : `${w.charges} charge${w.charges === 1 ? '' : 's'} had no final result then.`;
+  const when = `${published.length} ${fil ? 'piling kaso sa museo.' : 'selected cases in the museum.'} ${fil ? 'Hanggang' : 'Counted up to'} ${formatDate(w.asOf, lang)}.`;
+  const y = bottom(TOP + 74, head) + 20;
+  return frame(lang, anySample, `<rect x="24" y="${TOP}" width="${W - 48}" height="470" fill="${PAPER}" stroke="${INK}" stroke-width="3"/><rect x="24" y="${TOP}" width="${W - 48}" height="32" fill="${INK}"/>${holes}<text x="${PAD - 6}" y="${TOP + 62 + Math.round(size * 0.76)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${n}</text>` + block(x, TOP + 74, head, 'narrow') + block(x, y, fit(rest, 'narrow', W - x - PAD, 110, 50, 32), 'narrow') + block(PAD, 492, fit(when, 'text', 1072, 40, 28, 20), 'text'), FOLDER);
 }
 
 function trickCard(lang: Lang, id: string): string {
@@ -249,12 +290,13 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story)),
+  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
+  ...years.map((y) => `wrapped-${y.year}`),
   ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),
   ...Array.from({ length: yearOf(today) - FIRST_YEAR + 1 }, (_, i) => `panahon-${FIRST_YEAR + i}`),
 ];
-export const cardSvg = (name: string, lang: Lang): string => (draw[name] ? draw[name](lang) : name.startsWith('kaso-') ? caseCard(lang, name.slice(5)) : name.startsWith('paraan-') ? trickCard(lang, name.slice(7)) : yearCard(lang, Number(name.slice(8))));
+export const cardSvg = (name: string, lang: Lang): string => (draw[name] ? draw[name](lang) : name.startsWith('kaso-') ? caseCard(lang, name.slice(5)) : name.startsWith('paraan-') ? trickCard(lang, name.slice(7)) : name.startsWith('wrapped-') ? wrappedCard(lang, Number(name.slice(8))) : yearCard(lang, Number(name.slice(8))));
 
 /** Unchanged cards are reused between builds. The key covers the drawing and the fonts. */
 const cache = resolve('node_modules/.cache/museo-cards');

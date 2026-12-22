@@ -13,6 +13,8 @@ const SLOW = 5000;
 /** A shared year link is never kept, because its address says which year was opened. */
 const PRIVATE = /\/panahon\/\d{4}\//;
 const isAsset = (path) => path.startsWith('/_astro/');
+/** Everything a saved room holds besides its page. The page's own script reads a saved recording straight from here. */
+const isFile = (path) => isAsset(path) || path.startsWith('/boses/');
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(__SHELL__)).then(() => self.skipWaiting()));
@@ -106,12 +108,12 @@ async function check(client) {
   if (known !== latest.version) {
     const saved = await caches.open(SAVED);
     const paths = new Set();
-    for (const name of [PAGES, SAVED]) for (const r of await (await caches.open(name)).keys()) { const p = new URL(r.url).pathname; if (!isAsset(p)) paths.add(p); }
+    for (const name of [PAGES, SAVED]) for (const r of await (await caches.open(name)).keys()) { const p = new URL(r.url).pathname; if (!isFile(p)) paths.add(p); }
     try {
       for (const path of paths) if (await store(path, await fetch(path, { cache: 'reload' }))) await tell({ type: 'updated', path });
       const wanted = new Set();
-      for (const [path, urls] of Object.entries(latest.rooms)) if (await saved.match(path)) for (const u of urls) { wanted.add(u); if (isAsset(u) && !(await saved.match(u))) await saved.add(u); }
-      for (const r of await saved.keys()) { const p = new URL(r.url).pathname; if (isAsset(p) && !wanted.has(p)) await saved.delete(r); }
+      for (const [path, urls] of Object.entries(latest.rooms)) if (await saved.match(path)) for (const u of urls) { wanted.add(u); if (isFile(u) && !(await saved.match(u))) await saved.add(u); }
+      for (const r of await saved.keys()) { const p = new URL(r.url).pathname; if (isFile(p) && !wanted.has(p)) await saved.delete(r); }
       const current = new Set(latest.assets);
       const assets = await caches.open(ASSETS);
       for (const r of await assets.keys()) if (!current.has(new URL(r.url).pathname)) await assets.delete(r);

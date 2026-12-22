@@ -1,5 +1,5 @@
-import type { AmountType, Source } from '../data/schema.ts';
-import type { LegalStatus } from '../data/legal.ts';
+import type { AmountType, Deed, Source } from '../data/schema.ts';
+import { LEGAL_STATUSES, type LegalStatus } from '../data/legal.ts';
 import type { Lang } from './text.ts';
 
 const dict = {
@@ -58,6 +58,19 @@ export const TALLY: Record<LegalStatus, Record<Lang, string>> = {
   convicted: { fil: 'nahatulan', en: 'convicted' },
   acquitted: { fil: 'napawalang-sala', en: 'acquitted' },
   dismissed: { fil: 'ibinasura', en: 'dismissed' },
+};
+
+/** "3 charge: 1 nahatulan, 2 napawalang-sala." Every kind of result is listed, always in the same order. */
+export function tally(statuses: LegalStatus[], lang: Lang): string {
+  const parts = LEGAL_STATUSES.map((s) => ({ s, n: statuses.filter((x) => x === s).length })).filter((x) => x.n).map((x) => (statuses.length === 1 ? TALLY[x.s][lang] : `${x.n} ${TALLY[x.s][lang]}`));
+  return `${statuses.length} ${lang === 'en' && statuses.length > 1 ? 'charges' : 'charge'}: ${parts.join(', ')}.`;
+}
+
+/** What a person did for the record. Not a legal status, so it never becomes a stamp. */
+export const ROLE: Record<Deed['role'], Record<Lang, string>> = {
+  whistleblower: { fil: 'Saksi mula sa loob', en: 'Whistleblower' },
+  auditor: { fil: 'Awditor', en: 'Auditor' },
+  reporter: { fil: 'Mamamahayag', en: 'Reporter' },
 };
 
 export const AMOUNT: Record<AmountType, { word: Record<Lang, string>; means: Record<Lang, string> }> = {

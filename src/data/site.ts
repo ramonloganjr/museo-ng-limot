@@ -1,10 +1,12 @@
 /** One read of the content per build, plus the small lookups pages need. */
+import { statSync } from 'node:fs';
 import { releaseMode } from './gate.ts';
 import { chargeState, manilaToday } from './legal.ts';
 import { FIRST_YEAR, type LifetimeCase } from './lifetime.ts';
 import { loadContent } from './load.ts';
 import type { CaseFile, Source, Text } from './schema.ts';
 import { wingAmount } from './wing.ts';
+import { wrappedYears } from './wrapped.ts';
 import { plain, type Lang } from '../i18n/text.ts';
 
 export const content = loadContent();
@@ -38,6 +40,13 @@ export const story = content.story.status === 'published' ? content.story : null
 /** One floor of the building that was never built, per case with a proven exact amount. Largest first is decided per unit on the page. */
 export const floors = content.unitCosts.status === 'published' ? published.flatMap((f) => { const amount = wingAmount(f); return amount ? [{ f, amount }] : []; }) : [];
 
+export const years = wrappedYears(published, content.corrections, today);
+/** Newest case first would favour one period, so the oldest work comes first. */
+export const deeds = published.flatMap((f) => f.deeds.map((d) => ({ d, f }))).sort((a, b) => a.f.case.dateRanges[0]!.from.localeCompare(b.f.case.dateRanges[0]!.from));
+/** The hash is part of the address, so a phone never plays an old recording under a new transcript. */
+export const voices = content.voices.filter((v) => v.status === 'published').map((v) => { const name = `${v.id}-${v.sha256.slice(0, 10)}.mp3`; return { ...v, name, url: `/boses/${name}`, kb: Math.ceil(statSync(v.file).size / 1024) }; });
+export const palusot = content.palusot.status === 'published' ? content.palusot : null;
+
 /** Every room in the museum, with what a visitor does there. A withdrawn room is left out of every list at once. */
 export type Exhibit = { id: string; path: string; name: Text; does: Text; /** What the index says is inside. */ tag: Text };
 const T = (fil: string, en: string): Text => ({ fil, en });
@@ -52,6 +61,10 @@ export const exhibits: Exhibit[] = [
   { id: 'nasaan', path: '/nasaan-na-sila/', name: T('Nasaan Na Sila?', 'Where Are They Now?'), does: T('Hanapin ang nangyari sa bawat charge.', 'Look up what happened to every charge.'), tag: T(`${chargeCount} charge`, `${chargeCount} charges`) },
   { id: 'panahon', path: '/panahon/', name: T('Sa Panahon Mo', 'In Your Lifetime'), does: T('Isulat ang taon mo sa libro.', 'Write your year in the book.'), tag: T(`${FIRST_YEAR}-${yearOf(today)}`, `${FIRST_YEAR}-${yearOf(today)}`) },
   { id: 'orasan', path: '/orasan/', name: T('Orasan ng Hustisya', 'The Justice Clock'), does: T('Bilangin ang mga araw na wala pang desisyon.', 'Count the days without a decision.'), tag: T(`${clocks} orasan`, `${clocks} clocks`) },
+  ...(voices.length ? [{ id: 'boses', path: '/silid/boses-ng-baha/', name: T('Boses ng Baha', 'Voices of the Flood'), does: T('Makinig, o basahin ang bawat tunog.', 'Listen, or read every sound.'), tag: T(`${voices.length} rekording`, `${voices.length} recording${voices.length === 1 ? '' : 's'}`) }] : []),
+  ...(deeds.length ? [{ id: 'tapang', path: '/silid/bulwagan-ng-tapang/', name: T('Bulwagan ng Tapang', 'Hall of Courage'), does: T('Kilalanin ang nagbilang, nagsalita, at nagsulat.', 'Meet the people who counted, spoke, and wrote.'), tag: T(`${deeds.length} tao`, `${deeds.length} ${deeds.length === 1 ? 'person' : 'people'}`) }] : []),
+  ...(years.length ? [{ id: 'wrapped', path: '/silid/limot-wrapped/', name: T('[[en:Limot Wrapped]]', 'Limot Wrapped'), does: T('Punitin ang taon, isang dahon bawat bilang.', 'Tear off the year, one number per leaf.'), tag: T(years.map((y) => y.year).sort().join(', '), years.map((y) => y.year).sort().join(', ')) }] : []),
+  ...(palusot ? [{ id: 'bingo', path: '/silid/palusot-bingo/', name: T('Palusot Bingo', 'Palusot Bingo'), does: T('Buksan habang may hearing. Butasan ang palusot na marinig mo.', 'Open it during a hearing. Punch the excuse you hear.'), tag: T(`${palusot.items.length} palusot`, `${palusot.items.length} excuses`) }] : []),
 ];
 export const sourceById = (id: string): Source => sources.get(id)!;
 

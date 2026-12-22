@@ -1,6 +1,6 @@
 /**
  * A plain static server for tests. It reads the same `_headers` file Cloudflare reads and
- * compresses the same file types, so budgets and security headers are measured, not assumed.
+ * compresses the same file types. Like Cloudflare's static files, it answers a request for part of a file with all of it. So budgets and security headers are measured, not assumed.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
@@ -9,7 +9,7 @@ import { gzipSync } from 'node:zlib';
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.csv': 'text/csv; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.zip': 'application/zip', '.csv': 'text/csv; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
   '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm',
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.json', '.svg', '.csv', '.txt', '.xml', '.webmanifest', '.wasm']);

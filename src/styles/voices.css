@@ -1,0 +1,53 @@
+/* The page sinks. Each band of water is darker than the one above it, and its surface is the shape of the sound. */
+.tide__sky { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) 0; display: grid; gap: .8rem; }
+.tide__sky p { font-size: 1.1875rem; font-weight: 600; max-width: 36ch; }
+.tide__sky p + p { font-size: 1rem; font-weight: 400; max-width: 52ch; }
+/* The title stands in the water. */
+.tide__sky h1 { justify-self: end; text-align: right; margin-top: clamp(1.6rem, 9svh, 8rem); max-width: 5.2em; font-size: clamp(3.6rem, 1.6rem + 11vw, 15rem); line-height: .88; }
+.band { --deep: #2b4ba0; position: relative; color: #f7f8f5; --ink: #f7f8f5; --link: #f7f8f5; --rule: color-mix(in srgb, #f7f8f5 30%, transparent); --line: 1.5px solid #f7f8f5; background: linear-gradient(var(--deep) 0 0) 0 100% / 100% calc(100% - var(--rise)) no-repeat; --rise: clamp(5.5rem, 13vw, 15rem); margin-top: calc(var(--rise) * -.62); }
+/* Behind each surface is the water of the band above. */
+.band[data-depth='1'] { --deep: #213b80; background-color: #2b4ba0; }
+.band[data-depth='2'] { --deep: #1a2b5c; background-color: #213b80; }
+.band[data-depth='3'] { --deep: #17203d; background-color: #1a2b5c; }
+.band__line { position: relative; height: var(--rise); pointer-events: none; }
+.band__line svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.band__line path { fill: var(--deep); fill-opacity: .87; }
+.band__played { clip-path: inset(0 calc(100% - var(--at, 0) * 100%) 0 0); }
+.band__line .band__played path { fill: none; stroke: #e6c987; stroke-width: 5; vector-effect: non-scaling-stroke; }
+.band__in { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) calc(var(--rise) * .62 + clamp(2.6rem, 6vw, 6rem)); display: grid; gap: 1.8rem 6vw; background: var(--deep); }
+.band__play, .band__words { display: grid; gap: .7rem; align-content: start; }
+.band h2 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 6rem); }
+.band h3 { font: 700 1.0625rem/1.4 var(--text); font-stretch: 100%; word-spacing: 0; }
+.band audio { width: 100%; max-width: 32rem; height: 3.4rem; margin-top: .4rem; }
+.band__go { justify-self: start; min-height: 3.4rem; margin-top: .4rem; padding: .3rem 2rem; background: #f7f8f5; color: #17203d; border: 0; font: 800 1.45rem/1.1 var(--narrow); font-stretch: 72%; cursor: pointer; }
+.band__go:hover { text-decoration: underline; }
+.band__go:disabled { opacity: .7; cursor: default; }
+.band__size a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.band__status:empty { display: none; }
+.band__words ol { display: grid; }
+.band__words li { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0 .8rem; align-items: baseline; padding: .6rem 0 .6rem .7rem; border-top: 1px solid var(--rule); border-left: .3rem solid #0000; max-width: none; }
+.band__words li[data-now] { border-left-color: #e6c987; font-weight: 700; }
+.band :focus-visible, .tide__floor :focus-visible { outline-color: #e6c987; }
+.tide__floor { background: #17203d; color: #f7f8f5; --link: #f7f8f5; --ink: #f7f8f5; --line: 1.5px solid #f7f8f5; padding: clamp(2.6rem, 6vw, 6rem) var(--gutter) clamp(3rem, 6vw, 6rem); display: grid; gap: 1.2rem; justify-items: start; }
+.tide__floor h2 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 4rem); }
+.tide__floor ol { counter-reset: s; display: grid; gap: .8rem; }
+.tide__floor li { counter-increment: s; position: relative; padding-left: 2.2rem; }
+.tide__floor li::before { content: counter(s) '.'; position: absolute; left: 0; font-weight: 800; }
+.tide__floor p a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (min-width: 60rem) {
+  .tide__sky { grid-template-columns: 5fr 7fr; column-gap: 5vw; }
+  .tide__sky p { grid-column: 1; }
+  .tide__sky h1 { grid-column: 2; grid-row: 1 / 4; max-width: 4.4em; }
+  .band__in { grid-template-columns: 6fr 6fr; }
+  .band[data-depth='1'] .band__play, .band[data-depth='3'] .band__play { order: 2; }
+  .tide__floor ol { grid-template-columns: 1fr 1fr; gap: 1.2rem 5vw; }
+}
+/* The water comes up as the band comes up the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root:not([data-lite]) .band__line svg:first-child { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; transform-origin: 50% 100%; }
+  }
+}
+@keyframes rise { from { transform: scaleY(.28); } to { transform: none; } }
+@media print { .band, .tide__floor { background: none; color: #000; --ink: #000; --link: #000; margin-top: 2rem; } .band__line, .band audio { display: none; } .band__in { background: none; padding-block: 1rem; } .band__line svg { animation: none !important; } }
+@media (forced-colors: active) { .band__line svg:first-child { forced-color-adjust: none; } .band__words li[data-now] { border-left-color: Highlight; } }

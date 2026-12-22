@@ -20,8 +20,11 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-save]')) {
     try {
       if (saved) {
         await cache.delete(path);
-        // Files are shared between rooms, so they go only when no room is left.
-        const left = (await cache.keys()).some((r) => !new URL(r.url).pathname.startsWith('/_astro/'));
+        // A recording belongs to one room, in two languages.
+        const other = path.startsWith('/en/') ? path.slice(3) : `/en${path}`;
+        if (!(await cache.match(other))) for (const u of urls) if (u.startsWith('/boses/')) await cache.delete(u);
+        // Styles and fonts are shared between rooms, so they go only when no room is left.
+        const left = (await cache.keys()).some((r) => !/^\/(_astro|boses)\//.test(new URL(r.url).pathname));
         if (!left) await caches.delete(SAVED);
         saved = false;
         status.textContent = box.dataset['removed']!;

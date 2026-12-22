@@ -14,7 +14,7 @@ import { chargeState, LEGAL_STATUSES } from '../../data/legal.ts';
 import { published } from '../../data/site.ts';
 import { formatDate } from '../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../i18n/text.ts';
-import { STATUS, TALLY } from '../../i18n/ui.ts';
+import { STATUS, tally } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -35,10 +35,6 @@ const empty = [
   ...LEGAL_STATUSES.filter((s) => !count((x) => x.state.status === s)).map((s) => `${s}-any`),
   ...ENDS.filter((e) => !count((x) => x.end === e)).map((e) => `any-${e}`),
 ].join(' ');
-const tally = (charges: typeof all) => {
-  const parts = LEGAL_STATUSES.map((s) => ({ s, n: charges.filter((x) => x.state.status === s).length })).filter((x) => x.n).map((x) => (charges.length === 1 ? TALLY[x.s][lang] : `${x.n} ${TALLY[x.s][lang]}`));
-  return `${charges.length} ${fil ? 'charge' : charges.length === 1 ? 'charge' : 'charges'}: ${parts.join(', ')}.`;
-};
 const settled = count((x) => x.end === 'final');
 ---
 <Base lang={lang} path="/nasaan-na-sila/" tab="room" card="nasaan" surface="paper"
@@ -75,7 +71,7 @@ const settled = count((x) => x.end === 'final');
             <article class="who">
               <h3>{p.name}</h3>
               <p><T text={p.role} lang={lang} />, {formatDate(p.roleDates.from, lang)} {fil ? 'hanggang' : 'to'} {p.roleDates.to ? formatDate(p.roleDates.to, lang) : fil ? 'ngayon' : 'present'}</p>
-              <p class="who__tally">{tally(charges)}</p>
+              <p class="who__tally">{tally(charges.map((x) => x.state.status), lang)}</p>
               <ul class="slips">
                 {charges.map(({ c, state, end }) => (
                   <li class="slip" data-r={state.status} data-e={end}>

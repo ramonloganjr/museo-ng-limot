@@ -1,0 +1,107 @@
+---
+/**
+ * Limot Wrapped. A tear-off wall calendar, one number per leaf. Swiping is the browser's own scrolling, so nothing is hijacked.
+ * The address without a year opens the newest one, and names that year's page as the real address.
+ */
+import '../../../../styles/wrapped.css';
+import FiveMinutes from '../../../../components/FiveMinutes.astro';
+import SaveRoom from '../../../../components/SaveRoom.astro';
+import T from '../../../../components/T.astro';
+import { published, years } from '../../../../data/site.ts';
+import type { CaseFile } from '../../../../data/schema.ts';
+import { formatDate, formatNumber } from '../../../../i18n/format.ts';
+import { href, langPaths, type Lang } from '../../../../i18n/text.ts';
+import { TALLY } from '../../../../i18n/ui.ts';
+import Base from '../../../../layouts/Base.astro';
+export const getStaticPaths = () => langPaths().flatMap((l) => (years.length ? [null, ...years] : []).map((w) => ({ params: { ...l.params, year: w ? String(w.year) : undefined }, props: { ...l.props, w: w ?? years[0]!, root: !w } })));
+const { lang, w, root } = Astro.props as { lang: Lang; w: (typeof years)[number]; root: boolean };
+const fil = lang === 'fil';
+const { year } = w;
+const path = `/silid/limot-wrapped/${year}/`;
+const [, month, day] = w.asOf.split('-').map(Number);
+const monthName = formatDate(w.asOf, lang).split(' ')[0];
+const n = (x: number, one: string, many: string) => (x === 1 ? one : many);
+const until = w.partial ? (fil ? `Hanggang ${formatDate(w.asOf, lang)}.` : `Up to ${formatDate(w.asOf, lang)}.`) : '';
+type Leaf = { id: string; n: number; head: string; notes: string[]; cases: CaseFile[]; more?: { to: string; text: string } };
+const leaves: Leaf[] = [
+  {
+    id: 'bukas', n: w.open.length,
+    head: fil ? `kaso ang bukás pa noong Enero 1, ${year}.` : n(w.open.length, `case was still open on January 1, ${year}.`, `cases were still open on January 1, ${year}.`),
+    notes: [fil ? `${w.open.length} sa ${published.length} kaso sa museo. May kahit isang charge pa ang bawat isa na walang pinal na resulta.` : `${w.open.length} of the ${published.length} cases in the museum. Each had at least one charge with no final result.`], cases: w.open,
+  },
+  {
+    id: 'desisyon', n: w.rulings,
+    head: fil ? `desisyon ang ibinaba ng hukuman.` : n(w.rulings, 'court ruling was handed down.', 'court rulings were handed down.'),
+    notes: [
+      ...(w.results.length ? [`${w.results.map((r) => `${r.n} ${TALLY[r.result][lang]}`).join(', ')}.`] : []),
+      fil ? `${w.charges} charge ang wala pang pinal na resulta sa simula o sa loob ng taon.` : `${w.charges} ${n(w.charges, 'charge', 'charges')} had no final result when the year began or during it.`,
+    ], cases: w.ruledIn, more: { to: '/nasaan-na-sila/', text: fil ? 'Hanapin ang bawat charge' : 'Look up every charge' },
+  },
+  {
+    id: 'bago', n: w.filed,
+    head: fil ? 'bagong charge ang isinampa sa hukuman.' : n(w.filed, 'new charge was filed in court.', 'new charges were filed in court.'),
+    notes: [fil ? 'Hindi patunay ng kasalanan ang pagsasampa.' : 'A filing is not proof of guilt.'], cases: w.filedIn,
+  },
+  {
+    id: 'pinal', n: w.final,
+    head: fil ? 'charge ang naging pinal.' : n(w.final, 'charge became final.', 'charges became final.'),
+    notes: [fil ? `${w.final} sa ${w.charges}. Kapag pinal na, wala nang hukumang makapagbabago nito.` : `${w.final} of ${w.charges}. Once final, no court can change the result.`], cases: w.finalIn,
+  },
+  ...(w.longest ? [{
+    id: 'pinakamatagal', n: w.longest.days,
+    head: fil ? 'araw nang tumatakbo ang pinakamatagal na kaso.' : 'days, and the longest case is still running.',
+    notes: [fil ? `Mula ${formatDate(w.longest.from, lang)} hanggang ${formatDate(w.asOf, lang)}.` : `From ${formatDate(w.longest.from, lang)} to ${formatDate(w.asOf, lang)}.`], cases: [w.longest.file], more: { to: '/orasan/', text: fil ? 'Tingnan ang lahat ng orasan' : 'See every clock' },
+  }] : []),
+  {
+    id: 'mali', n: w.corrections.length,
+    head: fil ? 'pagkakamali namin ang itinama namin.' : n(w.corrections.length, 'mistake of ours was corrected.', 'mistakes of ours were corrected.'),
+    notes: [fil ? 'Kasama ang museo sa binibilang.' : 'The museum counts itself too.'], cases: [], more: { to: '/metodo/pagwawasto/', text: fil ? 'Basahin ang mga pagwawasto' : 'Read the corrections' },
+  },
+];
+const all = leaves.length + 1;
+const id = (i: number) => (i === 0 ? 'takip' : leaves[i - 1]!.id);
+const lead = `${formatNumber(w.rulings)} ${leaves[1]!.head}`;
+---
+<Base lang={lang} path={path} tab="room" card={`wrapped-${year}`} surface="paper"
+  title={`Limot Wrapped ${year}`}
+  description={fil ? `${year}: ${lead} ${w.charges} charge ang wala pang pinal na resulta noon. ${until}` : `${year}: ${lead} ${w.charges} charges had no final result then. ${until}`}>
+  <div class="year">
+    <ol class="leaves sheet-head" data-from="room" aria-label={fil ? `Mga dahon ng ${year}` : `Leaves of ${year}`}>
+      <li class="leaf leaf--cover" id="takip">
+        <h1><span lang="en">Limot Wrapped</span> <span class="nums">{year}</span></h1>
+        <p class="leaf__day"><span class="leaf__month cut">{monthName}</span> <b class="leaf__n cut nums" data-len={String(day).length}>{day}</b></p>
+        <p class="leaf__say">{fil ? (w.partial ? 'Ang taon hanggang ngayon, ayon sa mga rekord ng museo.' : 'Ang buong taon, ayon sa mga rekord ng museo.') : w.partial ? 'The year so far, from the records in the museum.' : 'The whole year, from the records in the museum.'}</p>
+        <nav class="leaf__turn" aria-label={fil ? 'Dahon 1' : 'Leaf 1'}><span class="typed">1 {fil ? 'sa' : 'of'} {all}</span><a class="leaf__next" href={`#${id(1)}`}>{fil ? 'Punitin' : 'Tear off'}</a></nav>
+      </li>
+      {leaves.map((l, i) => (
+        <li class="leaf" id={l.id}>
+          <p class="leaf__strip label">{w.partial ? until : year}</p>
+          <h2><b class="leaf__n nums" data-len={formatNumber(l.n).length}>{formatNumber(l.n)}</b> <span>{l.head}</span></h2>
+          <div class="leaf__say">
+            {l.notes.map((x) => <p>{x}</p>)}
+            {l.cases.length > 0 && <ul>{l.cases.map((f) => <li><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></li>)}</ul>}
+            {l.more && <p><a href={href(l.more.to, lang)}>{l.more.text}</a></p>}
+          </div>
+          <nav class="leaf__turn" aria-label={fil ? `Dahon ${i + 2}` : `Leaf ${i + 2}`}>
+            <a href={`#${id(i)}`}>{fil ? 'Ibalik' : 'Back'}</a>
+            <span class="typed">{i + 2} {fil ? 'sa' : 'of'} {all}</span>
+            {i + 2 < all ? <a class="leaf__next" href={`#${id(i + 2)}`}>{fil ? 'Punitin' : 'Tear off'}</a> : <a class="leaf__next" href="#ibang-taon">{fil ? 'Tapos' : 'Finish'}</a>}
+          </nav>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <section class="after" id="ibang-taon">
+    <div>
+      <h2>{fil ? 'Kunin ang taon' : 'Take the year with you'}</h2>
+      <p>{fil ? 'Isang larawan ito na may petsa. Puwede itong ipadala nang walang link.' : 'This is one picture, with its date on it. It can be sent without a link.'}</p>
+      <p><a class="pull" href={`/cards/${lang}/wrapped-${year}.png`} download={`limot-wrapped-${year}.png`}>{fil ? 'I-download ang larawan' : 'Download the picture'}</a></p>
+    </div>
+    <div>
+      {years.length > 1 && <ul class="stubs">{years.filter((x) => x.year !== year).map((x) => <li><a class="cut nums" href={href(`/silid/limot-wrapped/${x.year}/`, lang)}>{x.year}</a></li>)}</ul>}
+      <p>{fil ? `${published.length} piling dokumentadong kaso lang ang binilang dito. Hindi ito ang lahat ng nangyari sa taon.` : `Only ${published.length} selected documented cases are counted here. This is not everything that happened in the year.`}</p>
+      <SaveRoom path={root ? '/silid/limot-wrapped/' : path} lang={lang} />
+    </div>
+  </section>
+  <FiveMinutes id="ombudsman-info" lang={lang} />
+</Base>
