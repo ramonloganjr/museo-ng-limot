@@ -112,6 +112,17 @@ export function dataset(content: Content): Table[] {
       { name: 'cost_year', type: 'number', about: 'Year of the cost', get: (u) => u.year },
       { name: 'sources', type: 'list', about: 'Source IDs with page or paragraph', get: (u) => refs(u.sourceRefs) },
     ]),
+    table('deeds', 'What whistleblowers, auditors, and reporters did. A private person is never named.', files.flatMap((f) => f.deeds), [
+      { name: 'deed_id', type: 'text', about: 'Deed ID', get: (d) => d.id },
+      { name: 'case_id', type: 'text', about: 'Case ID', get: (d) => d.caseId },
+      { name: 'is_sample', type: 'boolean', about: 'True when the record is fictional', get: (d) => d.isSample },
+      { name: 'role', type: 'text', about: 'whistleblower, auditor, or reporter', get: (d) => d.role },
+      { name: 'official_name', type: 'text', about: 'Name, only when the person is a public official', get: (d) => (d.who.kind === 'public-official' ? d.who.name : null) },
+      { name: 'did_en', type: 'text', about: 'What the person did, in English', get: (d) => plain(d.did.en) },
+      { name: 'cost_en', type: 'text', about: 'What it cost them, in English. Empty when no record says', get: (d) => (d.cost ? plain(d.cost.en) : null) },
+      { name: 'attribution_en', type: 'text', about: 'Who said it, when it rests on testimony or reporting', get: (d) => (d.attribution ? plain(d.attribution.en) : null) },
+      { name: 'sources', type: 'list', about: 'Source IDs with page or paragraph', get: (d) => refs(d.sourceRefs) },
+    ]),
     table('sources', 'Every document cited.', [...files.flatMap((f) => f.sources), ...(content.unitCosts.status === 'published' ? content.unitCosts.sources : [])], [
       { name: 'source_id', type: 'text', about: 'Source ID', get: (s) => s.id },
       { name: 'is_sample', type: 'boolean', about: 'True when the document is fictional', get: (s) => s.isSample },
@@ -146,7 +157,7 @@ export function dataFiles(content: Content, builtOn: string): { file: string; la
   const dictionary = { columns: ['table', 'column', 'type', 'about'].map((n) => ({ name: n, type: 'text', about: '' })), rows: tables.flatMap((t) => t.columns.map((c) => ({ table: t.name, column: c.name, type: c.type, about: c.about }))) };
   const label: Record<string, { fil: string; en: string }> = {
     cases: { fil: 'Mga kaso', en: 'Cases' }, people: { fil: 'Mga tao', en: 'People' }, charges: { fil: 'Mga charge', en: 'Charges' }, outcomes: { fil: 'Mga desisyon', en: 'Rulings' },
-    amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, prices: { fil: 'Mga presyo', en: 'Prices' }, unit_costs: { fil: 'Gastos sa pagtatayo', en: 'Building costs' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },
+    amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, prices: { fil: 'Mga presyo', en: 'Prices' }, unit_costs: { fil: 'Gastos sa pagtatayo', en: 'Building costs' }, deeds: { fil: 'Mga ginawa nila', en: 'Deeds' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },
   };
   return [
     { file: name('all', 'json'), label: { fil: 'Lahat, sa isang JSON', en: 'Everything, in one JSON' }, body: JSON.stringify({ name: 'Museo ng Limot', version, license: license ?? 'None chosen yet', builtOn, sample, notice: sample ? 'SAMPLE DATA. Every record is fictional.' : 'Selected documented cases. This does not measure all corruption.', changes, tables: tables.map((t) => ({ name: t.name, about: t.about, columns: t.columns, rows: t.rows })) }, null, 1) },

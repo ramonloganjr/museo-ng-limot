@@ -1,0 +1,270 @@
+{
+  "id": "sundan-ang-piso",
+  "isSample": false,
+  "status": "published",
+  "order": 2,
+  "title": {
+    "fil": "Sundan ang piso",
+    "en": "Follow the peso"
+  },
+  "subject": {
+    "fil": "Araling Panlipunan o Matematika",
+    "en": "Social studies or mathematics"
+  },
+  "minutes": 60,
+  "exhibitId": "pork-barrel",
+  "question": {
+    "fil": "Magkano sa isang piso ang nakararating sa taong dapat makinabang?",
+    "en": "How much of one peso reaches the person it is meant for?"
+  },
+  "goals": [
+    {
+      "fil": "Nasusundan ang daan ng pera mula badyet hanggang proyekto.",
+      "en": "Trace public money from the budget to the project."
+    },
+    {
+      "fil": "Nakukuwenta kung ilang sentimo sa bawat piso ang nakarating.",
+      "en": "Work out how many centavos of each peso arrived."
+    },
+    {
+      "fil": "Napag-iiba ang halagang nasa audit, nasa kaso, at pinagtibay ng hukuman.",
+      "en": "Tell apart an audited amount, a charged amount, and an amount established by a court."
+    }
+  ],
+  "needs": [
+    {
+      "fil": "Isang phone, isang projector, o ang offline na kopya",
+      "en": "One phone, one projector, or the offline copy"
+    },
+    {
+      "fil": "Isang kopya ng pagsusulit bawat estudyante",
+      "en": "One copy of the quiz per student"
+    },
+    {
+      "fil": "Isang bilog na papel bawat grupo, na puwedeng punitin",
+      "en": "One paper circle per group, for tearing"
+    }
+  ],
+  "steps": [
+    {
+      "minutes": 5,
+      "name": {
+        "fil": "Simula",
+        "en": "Opening"
+      },
+      "body": [
+        {
+          "fil": "Magpakita ng piso. Itanong: kapag inilabas ito para sa binhi, magkano ang dapat makarating sa magsasaka?",
+          "en": "Hold up a peso. Ask: if this was released for seeds, how much should reach the farmer?"
+        }
+      ]
+    },
+    {
+      "minutes": 20,
+      "name": {
+        "fil": "Pagbasa ng silid",
+        "en": "Reading the room"
+      },
+      "body": [
+        {
+          "fil": "Basahin nang sama-sama ang silid. Sa bawat hinto, punitin sa papel ang bahaging nawala.",
+          "en": "Read the room together. At every stop, tear off the part that was lost."
+        },
+        {
+          "fil": "Buksan ang mga pinagmulan. Itanong: sino ang nagsabi nito, at anong klaseng dokumento ito?",
+          "en": "Open the sources. Ask: who said this, and what kind of document is it?"
+        }
+      ]
+    },
+    {
+      "minutes": 15,
+      "name": {
+        "fil": "Pagkuwenta",
+        "en": "Working it out"
+      },
+      "body": [
+        {
+          "fil": "Hatiin ang halagang nakarating sa kabuuang halaga. Ilang sentimo iyon sa bawat piso?",
+          "en": "Divide the amount that arrived by the total. How many centavos is that per peso?"
+        },
+        {
+          "fil": "Itanong kung bakit hindi puwedeng pagsamahin ang halaga sa audit at ang halaga sa kaso.",
+          "en": "Ask why the audited amount and the charged amount cannot be added together."
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Usapan",
+        "en": "Discussion"
+      },
+      "body": [
+        {
+          "fil": "Saan sa daan ng pera may dapat sanang nagtanong? Ano ang itatanong mo roon?",
+          "en": "Where along the way should someone have asked a question? What would you ask there?"
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Pagsusulit",
+        "en": "Quiz"
+      },
+      "body": [
+        {
+          "fil": "Ipasagot ang pagsusulit. Puwedeng iwasto nang sabay-sabay gamit ang susi.",
+          "en": "Give the quiz. The class can check it together with the answer key."
+        }
+      ]
+    }
+  ],
+  "care": [
+    {
+      "fil": "Huwag pahulaan sa klase kung sino ang may kasalanan. Nasa rekord ang resulta ng bawat charge.",
+      "en": "Do not let the class guess who is guilty. The record shows the result of each charge."
+    },
+    {
+      "fil": "Kapag may nagtanong tungkol sa sariling bayan, ituro kung saan opisyal na magtatanong. Huwag magparatang sa klase.",
+      "en": "If a student asks about their own town, point them to an official place to ask. Do not make accusations in class."
+    }
+  ],
+  "quiz": [
+    {
+      "ask": {
+        "fil": "₱100 ang inilabas. ₱11 ang nakarating. Ilang sentimo sa bawat piso ang nakarating?",
+        "en": "₱100 was released. ₱11 arrived. How many centavos of each peso arrived?"
+      },
+      "options": [
+        {
+          "fil": "89 sentimo",
+          "en": "89 centavos"
+        },
+        {
+          "fil": "11 sentimo",
+          "en": "11 centavos"
+        },
+        {
+          "fil": "1 sentimo",
+          "en": "1 centavo"
+        }
+      ],
+      "answer": 1,
+      "why": {
+        "fil": "11 hinati sa 100 ay 0.11 piso, o 11 sentimo.",
+        "en": "11 divided by 100 is 0.11 of a peso, or 11 centavos."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Iisang pera ang nasa audit at nasa kaso. Ano ang gagawin sa dalawang halaga?",
+        "en": "The same money appears in an audit and in a charge. What do you do with the two amounts?"
+      },
+      "options": [
+        {
+          "fil": "Panatilihing magkahiwalay.",
+          "en": "Keep them separate."
+        },
+        {
+          "fil": "Pagsamahin.",
+          "en": "Add them."
+        },
+        {
+          "fil": "Gamitin lang ang mas malaki.",
+          "en": "Use only the larger one."
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Kapag pinagsama, madodoble ang iisang pera.",
+        "en": "Adding them would count the same money twice."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Alin dito ang pinakamatibay na patunay ng isang halaga?",
+        "en": "Which of these is the strongest proof of an amount?"
+      },
+      "options": [
+        {
+          "fil": "Post sa social media",
+          "en": "A social media post"
+        },
+        {
+          "fil": "Reklamo",
+          "en": "A complaint"
+        },
+        {
+          "fil": "Pinal na desisyon ng hukuman",
+          "en": "A final court ruling"
+        }
+      ],
+      "answer": 2,
+      "why": {
+        "fil": "Sinuri na ng hukuman ang ebidensiya, at hindi na mababago ang desisyon.",
+        "en": "A court has weighed the evidence, and the decision can no longer change."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Walang nakasulat na halaga sa rekord. Ano ang isusulat mo?",
+        "en": "The record gives no amount. What do you write?"
+      },
+      "options": [
+        {
+          "fil": "Zero",
+          "en": "Zero"
+        },
+        {
+          "fil": "Hindi alam",
+          "en": "Unknown"
+        },
+        {
+          "fil": "Sariling hula",
+          "en": "Your own guess"
+        }
+      ],
+      "answer": 1,
+      "why": {
+        "fil": "Halaga rin ang zero. Kapag walang nakasulat, hindi pa alam.",
+        "en": "Zero is an amount too. If nothing is written, it is not known."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Ano ang ibig sabihin ng \"ayon sa audit\"?",
+        "en": "What does \"according to an audit\" mean?"
+      },
+      "options": [
+        {
+          "fil": "Nasa opisyal na ulat ito ng awditor.",
+          "en": "It is in an official auditor's report."
+        },
+        {
+          "fil": "Sinabi ito ng isang testigo.",
+          "en": "A witness said it."
+        },
+        {
+          "fil": "Inamin ito ng kinasuhan.",
+          "en": "The person charged admitted it."
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Sinuri ng awditor ang mga dokumento at isinulat ang nakita.",
+        "en": "An auditor examined the documents and wrote down what was found."
+      }
+    }
+  ],
+  "open": {
+    "ask": {
+      "fil": "Pumili ng isang hinto sa daan ng piso. Isulat ang tanong na dapat sanang itinanong doon, at kung kanino.",
+      "en": "Pick one stop on the peso's journey. Write the question that should have been asked there, and to whom."
+    },
+    "look": {
+      "fil": "Tiyak ang tanong, may dokumentong hinahanap, at walang pinararatangan.",
+      "en": "The question is specific, asks for a document, and accuses nobody."
+    }
+  }
+}

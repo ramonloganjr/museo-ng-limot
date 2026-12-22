@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { blocking, checkContent } from '../../src/data/gate.ts';
 import { loadContent, type Content } from '../../src/data/load.ts';
+import { Deed } from '../../src/data/schema.ts';
 import { releasableFixture } from '../helpers/fixture.ts';
 
 const URL = 'https://museo.ph';
@@ -60,7 +61,7 @@ describe('release gate', () => {
   });
   it('needs approval for everything a visitor relies on, not only the cases', () => {
     const waiting = blocking(fixture(1).load(), 'production', URL).map((i) => i.record);
-    for (const key of ['tricks', 'channels', 'corrections', 'museum', 'cpi', 'memo:pagpili', 'memo:sagot', 'memo:privacy', 'unit-costs', 'story:engineer']) expect(waiting).toContain(key);
+    for (const key of ['tricks', 'channels', 'corrections', 'museum', 'cpi', 'memo:pagpili', 'memo:sagot', 'memo:privacy', 'unit-costs', 'story:engineer', 'voice:ulan-sa-yero', 'palusot', 'lesson:ang-sobre', 'tanong']) expect(waiting).toContain(key);
   });
   it('lets a reviewer withdraw an approval', () => {
     const c = fixture().load();
@@ -77,6 +78,8 @@ describe('release gate', () => {
     expect(codes(c)).toEqual([]);
   });
 });
+
+const consent = { signedOn: '2026-01-05', covers: { audio: true, transcript: true, translation: true }, adult: true, askAgainBy: '2099-01-05', withdrawnOn: null } as const;
 
 describe('integrity, in every build', () => {
   const first = (c: Content) => c.files.find((f) => f.case.id === 'binhi')!;
@@ -102,7 +105,36 @@ describe('integrity, in every build', () => {
     ['story', (c: Content) => { c.story.pages[0]!.choices = []; }],
     ['unknown-trick', (c: Content) => { c.story.pages.at(-1)!.ending!.trickId = 'wala'; }],
     ['duplicate-id', (c: Content) => { first(c).claims[1]!.id = first(c).claims[0]!.id; }],
+    ['missing-source', (c: Content) => { first(c).deeds[0]!.sourceRefs = []; }],
+    ['missing-attribution', (c: Content) => { first(c).deeds[0]!.attribution = null; }],
+    ['mixed-sample', (c: Content) => { first(c).deeds[0]!.isSample = false; }],
+    ['audio-file', (c: Content) => { c.voices[0]!.found = null; }],
+    ['audio-file', (c: Content) => { c.voices[0]!.found = 'f'.repeat(64); }],
+    ['consent', (c: Content) => { c.voices[0]!.transcript[0]!.kind = 'voice'; }],
+    ['consent', (c: Content) => { c.voices[0]!.consent = { ...consent, withdrawnOn: '2026-12-01' }; }],
+    ['transcript', (c: Content) => { c.voices[0]!.transcript[1]!.at = 0; }],
+    ['transcript', (c: Content) => { c.voices[0]!.transcript.at(-1)!.at = 999; }],
+    ['transcript', (c: Content) => { c.voices[0]!.transcript[0]!.at = 2; }],
+    ['contact-detail', (c: Content) => { c.voices[0]!.transcript[0]!.text.fil = 'Tawagan mo ako sa 0917 123 4567.'; }],
+    ['contact-detail', (c: Content) => { c.voices[0]!.place.en = 'Purok 4, Guniguni'; }],
+    ['accusation', (c: Content) => { c.voices[0]!.transcript[0]!.text.fil = `Si ${first(c).people[0]!.name} ang may gawa.`; }],
+    ['accusation', (c: Content) => { c.palusot.items[0]!.says.en = `${first(c).people[0]!.name} signed it.`; }],
+    ['accusation', (c: Content) => { c.palusot.items[0]!.ask.en = 'What did Mayor Guniguni read?'; }],
+    ['duplicate-id', (c: Content) => { c.palusot.items[1]!.id = c.palusot.items[0]!.id; }],
   ])('catches %s', (code, change) => expect(integrity(sample(change))).toContain(code));
+  it('accepts a voice only with a consent that still stands', () => {
+    const spoken = (over: object) => sample((c) => { c.voices[0]!.transcript[0]!.kind = 'voice'; c.voices[0]!.consent = { ...consent, ...over }; });
+    expect(integrity(spoken({}))).toEqual([]);
+    expect(checkContent(spoken({ askAgainBy: '2026-01-06' })).filter((i) => i.code === 'consent').map((i) => i.level)).toEqual(['release']);
+  });
+  it('lets a story be taken down once the speaker withdraws', () => {
+    expect(integrity(sample((c) => { c.voices[0]!.consent = { ...consent, withdrawnOn: '2026-12-01' }; c.voices[0]!.status = 'draft'; }))).toEqual([]);
+  });
+  it('has no way to store the name of a private person in a deed', () => {
+    const { attribution: _, ...deed } = first(loadContent('content')).deeds[0]!;
+    expect(Deed.safeParse({ ...deed, attribution: null, who: { kind: 'private', name: 'Juana', called: { fil: 'x', en: 'x' }, agreedOn: '2026-01-01' } }).success).toBe(false);
+    expect(Deed.safeParse({ ...deed, attribution: null, who: { kind: 'private', called: { fil: 'x', en: 'x' } } }).success).toBe(false);
+  });
   it('lets the building costs and the story be withdrawn on their own', () => {
     expect(integrity(sample((c) => { c.unitCosts.status = 'draft'; c.story.status = 'draft'; }))).toEqual([]);
   });

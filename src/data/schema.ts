@@ -171,6 +171,36 @@ export const PriceCheck = z
   .refine((p) => p.scaleMax > Math.max(p.paid, p.fair), 'scaleMax must be longer than both prices');
 export type PriceCheck = z.infer<typeof PriceCheck>;
 
+/**
+ * "Hall of Courage". What someone did, and the work itself as a count that can be drawn.
+ * Rule 7 lets the museum name only officials and people formally charged, so a private person has no name field at all.
+ */
+export const DEED_MARKS = ['chair', 'page', 'box', 'card'] as const;
+export const Deed = z
+  .strictObject({
+    id: Id,
+    isSample: z.boolean(),
+    caseId: Id,
+    role: z.enum(['whistleblower', 'auditor', 'reporter']),
+    who: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('public-official'), name: z.string().min(1), office: Text }),
+      /** `agreedOn`: the day this person agreed in writing to be described here. The letter itself is never published. */
+      z.strictObject({ kind: z.literal('private'), called: Text, agreedOn: Day }),
+    ]),
+    /** One word, printed as wide as the page. */
+    verb: z.strictObject({ fil: z.string().regex(/^\p{Lu}\p{Ll}{2,13}$/u), en: z.string().regex(/^\p{Lu}\p{Ll}{2,13}$/u) }),
+    did: Text,
+    story: z.array(Text).min(1).max(3),
+    cost: Text.nullable(),
+    drawing: z.strictObject({ mark: z.enum(DEED_MARKS), whole: z.number().int().positive(), part: z.number().int().nonnegative(), per: z.number().int().positive(), caption: Text }),
+    /** Required when the best source is testimony or reporting. */
+    attribution: Text.nullable(),
+    sourceRefs: Refs,
+  })
+  .refine((d) => d.drawing.part <= d.drawing.whole, 'part cannot be larger than whole')
+  .refine((d) => d.drawing.whole / d.drawing.per <= 600, 'Draw at most 600 marks. Let one mark stand for more');
+export type Deed = z.infer<typeof Deed>;
+
 /** One file per case. A reviewer approves the whole file at one exact hash. */
 export const CaseFile = z.strictObject({
   case: Case,
@@ -180,6 +210,7 @@ export const CaseFile = z.strictObject({
   amounts: z.array(Amount),
   claims: z.array(Claim),
   prices: z.array(PriceCheck).default([]),
+  deeds: z.array(Deed).default([]),
   sources: z.array(Source),
 });
 export type CaseFile = z.infer<typeof CaseFile>;
@@ -280,6 +311,93 @@ export const Story = z.strictObject({
   })).min(6),
 });
 export type Story = z.infer<typeof Story>;
+
+/** "Boses ng Baha". The recording sits beside this file as `<id>.mp3`, and the hash ties the two together. */
+export const Voice = z.strictObject({
+  id: Id,
+  isSample: z.boolean(),
+  status: PublishStatus,
+  order: z.number().int(),
+  title: Text,
+  /** A town or city. Never a street, and never a house. */
+  place: Text,
+  when: LooseDate,
+  /** How the speaker asked to be described, such as "a teacher". Not a name: a speaker is a private person. */
+  speaker: Text,
+  seconds: z.number().positive().max(300),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  /** How loud each of 160 equal parts is, from 0 to 100. Measured by `npm run voice`, and drawn as the waterline. */
+  levels: z.array(z.number().int().min(0).max(100)).length(160),
+  /** Null only for a recording with no voice in it. */
+  consent: z.strictObject({
+    signedOn: Day,
+    /** The signed form names each of these. */
+    covers: z.strictObject({ audio: z.literal(true), transcript: z.literal(true), translation: z.literal(true) }),
+    /** A child's story is not accepted. */
+    adult: z.literal(true),
+    /** Ask the speaker again before this day. */
+    askAgainBy: Day,
+    withdrawnOn: Day.nullable(),
+  }).nullable(),
+  /** Everything that can be heard, in order. `sound` lines describe, and `voice` lines quote. */
+  transcript: z.array(z.strictObject({ at: z.number().nonnegative(), kind: z.enum(['voice', 'sound']), text: Text })).min(1),
+});
+export type Voice = z.infer<typeof Voice>;
+
+/** "Palusot Bingo". General excuses, each with the question that comes after it. */
+export const Palusot = z.strictObject({
+  id: z.literal('palusot'),
+  isSample: z.literal(false),
+  status: PublishStatus,
+  items: z.array(z.strictObject({ id: Id, says: Text, ask: Text })).min(16),
+});
+export type Palusot = z.infer<typeof Palusot>;
+
+/** "Classroom Mode". One lesson, its quiz, and its answer key. */
+export const Lesson = z
+  .strictObject({
+    id: Id,
+    isSample: z.literal(false),
+    status: PublishStatus,
+    order: z.number().int(),
+    title: Text,
+    subject: Text,
+    minutes: z.number().int().min(30).max(120),
+    /** The room the class reads. When that room is withdrawn, the lesson goes with it. */
+    exhibitId: Id,
+    question: Text,
+    goals: z.array(Text).min(2).max(4),
+    needs: z.array(Text).min(1),
+    steps: z.array(z.strictObject({ minutes: z.number().int().positive(), name: Text, body: z.array(Text).min(1) })).min(3),
+    care: z.array(Text).min(1),
+    quiz: z.array(z.strictObject({ ask: Text, options: z.array(Text).min(3).max(4), answer: z.number().int().nonnegative(), why: Text })).min(4).max(6),
+    open: z.strictObject({ ask: Text, look: Text }),
+  })
+  .superRefine((l, ctx) => {
+    const say = (message: string) => ctx.addIssue({ code: 'custom', message: `${l.id}: ${message}` });
+    const sum = l.steps.reduce((n, s) => n + s.minutes, 0);
+    if (sum !== l.minutes) say(`the steps take ${sum} minutes, but the lesson says ${l.minutes}`);
+    l.quiz.forEach((q, i) => { if (q.answer >= q.options.length) say(`question ${i + 1} has no option ${q.answer}`); });
+    if (new Set(l.quiz.map((q) => q.answer)).size < 2) say('every answer is in the same place, so the quiz gives itself away');
+  });
+export type Lesson = z.infer<typeof Lesson>;
+
+export const DECLINES = ['private', 'tip', 'script', 'ranking', 'accuse', 'opinion', 'advice', 'person', 'which-person', 'not-linked', 'not-covered', 'empty'] as const;
+export type Decline = (typeof DECLINES)[number];
+/** "Tanong sa Museo". Sentences it may repeat from pages without records, and the test it must pass before it exists. */
+export const Tanong = z.strictObject({
+  id: z.literal('tanong'),
+  isSample: z.boolean(),
+  status: PublishStatus,
+  /** `say` must be printed, word for word, on the page at `path`. The build checks. `words` are what people call it. */
+  notes: z.array(z.strictObject({ id: Id, path: z.string().regex(/^\/.*\/$/), title: Text, words: z.array(z.string().min(2)).min(1), say: z.array(Text).min(1) })),
+  questions: z.array(z.union([
+    /** `from`: records the answer must cite. */
+    z.strictObject({ q: z.string().min(1), from: z.array(z.string()).min(1), show: z.boolean().optional() }),
+    z.strictObject({ q: z.string().min(1), decline: z.enum(DECLINES), show: z.boolean().optional() }),
+  ])),
+});
+export type Tanong = z.infer<typeof Tanong>;
 
 export const Review = z.strictObject({
   /** A key printed by `npm run review:hash`, such as `case:<id>`, `room:<id>`, `memo:<name>`, or `channels`. */

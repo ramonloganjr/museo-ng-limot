@@ -4,6 +4,7 @@
  */
 import type { Content } from './load.ts';
 import { SOURCE_TYPES, type Source, type SourceRef } from './schema.ts';
+import { manilaToday } from './legal.ts';
 import { storyProblems } from './story.ts';
 
 export type Issue = { level: 'integrity' | 'release'; code: string; record: string; message: string };
@@ -23,7 +24,7 @@ export function checkContent(content: Content): Issue[] {
   const sources = new Map<string, Source>();
   for (const f of content.files) {
     claimId(f.case.id, 'cases');
-    for (const [kind, list] of Object.entries({ people: f.people, charges: f.charges, outcomes: f.outcomes, amounts: f.amounts, claims: f.claims, prices: f.prices, sources: f.sources }))
+    for (const [kind, list] of Object.entries({ people: f.people, charges: f.charges, outcomes: f.outcomes, amounts: f.amounts, claims: f.claims, prices: f.prices, deeds: f.deeds, sources: f.sources }))
       for (const r of list) claimId(r.id, `${f.case.id}/${kind}`);
     for (const s of f.sources) sources.set(s.id, s);
   }
@@ -57,7 +58,7 @@ export function checkContent(content: Content): Issue[] {
     checkRefs(id, f.case.sourceRefs, null);
     for (const t of f.case.tricks) if (!trickIds.has(t)) add('integrity', 'unknown-trick', id, `Trick "${t}" does not exist`);
     for (const r of f.case.dateRanges) if (r.to && r.to < r.from) add('integrity', 'date-order', id, 'A date range ends before it starts');
-    for (const list of [f.charges, f.amounts, f.claims, f.prices])
+    for (const list of [f.charges, f.amounts, f.claims, f.prices, f.deeds])
       for (const r of list) if (r.caseId !== id) add('integrity', 'wrong-case', r.id, `Says it belongs to "${r.caseId}" but is filed under "${id}"`);
 
     for (const p of f.people) {
@@ -82,6 +83,7 @@ export function checkContent(content: Content): Issue[] {
     }
     for (const a of f.amounts) checkRefs(a.id, a.sourceRefs, null);
     for (const c of f.claims) checkRefs(c.id, c.sourceRefs, c.attribution !== null);
+    for (const d of f.deeds) checkRefs(d.id, d.sourceRefs, d.attribution !== null);
 
     // A price is only worth guessing when both sides are on paper.
     for (const p of f.prices) {
@@ -105,7 +107,7 @@ export function checkContent(content: Content): Issue[] {
     for (const [key, n] of groups) if (n !== 1) add('integrity', 'overlap', id, `Overlap group ${key} must count exactly one amount, but counts ${n}`);
 
     // 4. A sample record cannot hide inside a real case, or the reverse.
-    const samples = [f.people, f.charges, f.outcomes, f.amounts, f.claims, f.prices, f.sources].flat();
+    const samples = [f.people, f.charges, f.outcomes, f.amounts, f.claims, f.prices, f.deeds, f.sources].flat();
     for (const r of samples) if (r.isSample !== f.case.isSample) add('integrity', 'mixed-sample', r.id, 'Sample and real records are mixed in one case');
   }
 
@@ -136,6 +138,29 @@ export function checkContent(content: Content): Issue[] {
   for (const s of content.unitCosts.sources) if (s.isSample !== content.unitCosts.isSample) add('integrity', 'mixed-sample', s.id, 'Sample and real records are mixed in the unit costs');
   for (const message of storyProblems(content.story)) add('integrity', 'story', 'story:engineer', message);
   for (const p of content.story.pages) if (p.ending && !trickIds.has(p.ending.trickId)) add('integrity', 'unknown-trick', `story:engineer/${p.id}`, `Trick "${p.ending.trickId}" does not exist`);
+
+  // Private people. A recording needs a consent that still stands, and nobody is named or placed by it.
+  const names = content.files.flatMap((f) => f.people.map((p) => p.name));
+  const naming = (text: string) => names.find((n) => text.toLowerCase().includes(n.toLowerCase()));
+  for (const v of content.voices) {
+    const key = `voice:${v.id}`;
+    claimId(v.id, 'voices');
+    if (v.found === null) add('integrity', 'audio-file', key, `The recording ${v.id}.mp3 is missing`);
+    else if (v.found !== v.sha256) add('integrity', 'audio-file', key, 'The recording is not the one that was approved. Its hash is different');
+    if (!v.consent && v.transcript.some((l) => l.kind === 'voice')) add('integrity', 'consent', key, 'Someone speaks in this recording, so it needs written consent');
+    if (v.consent?.withdrawnOn && v.status === 'published') add('integrity', 'consent', key, 'The speaker withdrew consent. Set it to draft now');
+    if (v.consent && v.consent.askAgainBy < manilaToday() && v.status === 'published') add('release', 'consent', key, `The speaker had to be asked again by ${v.consent.askAgainBy}`);
+    v.transcript.forEach((l, i) => { if (l.at >= v.seconds || (i > 0 && l.at <= v.transcript[i - 1]!.at)) add('integrity', 'transcript', key, `Line ${i + 1} is out of order or after the end`); });
+    if (v.transcript[0]!.at !== 0) add('integrity', 'transcript', key, 'The transcript must begin at 0, where the recording begins');
+    const words = [v.title, v.place, v.speaker, ...v.transcript.map((l) => l.text)].flatMap((t) => [t.fil, t.en]).join('\n');
+    if (/(\+?63|\b0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}\b|\S+@\S+\.\S+|\b(blk|block|lot|unit|purok|sitio)\.?\s*\d/i.test(words)) add('integrity', 'contact-detail', key, 'Holds a phone number, an email, or a home address');
+    if (naming(words)) add('integrity', 'accusation', key, `Names ${naming(words)}. A story here may not name anyone in a case`);
+  }
+  for (const i of content.palusot.items) {
+    const words = `${i.says.fil}\n${i.says.en}\n${i.ask.fil}\n${i.ask.en}`;
+    if (naming(words) || /\b(Sen|Cong|Rep|Gov|Pres|Sec|Mayor|Senator|Governor|President|Secretary)\.?\s+\p{Lu}/u.test(words)) add('integrity', 'accusation', `palusot/${i.id}`, 'An excuse here may never point to a person');
+  }
+  for (const [i, n] of content.palusot.items.entries()) if (content.palusot.items.findIndex((x) => x.id === n.id) !== i) add('integrity', 'duplicate-id', `palusot/${n.id}`, 'Is used twice');
 
   const lobbyRoom = content.rooms.find((r) => r.id === content.lobby.roomId);
   if (!lobbyRoom) add('integrity', 'unknown-room', 'lobby', `Room "${content.lobby.roomId}" does not exist`);

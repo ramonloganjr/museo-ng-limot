@@ -838,6 +838,64 @@
       }
     }
   ],
+  "deeds": [
+    {
+      "id": "g-binhi-salaysay",
+      "isSample": true,
+      "caseId": "binhi",
+      "role": "whistleblower",
+      "who": {
+        "kind": "private",
+        "called": {
+          "fil": "Isang bodegero",
+          "en": "A warehouse worker"
+        },
+        "agreedOn": "2026-03-02"
+      },
+      "verb": {
+        "fil": "Nagsalita",
+        "en": "Spoke"
+      },
+      "did": {
+        "fil": "Sinabi niya, sa ilalim ng sumpa, kung paano inilabas ang pera.",
+        "en": "This worker told, under oath, how the money was carried out."
+      },
+      "story": [
+        {
+          "fil": "41 pahina ang salaysay. Binasa niya ang bawat isa bago pirmahan.",
+          "en": "The statement is 41 pages long. The worker read every page before signing it."
+        },
+        {
+          "fil": "Testimonya ito, hindi hatol. Hukuman ang nagpasya kung ano ang napatunayan sa bawat charge.",
+          "en": "This is testimony, not a verdict. The court decided what was proven on each charge."
+        }
+      ],
+      "cost": {
+        "fil": "Nawalan siya ng trabaho pagkaraan ng dalawang linggo.",
+        "en": "The worker lost the job two weeks later."
+      },
+      "drawing": {
+        "mark": "page",
+        "whole": 41,
+        "part": 41,
+        "per": 1,
+        "caption": {
+          "fil": "41 pahina ng salaysay. May pirma ang bawat isa.",
+          "en": "41 pages of testimony. Every page is signed."
+        }
+      },
+      "attribution": {
+        "fil": "Ayon sa sinumpaang salaysay ng Saksi Blg. 3",
+        "en": "According to the sworn statement of Witness No. 3"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-binhi-testimonya",
+          "page": "1 hanggang 41"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "src-binhi-audit",

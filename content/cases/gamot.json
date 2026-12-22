@@ -202,6 +202,65 @@
       ]
     }
   ],
+  "deeds": [
+    {
+      "id": "g-gamot-balik",
+      "isSample": true,
+      "caseId": "gamot",
+      "role": "reporter",
+      "who": {
+        "kind": "private",
+        "called": {
+          "fil": "Isang reporter sa probinsiya",
+          "en": "A provincial reporter"
+        },
+        "agreedOn": "2026-04-18"
+      },
+      "verb": {
+        "fil": "Bumalik",
+        "en": "Returned"
+      },
+      "did": {
+        "fil": "Apat na beses siyang bumalik sa tambakan para bilangin ang mga kahon.",
+        "en": "The reporter went back to the dump four times to count the boxes."
+      },
+      "story": [
+        {
+          "fil": "Sa unang araw, may nagsabing kaunti lang iyon. Kaya bumalik siya, at bumalik ulit, hanggang magkatugma ang bilang.",
+          "en": "On the first day, someone said it was only a few. So the reporter returned, and returned again, until the counts matched."
+        },
+        {
+          "fil": "Isa pang pahayagan ang nagbilang nang hiwalay. 9,000 kahon din ang lumabas.",
+          "en": "A second newspaper counted separately. It also reached 9,000 boxes."
+        }
+      ],
+      "cost": null,
+      "drawing": {
+        "mark": "box",
+        "whole": 9000,
+        "part": 9000,
+        "per": 50,
+        "caption": {
+          "fil": "Isang guhit sa bawat 50 kahon. 9,000 kahon ang itinapon nang hindi nabubuksan.",
+          "en": "One mark for every 50 boxes. 9,000 boxes were thrown away unopened."
+        }
+      },
+      "attribution": {
+        "fil": "Ayon sa dalawang magkahiwalay na pahayagan",
+        "en": "According to two separate newspapers"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "src-gamot-balita1",
+          "paragraph": "6"
+        },
+        {
+          "sourceId": "src-gamot-balita2",
+          "paragraph": "3"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "src-gamot-reklamo",

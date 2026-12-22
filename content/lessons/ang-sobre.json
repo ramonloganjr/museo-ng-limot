@@ -1,0 +1,228 @@
+{
+  "id": "ang-sobre",
+  "isSample": false,
+  "status": "published",
+  "order": 3,
+  "title": {
+    "fil": "Ang sobre",
+    "en": "The envelope"
+  },
+  "subject": {
+    "fil": "Edukasyon sa Pagpapakatao",
+    "en": "Values education"
+  },
+  "minutes": 50,
+  "exhibitId": "engineer",
+  "question": {
+    "fil": "Bakit mahirap tumanggi, at sino ang nagbabayad kapag walang tumanggi?",
+    "en": "Why is it hard to refuse, and who pays when nobody does?"
+  },
+  "goals": [
+    {
+      "fil": "Naipapaliwanag kung bakit mahirap tumanggi sa suhol.",
+      "en": "Explain why refusing a bribe is hard."
+    },
+    {
+      "fil": "Naiuugnay ang isang pirma sa nangyayari sa mga tao.",
+      "en": "Connect one signature to what happens to people."
+    },
+    {
+      "fil": "Nakapagsasabi ng dalawang taong puwedeng lapitan bago magpasya.",
+      "en": "Name two people to approach before deciding."
+    }
+  ],
+  "needs": [
+    {
+      "fil": "Isang phone, isang projector, o ang offline na kopya",
+      "en": "One phone, one projector, or the offline copy"
+    },
+    {
+      "fil": "Isang kopya ng pagsusulit bawat estudyante",
+      "en": "One copy of the quiz per student"
+    }
+  ],
+  "steps": [
+    {
+      "minutes": 5,
+      "name": {
+        "fil": "Simula",
+        "en": "Opening"
+      },
+      "body": [
+        {
+          "fil": "Itanong: napilitan ka na bang gawin ang alam mong mali? Walang kailangang sumagot nang malakas.",
+          "en": "Ask: have you ever felt pushed to do something you knew was wrong? Nobody has to answer out loud."
+        }
+      ]
+    },
+    {
+      "minutes": 20,
+      "name": {
+        "fil": "Ang kuwento",
+        "en": "The story"
+      },
+      "body": [
+        {
+          "fil": "Buksan ang \"Ikaw ang Engineer\". Bumoto ang klase sa bawat pagpili. Isulat sa pisara ang dahilan ng magkabilang panig.",
+          "en": "Open \"You Are the Engineer\". The class votes at every choice. Write the reasons of both sides on the board."
+        },
+        {
+          "fil": "Pagdating sa wakas, bumalik sa simula at piliin ang kabila.",
+          "en": "At the end, go back to the start and choose the other way."
+        }
+      ]
+    },
+    {
+      "minutes": 15,
+      "name": {
+        "fil": "Usapan",
+        "en": "Discussion"
+      },
+      "body": [
+        {
+          "fil": "Ano ang nawala sa engineer nang tumanggi siya? Ano ang hindi nawala sa barangay?",
+          "en": "What did the engineer lose by refusing? What did the village not lose?"
+        },
+        {
+          "fil": "Sino ang puwede niyang lapitan bago siya nagpasya?",
+          "en": "Who could the engineer have approached before deciding?"
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Pagsusulit",
+        "en": "Quiz"
+      },
+      "body": [
+        {
+          "fil": "Ipasagot ang pagsusulit. Puwedeng iwasto nang sabay-sabay gamit ang susi.",
+          "en": "Give the quiz. The class can check it together with the answer key."
+        }
+      ]
+    }
+  ],
+  "care": [
+    {
+      "fil": "May eksenang baha sa kuwento. Sabihin ito bago magsimula, at payagang lumabas ang ayaw manood.",
+      "en": "The story has a flood scene. Say so before you start, and let any student step out."
+    },
+    {
+      "fil": "Baka may magulang na empleyado ng gobyerno o kontratista. Kuwento lang ang pag-usapan, hindi ang pamilya ng kahit sino.",
+      "en": "A student's parent may work for the government or a contractor. Discuss only the story, never anyone's family."
+    }
+  ],
+  "quiz": [
+    {
+      "ask": {
+        "fil": "Ano ang ipinapakita ng putol-putol na linya sa larawan ng ilog?",
+        "en": "In the picture of the river, what does the dashed line show?"
+      },
+      "options": [
+        {
+          "fil": "Ang taas ng nakaraang baha",
+          "en": "The height of the last flood"
+        },
+        {
+          "fil": "Ang bakod ng barangay",
+          "en": "The village fence"
+        },
+        {
+          "fil": "Ang pader na nasa plano",
+          "en": "The wall in the plan"
+        }
+      ],
+      "answer": 2,
+      "why": {
+        "fil": "Makikita sa agwat ng linya at ng pader kung ano ang binayaran pero hindi itinayo.",
+        "en": "The gap between the line and the wall shows what was paid for but not built."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Ano ang tawag kapag palihim na bumabalik ang bahagi ng bayad sa nag-apruba nito?",
+        "en": "What is it called when part of a payment goes secretly back to whoever approved it?"
+      },
+      "options": [
+        {
+          "fil": "Kickback",
+          "en": "Kickback"
+        },
+        {
+          "fil": "Overpricing",
+          "en": "Overpricing"
+        },
+        {
+          "fil": "Ghost project",
+          "en": "Ghost project"
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Nasa Paraan ang paliwanag at ang mga palatandaan nito.",
+        "en": "The Playbook explains it and lists its warning signs."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Alin ang totoo tungkol sa pagtanggi sa kuwento?",
+        "en": "Which is true about refusing in the story?"
+      },
+      "options": [
+        {
+          "fil": "Madali ito.",
+          "en": "It is easy."
+        },
+        {
+          "fil": "May kapalit ito, at may nagagawa ito.",
+          "en": "It has a cost, and it makes a difference."
+        },
+        {
+          "fil": "Walang nangyayari kapag tumanggi.",
+          "en": "Nothing happens when someone refuses."
+        }
+      ],
+      "answer": 1,
+      "why": {
+        "fil": "May nawala sa engineer, pero nabago rin ang nangyari sa barangay.",
+        "en": "The engineer lost something, but what happened to the village also changed."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Bakit mahalaga ang inspeksiyon bago buhusan ng semento ang bakal?",
+        "en": "Why does an inspection matter before the steel is covered with concrete?"
+      },
+      "options": [
+        {
+          "fil": "Hindi na makikita ang bakal pagkatapos.",
+          "en": "The steel cannot be seen afterwards."
+        },
+        {
+          "fil": "Mas mabilis matuyo ang semento.",
+          "en": "The concrete dries faster."
+        },
+        {
+          "fil": "Mas mura ang semento.",
+          "en": "The concrete is cheaper."
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Kapag natakpan na, papel na lang ang magsasabi kung sapat ang bakal.",
+        "en": "Once it is covered, only paper can say whether there is enough steel."
+      }
+    }
+  ],
+  "open": {
+    "ask": {
+      "fil": "Kung ikaw ang engineer, sino ang dalawang taong lalapitan mo, at ano ang sasabihin mo sa kanila?",
+      "en": "If you were the engineer, which two people would you approach, and what would you tell them?"
+    },
+    "look": {
+      "fil": "Malinaw kung anong tulong ang hinihingi. Huwag bigyan ng marka kung tatanggapin o tatanggihan niya ang sobre.",
+      "en": "It is clear what help is being asked for. Do not grade whether the student would take or refuse the envelope."
+    }
+  }
+}

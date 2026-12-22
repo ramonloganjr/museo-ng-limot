@@ -1,0 +1,57 @@
+{
+  "id": "tubig-sa-hagdan",
+  "isSample": true,
+  "status": "published",
+  "order": 2,
+  "title": {
+    "fil": "Tubig sa hagdan",
+    "en": "Water on the stairs"
+  },
+  "place": {
+    "fil": "Bayan ng Guniguni",
+    "en": "Town of Guniguni"
+  },
+  "when": "2024-07",
+  "speaker": {
+    "fil": "Walang nagsasalita. Tunog itong gawa ng computer.",
+    "en": "Nobody speaks. This sound was made by a computer."
+  },
+  "seconds": 26,
+  "sha256": "1309789234c89b60bdfe3fe4917e8d253ddd71d9391ad93ad00430e96a307b46",
+  "levels": [23, 35, 43, 52, 57, 54, 49, 40, 29, 25, 26, 25, 25, 26, 25, 26, 26, 25, 26, 32, 42, 53, 58, 58, 55, 46, 35, 28, 27, 26, 39, 38, 27, 42, 28, 32, 42, 29, 47, 52, 61, 62, 62, 55, 51, 34, 46, 28, 29, 42, 29, 41, 28, 44, 33, 44, 38, 54, 61, 65, 67, 60, 50, 37, 43, 30, 45, 42, 30, 44, 32, 31, 40, 39, 39, 77, 100, 82, 65, 62, 54, 91, 97, 60, 28, 29, 50, 96, 93, 40, 28, 28, 77, 99, 78, 59, 63, 62, 91, 97, 61, 28, 27, 61, 98, 86, 29, 27, 27, 77, 99, 76, 44, 53, 58, 76, 100, 81, 36, 27, 52, 96, 91, 38, 26, 25, 25, 26, 25, 28, 37, 73, 54, 56, 52, 74, 37, 26, 24, 72, 26, 24, 23, 23, 24, 23, 23, 24, 29, 39, 47, 49, 49, 45, 36, 27, 22, 21, 17, 10],
+  "consent": null,
+  "transcript": [
+    {
+      "at": 0,
+      "kind": "sound",
+      "text": {
+        "fil": "Mahinang hampas ng tubig sa hagdan.",
+        "en": "Water laps softly at the stairs."
+      }
+    },
+    {
+      "at": 5,
+      "kind": "sound",
+      "text": {
+        "fil": "Bumubula ang tubig habang tumataas.",
+        "en": "It bubbles as it rises."
+      }
+    },
+    {
+      "at": 12,
+      "kind": "sound",
+      "text": {
+        "fil": "Mga hakbang sa tubig. Mabagal.",
+        "en": "Footsteps in water. Slow."
+      }
+    },
+    {
+      "at": 21,
+      "kind": "sound",
+      "text": {
+        "fil": "Tatlong katok sa kahoy.",
+        "en": "Three knocks on wood."
+      }
+    }
+  ]
+}

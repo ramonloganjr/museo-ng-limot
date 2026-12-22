@@ -1,0 +1,57 @@
+{
+  "id": "ulan-sa-yero",
+  "isSample": true,
+  "status": "published",
+  "order": 1,
+  "title": {
+    "fil": "Ulan sa yero",
+    "en": "Rain on a tin roof"
+  },
+  "place": {
+    "fil": "Bayan ng Guniguni",
+    "en": "Town of Guniguni"
+  },
+  "when": "2024-07",
+  "speaker": {
+    "fil": "Walang nagsasalita. Tunog itong gawa ng computer.",
+    "en": "Nobody speaks. This sound was made by a computer."
+  },
+  "seconds": 24,
+  "sha256": "c161d4e85d6a07f7ad41ce5b5a0339ad1844ccc465a7cde3d0cf8bc82cfff52a",
+  "levels": [23, 37, 19, 24, 29, 23, 24, 25, 27, 24, 25, 26, 25, 21, 30, 27, 18, 31, 27, 19, 31, 27, 20, 31, 24, 25, 28, 27, 27, 26, 28, 27, 26, 27, 28, 27, 35, 28, 28, 35, 28, 36, 37, 29, 34, 44, 33, 39, 45, 39, 42, 49, 41, 43, 50, 44, 44, 50, 46, 48, 52, 47, 47, 53, 49, 49, 53, 50, 49, 55, 52, 50, 57, 54, 52, 56, 56, 51, 58, 56, 55, 64, 66, 70, 76, 78, 81, 85, 86, 89, 92, 88, 91, 91, 89, 92, 91, 90, 92, 89, 91, 90, 90, 91, 91, 90, 92, 91, 90, 93, 90, 92, 93, 91, 93, 96, 98, 100, 97, 95, 94, 96, 96, 95, 92, 94, 93, 93, 95, 91, 93, 95, 91, 94, 94, 92, 94, 91, 92, 94, 93, 93, 94, 91, 94, 93, 92, 95, 94, 94, 94, 92, 94, 94, 93, 95, 92, 89, 70, 43],
+  "consent": null,
+  "transcript": [
+    {
+      "at": 0,
+      "kind": "sound",
+      "text": {
+        "fil": "Iilang patak sa yero.",
+        "en": "A few drops on a tin roof."
+      }
+    },
+    {
+      "at": 6,
+      "kind": "sound",
+      "text": {
+        "fil": "Dumadalas ang patak.",
+        "en": "The drops come faster."
+      }
+    },
+    {
+      "at": 12.5,
+      "kind": "sound",
+      "text": {
+        "fil": "Bumuhos na. Halos ulan na lang ang maririnig.",
+        "en": "It pours. There is almost nothing but rain."
+      }
+    },
+    {
+      "at": 17,
+      "kind": "sound",
+      "text": {
+        "fil": "Kulog, malayo.",
+        "en": "Thunder, far away."
+      }
+    }
+  ]
+}

@@ -29,6 +29,11 @@ describe('dataset', () => {
     expect(files.every((f) => f.file.includes('SAMPLE'))).toBe(true);
     expect(JSON.parse(files[0]!.body)).toMatchObject({ sample: true, version: content.museum.dataset.version });
   });
+  it('publishes no name for a private person, and no consent details', () => {
+    const rows = tables['deeds']!.rows;
+    expect(rows.filter((r) => r['role'] !== 'auditor').map((r) => r['official_name'])).toEqual([null, null]);
+    expect(JSON.stringify(tables)).not.toMatch(/agreedOn|agreed_on|signedOn|askAgainBy/);
+  });
   it('leaves drafts out', () => {
     const c = structuredClone(content);
     c.files[0]!.case.status = 'draft';

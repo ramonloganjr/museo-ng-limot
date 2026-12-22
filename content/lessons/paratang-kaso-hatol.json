@@ -1,0 +1,270 @@
+{
+  "id": "paratang-kaso-hatol",
+  "isSample": false,
+  "status": "published",
+  "order": 1,
+  "title": {
+    "fil": "Paratang, kaso, hatol",
+    "en": "Accused, charged, convicted"
+  },
+  "subject": {
+    "fil": "Araling Panlipunan",
+    "en": "Social studies"
+  },
+  "minutes": 50,
+  "exhibitId": "nasaan",
+  "question": {
+    "fil": "Ano ang puwede mong sabihin tungkol sa taong kinasuhan, at ano ang hindi pa?",
+    "en": "What can you say about a person who was charged, and what can you not say yet?"
+  },
+  "goals": [
+    {
+      "fil": "Naipapaliwanag ang limang katayuan ng isang charge.",
+      "en": "Explain the five states a charge can be in."
+    },
+    {
+      "fil": "Nasasabi kung pinal na ang isang resulta.",
+      "en": "Tell whether a result is final."
+    },
+    {
+      "fil": "Nakapagsusulat tungkol sa isang tao nang hindi lumalampas sa rekord.",
+      "en": "Write about a person without going beyond the record."
+    }
+  ],
+  "needs": [
+    {
+      "fil": "Isang phone, isang projector, o ang offline na kopya",
+      "en": "One phone, one projector, or the offline copy"
+    },
+    {
+      "fil": "Isang kopya ng pagsusulit bawat estudyante",
+      "en": "One copy of the quiz per student"
+    },
+    {
+      "fil": "Limang papel, isa sa bawat katayuan",
+      "en": "Five sheets of paper, one for each state"
+    }
+  ],
+  "steps": [
+    {
+      "minutes": 5,
+      "name": {
+        "fil": "Simula",
+        "en": "Opening"
+      },
+      "body": [
+        {
+          "fil": "Isulat sa pisara: \"Kinasuhan siya, kaya may kasalanan siya.\" Itanong kung tama ito. Huwag munang sagutin.",
+          "en": "Write on the board: \"They were charged, so they are guilty.\" Ask if this is right. Do not answer yet."
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Limang salita",
+        "en": "Five words"
+      },
+      "body": [
+        {
+          "fil": "Ipaliwanag nang ganito ang ayos: inaakusahan, kinasuhan, nahatulan, napawalang-sala, ibinasura ang kaso.",
+          "en": "Explain them in this order: accused, charged, convicted, acquitted, case dismissed."
+        },
+        {
+          "fil": "Idiin ang huling dalawa. Kapag napawalang-sala, may hatol na hindi siya nagkasala. Kapag ibinasura, natapos ang kaso nang walang hatol.",
+          "en": "Stress the last two. An acquittal is a verdict of not guilty. A dismissal ends the case without a verdict."
+        }
+      ]
+    },
+    {
+      "minutes": 15,
+      "name": {
+        "fil": "Pagbasa ng rekord",
+        "en": "Reading the record"
+      },
+      "body": [
+        {
+          "fil": "Buksan ang \"Nasaan Na Sila?\". Pumili ang bawat grupo ng isang tao. Isulat ang bawat charge at ang resulta nito.",
+          "en": "Open \"Where Are They Now?\". Each group picks one person and writes down every charge and its result."
+        },
+        {
+          "fil": "Hanapin ang taong magkaiba ang resulta sa dalawang charge.",
+          "en": "Find a person whose two charges ended differently."
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Pagtama ng headline",
+        "en": "Fixing a headline"
+      },
+      "body": [
+        {
+          "fil": "Isulat sa pisara: \"Opisyal, guilty sa korapsyon.\" Itama ito gamit ang rekord. Ilang charge? Alin ang may hatol? Pinal na ba?",
+          "en": "Write on the board: \"Official guilty of corruption.\" Correct it from the record. How many charges? Which one has a verdict? Is it final?"
+        }
+      ]
+    },
+    {
+      "minutes": 10,
+      "name": {
+        "fil": "Pagsusulit",
+        "en": "Quiz"
+      },
+      "body": [
+        {
+          "fil": "Ipasagot ang pagsusulit. Puwedeng iwasto nang sabay-sabay gamit ang susi.",
+          "en": "Give the quiz. The class can check it together with the answer key."
+        }
+      ]
+    }
+  ],
+  "care": [
+    {
+      "fil": "Gamitin lang ang mga taong nasa museo. Kapag may nabanggit na kapitbahay o kamag-anak, huwag itong gawing halimbawa.",
+      "en": "Use only people who are in the museum. If a student names a neighbour or relative, do not use them as an example."
+    },
+    {
+      "fil": "Ulitin kapag kailangan: hindi patunay ng kasalanan ang pagkakaroon ng kaso.",
+      "en": "Repeat when needed: being charged is not proof of guilt."
+    }
+  ],
+  "quiz": [
+    {
+      "ask": {
+        "fil": "May reklamo laban sa isang opisyal, pero wala pa ito sa hukuman. Ano ang tawag sa katayuang ito?",
+        "en": "There is a complaint against an official, but it has not reached a court. What is this state called?"
+      },
+      "options": [
+        {
+          "fil": "Inaakusahan",
+          "en": "Accused"
+        },
+        {
+          "fil": "Nahatulan",
+          "en": "Convicted"
+        },
+        {
+          "fil": "Napawalang-sala",
+          "en": "Acquitted"
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Reklamo pa lang ito. Wala pang charge sa hukuman.",
+        "en": "It is only a complaint. No charge is in court yet."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Nahatulan ang isang tao, pero may apela. Ano ang tama?",
+        "en": "A person was convicted, but there is an appeal. Which is right?"
+      },
+      "options": [
+        {
+          "fil": "Burado na ang hatol.",
+          "en": "The verdict is erased."
+        },
+        {
+          "fil": "Hindi pa pinal ang hatol.",
+          "en": "The verdict is not final yet."
+        },
+        {
+          "fil": "Pinal na ang hatol.",
+          "en": "The verdict is final."
+        }
+      ],
+      "answer": 1,
+      "why": {
+        "fil": "Puwede pang baguhin ng mas mataas na hukuman ang hatol.",
+        "en": "A higher court can still change the verdict."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Nahatulan sa isang charge at napawalang-sala sa isa pa ang iisang tao. Paano ito isusulat?",
+        "en": "One person was convicted on one charge and acquitted on another. How do you write this?"
+      },
+      "options": [
+        {
+          "fil": "May-sala siya.",
+          "en": "This person is guilty."
+        },
+        {
+          "fil": "Wala siyang kasalanan.",
+          "en": "This person is innocent."
+        },
+        {
+          "fil": "Isulat ang resulta ng bawat charge.",
+          "en": "Write the result of each charge."
+        }
+      ],
+      "answer": 2,
+      "why": {
+        "fil": "Walang iisang tatak ang sinuman. Nasa bawat charge ang resulta.",
+        "en": "Nobody carries a single label. Results belong to charges."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Ano ang pagkakaiba ng \"napawalang-sala\" sa \"ibinasura ang kaso\"?",
+        "en": "How does \"acquitted\" differ from \"case dismissed\"?"
+      },
+      "options": [
+        {
+          "fil": "Wala silang pagkakaiba.",
+          "en": "There is no difference."
+        },
+        {
+          "fil": "May hatol ang una. Walang hatol ang ikalawa.",
+          "en": "The first has a verdict. The second does not."
+        },
+        {
+          "fil": "Mas mabigat na parusa ang ikalawa.",
+          "en": "The second is a heavier penalty."
+        }
+      ],
+      "answer": 1,
+      "why": {
+        "fil": "Sa napawalang-sala, sinabi ng hukuman na hindi siya nagkasala. Sa ibinasura, walang ibinabang hatol.",
+        "en": "In an acquittal, the court found the person not guilty. In a dismissal, no verdict was given."
+      }
+    },
+    {
+      "ask": {
+        "fil": "Alin ang pinakamalinaw?",
+        "en": "Which is clearest?"
+      },
+      "options": [
+        {
+          "fil": "2 sa 12 charge ang nauwi sa hatol na may-sala.",
+          "en": "2 of 12 charges ended in a conviction."
+        },
+        {
+          "fil": "2 ang nahatulan.",
+          "en": "2 were convicted."
+        },
+        {
+          "fil": "Marami ang nahatulan.",
+          "en": "Many were convicted."
+        }
+      ],
+      "answer": 0,
+      "why": {
+        "fil": "Kailangan ang kabuuang bilang para malaman kung marami o kaunti ang 2.",
+        "en": "You need the total to know whether 2 is many or few."
+      }
+    }
+  ],
+  "open": {
+    "ask": {
+      "fil": "Pumili ng isang tao sa \"Nasaan Na Sila?\". Sumulat ng dalawang pangungusap tungkol sa mga charge niya nang hindi lumalampas sa rekord.",
+      "en": "Pick one person in \"Where Are They Now?\". Write two sentences about their charges without going beyond the record."
+    },
+    "look": {
+      "fil": "Nakasulat kung ilan ang charge, ano ang resulta ng bawat isa, at kung pinal na. Walang salitang humuhusga sa pagkatao.",
+      "en": "It states how many charges, the result of each, and whether it is final. No word judges the person's character."
+    }
+  }
+}

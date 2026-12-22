@@ -1,0 +1,273 @@
+{
+  "id": "tanong",
+  "isSample": true,
+  "status": "published",
+  "notes": [
+    {
+      "id": "n-pagpili",
+      "path": "/metodo/pagpili/",
+      "title": {
+        "fil": "Paano pinipili ang kaso",
+        "en": "How cases are chosen"
+      },
+      "words": [
+        "pinipili",
+        "pagpili",
+        "pamantayan",
+        "criteria",
+        "chosen",
+        "choose",
+        "select",
+        "included",
+        "batayan"
+      ],
+      "say": [
+        {
+          "fil": "Pera ng bayan o puwesto sa gobyerno ng Pilipinas ang sangkot.",
+          "en": "It involves public money or public office in the Philippines."
+        },
+        {
+          "fil": "May kahit isa sa mga ito: pinal na desisyon ng hukuman, pormal na charge na isinampa sa hukuman, o pinal na ulat ng opisyal na audit.",
+          "en": "It has at least one of these: a final court ruling, a formal charge filed in court, or a final official audit report."
+        },
+        {
+          "fil": "May pinagmulan ang bawat pahayag, kasama ang pahina o talata.",
+          "en": "Every statement has a source, with a page or paragraph."
+        },
+        {
+          "fil": "Dalawang tagasuri ang nag-apruba sa eksaktong bersiyong binabasa mo.",
+          "en": "Two reviewers approved the exact version you are reading."
+        }
+      ]
+    },
+    {
+      "id": "n-pangalan",
+      "path": "/metodo/pagpili/",
+      "title": {
+        "fil": "Sino ang pinapangalanan",
+        "en": "Who is named"
+      },
+      "words": [
+        "pinapangalanan",
+        "pangalanan",
+        "pinangalanan",
+        "named",
+        "naming"
+      ],
+      "say": [
+        {
+          "fil": "Mga opisyal ng gobyerno at mga taong pormal na kinasuhan lang.",
+          "en": "Only public officials and people formally charged."
+        }
+      ]
+    },
+    {
+      "id": "n-uri",
+      "path": "/metodo/halaga/",
+      "title": {
+        "fil": "Hindi pinagsasama ang magkaibang uri",
+        "en": "Different kinds are never added together"
+      },
+      "words": [
+        "pinagsasama",
+        "pagsamahin",
+        "pinagsama",
+        "kabuuan",
+        "total",
+        "add",
+        "added",
+        "sum"
+      ],
+      "say": [
+        {
+          "fil": "Puwedeng iisang pera ang nasa reklamo, sa audit, at sa desisyon ng hukuman. Kapag pinagsama, lalabas na triple. Kaya may sariling kabuuan ang bawat uri.",
+          "en": "The same money can appear in a complaint, in an audit, and in a court decision. Adding them would triple it. So each kind has its own total."
+        }
+      ]
+    },
+    {
+      "id": "n-ngayon",
+      "path": "/metodo/halaga/",
+      "title": {
+        "fil": "Presyo noon at ngayon",
+        "en": "Prices then and now"
+      },
+      "words": [
+        "inflation",
+        "presyo ngayon",
+        "halaga ngayon",
+        "cpi",
+        "today's prices",
+        "consumer price index"
+      ],
+      "say": [
+        {
+          "fil": "Laging nauuna ang orihinal na piso.",
+          "en": "The original pesos always come first."
+        }
+      ]
+    },
+    {
+      "id": "n-tama",
+      "path": "/metodo/halaga/",
+      "title": {
+        "fil": "Ang tamang presyo",
+        "en": "The fair price"
+      },
+      "words": [
+        "tamang presyo",
+        "fair price"
+      ],
+      "say": [
+        {
+          "fil": "May tamang presyo lang ang isang bagay kapag nasa opisyal na dokumento ito mula sa parehong panahon.",
+          "en": "An item has a fair price only when an official document from the same period gives one."
+        }
+      ]
+    },
+    {
+      "id": "n-wasto",
+      "path": "/metodo/pagwawasto/",
+      "title": {
+        "fil": "Mga pagwawasto",
+        "en": "Corrections"
+      },
+      "words": [
+        "pagwawasto",
+        "mali",
+        "pagkakamali",
+        "itama",
+        "itinatama",
+        "correct",
+        "corrections",
+        "correction",
+        "mistake",
+        "mistakes",
+        "error",
+        "errors"
+      ],
+      "say": [
+        {
+          "fil": "Kapag nagkamali kami, hindi namin tahimik na binubura. Nakalista rito ang luma, ang bago, at ang dahilan.",
+          "en": "When we get something wrong, we do not quietly erase it. The old text, the new text, and the reason are listed here."
+        },
+        {
+          "fil": "Sabihin kung aling pahina, ano ang mali, at saang dokumento makikita ang tama.",
+          "en": "Tell us which page, what is wrong, and which document shows the right information."
+        }
+      ]
+    },
+    {
+      "id": "n-sagot",
+      "path": "/metodo/sagot/",
+      "title": {
+        "fil": "Karapatang sumagot",
+        "en": "Right of reply"
+      },
+      "words": [
+        "karapatang sumagot",
+        "sumagot",
+        "right of reply",
+        "reply",
+        "my side",
+        "panig"
+      ],
+      "say": [
+        {
+          "fil": "Kung pinangalanan ka sa museo, may karapatan kang sumagot. Ilalagay ang sagot mo sa tabi ng charge, hindi sa hiwalay na pahina.",
+          "en": "If you are named in the museum, you have the right to answer. Your reply is placed beside the charge, not on a separate page."
+        }
+      ]
+    },
+    {
+      "id": "n-privacy",
+      "path": "/metodo/privacy/",
+      "title": {
+        "fil": "Privacy",
+        "en": "Privacy"
+      },
+      "words": [
+        "privacy",
+        "cookies",
+        "cookie",
+        "analytics",
+        "tracking",
+        "track",
+        "account"
+      ],
+      "say": [
+        {
+          "fil": "Walang account, walang cookies, walang ad, at walang analytics ang museo. Walang script na galing sa ibang kumpanya.",
+          "en": "The museum has no accounts, no cookies, no ads, and no analytics. It loads no scripts from other companies."
+        }
+      ]
+    },
+    {
+      "id": "n-taon",
+      "path": "/metodo/privacy/",
+      "title": {
+        "fil": "Ang taon ng kapanganakan mo",
+        "en": "Your year of birth"
+      },
+      "words": [
+        "taon ng kapanganakan",
+        "birth year",
+        "year of birth",
+        "kapanganakan"
+      ],
+      "say": [
+        {
+          "fil": "Binibilang ito sa phone mo lang.",
+          "en": "It is counted on your phone only."
+        }
+      ]
+    },
+    {
+      "id": "n-datos",
+      "path": "/metodo/datos/",
+      "title": {
+        "fil": "Kunin ang datos",
+        "en": "Get the data"
+      },
+      "words": [
+        "datos",
+        "data",
+        "dataset",
+        "csv",
+        "json",
+        "spreadsheet",
+        "download",
+        "i-download"
+      ],
+      "say": [
+        {
+          "fil": "Nasa mga file na ito ang lahat ng nakalathalang tala.",
+          "en": "These files hold every published record."
+        }
+      ]
+    },
+    {
+      "id": "n-saklaw",
+      "path": "/metodo/",
+      "title": {
+        "fil": "Ano ang saklaw ng museo",
+        "en": "What the museum covers"
+      },
+      "words": [
+        "lahat ng korapsyon",
+        "all corruption",
+        "all the corruption",
+        "saklaw",
+        "coverage",
+        "cover"
+      ],
+      "say": [
+        {
+          "fil": "Piling dokumentadong kaso lang ang nasa museo. Hindi nito sinusukat ang lahat ng korapsyon.",
+          "en": "The museum covers selected documented cases. It does not measure all corruption."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}

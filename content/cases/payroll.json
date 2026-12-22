@@ -224,6 +224,61 @@
       ]
     }
   ],
+  "deeds": [
+    {
+      "id": "g-payroll-tanong",
+      "isSample": true,
+      "caseId": "payroll",
+      "role": "auditor",
+      "who": {
+        "kind": "public-official",
+        "name": "Masinop Tanong-Tanong",
+        "office": {
+          "fil": "Awditor ng lungsod ng Halimbawa",
+          "en": "City auditor of Halimbawa"
+        }
+      },
+      "verb": {
+        "fil": "Nagtanong",
+        "en": "Asked"
+      },
+      "did": {
+        "fil": "Hinanap niya ang 118 empleyado, isa-isa. Wala siyang nakita.",
+        "en": "The auditor looked for 118 employees, one by one, and found no one."
+      },
+      "story": [
+        {
+          "fil": "Dala niya ang listahan ng sahod sa bawat kuwarto ng city hall. Isa lang ang tanong niya: sino rito ang taong ito?",
+          "en": "The auditor carried the payroll to every room in city hall and asked one question: who here is this person?"
+        },
+        {
+          "fil": "Walang nakakakilala sa 118 pangalan. Buwan-buwan silang sumasahod.",
+          "en": "Nobody knew any of the 118 names. All of them were paid every month."
+        }
+      ],
+      "cost": {
+        "fil": "Tatlong linggo siyang walang mesa sa opisina. Sa hagdan niya isinulat ang ulat.",
+        "en": "For three weeks the auditor had no desk in the office. The report was written on the stairs."
+      },
+      "drawing": {
+        "mark": "card",
+        "whole": 118,
+        "part": 0,
+        "per": 1,
+        "caption": {
+          "fil": "118 time card. Walang may-ari ang kahit isa.",
+          "en": "118 time cards. Not one has an owner."
+        }
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-payroll-audit",
+          "page": "4 hanggang 9"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "src-payroll-audit",

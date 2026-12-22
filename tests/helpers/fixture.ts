@@ -18,7 +18,7 @@ export function releasableFixture(approvals = 2) {
     if ('accessedOn' in o && 'archiveUrl' in o) Object.assign(o, { url: 'https://fixture.invalid/doc.pdf', accessedOn: '2026-01-02', sha256: 'a'.repeat(64), archiveUrl: 'https://archive.fixture.invalid/doc.pdf' });
     return o;
   };
-  const files = [...readdirSync(join(dir, 'cases')).map((f) => join('cases', f)), ...readdirSync(join(dir, 'rooms')).map((f) => join('rooms', f)), 'lobby.json', 'corrections.json', 'unit-costs.json'];
+  const files = [...readdirSync(join(dir, 'cases')).map((f) => join('cases', f)), ...readdirSync(join(dir, 'rooms')).map((f) => join('rooms', f)), ...readdirSync(join(dir, 'voices')).filter((f) => f.endsWith('.json')).map((f) => join('voices', f)), 'tanong.json', 'lobby.json', 'corrections.json', 'unit-costs.json'];
   for (const f of files) writeFileSync(join(dir, f), JSON.stringify(real(JSON.parse(readFileSync(join(dir, f), 'utf8')))));
   writeFileSync(join(dir, 'museum.json'), JSON.stringify({ ...JSON.parse(readFileSync('content/museum.json', 'utf8')), replyEmail: 'sagot@fixture.invalid' }));
   const reviews = loadContent(dir).units.flatMap((u) =>

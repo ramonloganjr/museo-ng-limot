@@ -277,6 +277,61 @@
       }
     }
   ],
+  "deeds": [
+    {
+      "id": "g-upuan-bilang",
+      "isSample": true,
+      "caseId": "upuan",
+      "role": "auditor",
+      "who": {
+        "kind": "public-official",
+        "name": "Matiyaga Bilang-Bilang",
+        "office": {
+          "fil": "Awditor ng estado, nakatalaga sa mga paaralan",
+          "en": "State auditor assigned to schools"
+        }
+      },
+      "verb": {
+        "fil": "Nagbilang",
+        "en": "Counted"
+      },
+      "did": {
+        "fil": "Binilang ng grupo niya ang 48,000 upuan, isa-isa, sa 212 paaralan.",
+        "en": "Their team counted 48,000 chairs, one by one, in 212 schools."
+      },
+      "story": [
+        {
+          "fil": "Kumpleto ang mga upuan, ayon sa resibo. Hindi siya tumigil sa resibo. Pinuntahan ng grupo ang bawat paaralan sa listahan.",
+          "en": "The receipt said the chairs were complete. The auditor did not stop at the receipt. The team went to every school on the list."
+        },
+        {
+          "fil": "41,300 upuan ang walang paa. Isinulat nila ang bilang sa ulat, kasama ang pangalan ng bawat paaralan.",
+          "en": "41,300 chairs had no legs. They wrote the count in the report, with the name of every school."
+        }
+      ],
+      "cost": {
+        "fil": "Pitong buwan ang inabot. Dalawang beses siyang inilipat ng opisina habang isinusulat ang ulat.",
+        "en": "It took seven months. The auditor was moved to another office twice while the report was being written."
+      },
+      "drawing": {
+        "mark": "chair",
+        "whole": 48000,
+        "part": 41300,
+        "per": 100,
+        "caption": {
+          "fil": "Isang guhit sa bawat 100 upuan. 41,300 sa 48,000 ang walang paa.",
+          "en": "One mark for every 100 chairs. 41,300 of 48,000 have no legs."
+        }
+      },
+      "attribution": null,
+      "sourceRefs": [
+        {
+          "sourceId": "src-upuan-audit",
+          "page": "11"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "src-upuan-audit",

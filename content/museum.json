@@ -1,11 +1,11 @@
 {
   "replyEmail": null,
   "dataset": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": null,
     "changes": {
-      "fil": "Idinagdag ang mga talaan ng presyo at ng gastos sa pagtatayo. Kathang-isip pa rin ang lahat ng tala.",
-      "en": "Added the price and building-cost tables. Every record is still fictional."
+      "fil": "Idinagdag ang talaan ng mga ginawa ng saksi, awditor, at reporter. Kathang-isip pa rin ang lahat ng tala.",
+      "en": "Added the table of what witnesses, auditors, and reporters did. Every record is still fictional."
     }
   }
 }

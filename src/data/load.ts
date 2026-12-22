@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
-import { recordHash } from './hash.ts';
-import { CaseFile, Channel, Correction, Cpi, Lobby, Museum, Review, Room, Story, Trick, UnitCosts } from './schema.ts';
+import { recordHash, sha256 } from './hash.ts';
+import { CaseFile, Channel, Correction, Cpi, Lesson, Lobby, Museum, Palusot, Review, Room, Story, Tanong, Trick, UnitCosts, Voice } from './schema.ts';
 
 export type Unit = { key: string; file: string; isSample: boolean; status: 'draft' | 'published'; hash: string };
 
@@ -14,6 +14,11 @@ export type Content = {
   channels: Channel[];
   unitCosts: UnitCosts;
   story: Story;
+  /** `file` is where the recording is, and `found` is the hash of what is really there. Null when nothing is. */
+  voices: (Voice & { file: string; found: string | null })[];
+  palusot: Palusot;
+  lessons: Lesson[];
+  tanong: Tanong;
   corrections: Correction[];
   reviews: Review[];
   cpi: Cpi;
@@ -62,6 +67,10 @@ export function loadContent(root = contentRoot()): Content {
   const channels = read(z.array(Channel), join(root, 'channels.json'));
   const unitCosts = read(UnitCosts, join(root, 'unit-costs.json'));
   const story = read(Story, join(root, 'story', 'engineer.json'));
+  const voices = readFolder(Voice, join(root, 'voices'));
+  const palusot = read(Palusot, join(root, 'palusot.json'));
+  const lessons = readFolder(Lesson, join(root, 'lessons'));
+  const tanong = read(Tanong, join(root, 'tanong.json'));
   const corrections = read(z.array(Correction), join(root, 'corrections.json'));
   const museum = read(Museum, join(root, 'museum.json'));
   const cpi = read(Cpi, join(root, 'reference', 'cpi.json'));
@@ -74,6 +83,10 @@ export function loadContent(root = contentRoot()): Content {
     channels,
     unitCosts,
     story,
+    voices: voices.map(({ data, file }) => { const mp3 = file.replace(/[^\\/]+$/, `${data.id}.mp3`); return { ...data, file: mp3, found: existsSync(mp3) ? sha256(readFileSync(mp3)) : null }; }).sort((a, b) => a.order - b.order),
+    palusot,
+    lessons: lessons.map((l) => l.data).sort((a, b) => a.order - b.order),
+    tanong,
     corrections,
     reviews: readFolder(z.array(Review), join(root, 'reviews')).flatMap((r) => r.data),
     museum,
@@ -84,6 +97,11 @@ export function loadContent(root = contentRoot()): Content {
       unit('lobby', join(root, 'lobby.json'), lobby, lobby),
       unit('unit-costs', join(root, 'unit-costs.json'), unitCosts, unitCosts),
       unit('story:engineer', join(root, 'story', 'engineer.json'), story, story),
+      // The record holds the recording's hash, so approving one approves the other.
+      ...voices.map((v) => unit(`voice:${v.data.id}`, v.file, v.data, v.data)),
+      unit('palusot', join(root, 'palusot.json'), palusot, palusot),
+      ...lessons.map((l) => unit(`lesson:${l.data.id}`, l.file, l.data, l.data)),
+      unit('tanong', join(root, 'tanong.json'), tanong, tanong),
       // Not case records, but one changed link or address here could mislead or endanger a visitor.
       unit('tricks', join(root, 'tricks.json'), tricks, real),
       unit('channels', join(root, 'channels.json'), channels, real),

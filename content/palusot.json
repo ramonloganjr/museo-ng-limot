@@ -1,0 +1,271 @@
+{
+  "id": "palusot",
+  "isSample": false,
+  "status": "published",
+  "items": [
+    {
+      "id": "hindi-maalala",
+      "says": {
+        "fil": "Hindi ko po maalala.",
+        "en": "I do not remember."
+      },
+      "ask": {
+        "fil": "Aling dokumento ang makakapagpaalala sa inyo?",
+        "en": "Which document would help you remember?"
+      }
+    },
+    {
+      "id": "pinirmahan-lang",
+      "says": {
+        "fil": "Pinirmahan ko lang po.",
+        "en": "I only signed it."
+      },
+      "ask": {
+        "fil": "Ano ang binasa ninyo bago pumirma?",
+        "en": "What did you read before you signed?"
+      }
+    },
+    {
+      "id": "staff-ko",
+      "says": {
+        "fil": "Trabaho po iyan ng [[en:staff]] ko.",
+        "en": "My staff handled that."
+      },
+      "ask": {
+        "fil": "Sino ang nag-utos, at sino ang nag-check?",
+        "en": "Who gave the order, and who checked it?"
+      }
+    },
+    {
+      "id": "ngayon-ko-lang",
+      "says": {
+        "fil": "Ngayon ko lang po nalaman.",
+        "en": "I only learned of it now."
+      },
+      "ask": {
+        "fil": "Kailan unang dumating ang ulat sa opisina ninyo?",
+        "en": "When did the report first reach your office?"
+      }
+    },
+    {
+      "id": "sumunod-lang",
+      "says": {
+        "fil": "Sumunod lang po ako sa utos.",
+        "en": "I only followed orders."
+      },
+      "ask": {
+        "fil": "Nasaan ang nakasulat na utos?",
+        "en": "Where is the written order?"
+      }
+    },
+    {
+      "id": "dumaan-bidding",
+      "says": {
+        "fil": "Dumaan po iyan sa [[en:bidding]].",
+        "en": "It went through bidding."
+      },
+      "ask": {
+        "fil": "Sino-sino ang sumali, at sino ang may-ari ng bawat isa?",
+        "en": "Who joined, and who owns each company?"
+      }
+    },
+    {
+      "id": "nawala-papel",
+      "says": {
+        "fil": "Nawala po ang papeles.",
+        "en": "The papers are missing."
+      },
+      "ask": {
+        "fil": "Sino ang huling may hawak, at aling opisina ang may kopya?",
+        "en": "Who had them last, and which office has a copy?"
+      }
+    },
+    {
+      "id": "nabasa-baha",
+      "says": {
+        "fil": "Nabasa po ng baha ang [[en:records]].",
+        "en": "The records got wet in a flood."
+      },
+      "ask": {
+        "fil": "Kailan ang baha, at ano ang na-scan bago iyon?",
+        "en": "When was the flood, and what was scanned before it?"
+      }
+    },
+    {
+      "id": "matagal-na",
+      "says": {
+        "fil": "Matagal na po iyan.",
+        "en": "That was a long time ago."
+      },
+      "ask": {
+        "fil": "Tapos na ba ang kaso, o hindi pa nasisimulan?",
+        "en": "Is the case finished, or did it never start?"
+      }
+    },
+    {
+      "id": "dating-admin",
+      "says": {
+        "fil": "Noong dating administrasyon pa po iyan.",
+        "en": "That was the last administration."
+      },
+      "ask": {
+        "fil": "Ano ang inabutan ninyo, at ano ang ginawa ninyo?",
+        "en": "What did you find when you arrived, and what did you do?"
+      }
+    },
+    {
+      "id": "ibang-opisina",
+      "says": {
+        "fil": "Sa ibang opisina po iyan.",
+        "en": "That is another office."
+      },
+      "ask": {
+        "fil": "Aling opisina, at sino ang dapat tanungin doon?",
+        "en": "Which office, and who should be asked there?"
+      }
+    },
+    {
+      "id": "paninira",
+      "says": {
+        "fil": "Paninira lang po iyan.",
+        "en": "That is just a smear."
+      },
+      "ask": {
+        "fil": "Aling numero sa ulat ang mali?",
+        "en": "Which number in the report is wrong?"
+      }
+    },
+    {
+      "id": "politika",
+      "says": {
+        "fil": "Politika lang po iyan.",
+        "en": "That is just politics."
+      },
+      "ask": {
+        "fil": "Ano ang sinasabi ng dokumento mismo?",
+        "en": "What does the document itself say?"
+      }
+    },
+    {
+      "id": "lahat-gumagawa",
+      "says": {
+        "fil": "Ganyan naman po ang ginagawa ng lahat.",
+        "en": "Everyone does it that way."
+      },
+      "ask": {
+        "fil": "Aling batas o patakaran ang pumapayag dito?",
+        "en": "Which law or rule allows it?"
+      }
+    },
+    {
+      "id": "magpapadala",
+      "says": {
+        "fil": "Magpapadala na lang po kami ng sagot.",
+        "en": "We will send a written answer."
+      },
+      "ask": {
+        "fil": "Anong petsa, at kanino ipapadala?",
+        "en": "By what date, and to whom?"
+      }
+    },
+    {
+      "id": "sariling-imbestigasyon",
+      "says": {
+        "fil": "Iimbestigahan po namin ang sarili namin.",
+        "en": "We will investigate ourselves."
+      },
+      "ask": {
+        "fil": "Sino ang tagalabas na titingin?",
+        "en": "Who from outside will look?"
+      }
+    },
+    {
+      "id": "typo",
+      "says": {
+        "fil": "[[en:Typo]] lang po iyan.",
+        "en": "It is just a typo."
+      },
+      "ask": {
+        "fil": "Nasaan ang itinamang kopya, at sino ang nagtama?",
+        "en": "Where is the corrected copy, and who corrected it?"
+      }
+    },
+    {
+      "id": "donasyon",
+      "says": {
+        "fil": "Donasyon po iyan.",
+        "en": "That was a donation."
+      },
+      "ask": {
+        "fil": "Nasaan ang [[en:deed of donation]]?",
+        "en": "Where is the deed of donation?"
+      }
+    },
+    {
+      "id": "tapos-na",
+      "says": {
+        "fil": "Tapos na po ang [[en:project]].",
+        "en": "The project is finished."
+      },
+      "ask": {
+        "fil": "Puwede ba itong puntahan bukas?",
+        "en": "Can it be visited tomorrow?"
+      }
+    },
+    {
+      "id": "kulang-budget",
+      "says": {
+        "fil": "Kulang po kasi ang [[en:budget]].",
+        "en": "The budget was not enough."
+      },
+      "ask": {
+        "fil": "Magkano ang inilabas, at magkano ang nagamit?",
+        "en": "How much was released, and how much was used?"
+      }
+    },
+    {
+      "id": "under-review",
+      "says": {
+        "fil": "[[en:Under review]] pa po.",
+        "en": "It is still under review."
+      },
+      "ask": {
+        "fil": "Kailan nagsimula ang [[en:review]], at kailan matatapos?",
+        "en": "When did the review start, and when will it end?"
+      }
+    },
+    {
+      "id": "naipit",
+      "says": {
+        "fil": "Naipit lang po sa proseso.",
+        "en": "It got stuck in the process."
+      },
+      "ask": {
+        "fil": "Saang hakbang naipit, at mula kailan?",
+        "en": "At which step, and since when?"
+      }
+    },
+    {
+      "id": "contact-person",
+      "says": {
+        "fil": "Hindi po ako ang [[en:contact person]].",
+        "en": "I am not the contact person."
+      },
+      "ask": {
+        "fil": "Sino, at paano siya makakausap?",
+        "en": "Who is, and how can they be reached?"
+      }
+    },
+    {
+      "id": "kaibigan",
+      "says": {
+        "fil": "Kaibigan ko lang po ang [[en:supplier]].",
+        "en": "The supplier is only a friend."
+      },
+      "ask": {
+        "fil": "Ilang kontrata ang nakuha niya sa opisina ninyo?",
+        "en": "How many contracts did they get from your office?"
+      }
+    }
+  ]
+}
