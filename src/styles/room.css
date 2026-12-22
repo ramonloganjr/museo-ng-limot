@@ -8,6 +8,7 @@
 .scene h2 { max-width: 11em; }
 .scene__say { display: grid; gap: 1.2rem; align-content: start; }
 .scene__say > .drawer { margin-top: .6rem; }
+.scene__next a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
 
 /* The peso strip. Ghost columns stay behind after the money is gone. */
 .strip { position: relative; display: flex; height: clamp(5.5rem, 12vw, 11rem); overflow: hidden; border-block: var(--line); background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--rule) calc(10% - 1px) 10%); }

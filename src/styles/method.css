@@ -10,6 +10,7 @@
 .log td, .files td { white-space: nowrap; }
 .log td { vertical-align: top; padding: 1.25rem 1rem 0 0; }
 .log a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: clamp(1.8rem, 1.4rem + 1.9vw, 3.6rem); }
+.log th p { margin-top: .4rem; }
 .log td:last-child { text-align: right; padding-right: 0; }
 @media (max-width: 47.99rem) { .log td:last-child, .log thead th:last-child { display: none; } }
 
@@ -19,6 +20,7 @@
 .memo__head dl { display: grid; gap: .3rem; }
 /* Side by side until large text needs the full line. */
 .memo__head dl div { display: flex; flex-wrap: wrap; gap: 0 .8rem; align-items: baseline; }
+.memo__head dl div:last-child { margin-top: .7rem; }
 .memo__head dt { flex: 0 0 5.2rem; }
 .memo__head dd { flex: 1 1 8.6rem; }
 .memo h1 { font-size: clamp(min(2.3rem, 13vw), 1.5rem + 3.6vw, 6rem); max-width: 10em; }

@@ -65,7 +65,8 @@ test('every control is at least 44 pixels tall on a phone', async ({ page }, inf
   for (const path of PAGES.filter((p) => !p.startsWith('/en/'))) {
     await page.goto(path);
     small.push(...(await page.locator('a, button, input, textarea, summary').evaluateAll((els, path) => els
-      .filter((e) => e.checkVisibility() && !e.matches('.skip') && !e.closest('p, dd, .sums, .source, .typed'))
+      // A link inside a sentence may be as tall as its line. A link that is the whole paragraph is a button in all but name.
+      .filter((e) => e.checkVisibility() && !e.matches('.skip') && (!e.closest('p, dd, .sums, .source, .typed') || (e.closest('p') && e.closest('p')!.textContent!.trim() === e.textContent!.trim())))
       .map((e) => ({ e, r: e.getBoundingClientRect() }))
       .filter(({ r }) => r.height > 0 && r.height < 43.5)
       .map(({ e, r }) => `${path} ${e.tagName} "${e.textContent?.trim().slice(0, 30)}" ${Math.round(r.height)}px`), path)));

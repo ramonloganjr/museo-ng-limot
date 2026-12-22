@@ -189,11 +189,11 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
     <h2 id="hukuman"><T text={hukuman.title} lang={lang} /></h2>
     <div class="scene__say">
       {hukuman.body.map((p) => <p><T text={p} lang={lang} /></p>)}
-      <ul class="tally">{tally.map((x) => <li>{fil ? `${x.n} sa ${states.length} kaso: ${x.fil}` : `${x.n} of ${states.length} charges: ${x.en}`}</li>)}</ul>
+      <ul class="tally">{tally.map((x) => <li>{fil ? `${x.n} sa ${states.length} charge: ${x.fil}` : `${x.n} of ${states.length} charges: ${x.en}`}</li>)}</ul>
       <Plain text={hukuman.plain} lang={lang} />
     </div>
     <Docket file={file} lang={lang} />
-    <p><a href={href(`/kaso/${file.case.slug}/`, lang)}>{fil ? 'Buksan ang buong folder ng kasong ito' : 'Open the full folder for this case'}</a></p>
+    <p class="scene__next"><a href={href(`/kaso/${file.case.slug}/`, lang)}>{fil ? 'Buksan ang buong folder ng kasong ito' : 'Open the full folder for this case'}</a></p>
     <Sources claims={claims('hukuman')} lang={lang} context={hukuman.title[lang]} />
   </section>
 
