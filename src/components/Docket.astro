@@ -50,7 +50,7 @@ const people = file.people.map((p) => ({ p, charges: file.charges.filter((c) => 
   .docket__src ul { display: grid; gap: .6rem; padding-bottom: .6rem; }
   @media (min-width: 60rem) {
     .docket__person { grid-template-columns: 4fr 8fr; column-gap: 4vw; }
-    .docket__charges > li { grid-template-columns: 1fr 19rem; column-gap: 2rem; }
+    .docket__charges > li { grid-template-columns: 1fr minmax(0, min(19rem, 50%)); column-gap: 2rem; }
     .docket__charges > li:first-child { padding-top: 0; }
   }
 </style>

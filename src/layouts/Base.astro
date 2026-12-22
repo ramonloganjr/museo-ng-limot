@@ -36,7 +36,8 @@ const tabs = [
   { id: 'method', path: '/metodo/', name: t('navMethod') },
 ] as const;
 const cardUrl = abs(`/cards/${lang}/${card}.png`);
-const cardAlt = `${isSample ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
+// The card is labelled by what the card shows, which on a page without records is the lobby's peso.
+const cardAlt = `${(card === 'metodo' ? isSample : anySample) ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
 // Runs before first paint so Lite Mode never starts a font download it does not need.
 const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}catch(e){}var c=navigator.connection;if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){d.documentElement.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${archivo}';d.head.appendChild(p)}})(document)`;
 ---
@@ -74,7 +75,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
   </head>
   <body data-surface={surface}>
     <a class="skip" href="#laman">{t('skip')}</a>
-    {isSample && <div class="sample" role="note"><p><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</p></div>}
+    {isSample && <aside class="sample" aria-label={t('sampleShort')}><p><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</p></aside>}
     <header class="top">
       <div class="top__row">
         <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}>{t('siteName')}</a>

@@ -113,15 +113,17 @@ function papers() {
 
   for (const piece of all('.strip[data-torn="both"] .strip__piece')) if (isAhead(piece)) gsap.from(piece, { xPercent: 100, ease: EASE.paper, duration: TIME.tear, scrollTrigger: { trigger: piece, start: 'top 72%', once: true } });
 
-  // The one line in the room that arrives word by word. SplitText keeps the sentence whole for screen readers.
+  // Words and stamps are pressed into place, never hidden first. On a slow phone a late frame must not
+  // leave a blank where an acquittal belongs, so nothing here touches opacity and nothing is set early.
+  // The one line in the room that lands word by word. SplitText keeps the sentence whole for screen readers.
   const line = document.querySelector<HTMLElement>('[data-words]');
   let split: SplitText | null = null;
   if (line && isAhead(line)) {
     split = SplitText.create(line, { type: 'words' });
-    gsap.from(split.words, { opacity: 0, scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, scrollTrigger: { trigger: line, start: 'top 72%', once: true }, onComplete: () => split?.revert() });
+    gsap.from(split.words, { immediateRender: false, scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, scrollTrigger: { trigger: line, start: 'top 72%', once: true }, onComplete: () => split?.revert() });
   }
 
-  for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { opacity: 0, scale: 1.4, duration: TIME.press, ease: EASE.press, clearProps: 'transform,opacity', scrollTrigger: { trigger: stamp, start: 'top 84%', once: true } });
+  for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { immediateRender: false, scale: 1.3, duration: TIME.press, ease: EASE.press, clearProps: 'transform', scrollTrigger: { trigger: stamp, start: 'top 92%', once: true } });
   return () => split?.revert();
 }
 

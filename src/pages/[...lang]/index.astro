@@ -80,8 +80,8 @@ const tricks = content.tricks.map((x) => ({ ...x, n: published.filter((f) => f.c
   .cell h3 { font: 600 .9375rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
   .blank { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-weight: 600; min-height: var(--tap); justify-self: start; }
   .blank__boxes { display: inline-flex; }
-  .blank__boxes i { width: 2.9rem; height: 3.7rem; border: var(--line); margin-right: -1.5px; background: var(--bond); }
-  .tricks, .rooms { font-family: var(--narrow); font-stretch: 62%; font-weight: 800; font-size: clamp(1.75rem, 1.5rem + 1.3vw, 2.9rem); line-height: 1.05; word-spacing: .07em; }
+  .blank__boxes i { width: min(2.9rem, 17vw); height: min(3.7rem, 21.7vw); border: var(--line); margin-right: -1.5px; background: var(--bond); }
+  .tricks, .rooms { font-family: var(--narrow); font-stretch: 62%; font-weight: 800; font-size: clamp(min(1.75rem, 9vw), 1.5rem + 1.3vw, 2.9rem); line-height: 1.05; word-spacing: .07em; }
   .tricks li { display: inline-block; margin-right: .5em; }
   .tricks a, .rooms a { display: inline-block; padding-block: .3rem; min-height: var(--tap); text-decoration-thickness: .06em; }
   .tricks .typed { vertical-align: super; font-weight: 400; }

@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Manila }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 5
+    ignore:
+      # Matched to the installed browsers. See docs/decisions/0002-pinned-tools.md
+      - dependency-name: "@playwright/test"
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Manila }

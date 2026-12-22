@@ -50,7 +50,7 @@ export function serve(dir: string, port = 0): Promise<{ url: string; server: Ser
       for (const [k, v] of r.set) headers[k] = v;
     }
     const zip = COMPRESS.has(ext) && /\bgzip\b/.test(String(req.headers['accept-encoding']));
-    const key = `${file}|${zip}`;
+    const key = `${file}|${zip}|${statSync(file).mtimeMs}`;
     if (!cache.has(key)) cache.set(key, zip ? gzipSync(readFileSync(file), { level: 6 }) : readFileSync(file));
     const body = cache.get(key)!;
     if (zip) { headers['content-encoding'] = 'gzip'; headers['vary'] = 'accept-encoding'; }

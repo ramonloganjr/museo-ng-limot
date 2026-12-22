@@ -5,6 +5,8 @@
 .log thead th { text-align: left; font-size: .875rem; padding: .6rem .8rem .6rem 0; border-bottom: var(--line); }
 .log tbody tr { border-bottom: 1px solid var(--rule); }
 .log tbody th { text-align: left; font-weight: 400; padding: .8rem 1rem 1.2rem 0; }
+.log th, .files th, .tally th { overflow-wrap: anywhere; }
+.log td, .files td { white-space: nowrap; }
 .log td { vertical-align: top; padding: 1.25rem 1rem 0 0; }
 .log a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: clamp(1.8rem, 1.4rem + 1.9vw, 3.6rem); }
 .log td:last-child { text-align: right; padding-right: 0; }
@@ -14,8 +16,11 @@
 .memo__head { border-bottom: 3px solid var(--ink); padding-bottom: 1rem; }
 .memo__kind { font-size: 1.0625rem; font-weight: 700; margin-bottom: 1.2rem; }
 .memo__head dl { display: grid; gap: .3rem; }
-.memo__head dl div { display: grid; grid-template-columns: 5.6rem 1fr; gap: .8rem; align-items: baseline; }
-.memo h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 6rem); max-width: 10em; }
+/* Side by side until large text needs the full line. */
+.memo__head dl div { display: flex; flex-wrap: wrap; gap: 0 .8rem; align-items: baseline; }
+.memo__head dt { flex: 0 0 5.2rem; }
+.memo__head dd { flex: 1 1 8.6rem; }
+.memo h1 { font-size: clamp(min(2.3rem, 13vw), 1.5rem + 3.6vw, 6rem); max-width: 10em; }
 .memo__body { padding-top: 1.6rem; display: grid; gap: 1.1rem; justify-items: start; }
 .memo__body > * { max-width: var(--measure); }
 .memo__body h2 { font-size: clamp(1.6rem, 1.4rem + 1vw, 2.5rem); margin-top: 1.6rem; }
@@ -26,7 +31,7 @@
 .memo__next a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
 @media (min-width: 60rem) {
   /* The body hangs from the same margin as the typed heading, as it does on a real memo. */
-  .memo__head dl div { grid-template-columns: 12vw 1fr; }
+  .memo__head dt { flex-basis: 12vw; }
   .memo__body { padding-left: calc(12vw + .8rem); }
 }
 .rank { counter-reset: r; width: 100%; border-top: var(--line); }
@@ -36,7 +41,7 @@
 .tally th, .tally td, .files th, .files td { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
 .tally thead th, .files thead th { font-weight: 600; font-size: .875rem; border-bottom: var(--line); }
 .tally td:last-child { width: 55%; font: 800 1.4rem/1 var(--narrow); letter-spacing: .12em; }
-.files a { display: inline-flex; align-items: center; min-height: 2.4rem; font-weight: 600; }
+.files a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
 .files td { font-variant-numeric: tabular-nums; }
 .kinds, .fixes { width: 100%; }
 .kinds div { padding: .7rem 0; border-top: 1px solid var(--rule); }
@@ -44,7 +49,9 @@
 .kinds dt { font-weight: 700; }
 .formula { border: var(--line); background: var(--bond); padding: 1rem 1.2rem; display: grid; gap: .3rem; font-size: 1rem; }
 .fixes li { border-top: var(--line); padding: .8rem 0 1.4rem; }
-.fixes dl div { display: grid; grid-template-columns: 5rem 1fr; gap: .8rem; padding: .3rem 0; }
+.fixes dl div { display: flex; flex-wrap: wrap; gap: 0 .8rem; padding: .3rem 0; }
+.fixes dt { flex: 0 0 5rem; }
+.fixes dd { flex: 1 1 9rem; }
 .fixes dt { font-weight: 600; }
 .fixes ins { text-decoration: none; font-weight: 700; }
 .fixes a { display: inline-flex; align-items: center; min-height: var(--tap); }

@@ -1,8 +1,10 @@
 .case-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 2rem; border-bottom: 1.5px solid #17203d; display: grid; gap: 1.2rem; justify-items: start; }
-.case-head h1 { font-size: clamp(3rem, min(13.5vw, 22svh), 13rem); max-width: 8.5em; }
+.case-head h1 { font-size: clamp(min(3rem, 13.5vw), min(13.5vw, 22svh), 13rem); max-width: 8.5em; }
 .case-head__sum { font-size: clamp(1.15rem, 1rem + .6vw, 1.6rem); line-height: 1.45; max-width: 46ch; }
 .case-head dl { display: grid; gap: .5rem; border-top: var(--line); padding-top: .9rem; width: 100%; }
-.case-head dl div { display: grid; grid-template-columns: minmax(6.5rem, 11rem) 1fr; gap: 1rem; }
+.case-head dl div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.case-head dt { flex: 0 1 11rem; }
+.case-head dd { flex: 1 1 13rem; }
 .case-head dt { font-weight: 700; }
 
 .sheet { padding: clamp(2.4rem, 5vw, 5rem) var(--gutter) 0; display: grid; gap: 1.2rem; }

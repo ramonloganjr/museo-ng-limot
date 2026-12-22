@@ -120,8 +120,9 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
   writeFileSync(join(dist, 'version.json'), JSON.stringify({ version, rooms, assets }));
 
   // 5. Headers. One strict policy, and one exception for the search page's WebAssembly.
+  // Pagefind runs in a worker, and a worker follows the policy sent with its own file.
   const scripts = ["'self'", ...inline].join(' ');
-  const csp = (extra = '') => `default-src 'none'; script-src ${scripts}${extra}; style-src ${["'self'", ...styles].join(' ')}; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`;
+  const csp = (extra = '') => `default-src 'none'; script-src ${scripts}${extra}; style-src ${["'self'", ...styles].join(' ')}; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
   const search = (path: string) => `${path}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp(" 'wasm-unsafe-eval'")}\n`;
   const headers = `# Written by src/integrations/finalize.ts. Do not edit.
 /*
@@ -136,6 +137,7 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
 ${release === 'preview' ? '  X-Robots-Tag: noindex, nofollow\n' : ''}
 ${search('/hanap/*')}
 ${search('/en/hanap/*')}
+${search('/pagefind/*')}
 /_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable

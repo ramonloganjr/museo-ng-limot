@@ -17,10 +17,17 @@ export function offline(): void {
     notice.append(b);
   };
   let updated = false;
+  // Phones say they are online before the signal really carries anything, so a failed check tries again.
+  let wait = 2000;
+  const again = () => {
+    if (!navigator.onLine || wait > 60_000) return;
+    setTimeout(() => void check(), wait);
+    wait *= 2;
+  };
   const lost = () => { if (!updated) say(notice.dataset['offline']!); };
   navigator.serviceWorker.addEventListener('message', (e: MessageEvent<{ type: string; path?: string }>) => {
-    if (e.data.type === 'offline') lost();
-    if (e.data.type === 'online' && !updated) say(null);
+    if (e.data.type === 'offline') { lost(); again(); }
+    if (e.data.type === 'online') { wait = 2000; if (!updated) say(null); }
     if (e.data.type === 'updated' && e.data.path === location.pathname) {
       updated = true;
       say(notice.dataset['updated']!, true);
@@ -40,6 +47,6 @@ export function offline(): void {
   };
   if (document.readyState === 'complete') void begin();
   else addEventListener('load', () => void begin(), { once: true });
-  addEventListener('online', () => void check());
+  addEventListener('online', () => { wait = 2000; void check(); });
   addEventListener('offline', lost);
 }

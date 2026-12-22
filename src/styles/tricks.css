@@ -4,10 +4,10 @@
 .index { padding: 0 var(--gutter); }
 .trick { max-width: none; padding: clamp(1.4rem, 3vw, 3rem) 0; border-bottom: var(--line); display: grid; gap: 1rem; scroll-margin-top: 1rem; }
 .trick h2 { overflow-wrap: normal; hyphens: manual; }
-.trick[data-size='1'] h2 { font-size: clamp(2rem, 8.5vw, 4.2rem); }
-.trick[data-size='2'] h2 { font-size: clamp(2.7rem, 12vw, 7.4rem); }
-.trick[data-size='3'] h2 { font-size: clamp(3.3rem, 14.5vw, 10.5rem); }
-.trick[data-size='4'] h2 { font-size: clamp(4rem, 18.5vw, 15rem); line-height: .94; }
+.trick[data-size='1'] h2 { font-size: clamp(min(2rem, 9vw), 8.5vw, 4.2rem); }
+.trick[data-size='2'] h2 { font-size: clamp(min(2.7rem, 12vw), 12vw, 7.4rem); }
+.trick[data-size='3'] h2 { font-size: clamp(min(3.3rem, 14.5vw), 14.5vw, 10.5rem); }
+.trick[data-size='4'] h2 { font-size: clamp(min(4rem, 18.5vw), 18.5vw, 15rem); line-height: .94; }
 .trick:target h2 { text-decoration: underline; text-decoration-color: var(--folder); text-decoration-thickness: .12em; }
 .trick__plain { font-size: 1.1875rem; font-weight: 600; max-width: 32ch; }
 .trick h3 { font: 600 .9375rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; margin-bottom: .3rem; }

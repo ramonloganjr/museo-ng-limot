@@ -1,0 +1,150 @@
+/**
+ * npm run budgets. Measures the built preview in a real browser and fails when a budget is broken.
+ * Bytes are counted by the server, compressed with gzip. A host that uses Brotli will send fewer.
+ */
+import { writeFileSync } from 'node:fs';
+import type { ServerResponse } from 'node:http';
+import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { serve } from './serve.ts';
+
+const KB = 1024;
+const PHONE = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/'];
+const NETWORKS = [
+  { name: '1.6 Mbps, 150 ms', down: 1.6e6, latency: 150, lcp: 2500 },
+  { name: '400 Kbps, 400 ms', down: 4e5, latency: 400, lcp: 4000 },
+];
+const RUNS = 3;
+type Row = { what: string; got: number; limit: number; unit: 'KB' | 'ms' | '' };
+const rows: Row[] = [];
+const notes: string[] = [];
+const isMotion = (p: string) => /\/_astro\/(room|ink-shader)\./.test(p);
+const median = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
+
+async function weigh(browser: Browser, path: string, scroll = false, workers = false) {
+  const site = await serve('dist');
+  const sent: { path: string; bytes: number }[] = [];
+  site.server.on('request', (req, res: ServerResponse) => res.on('finish', () => {
+    const head = Object.entries(res.getHeaders()).reduce((n, [k, v]) => n + k.length + String(v).length + 4, 20);
+    sent.push({ path: req.url!, bytes: head + Number(res.getHeader('content-length') ?? 0) });
+  }));
+  const context = await browser.newContext({ ...PHONE, serviceWorkers: workers ? 'allow' : 'block' });
+  const page = await context.newPage();
+  if (scroll) await page.addInitScript(() => { new MutationObserver((_, o) => { document.documentElement?.setAttribute('data-force-shader', ''); if (document.documentElement) o.disconnect(); }).observe(document, { childList: true }); });
+  await page.goto(site.url + path, { waitUntil: 'networkidle' });
+  if (workers) await page.waitForTimeout(2500);
+  if (scroll) {
+    await page.waitForFunction(() => document.documentElement.dataset['tier'] === 'enhanced', null, { timeout: 15_000 });
+    await scrollAll(page);
+  }
+  await context.close();
+  await site.close();
+  const sum = (keep: (p: string) => boolean) => sent.filter((s) => keep(s.path)).reduce((n, s) => n + s.bytes, 0) / KB;
+  return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/room\./.test(p)), shader: sum((p) => /\/ink-shader\./.test(p)), requests: sent.length };
+}
+async function scrollAll(page: Page) {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 260) { await page.mouse.wheel(0, 260); await page.waitForTimeout(16); }
+}
+async function slow(context: BrowserContext, page: Page, n: (typeof NETWORKS)[number]) {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: n.latency, downloadThroughput: n.down / 8, uploadThroughput: n.down / 16 });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+}
+const watch = () => {
+  const w = window as unknown as { lcp: number; cls: number; inp: number };
+  w.lcp = 0; w.cls = 0; w.inp = 0;
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) w.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
+  new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!e.hadRecentInput) w.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { interactionId: number })[]) if (e.interactionId) w.inp = Math.max(w.inp, e.duration); }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
+};
+const read = (page: Page) => page.evaluate(() => { const w = window as unknown as { lcp: number; cls: number; inp: number }; return { lcp: w.lcp, cls: w.cls, inp: w.inp }; });
+
+async function visit(browser: Browser, url: string, path: string, n: (typeof NETWORKS)[number]) {
+  const context = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  await slow(context, page, n);
+  await page.addInitScript(watch);
+  await page.goto(url + path, { waitUntil: 'load', timeout: 60_000 });
+  await page.waitForTimeout(1200);
+  const first = await read(page);
+  await scrollAll(page);
+  await page.waitForTimeout(400);
+  const { cls } = await read(page);
+  await context.close();
+  return { lcp: first.lcp, cls };
+}
+async function interact(browser: Browser, url: string) {
+  const context = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  await slow(context, page, NETWORKS[0]!);
+  await page.addInitScript(watch);
+  let worst = 0;
+  await page.goto(`${url}/silid/pork-barrel/`, { waitUntil: 'networkidle' });
+  await page.locator('details.drawer summary').first().tap();
+  await page.locator('#lite').tap();
+  await page.waitForTimeout(500);
+  worst = Math.max(worst, (await read(page)).inp);
+  await page.goto(`${url}/panahon/`, { waitUntil: 'networkidle' });
+  await page.locator('.years').fill('1998');
+  await page.locator('.life__form button').tap();
+  await page.waitForTimeout(700);
+  worst = Math.max(worst, (await read(page)).inp);
+  await context.close();
+  return worst;
+}
+
+const browser = await chromium.launch();
+const [weights, room, visitWithWorker, roomWithWorker] = await Promise.all([
+  Promise.all(PAGES.map(async (p) => ({ p, ...(await weigh(browser, p)) }))),
+  weigh(browser, '/silid/pork-barrel/', true), weigh(browser, '/', false, true), weigh(browser, '/silid/pork-barrel/', false, true),
+]);
+const lobby = weights[0]!;
+const roomFirst = weights[1]!;
+rows.push(
+  { what: 'Lobby, whole first load', got: lobby.all, limit: 100, unit: 'KB' },
+  { what: 'JavaScript on first load, heaviest page', got: Math.max(...weights.map((w) => w.js)), limit: 35, unit: 'KB' },
+  { what: 'Fonts on first load, heaviest page', got: Math.max(...weights.map((w) => w.fonts)), limit: 45, unit: 'KB' },
+  { what: 'Pork Barrel Room, read to the end, every tier', got: room.all, limit: 350, unit: 'KB' },
+  { what: 'GSAP bundle, loaded after the text', got: room.room, limit: 60, unit: 'KB' },
+  { what: 'Enhanced tier extra (shader)', got: room.shader, limit: 75, unit: 'KB' },
+);
+notes.push(`Heaviest page outside the room: ${weights.filter((w) => w.p !== '/silid/pork-barrel/').sort((a, b) => b.all - a.all).map((w) => `${w.p} ${w.all.toFixed(1)} KB`)[0]}.`);
+notes.push(`Room before any motion code: ${(roomFirst.all - roomFirst.room - roomFirst.shader).toFixed(1)} KB.`);
+notes.push(`The offline worker adds its own downloads in the background, after the page has loaded: a first visit to the lobby then totals ${visitWithWorker.all.toFixed(1)} KB, and to the room ${roomWithWorker.all.toFixed(1)} KB. Lite Mode and data saving skip it.`);
+
+const site = await serve('dist');
+const jobs = NETWORKS.flatMap((n) => PAGES.flatMap((path) => Array.from({ length: RUNS }, () => ({ n, path }))));
+const seen = new Map<string, { lcp: number[]; cls: number[] }>();
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let j = jobs.shift(); j; j = jobs.shift()) {
+    const r = await visit(browser, site.url, j.path, j.n);
+    const key = `${j.n.name}|${j.path}`;
+    const s = seen.get(key) ?? { lcp: [], cls: [] };
+    s.lcp.push(r.lcp); s.cls.push(r.cls);
+    seen.set(key, s);
+  }
+}));
+for (const n of NETWORKS) for (const p of PAGES) rows.push({ what: `LCP ${p} at ${n.name}`, got: median(seen.get(`${n.name}|${p}`)!.lcp), limit: n.lcp, unit: 'ms' });
+rows.push({ what: 'CLS, worst page, read to the end', got: Math.max(...[...seen.values()].flatMap((s) => s.cls)), limit: 0.05, unit: '' });
+rows.push({ what: 'Slowest tap in the lab, a stand-in for INP', got: await interact(browser, site.url), limit: 200, unit: 'ms' });
+await site.close();
+await browser.close();
+
+const show = (r: Row, n: number) => (r.unit === 'KB' ? `${n.toFixed(1)} KB` : r.unit === 'ms' ? `${Math.round(n)} ms` : n.toFixed(3));
+const table = rows.map((r) => `| ${r.what} | ${show(r, r.got)} | ${show(r, r.limit)} | ${r.got <= r.limit ? 'pass' : 'OVER'} |`).join('\n');
+const report = `# Measurements
+
+Written by \`npm run budgets\` on ${new Date().toISOString().slice(0, 10)}. Chromium at 360 by 740, 4 times slower processor for all timings, median of ${RUNS} runs. Sizes are gzip and include response headers.
+
+| What | Measured | Budget | Result |
+|---|---|---|---|
+${table}
+
+${notes.map((n) => `- ${n}`).join('\n')}
+- These are lab numbers from a desktop computer slowed down to act like a phone. INP is a field target and has not been measured with real visitors.
+`;
+if (!process.env['CI']) writeFileSync('docs/measurements.md', report);
+console.log(report);
+if (rows.some((r) => r.got > r.limit)) { console.error('A budget is broken.'); process.exit(1); }

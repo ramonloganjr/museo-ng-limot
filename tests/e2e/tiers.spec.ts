@@ -1,0 +1,140 @@
+import { expect, ROOM, sideways, test, tier } from './helpers.ts';
+
+const SCENES = 7;
+const readable = async (page: import('@playwright/test').Page) => {
+  await expect(page.locator('main h2')).toHaveCount(SCENES + 1);
+  // Nothing with words in it may be hidden or see-through, wherever the visitor is.
+  const hidden = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main h1, main h2, main h3, main p, main li, main dt, main dd')]
+    .filter((e) => !e.closest('details:not([open]), [hidden], .hidden, [data-wait], [aria-hidden=true]'))
+    .filter((e) => !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+    .map((e) => e.textContent!.trim().slice(0, 40)));
+  expect(hidden).toEqual([]);
+};
+const walk = async (page: import('@playwright/test').Page) => {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 450) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(40); }
+};
+
+test.describe('Core', () => {
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('the room reads as an article with working source drawers', async ({ page }) => {
+      await page.goto(ROOM);
+      await expect(page.locator('main h2')).toHaveCount(SCENES + 1);
+      const drawer = page.locator('.s-piso details.drawer');
+      await drawer.locator('summary').click();
+      await expect(drawer.locator('blockquote').first()).toBeVisible();
+      await expect(page.locator('#lite')).toBeHidden();
+    });
+    test('Sa Panahon Mo explains how to use the book by hand', async ({ page }) => {
+      await page.goto('/panahon/');
+      await expect(page.locator('.life__form')).toBeHidden();
+      await expect(page.locator('.life__byhand')).toBeVisible();
+      await expect(page.locator('.life__book tbody tr').first()).toBeVisible();
+    });
+  });
+  test('reduced motion loads no motion code at all', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(ROOM);
+    await page.waitForTimeout(1500);
+    expect(await tier(page)).toBe('core');
+    expect(asked.filter((u) => /\/(room|ink-shader)\./.test(u))).toEqual([]);
+    await readable(page);
+  });
+  test('Lite Mode loads no fonts, no motion code, and keeps every fact', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('museo:lite', '1'));
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.goto(ROOM);
+    await page.waitForTimeout(1500);
+    expect(asked.filter((u) => /\.woff2|\/(room|ink-shader)\./.test(u))).toEqual([]);
+    await expect(page.locator('#lite')).toHaveAttribute('aria-pressed', 'true');
+    await readable(page);
+    expect(await sideways(page)).toBeLessThanOrEqual(0);
+  });
+  test('Lite Mode turns on by itself when the browser asks to save data', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-lite', '');
+  });
+});
+
+test.describe('Full', () => {
+  test('blocked motion scripts leave a complete page and no error', async ({ page }) => {
+    await page.route(/\/_astro\/(room|boot|pork-barrel).*\.js/, (r) => r.abort());
+    await page.goto(ROOM);
+    await walk(page);
+    expect(await tier(page)).toBe('core');
+    await readable(page);
+  });
+  test('every script blocked still leaves a complete page', async ({ page }) => {
+    await page.route(/\.js(\?|$)/, (r) => r.abort());
+    await page.goto(ROOM);
+    await walk(page);
+    await readable(page);
+  });
+  test('a very late script leaves the scene in view alone and starts with the ones ahead', async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((ok) => { release = ok; });
+    await page.route(/\/_astro\/room\..*\.js/, async (r) => { await held; await r.continue(); });
+    await page.goto(ROOM);
+    await page.locator('.s-ngo').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.querySelector('.s-ngo')!.scrollIntoView());
+    await page.waitForTimeout(400);
+    const before = await page.screenshot();
+    const y = await page.evaluate(() => scrollY);
+    release();
+    await expect.poll(() => tier(page)).not.toBe('core');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => scrollY), 'the page must not move under the reader').toBe(y);
+    expect(before.equals(await page.screenshot()), 'the scene in view must look the same').toBe(true);
+    await readable(page);
+  });
+  test('the scenes run, words stay readable, and nothing is left behind', async ({ page }) => {
+    await page.route(/\/_astro\/ink-shader.*\.js/, (r) => r.abort());
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page)).toBe('full');
+    await walk(page);
+    await page.waitForTimeout(1200);
+    await readable(page);
+    // The balance ends on the figure from the records.
+    await expect(page.locator('.journey__left')).toContainText('0.11');
+    // Ink that came back is remembered on this device only.
+    expect(await page.evaluate(() => localStorage.getItem('museo:ink'))).toBeTruthy();
+  });
+  test('only the journey sticks, for no more than three screens', async ({ page }) => {
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page)).not.toBe('core');
+    const screens = await page.evaluate(() => {
+      const box = document.querySelector<HTMLElement>('[data-journey]')!;
+      return (box.offsetHeight - innerHeight) / innerHeight;
+    });
+    expect(screens).toBeLessThanOrEqual(3);
+  });
+  test('turning Lite on stops the motion at once', async ({ page }) => {
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page)).not.toBe('core');
+    await page.locator('#lite').click();
+    await expect.poll(() => tier(page)).toBe('core');
+    await readable(page);
+  });
+});
+
+test.describe('Enhanced', () => {
+  test('one shader canvas at a time, and it cleans up after itself', async ({ page }) => {
+    await page.addInitScript(() => { new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-force-shader', ''); o.disconnect(); } }).observe(document, { childList: true }); });
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page), { timeout: 15_000 }).toBe('enhanced');
+    let most = 0;
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < h; y += 300) {
+      await page.evaluate((y) => scrollTo(0, y), y);
+      await page.waitForTimeout(60);
+      most = Math.max(most, await page.locator('canvas').count());
+    }
+    expect(most).toBeLessThanOrEqual(1);
+    await readable(page);
+  });
+});

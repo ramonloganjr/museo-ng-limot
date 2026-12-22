@@ -1,0 +1,23 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/** Runs against the built preview in dist/, served with its real security headers. Build first: npm run build:preview */
+const PORT = 4319;
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: true,
+  workers: process.env['CI'] ? 2 : 9,
+  forbidOnly: !!process.env['CI'],
+  retries: 0,
+  timeout: 30_000,
+  reporter: [['list', { printSteps: false }]],
+  use: { baseURL: `http://127.0.0.1:${PORT}`, locale: 'fil-PH', timezoneId: 'Asia/Manila', trace: 'retain-on-failure',
+    // Requests made by a service worker cannot be blocked or delayed by a test. offline.spec.ts turns it on.
+    serviceWorkers: 'block' },
+  webServer: { command: `npx tsx scripts/serve.ts dist ${PORT}`, url: `http://127.0.0.1:${PORT}/`, reuseExistingServer: false },
+  projects: [
+    { name: 'phone', use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }, testIgnore: /(headers|cards|offline|dataset)\.spec/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(smoke|life)\.spec/ },
+    { name: 'webkit', use: { ...devices['iPhone 13'] }, testMatch: /(smoke|life)\.spec/ },
+  ],
+});

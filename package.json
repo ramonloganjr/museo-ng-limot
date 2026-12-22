@@ -38,8 +38,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:preview": "tsx scripts/build.ts",
-    "check": "astro check",
+    "serve": "tsx scripts/serve.ts dist",
+    "check": "astro check && tsc --noEmit -p .",
     "test": "vitest run",
+    "test:release": "vitest run --config vitest.release.config.ts",
+    "test:e2e": "playwright test",
+    "budgets": "tsx scripts/budgets.ts",
+    "lighthouse": "lhci autorun",
+    "archive": "tsx scripts/archive.ts",
+    "secrets": "tsx scripts/secrets.ts",
+    "shots": "tsx scripts/shots.ts",
+    "review:hash": "tsx scripts/review-hash.ts",
     "fonts": "tsx scripts/build-fonts.ts",
     "data:cpi": "tsx scripts/fetch-cpi.ts"
   }

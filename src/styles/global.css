@@ -11,7 +11,9 @@
 
 @layer reset {
   *, ::before, ::after { box-sizing: border-box; }
-  * { margin: 0; }
+  /* min-width lets every grid and flex child shrink, so large text wraps instead of pushing the page sideways. */
+  * { margin: 0; min-width: 0; }
+  [hidden] { display: none !important; }
   ul, ol { padding: 0; list-style: none; }
   img, svg { display: block; max-width: 100%; }
   button, input { font: inherit; color: inherit; }
@@ -160,7 +162,6 @@
   @media (min-width: 60rem) { .foot { grid-template-columns: 5fr 7fr; } }
 
   .notice { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; padding: .6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom)); border-top: var(--line); }
-  .notice[hidden] { display: none; }
   .notice button { min-height: var(--tap); padding: 0 .9rem; background: none; border: var(--line); font-weight: 600; cursor: pointer; }
 
   :root[data-lite] .lite-hide { display: none; }
