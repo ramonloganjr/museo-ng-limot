@@ -12,9 +12,9 @@
 .toc-groups { columns: 17rem; column-gap: 4vw; column-rule: 1px solid var(--rule); }
 .toc-groups section { break-inside: avoid; padding-bottom: 1.8rem; }
 .toc-groups h2, .find h2 { font-size: 1.75rem; border-bottom: var(--line); padding-bottom: .3rem; }
-.toc a span:first-child { text-decoration: underline; }
+.toc a span:first-child { flex: 1 1 7rem; text-decoration: underline; }
 .toc .typed { flex: none; font-size: .875rem; color: var(--ink); }
-.toc a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .3rem; text-decoration: none; min-height: var(--tap); border-bottom: 1px solid var(--rule); }
+.toc a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: .3rem; text-decoration: none; min-height: var(--tap); border-bottom: 1px solid var(--rule); }
 
 /* An OUT guide: the tab stands above the row of folders so a clerk sees the gap at once. */
 .out { padding: clamp(2rem, 5svh, 5rem) var(--gutter) 0; }

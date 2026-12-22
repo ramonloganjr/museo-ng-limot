@@ -41,6 +41,32 @@ test('a saved room opens offline, with its content date', async ({ page, context
   expect(await page.evaluate(() => caches.has('museo-saved'))).toBe(false);
 });
 
+test('a saved recording plays offline, and leaves with its room', async ({ page, context }) => {
+  await page.goto(`${site.url}/silid/boses-ng-baha/`);
+  const kept = () => page.evaluate(async () => (await (await caches.open('museo-saved')).keys()).map((r) => new URL(r.url).pathname).filter((p) => p.startsWith('/boses/')).length);
+  await page.locator('[data-save] button').click();
+  await expect(page.locator('[data-save] [role=status]')).toContainText('Naka-save na');
+  expect(await kept()).toBe(await page.locator('.band').count());
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('.band__go').first().click();
+  await expect.poll(() => page.locator('audio').first().evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0);
+  await context.setOffline(false);
+  await page.locator('[data-save] button').click();
+  await expect(page.locator('[data-save] [role=status]')).toContainText('Inalis na');
+  expect(await page.evaluate(() => caches.has('museo-saved'))).toBe(false);
+});
+test('Tanong sa Museo answers with no signal at all', async ({ page, context }) => {
+  await page.goto(`${site.url}/tanong/`);
+  await page.locator('[data-save] button').click();
+  await expect(page.locator('[data-save] [role=status]')).toContainText('Naka-save na');
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#tanong').fill('Ano ang ghost project?');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#sagot h2')).toHaveText('Ghost project');
+});
+
 test('a page opened before works offline, and a new one says it is missing', async ({ page, context }) => {
   await page.goto(`${site.url}/orasan/`);
   await ready(page);

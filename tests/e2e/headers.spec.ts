@@ -26,7 +26,7 @@ plain('the policy stops an injected script and an injected style', async ({ page
 test('no page asks another site for anything', async ({ page }) => {
   const outside: string[] = [];
   page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) outside.push(r.url()); });
-  for (const path of ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/metodo/halaga/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/hanap/']) { await page.goto(path); await page.waitForLoadState('networkidle'); }
+  for (const path of ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/metodo/halaga/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/hanap/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/']) { await page.goto(path); await page.waitForLoadState('networkidle'); }
   expect(outside).toEqual([]);
   expect(await page.context().cookies()).toEqual([]);
 });

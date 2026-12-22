@@ -9,9 +9,9 @@ import { serve } from './serve.ts';
 
 const KB = 1024;
 const PHONE = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/'];
+const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/'];
 /** Rooms with a script of their own, and the tier each one ends on. */
-const ROOMS = { 'Pork Barrel': ['/silid/pork-barrel/', 'enhanced'], 'Magkano Dapat': ['/silid/magkano-dapat/', 'full'], 'Ikaw ang Engineer': ['/silid/ikaw-ang-engineer/', 'full'], 'Hindi Naitayo': ['/silid/hindi-naitayo/', undefined] } as const;
+const ROOMS = { 'Pork Barrel': ['/silid/pork-barrel/', 'enhanced'], 'Magkano Dapat': ['/silid/magkano-dapat/', 'full'], 'Ikaw ang Engineer': ['/silid/ikaw-ang-engineer/', 'full'], 'Hindi Naitayo': ['/silid/hindi-naitayo/', undefined], 'Limot Wrapped': ['/silid/limot-wrapped/', undefined], 'Palusot Bingo': ['/silid/palusot-bingo/', undefined], 'Boses ng Baha, without audio': ['/silid/boses-ng-baha/', undefined], 'Bulwagan ng Tapang': ['/silid/bulwagan-ng-tapang/', undefined], 'Klase': ['/klase/', undefined], 'Tanong sa Museo': ['/tanong/', undefined] } as const;
 const NETWORKS = [
   { name: '1.6 Mbps, 150 ms', down: 1.6e6, latency: 150, lcp: 2500 },
   { name: '400 Kbps, 400 ms', down: 4e5, latency: 400, lcp: 4000 },
@@ -88,7 +88,7 @@ async function interact(browser: Browser, url: string) {
   await page.locator('#lite').tap();
   await page.waitForTimeout(500);
   worst = Math.max(worst, (await read(page)).inp);
-  for (const [path, taps] of [['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']], ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']]] as const) {
+  for (const [path, taps] of [['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']], ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']], ['/silid/palusot-bingo/', ['.spot label', '[data-new]']], ['/tanong/', ['[data-ask] >> nth=1', '[data-ask] >> nth=7']]] as const) {
     await page.goto(url + path, { waitUntil: 'networkidle' });
     for (const t of taps) { await page.locator(t).first().tap(); await page.waitForTimeout(400); }
     worst = Math.max(worst, (await read(page)).inp);

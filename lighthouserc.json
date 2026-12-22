@@ -11,7 +11,13 @@
         "http://127.0.0.1:4331/nasaan-na-sila/",
         "http://127.0.0.1:4331/silid/magkano-dapat/",
         "http://127.0.0.1:4331/silid/hindi-naitayo/",
-        "http://127.0.0.1:4331/silid/ikaw-ang-engineer/"
+        "http://127.0.0.1:4331/silid/ikaw-ang-engineer/",
+        "http://127.0.0.1:4331/silid/limot-wrapped/",
+        "http://127.0.0.1:4331/silid/palusot-bingo/",
+        "http://127.0.0.1:4331/silid/boses-ng-baha/",
+        "http://127.0.0.1:4331/silid/bulwagan-ng-tapang/",
+        "http://127.0.0.1:4331/klase/",
+        "http://127.0.0.1:4331/tanong/"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -238,7 +238,7 @@ for (const path of [RECEIPTS, STORY]) test(`${path} loads no motion code in Lite
 test('every room in the museum ends with one thing to do in five minutes', async ({ page }) => {
   await page.goto('/silid/');
   const rooms = await page.locator('a.folder, .folder a').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
-  expect(rooms).toHaveLength(7);
+  expect(rooms).toHaveLength(13);
   for (const path of [...rooms, '/panahon/1998/', '/paraan/', TRICK]) {
     await page.goto(path);
     await expect(page.locator('.five'), path).toHaveCount(1);

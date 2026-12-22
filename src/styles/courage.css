@@ -19,6 +19,7 @@
 .deed__verb[data-len='12'] { --wide: 18.4cqi; }
 .deed__verb[data-len='13'] { --wide: 17.0cqi; }
 .deed__verb[data-len='14'] { --wide: 15.8cqi; }
+:root[data-lite] .deed__verb { font-size: min(var(--wide) * .6, 62svh); }
 .deed h2 span { font-size: clamp(1.6rem, 1.3rem + 1.6vw, 3.1rem); line-height: 1.08; max-width: 24em; }
 .deed__work { margin-top: clamp(1.4rem, 3vw, 3rem); display: grid; gap: .6rem; }
 .deed__work svg { width: 100%; height: auto; }

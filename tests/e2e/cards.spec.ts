@@ -19,8 +19,9 @@ test('every page has a 1200 by 630 card, labelled when its records are samples',
     expect([width, height], card).toEqual([1200, 630]);
     const [r, g, b] = await img.extract({ left: 6, top: 6, width: 1, height: 1 }).removeAlpha().raw().toBuffer();
     const band = r === 0x17 && g === 0x20 && b === 0x3d;
-    const memo = card.endsWith('/metodo.png');
-    expect(band, `${card} sample band`).toBe(!memo);
-    if (!memo) expect(alt, path).toContain('SAMPLE DATA');
+    // Memos and general excuses hold no records.
+    const plain = /\/(metodo|palusot-bingo)\.png$/.test(card);
+    expect(band, `${card} sample band`).toBe(!plain);
+    if (!plain) expect(alt, path).toContain('SAMPLE DATA');
   }
 });

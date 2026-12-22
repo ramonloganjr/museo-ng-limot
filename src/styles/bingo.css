@@ -1,7 +1,7 @@
 /* The page is the card: ruled from edge to edge, with a manila folder underneath that shows through every hole. */
 .bingo { display: grid; }
 .bingo__head { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) 1.2rem; display: grid; gap: .6rem 4vw; align-items: end; }
-.bingo__head h1 { font-size: clamp(2.7rem, 15.4vw, 6rem); white-space: nowrap; }
+.bingo__head h1 { font-size: clamp(2.7rem, 15.4vw, 6rem); }
 .bingo__head p { font-weight: 600; max-width: 40ch; }
 .bingo__card ul { display: grid; grid-template-columns: repeat(3, 1fr); border-top: .35rem solid var(--ink); }
 .spot { max-width: none; border-bottom: var(--line); border-right: var(--line); }
@@ -17,7 +17,7 @@
 .spot label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: -5px; }
 .bingo__line { display: none; max-width: none; padding: .9rem var(--gutter); background: var(--ink); color: var(--paper); font-size: clamp(1.8rem, 8.6vw, 3.4rem); }
 .bingo__tools { display: flex; flex-wrap: wrap; gap: .7rem; padding: 1rem var(--gutter); }
-.asks { padding: 1.6rem var(--gutter) 0; display: grid; gap: .8rem; align-content: start; }
+.asks { padding: 1.6rem var(--gutter) 1.6rem; display: grid; gap: .8rem; align-content: start; }
 .asks h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 3rem); }
 .asks ul { display: grid; gap: .9rem; }
 .asks li { display: grid; gap: .15rem; border-left: .5rem solid var(--folder); padding-left: .9rem; }

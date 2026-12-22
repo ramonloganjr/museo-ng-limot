@@ -1,7 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, PAGES, sideways, test } from './helpers.ts';
 
-const LABELLED = /\/(kaso|panahon|orasan|paraan|silid|nasaan-na-sila)\/|^\/(en\/)?$/;
+const LABELLED = /\/(kaso|panahon|orasan|paraan|silid|nasaan-na-sila|tanong|klase)\/|^\/(en\/)?$/;
+/** These hold no records: general excuses, and quizzes that send the class to the room. */
+const NO_RECORDS = /\/(palusot-bingo|pagsusulit|susi)\/$/;
 
 for (const path of PAGES) {
   test(`${path} is accessible, labelled, and never scrolls sideways`, async ({ page }, info) => {
@@ -10,7 +12,7 @@ for (const path of PAGES) {
     await expect(page.locator('html')).toHaveAttribute('lang', en ? 'en' : 'fil');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('main')).toHaveCount(1);
-    if (LABELLED.test(path)) await expect(page.getByText('SAMPLE DATA.').first()).toBeVisible();
+    if (LABELLED.test(path) && !NO_RECORDS.test(path)) await expect(page.getByText('SAMPLE DATA.').first()).toBeVisible();
     // Headings may not skip a level.
     const levels = await page.locator('h1,h2,h3,h4').evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
     levels.forEach((l, i) => i && expect(l - levels[i - 1]!, `heading ${i + 1} of ${path}`).toBeLessThanOrEqual(1));
@@ -62,7 +64,7 @@ test('every control is at least 44 pixels tall on a phone', async ({ page }, inf
   const small: string[] = [];
   for (const path of PAGES.filter((p) => !p.startsWith('/en/'))) {
     await page.goto(path);
-    small.push(...(await page.locator('a, button, input, summary').evaluateAll((els, path) => els
+    small.push(...(await page.locator('a, button, input, textarea, summary').evaluateAll((els, path) => els
       .filter((e) => e.checkVisibility() && !e.matches('.skip') && !e.closest('p, dd, .sums, .source, .typed'))
       .map((e) => ({ e, r: e.getBoundingClientRect() }))
       .filter(({ r }) => r.height > 0 && r.height < 43.5)

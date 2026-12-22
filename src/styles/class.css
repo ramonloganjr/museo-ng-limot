@@ -4,7 +4,7 @@
 .class__head h1 { font-size: clamp(2.6rem, 1.7rem + 4.4vw, 7rem); }
 .class__head h1 span { display: block; }
 .class__head p { font-size: 1.1875rem; font-weight: 600; max-width: 38ch; }
-.program { margin-top: clamp(1.6rem, 4vw, 4rem); border: var(--line); border-top-width: .5rem; }
+.program { container-type: inline-size; margin-top: clamp(1.6rem, 4vw, 4rem); border: var(--line); border-top-width: .5rem; }
 .program > li { max-width: none; display: grid; grid-template-columns: minmax(4.4rem, 5.4rem) minmax(0, 1fr); }
 .program > li + li { border-top: var(--line); }
 .program__min { display: grid; align-content: start; justify-items: center; gap: .3rem; padding: 1.1rem .3rem; border-right: var(--line); grid-row: 1 / 4; }
@@ -21,6 +21,11 @@
 .program__sheets a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
 .pack { padding: clamp(3rem, 7vw, 7rem) var(--gutter) 0; display: grid; gap: 1.6rem 5vw; }
 .pack > div { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+/* With very large text there is no room for two columns. */
+@container (max-width: 15rem) {
+  .program > li { grid-template-columns: minmax(0, 1fr); }
+  .program__min { grid-row: auto; justify-items: start; padding: .7rem 1rem; border-right: 0; border-bottom: var(--line); }
+}
 @media (min-width: 60rem) {
   .program > li { grid-template-columns: 9.5rem minmax(0, 7fr) minmax(0, 3.4fr) 9rem; }
   .program__min { grid-row: 1; padding-block: 1.6rem; }

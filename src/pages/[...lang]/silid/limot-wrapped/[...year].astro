@@ -18,7 +18,7 @@ const { lang, w, root } = Astro.props as { lang: Lang; w: (typeof years)[number]
 const fil = lang === 'fil';
 const { year } = w;
 const path = `/silid/limot-wrapped/${year}/`;
-const [, month, day] = w.asOf.split('-').map(Number);
+const [, , day] = w.asOf.split('-').map(Number);
 const monthName = formatDate(w.asOf, lang).split(' ')[0];
 const n = (x: number, one: string, many: string) => (x === 1 ? one : many);
 const until = w.partial ? (fil ? `Hanggang ${formatDate(w.asOf, lang)}.` : `Up to ${formatDate(w.asOf, lang)}.`) : '';

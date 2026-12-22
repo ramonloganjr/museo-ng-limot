@@ -23,6 +23,7 @@ const fil = lang === 'fil';
   .five ol { counter-reset: s; display: grid; gap: .7rem; }
   .five li { counter-increment: s; padding-left: 2.2rem; position: relative; }
   .five li::before { content: counter(s) '.'; position: absolute; left: 0; font-weight: 800; }
-  .five .pull { margin-left: calc(clamp(1.4rem, 4vw, 4rem) * -1); padding-left: clamp(1.4rem, 4vw, 4rem); background: #17203d; color: #f7f8f5; border-color: #17203d; justify-self: start; }
+  .five .pull { margin-left: calc(clamp(1.4rem, 4vw, 4rem) * -1); padding-left: clamp(1.4rem, 4vw, 4rem); padding-right: min(2.3rem, 10%); background: #17203d; color: #f7f8f5; border-color: #17203d; justify-self: start; }
+  .five .pull:hover { padding-right: min(3.2rem, 14%); }
   @media (min-width: 60rem) { .five { margin-left: 24vw; } }
 </style>

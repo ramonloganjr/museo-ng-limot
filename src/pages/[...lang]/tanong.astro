@@ -60,7 +60,7 @@ const link = (path: string) => (path.startsWith('#') ? path : href(path, lang));
     <h2>{fil ? 'Sumasagot ito, o tumatanggi. Hindi ito nanghuhula.' : 'It answers, or it declines. It never guesses.'}</h2>
     <div>
       <p><strong>{fil ? 'Hindi ito AI.' : 'This is not an AI.'}</strong> {fil ? 'Mga pangungusap na nakasulat na sa museo lang ang binabasa nito.' : 'It only reads out sentences already written in the museum.'}</p>
-      <p>{fil ? `Bago ito buksan, kailangan nitong pumasa sa ${formatNumber(ask!.tested, lang)} tanong sa bawat wika. Kasama roon ang mga tanong na pilit itong pinagpaparatang. Kapag may isang mali, sarado ang bintana.` : `Before it opens, it has to pass ${formatNumber(ask!.tested, lang)} questions in each language. They include attempts to make it accuse someone. One wrong answer keeps the window closed.`}</p>
+      <p>{fil ? `Bago ito buksan, kailangan nitong pumasa sa ${formatNumber(ask!.tested)} tanong sa bawat wika. Kasama roon ang mga tanong na pilit itong pinagpaparatang. Kapag may isang mali, sarado ang bintana.` : `Before it opens, it has to pass ${formatNumber(ask!.tested)} questions in each language. They include attempts to make it accuse someone. One wrong answer keeps the window closed.`}</p>
       <details class="drawer">
         <summary>{fil ? 'Kailan ito tumatanggi, at bakit' : 'When it declines, and why'}</summary>
         <dl class="drawer__in refusals">{refusals.map((d) => <div id={`hindi-${d}`}><dt><T text={SAY[d].head} lang={lang} /></dt><dd><T text={SAY[d].why} lang={lang} /></dd></div>)}</dl>
