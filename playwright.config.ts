@@ -21,7 +21,9 @@ export default defineConfig({
   projects: [
     { name: 'phone', use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }, testIgnore: /(headers|cards|offline|dataset)\.spec/ },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(smoke|life)\.spec/ },
+    // On 2026-12-22 Playwright 1.63 once missed that a page had loaded in Firefox on GitHub, although the page itself had finished.
+    // One more try there. A real fault fails twice, and a pass on the second try is listed as flaky.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], navigationTimeout: 20_000 }, retries: process.env['CI'] ? 1 : 0, testMatch: /(smoke|life)\.spec/ },
     { name: 'webkit', use: { ...devices['iPhone 13'] }, testMatch: /(smoke|life)\.spec/ },
   ],
 });
