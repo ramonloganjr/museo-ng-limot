@@ -18,7 +18,7 @@ import { caseClock, chargeState } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
 import { anySample, ask, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
-import { formatDate, formatNumber, peso } from '../i18n/format.ts';
+import { formatDate, formatNumber, howMany, peso, plural } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
 
@@ -170,7 +170,7 @@ const draw: Record<string, (lang: Lang) => string> = {
     const fil = lang === 'fil';
     const states = published.flatMap((f) => f.charges.map((c) => chargeState(c, f.outcomes)));
     const done = states.filter((s) => s.final).length;
-    const text = fil ? `${done} sa ${states.length} charge ang may pinal na resulta.` : `${done} of ${states.length} charges have a final result.`;
+    const text = fil ? `${done} sa ${states.length} charge ang may pinal na resulta.` : `${done} of ${states.length} charges ${plural(done, 'has', 'have')} a final result.`;
     const head = fit(fil ? 'Nasaan na sila?' : 'Where are they now?', 'narrow', 1072, 230, 210, 90);
     return frame(lang, anySample, block(PAD, TOP + 26, head, 'narrow') + `<rect x="${PAD}" y="336" width="1072" height="8" fill="${INK}"/>` + block(PAD, 372, fit(text, 'narrow', 1072, 160, 80, 44), 'narrow'));
   },
@@ -215,7 +215,7 @@ const draw: Record<string, (lang: Lang) => string> = {
     let y = TOP + 10;
     let body = '';
     for (const { d } of deeds.slice(0, 4)) { const size = 118; body += `<text x="${PAD - 4}" y="${Math.round(y + size * 0.78)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${d.verb[lang]}</text>`; y += size * 0.95; }
-    const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${deeds.length} people who did not look away.`, 'narrow', 440, 300, 84, 50);
+    const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${howMany(deeds.length, 'person', 'people')} who did not look away.`, 'narrow', 440, 300, 84, 50);
     return frame(lang, anySample, body + `<rect x="650" y="${TOP + 22}" width="8" height="420" fill="${INK}"/>` + block(700, TOP + 22, people, 'narrow'));
   },
   // The schedule on the classroom door.

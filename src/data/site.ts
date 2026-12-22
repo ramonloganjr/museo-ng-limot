@@ -9,6 +9,7 @@ import { loadContent } from './load.ts';
 import type { CaseFile, Source, Text } from './schema.ts';
 import { wingAmount } from './wing.ts';
 import { wrappedYears } from './wrapped.ts';
+import { howMany } from '../i18n/format.ts';
 import { plain, type Lang } from '../i18n/text.ts';
 
 export const content = loadContent();
@@ -57,12 +58,12 @@ const chargeCount = published.reduce((n, f) => n + f.charges.length, 0);
 const clocks = published.filter((f) => f.charges.some((c) => c.stage === 'filed')).length;
 export const exhibits: Exhibit[] = [
   ...rooms.map((r) => ({ id: r.id, path: `/silid/${r.id}/`, name: r.title, does: T('Sundan ang piso hanggang sa bukid.', 'Follow one peso to the farm.'), tag: T(`${r.scenes.length} eksena`, `${r.scenes.length} scenes`) })),
-  ...(floors.length ? [{ id: 'hindi-naitayo', path: '/silid/hindi-naitayo/', name: T('Ang Hindi Naitayo', 'The Unbuilt Wing'), does: T('Tingnan ang puwedeng naipatayo ng pera.', 'See what the money could have built.'), tag: T(`${floors.length} kaso`, `${floors.length} cases`) }] : []),
+  ...(floors.length ? [{ id: 'hindi-naitayo', path: '/silid/hindi-naitayo/', name: T('Ang Hindi Naitayo', 'The Unbuilt Wing'), does: T('Tingnan ang puwedeng naipatayo ng pera.', 'See what the money could have built.'), tag: T(`${floors.length} kaso`, howMany(floors.length, 'case')) }] : []),
   ...(prices.length ? [{ id: 'magkano', path: '/silid/magkano-dapat/', name: T('Magkano Dapat?', 'How Much Should It Cost?'), does: T('Hulaan ang tamang presyo, saka buksan ang resibo.', 'Guess the fair price, then open the receipt.'), tag: T(`${prices.length} resibo`, `${prices.length} receipts`) }] : []),
   ...(story ? [{ id: 'engineer', path: '/silid/ikaw-ang-engineer/', name: story.title, does: T('May sobre. Ikaw ang magpapasya.', 'There is an envelope. You decide.'), tag: T(`${endings} wakas`, `${endings} endings`) }] : []),
-  { id: 'nasaan', path: '/nasaan-na-sila/', name: T('Nasaan Na Sila?', 'Where Are They Now?'), does: T('Hanapin ang nangyari sa bawat charge.', 'Look up what happened to every charge.'), tag: T(`${chargeCount} charge`, `${chargeCount} charges`) },
+  { id: 'nasaan', path: '/nasaan-na-sila/', name: T('Nasaan Na Sila?', 'Where Are They Now?'), does: T('Hanapin ang nangyari sa bawat charge.', 'Look up what happened to every charge.'), tag: T(`${chargeCount} charge`, howMany(chargeCount, 'charge')) },
   { id: 'panahon', path: '/panahon/', name: T('Sa Panahon Mo', 'In Your Lifetime'), does: T('Isulat ang taon mo sa libro.', 'Write your year in the book.'), tag: T(`${FIRST_YEAR}-${yearOf(today)}`, `${FIRST_YEAR}-${yearOf(today)}`) },
-  { id: 'orasan', path: '/orasan/', name: T('Orasan ng Hustisya', 'The Justice Clock'), does: T('Bilangin ang mga araw na wala pang desisyon.', 'Count the days without a decision.'), tag: T(`${clocks} orasan`, `${clocks} clocks`) },
+  { id: 'orasan', path: '/orasan/', name: T('Orasan ng Hustisya', 'The Justice Clock'), does: T('Bilangin ang mga araw na wala pang desisyon.', 'Count the days without a decision.'), tag: T(`${clocks} orasan`, howMany(clocks, 'clock')) },
   ...(voices.length ? [{ id: 'boses', path: '/silid/boses-ng-baha/', name: T('Boses ng Baha', 'Voices of the Flood'), does: T('Makinig, o basahin ang bawat tunog.', 'Listen, or read every sound.'), tag: T(`${voices.length} rekording`, `${voices.length} recording${voices.length === 1 ? '' : 's'}`) }] : []),
   ...(deeds.length ? [{ id: 'tapang', path: '/silid/bulwagan-ng-tapang/', name: T('Bulwagan ng Tapang', 'Hall of Courage'), does: T('Kilalanin ang nagbilang, nagsalita, at nagsulat.', 'Meet the people who counted, spoke, and wrote.'), tag: T(`${deeds.length} tao`, `${deeds.length} ${deeds.length === 1 ? 'person' : 'people'}`) }] : []),
   ...(years.length ? [{ id: 'wrapped', path: '/silid/limot-wrapped/', name: T('[[en:Limot Wrapped]]', 'Limot Wrapped'), does: T('Punitin ang taon, isang dahon bawat bilang.', 'Tear off the year, one number per leaf.'), tag: T(years.map((y) => y.year).sort().join(', '), years.map((y) => y.year).sort().join(', ')) }] : []),

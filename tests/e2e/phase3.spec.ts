@@ -120,6 +120,7 @@ test.describe('Limot Wrapped without a script', () => {
   // The leaves slide by CSS. Without the slide, a test does not have to chase them.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(WRAPPED);
+  await expect(page.locator('.leaf__month')).toHaveText(/^\p{L}+$/u);
   const leaves = await page.locator('.leaf').evaluateAll((ls) => ls.map((l) => l.id));
   for (const to of leaves.slice(1)) {
     await page.locator(`.leaf:has(+ #${to}) .leaf__next`).click();

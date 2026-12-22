@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { lifetime, parseBirthYear, FIRST_YEAR, type LifetimeCase } from '../../data/lifetime.ts';
 import type { Total } from '../../data/money.ts';
-import { formatNumber, peso } from '../../i18n/format.ts';
+import { formatNumber, howMany, peso } from '../../i18n/format.ts';
 import { AMOUNT } from '../../i18n/ui.ts';
 import type { Lang } from '../../i18n/text.ts';
 
@@ -131,7 +131,7 @@ export default function Ledger({ lang, cases, thisYear, initial = null }: Props)
               <p class="life__lead">
                 {fil
                   ? `${life.cases.length} sa ${cases.length} kaso sa museo ang nangyari sa panahong ito.`
-                  : `${life.cases.length} of the ${cases.length} cases in the museum happened in this lifetime.`}
+                  : `${life.cases.length} of the ${howMany(cases.length, 'case')} in the museum happened in this lifetime.`}
                 {life.startedBefore > 0 && (fil ? ` ${life.startedBefore} ang nagsimula na bago ang ${born}.` : ` ${life.startedBefore} had already begun before ${born}.`)}
                 {life.complaints > 0 && (fil ? ` May ${life.complaints} pang reklamong wala pa sa hukuman, kaya hindi kasama sa bilang.` : ` ${life.complaints} more ${life.complaints === 1 ? 'complaint has' : 'complaints have'} not reached a court, so ${life.complaints === 1 ? 'it is' : 'they are'} not in the count.`)}
               </p>
@@ -149,9 +149,13 @@ export default function Ledger({ lang, cases, thisYear, initial = null }: Props)
             </>
           )}
           <div class="life__share">
-            <button type="button" class="plainbtn" onClick={share}>{shared === 'copied' ? (fil ? 'Nakopya ang link' : 'Link copied') : fil ? `Ibahagi ang taong ${born}` : `Share the year ${born}`}</button>
+            <button type="button" class="plainbtn" onClick={share}>{fil ? `Ibahagi ang taong ${born}` : `Share the year ${born}`}</button>
             <p>{fil ? `Nakasulat sa link ang ${born}. Makikita iyon ng papadalhan mo.` : `The link has ${born} written in it. Anyone you send it to will see that.`}</p>
-            {shared === 'manual' && <p role="status">{fil ? 'Hindi makopya ng phone. Heto ang link:' : 'The phone could not copy it. Here is the link:'} <a href={shareUrl}>{shareUrl}</a></p>}
+            {/* Always here, and empty until there is news. A screen reader announces changes in a box it already knows. */}
+            <p role="status">
+              {shared === 'copied' && <strong>{fil ? 'Nakopya ang link.' : 'Link copied.'}</strong>}
+              {shared === 'manual' && <>{fil ? 'Hindi makopya ng phone. Heto ang link:' : 'The phone could not copy it. Here is the link:'} <a href={shareUrl}>{shareUrl}</a></>}
+            </p>
           </div>
         </section>
       )}
@@ -195,7 +199,7 @@ export default function Ledger({ lang, cases, thisYear, initial = null }: Props)
             })}
           </tbody>
         </table>
-        <p class="label">{fil ? 'Edad mo = ang edad na inabot mo sa taong iyon.' : 'Your age = the age you turned that year.'} {fil ? `${formatNumber(cases.length)} kaso lang ang nasa museo. Hindi ito bilang ng lahat ng korapsyon.` : `The museum holds only ${formatNumber(cases.length)} cases. This is not a count of all corruption.`}</p>
+        <p class="label">{fil ? 'Edad mo = ang edad na inabot mo sa taong iyon.' : 'Your age = the age you turned that year.'} {fil ? `${formatNumber(cases.length)} kaso lang ang nasa museo. Hindi ito bilang ng lahat ng korapsyon.` : `The museum holds only ${howMany(cases.length, 'case')}. This is not a count of all corruption.`}</p>
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ import T from '../../components/T.astro';
 import Verified from '../../components/Verified.astro';
 import { chargeState, LEGAL_STATUSES } from '../../data/legal.ts';
 import { published } from '../../data/site.ts';
-import { formatDate } from '../../i18n/format.ts';
+import { formatDate, howMany, plural } from '../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../i18n/text.ts';
 import { STATUS, tally } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
@@ -39,12 +39,12 @@ const settled = count((x) => x.end === 'final');
 ---
 <Base lang={lang} path="/nasaan-na-sila/" tab="room" card="nasaan" surface="paper"
   title={fil ? 'Nasaan Na Sila?' : 'Where Are They Now?'}
-  description={fil ? `${people.length} tao, ${all.length} charge. ${settled} sa ${all.length} ang may pinal na resulta.` : `${people.length} people, ${all.length} charges. ${settled} of ${all.length} have a final result.`}>
+  description={fil ? `${people.length} tao, ${all.length} charge. ${settled} sa ${all.length} ang may pinal na resulta.` : `${howMany(people.length, 'person', 'people')}, ${howMany(all.length, 'charge')}. ${settled} of ${all.length} ${plural(settled, 'has', 'have')} a final result.`}>
   <div class="reg">
     <header class="reg__head">
       <h1>{fil ? 'Nasaan na sila?' : 'Where are they now?'}</h1>
-      <p class="reg__lead">{fil ? `${settled} sa ${all.length} charge ang may pinal na resulta.` : `${settled} of ${all.length} charges have a final result.`}</p>
-      <p>{fil ? `${people.length} tao ang nasa ${cases.length} kaso rito. Walang iisang tatak ang isang tao, dahil puwede siyang mahatulan sa isang charge at mapawalang-sala sa iba.` : `${people.length} people appear in the ${cases.length} cases here. Nobody gets one overall label, because a person can be convicted on one charge and acquitted on another.`}</p>
+      <p class="reg__lead">{fil ? `${settled} sa ${all.length} charge ang may pinal na resulta.` : `${settled} of ${all.length} charges ${plural(settled, 'has', 'have')} a final result.`}</p>
+      <p>{fil ? `${people.length} tao ang nasa ${cases.length} kaso rito. Walang iisang tatak ang isang tao, dahil puwede siyang mahatulan sa isang charge at mapawalang-sala sa iba.` : `${howMany(people.length, 'person', 'people')} ${plural(people.length, 'appears', 'appear')} in the ${howMany(cases.length, 'case')} here. Nobody gets one overall label, because a person can be convicted on one charge and acquitted on another.`}</p>
     </header>
 
     <form class="thumbs" aria-label={fil ? 'Salain ang listahan' : 'Filter the list'}>

@@ -6,23 +6,21 @@ const MONTHS = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 };
 
+export const monthName = (date: string, lang: Lang): string => MONTHS[lang][Number(date.slice(5, 7)) - 1]!;
+
 /** Shows only the parts the record has. "2011" stays "2011". */
 export function formatDate(date: string, lang: Lang): string {
   const [y, m, d] = date.split('-');
   if (!m) return y!;
-  const month = MONTHS[lang][Number(m) - 1]!;
+  const month = monthName(date, lang);
   return d ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
 }
 
 export const formatNumber = (n: number): string => n.toLocaleString('en-PH');
+/** English only. Filipino counts need no plural: "1 kaso", "6 kaso". */
+export const plural = (n: number, one: string, many = `${one}s`): string => (n === 1 ? one : many);
+export const howMany = (n: number, one: string, many?: string): string => `${formatNumber(n)} ${plural(n, one, many)}`;
 export const peso = (n: number): string => `₱${formatNumber(n)}`;
-
-export function pesoShort(n: number, lang: Lang): string {
-  const unit = (size: number, fil: string, en: string) => `₱${Number((n / size).toFixed(1)).toLocaleString('en-PH')} ${lang === 'fil' ? fil : en}`;
-  if (n >= 1e9) return unit(1e9, 'bilyon', 'billion');
-  if (n >= 1e6) return unit(1e6, 'milyon', 'million');
-  return peso(n);
-}
 
 export const between = (min: string, max: string, lang: Lang): string => (min === max ? min : `${min} ${lang === 'fil' ? 'hanggang' : 'to'} ${max}`);
 

@@ -11,6 +11,7 @@ import SaveRoom from '../../../components/SaveRoom.astro';
 import T from '../../../components/T.astro';
 import { chargeState } from '../../../data/legal.ts';
 import { deeds } from '../../../data/site.ts';
+import { howMany } from '../../../i18n/format.ts';
 import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
 import { ROLE, tally } from '../../../i18n/ui.ts';
 import Base from '../../../layouts/Base.astro';
@@ -23,12 +24,12 @@ const last = halls.length;
 ---
 <Base lang={lang} path="/silid/bulwagan-ng-tapang/" tab="room" card="bulwagan-ng-tapang" surface="paper"
   title={fil ? 'Bulwagan ng Tapang' : 'Hall of Courage'}
-  description={fil ? `${last} tao na hindi pumikit: ${halls.map(({ d }) => d.verb.fil.toLowerCase()).join(', ')}.` : `${last} people who did not look away: they ${halls.map(({ d }) => d.verb.en.toLowerCase()).join(', ')}.`}>
+  description={fil ? `${last} tao na hindi pumikit: ${halls.map(({ d }) => d.verb.fil.toLowerCase()).join(', ')}.` : `${howMany(last, 'person', 'people')} who did not look away: they ${halls.map(({ d }) => d.verb.en.toLowerCase()).join(', ')}.`}>
   <svg class="hall__ink" width="0" height="0" aria-hidden="true" focusable="false"><defs>{used.flatMap((m) => (['part', 'rest'] as const).map((k) => <pattern id={`m-${m}-${k}`} width={MARK} height={MARK} patternUnits="userSpaceOnUse"><g class="mark" set:html={MARKS[m][k]} /></pattern>))}</defs></svg>
   <div class="hall sheet-head" data-from="room">
     <header class="hall__head">
       <h1>{fil ? 'Bulwagan ng Tapang' : 'Hall of Courage'}</h1>
-      <p>{fil ? `${last} tao na hindi pumikit.` : `${last} people who did not look away.`}</p>
+      <p>{fil ? `${last} tao na hindi pumikit.` : `${howMany(last, 'person', 'people')} who did not look away.`}</p>
     </header>
     {halls.map(({ d, f, art, ends }) => (
       <section class="deed" aria-labelledby={d.id}>

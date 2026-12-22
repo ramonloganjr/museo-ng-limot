@@ -5,6 +5,7 @@ import FiveMinutes from '../../../components/FiveMinutes.astro';
 import Ledger from '../../../components/life/Ledger.tsx';
 import { FIRST_YEAR, lifetime } from '../../../data/lifetime.ts';
 import { lifetimeCases, today, yearOf } from '../../../data/site.ts';
+import { howMany } from '../../../i18n/format.ts';
 import { langPaths, type Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = () => {
@@ -18,7 +19,7 @@ const l = lifetime(year, cases);
 ---
 <Base lang={lang} path={`/panahon/${year}/`} tab="life" card={`panahon-${year}`} index={false}
   title={fil ? `Mula noong ${year}` : `Since ${year}`}
-  description={fil ? `Mula noong ${year}: ${l.cases.length} kaso sa museo, ${l.finalConvictions} sa ${l.charges} charge ang nauwi sa pinal na hatol na may-sala.` : `Since ${year}: ${l.cases.length} cases in the museum, and ${l.finalConvictions} of ${l.charges} charges ended in a final conviction.`}>
+  description={fil ? `Mula noong ${year}: ${l.cases.length} kaso sa museo, ${l.finalConvictions} sa ${l.charges} charge ang nauwi sa pinal na hatol na may-sala.` : `Since ${year}: ${howMany(l.cases.length, 'case')} in the museum, and ${l.finalConvictions} of ${l.charges} charges ended in a final conviction.`}>
   <div class="sheet-head on-folder life-head life-head--year" data-from="life">
     <h1>{fil ? `Kung ipinanganak ka noong ${year}` : `If you were born in ${year}`}</h1>
     <p>{fil ? 'May nagbahagi sa iyo ng taong ito. Palitan ng sarili mong taon para makita ang edad mo.' : 'Someone shared this year with you. Change it to your own to see your age.'}</p>

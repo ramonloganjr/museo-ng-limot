@@ -4,7 +4,7 @@
  */
 import { caseClock, chargeState, LEGAL_STATUSES, type ChargeState } from '../data/legal.ts';
 import type { CaseFile, SourceRef, Tanong, Text, Trick } from '../data/schema.ts';
-import { between, formatAmount, formatDate, peso } from '../i18n/format.ts';
+import { between, formatAmount, formatDate, howMany, peso, plural } from '../i18n/format.ts';
 import { href, plain, type Lang } from '../i18n/text.ts';
 import { AMOUNT, STATUS } from '../i18n/ui.ts';
 import type { Entry, Kind } from './engine.ts';
@@ -91,11 +91,11 @@ export function buildCards({ files, tricks, notes, exhibits, today }: Data, lang
   const of = (n: number) => (fil ? `${n} sa ${states.length}` : `${n} of ${states.length}`);
   cards.push({
     entry: { id: 'count:cases', kind: 'count', title: fil ? 'Ilan ang kaso' : 'How many cases', path: href('/', lang), topic: [], words: [], phrases: ['ilang kaso', 'ilan ang kaso', 'ilan ang mga kaso', 'ilang mga kaso', 'how many cases', 'number of cases', 'bilang ng kaso'] }, group: museo, refs: [],
-    lines: [{ say: fil ? `${files.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${files.length} cases today. These are selected documented cases, not a count of all corruption.` }],
+    lines: [{ say: fil ? `${files.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${howMany(files.length, 'case')} today. These are selected documented cases, not a count of all corruption.` }],
   });
   cards.push({
     entry: { id: 'count:charges', kind: 'count', title: fil ? 'Ano ang nangyari sa mga charge' : 'What happened to the charges', path: href('/nasaan-na-sila/', lang), topic: [], words: roots('charge mga'), phrases: ['ilang charge', 'ilan ang charge', 'ilang tao', 'ilan ang tao', 'ilan ang nahatulan', 'ilang nahatulan', 'ilan ang napawalang sala', 'ilan ang kinasuhan', 'ilan ang ibinasura', 'how many charges', 'how many people', 'how many were', 'how many convictions', 'how many convicted'] }, group: museo, refs: [],
-    lines: [{ say: fil ? `${states.filter((s) => s.final).length} sa ${states.length} charge ang may pinal na resulta.` : `${states.filter((s) => s.final).length} of ${states.length} charges have a final result.` }, ...L.map((s) => ({ lead: STATUS[s].word[lang], figure: of(states.filter((x) => x.status === s).length) }))],
+    lines: [{ say: fil ? `${states.filter((s) => s.final).length} sa ${states.length} charge ang may pinal na resulta.` : `${states.filter((s) => s.final).length} of ${states.length} charges ${plural(states.filter((s) => s.final).length, 'has', 'have')} a final result.` }, ...L.map((s) => ({ lead: STATUS[s].word[lang], figure: of(states.filter((x) => x.status === s).length) }))],
   });
   const TERM: Record<(typeof L)[number], string[]> = { accused: ['accused', 'inaakusahan', 'complaint', 'reklamo'], charged: ['charged', 'kinasuhan', 'information'], convicted: ['convicted', 'nahatulan'], acquitted: ['acquitted', 'napawalang sala'], dismissed: ['dismissed', 'ibinasura', 'case dismissed'] };
   for (const s of L) {

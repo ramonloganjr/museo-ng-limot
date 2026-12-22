@@ -3,6 +3,7 @@ import Coin from '../../components/Coin.astro';
 import Refs from '../../components/Refs.astro';
 import T from '../../components/T.astro';
 import { content, exhibits, featured, published, tricks } from '../../data/site.ts';
+import { howMany } from '../../i18n/format.ts';
 import { langPaths, href, plain, type Lang } from '../../i18n/text.ts';
 import { ui } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
@@ -56,7 +57,7 @@ const limits = ui(lang)('scope');
         </ul>
       </li>
     </ol>
-    <p class="form__note">{fil ? `${published.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${published.length} cases today. These are selected documented cases, not a count of all corruption.`} <a href={href('/metodo/pagpili/', lang)}>{fil ? 'Paano pinipili ang kaso' : 'How cases are chosen'}</a></p>
+    <p class="form__note">{fil ? `${published.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${howMany(published.length, 'case')} today. These are selected documented cases, not a count of all corruption.`} <a href={href('/metodo/pagpili/', lang)}>{fil ? 'Paano pinipili ang kaso' : 'How cases are chosen'}</a></p>
   </section>
 </Base>
 

@@ -9,7 +9,7 @@ import SaveRoom from '../../../../components/SaveRoom.astro';
 import T from '../../../../components/T.astro';
 import { published, years } from '../../../../data/site.ts';
 import type { CaseFile } from '../../../../data/schema.ts';
-import { formatDate, formatNumber } from '../../../../i18n/format.ts';
+import { formatDate, formatNumber, howMany, monthName } from '../../../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../../../i18n/text.ts';
 import { TALLY } from '../../../../i18n/ui.ts';
 import Base from '../../../../layouts/Base.astro';
@@ -19,7 +19,7 @@ const fil = lang === 'fil';
 const { year } = w;
 const path = `/silid/limot-wrapped/${year}/`;
 const [, , day] = w.asOf.split('-').map(Number);
-const monthName = formatDate(w.asOf, lang).split(' ')[0];
+const lastMonth = monthName(w.asOf, lang);
 const n = (x: number, one: string, many: string) => (x === 1 ? one : many);
 const until = w.partial ? (fil ? `Hanggang ${formatDate(w.asOf, lang)}.` : `Up to ${formatDate(w.asOf, lang)}.`) : '';
 type Leaf = { id: string; n: number; head: string; notes: string[]; cases: CaseFile[]; more?: { to: string; text: string } };
@@ -64,12 +64,12 @@ const lead = `${formatNumber(w.rulings)} ${leaves[1]!.head}`;
 ---
 <Base lang={lang} path={path} tab="room" card={`wrapped-${year}`} surface="paper"
   title={`Limot Wrapped ${year}`}
-  description={fil ? `${year}: ${lead} ${w.charges} charge ang wala pang pinal na resulta noon. ${until}` : `${year}: ${lead} ${w.charges} charges had no final result then. ${until}`}>
+  description={fil ? `${year}: ${lead} ${w.charges} charge ang wala pang pinal na resulta noon. ${until}` : `${year}: ${lead} ${howMany(w.charges, 'charge')} had no final result then. ${until}`}>
   <div class="year">
     <ol class="leaves sheet-head" data-from="room" aria-label={fil ? `Mga dahon ng ${year}` : `Leaves of ${year}`}>
       <li class="leaf leaf--cover" id="takip">
         <h1><span lang="en">Limot Wrapped</span> <span class="nums">{year}</span></h1>
-        <p class="leaf__day"><span class="leaf__month cut">{monthName}</span> <b class="leaf__n cut nums" data-len={String(day).length}>{day}</b></p>
+        <p class="leaf__day"><span class="leaf__month cut">{lastMonth}</span> <b class="leaf__n cut nums" data-len={String(day).length}>{day}</b></p>
         <p class="leaf__say">{fil ? (w.partial ? 'Ang taon hanggang ngayon, ayon sa mga rekord ng museo.' : 'Ang buong taon, ayon sa mga rekord ng museo.') : w.partial ? 'The year so far, from the records in the museum.' : 'The whole year, from the records in the museum.'}</p>
         <nav class="leaf__turn" aria-label={fil ? 'Dahon 1' : 'Leaf 1'}><span class="typed">1 {fil ? 'sa' : 'of'} {all}</span><a class="leaf__next" href={`#${id(1)}`}>{fil ? 'Punitin' : 'Tear off'}</a></nav>
       </li>

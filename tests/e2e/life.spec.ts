@@ -61,7 +61,9 @@ test('sharing says the year is in the link, and copies only when asked', async (
   await page.goto('/panahon/1998/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.locator('.life__share')).toContainText('Nakasulat sa link ang 1998');
+  // The box is there before the news, or a screen reader would not announce it.
+  await expect(page.locator('.life__share [role=status]')).toHaveText('');
   await page.getByRole('button', { name: 'Ibahagi ang taong 1998' }).click();
-  await expect(page.getByRole('button', { name: 'Nakopya ang link' })).toBeVisible();
+  await expect(page.locator('.life__share [role=status]')).toHaveText('Nakopya ang link.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/panahon\/1998\/$/);
 });
