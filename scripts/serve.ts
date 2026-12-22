@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const TYPES: Record<string, string> = {
@@ -32,9 +32,10 @@ export function serve(dir: string, port = 0): Promise<{ url: string; server: Ser
   const rules = existsSync(headerFile) ? parseHeaders(readFileSync(headerFile, 'utf8')) : [];
   const cache = new Map<string, Buffer>();
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+    let path = '';
+    try { path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname); } catch { /* A broken address, such as /%zz. */ }
     let file = normalize(join(root, path));
-    if (!file.startsWith(root)) { res.writeHead(400).end(); return; }
+    if (!path || path.includes('\0') || !`${file}${sep}`.startsWith(root + sep)) { res.writeHead(400).end(); return; }
     let status = 200;
     if (existsSync(file) && statSync(file).isDirectory()) {
       if (!path.endsWith('/')) { res.writeHead(307, { location: `${path}/` }).end(); return; }

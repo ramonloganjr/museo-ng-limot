@@ -121,6 +121,11 @@ describe('integrity, in every build', () => {
     ['accusation', (c: Content) => { c.palusot.items[0]!.says.en = `${first(c).people[0]!.name} signed it.`; }],
     ['accusation', (c: Content) => { c.palusot.items[0]!.ask.en = 'What did Mayor Guniguni read?'; }],
     ['duplicate-id', (c: Content) => { c.palusot.items[1]!.id = c.palusot.items[0]!.id; }],
+    ['future-date', (c: Content) => { first(c).case.lastVerified = '2226-12-22'; }],
+    ['future-date', (c: Content) => { first(c).charges[0]!.filingDate = '2201-10-09'; }],
+    ['future-date', (c: Content) => { first(c).outcomes[0]!.finalOn = '2222-01-01'; }],
+    ['future-date', (c: Content) => { first(c).sources[0]!.date = '2201'; }],
+    ['same-day-ruling', (c: Content) => { const f = c.files.find((x) => x.case.id === 'tulay')!; const o = f.outcomes[0]!; f.outcomes.push({ ...o, id: 'o-tulay-ulit', result: 'acquitted' }); }],
   ])('catches %s', (code, change) => expect(integrity(sample(change))).toContain(code));
   it('accepts a voice only with a consent that still stands', () => {
     const spoken = (over: object) => sample((c) => { c.voices[0]!.transcript[0]!.kind = 'voice'; c.voices[0]!.consent = { ...consent, ...over }; });

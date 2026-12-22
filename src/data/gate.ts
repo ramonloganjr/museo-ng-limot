@@ -14,6 +14,11 @@ const REQUIRED_APPROVALS = 2;
 export function checkContent(content: Content): Issue[] {
   const issues: Issue[] = [];
   const add = (level: Issue['level'], code: string, record: string, message: string) => issues.push({ level, code, record, message });
+  const today = manilaToday();
+  /** A mistyped year would turn a clock negative, or keep a record "fresh" for years. A date may be only a year or a month. */
+  const past = (record: string, what: string, date: string | null | undefined) => {
+    if (date && date > today.slice(0, date.length)) add('integrity', 'future-date', record, `${what} is ${date}, which has not happened yet`);
+  };
 
   // 1. One id, one record.
   const seen = new Map<string, string>();
@@ -56,6 +61,9 @@ export function checkContent(content: Content): Issue[] {
     const people = new Map(f.people.map((p) => [p.id, p]));
     const charges = new Map(f.charges.map((c) => [c.id, c]));
     checkRefs(id, f.case.sourceRefs, null);
+    past(id, 'The last check', f.case.lastVerified);
+    for (const r of f.case.dateRanges) { past(id, 'The start of the acts', r.from); past(id, 'The end of the acts', r.to); }
+    for (const s of f.sources) { past(s.id, 'The document date', s.date); past(s.id, 'The day it was opened', s.accessedOn); }
     for (const t of f.case.tricks) if (!trickIds.has(t)) add('integrity', 'unknown-trick', id, `Trick "${t}" does not exist`);
     for (const r of f.case.dateRanges) if (r.to && r.to < r.from) add('integrity', 'date-order', id, 'A date range ends before it starts');
     for (const list of [f.charges, f.amounts, f.claims, f.prices, f.deeds])
@@ -70,10 +78,15 @@ export function checkContent(content: Content): Issue[] {
     }
     for (const c of f.charges) {
       checkRefs(c.id, c.sourceRefs, null);
+      past(c.id, 'The filing date', c.filingDate);
       if (!people.has(c.personId)) add('integrity', 'unknown-person', c.id, `Person "${c.personId}" does not exist`);
     }
     for (const o of f.outcomes) {
       checkRefs(o.id, o.sourceRefs, null);
+      past(o.id, 'The ruling date', o.date);
+      past(o.id, 'The date it became final', o.finalOn);
+      // The status of a charge is its latest ruling. Two on one day would leave that to the order of the file.
+      if (f.outcomes.some((x) => x.id < o.id && x.chargeId === o.chargeId && x.date === o.date)) add('integrity', 'same-day-ruling', o.id, `Charge "${o.chargeId}" has two rulings on ${o.date}, so its status is unclear. Keep the one that decided it`);
       const c = charges.get(o.chargeId);
       if (!c) add('integrity', 'unknown-charge', o.id, `Charge "${o.chargeId}" does not exist`);
       else if (c.stage === 'complaint') add('integrity', 'outcome-before-filing', o.id, 'A complaint that never reached a court cannot have a court outcome');
@@ -149,7 +162,7 @@ export function checkContent(content: Content): Issue[] {
     else if (v.found !== v.sha256) add('integrity', 'audio-file', key, 'The recording is not the one that was approved. Its hash is different');
     if (!v.consent && v.transcript.some((l) => l.kind === 'voice')) add('integrity', 'consent', key, 'Someone speaks in this recording, so it needs written consent');
     if (v.consent?.withdrawnOn && v.status === 'published') add('integrity', 'consent', key, 'The speaker withdrew consent. Set it to draft now');
-    if (v.consent && v.consent.askAgainBy < manilaToday() && v.status === 'published') add('release', 'consent', key, `The speaker had to be asked again by ${v.consent.askAgainBy}`);
+    if (v.consent && v.consent.askAgainBy < today && v.status === 'published') add('release', 'consent', key, `The speaker had to be asked again by ${v.consent.askAgainBy}`);
     v.transcript.forEach((l, i) => { if (l.at >= v.seconds || (i > 0 && l.at <= v.transcript[i - 1]!.at)) add('integrity', 'transcript', key, `Line ${i + 1} is out of order or after the end`); });
     if (v.transcript[0]!.at !== 0) add('integrity', 'transcript', key, 'The transcript must begin at 0, where the recording begins');
     const words = [v.title, v.place, v.speaker, ...v.transcript.map((l) => l.text)].flatMap((t) => [t.fil, t.en]).join('\n');
@@ -175,6 +188,7 @@ export function checkContent(content: Content): Issue[] {
   for (const u of content.units) {
     if (u.status !== 'published') continue;
     if (u.isSample) add('release', 'sample', u.key, u.key === 'corrections' ? 'Holds a sample correction' : 'Is sample data');
+    for (const r of content.reviews.filter((r) => r.record === u.key)) if (r.date > today) add('release', 'future-date', u.key, `${r.reviewer} is recorded as reviewing it on ${r.date}, which has not happened yet`);
     const latest = new Map<string, (typeof content.reviews)[number]>();
     for (const r of content.reviews.filter((r) => r.record === u.key).sort((a, b) => a.date.localeCompare(b.date))) latest.set(r.reviewer.trim().toLowerCase(), r);
     const current = [...latest.values()].filter((r) => r.recordHash === u.hash);

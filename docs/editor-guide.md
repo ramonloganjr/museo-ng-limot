@@ -34,7 +34,8 @@ Each case is one file in `content/cases/`. Copy an existing one and change every
 
 - Write every sentence in both languages: `fil` and `en`.
 - Mark a language switch inside a sentence so screen readers say it correctly: `"Ang [[en:pork barrel]]"`.
-- Dates are `YYYY-MM-DD`. If the source gives only a year or a month, write only that.
+- Dates are `YYYY-MM-DD`. If the source gives only a year or a month, write only that. The build stops at a date that has not happened yet.
+- One charge can have only one ruling per day, because its status is its latest ruling. If a court ruled twice on one day, keep the ruling that decided the charge.
 - If two amounts describe the same money, give them the same `overlapGroup` and count only one per type.
 - An acquittal gets the same care as a charge. Its stamp is the same size and colour.
 
