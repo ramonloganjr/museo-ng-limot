@@ -85,14 +85,17 @@ async function slow(context: BrowserContext, page: Page, n: (typeof NETWORKS)[nu
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 }
 const watch = () => {
-  const w = window as unknown as { lcp: number; cls: number; inp: number };
-  w.lcp = 0; w.cls = 0; w.inp = 0;
+  const w = window as unknown as { lcp: number; cls: number; inp: number; moved: string[] };
+  w.lcp = 0; w.cls = 0; w.inp = 0; w.moved = [];
   new PerformanceObserver((l) => { for (const e of l.getEntries()) w.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
   // Chromium excuses movement within half a second of a resize, and setting the phone's size is a resize. Nobody touches the page during these visits, so nothing is excused.
-  new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number })[]) w.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number; sources: { node: Node | null; previousRect: DOMRect; currentRect: DOMRect }[] })[]) {
+    w.cls += e.value;
+    w.moved.push(`${e.value.toFixed(3)} at ${Math.round(e.startTime)} ms: ${e.sources.map((s) => `${s.node?.nodeName.toLowerCase() ?? 'gone'} "${(s.node?.textContent ?? '').trim().slice(0, 24)}" from ${Math.round(s.previousRect.x)},${Math.round(s.previousRect.y)} to ${Math.round(s.currentRect.x)},${Math.round(s.currentRect.y)}`).join('; ')}`);
+  } }).observe({ type: 'layout-shift', buffered: true });
   new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { interactionId: number })[]) if (e.interactionId) w.inp = Math.max(w.inp, e.duration); }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
 };
-const read = (page: Page) => page.evaluate(() => { const w = window as unknown as { lcp: number; cls: number; inp: number }; return { lcp: w.lcp, cls: w.cls, inp: w.inp }; });
+const read = (page: Page) => page.evaluate(() => { const w = window as unknown as { lcp: number; cls: number; inp: number; moved: string[] }; return { lcp: w.lcp, cls: w.cls, inp: w.inp, moved: w.moved }; });
 
 async function visit(browser: Browser, url: string, path: string, n: (typeof NETWORKS)[number]) {
   const context = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
@@ -104,9 +107,9 @@ async function visit(browser: Browser, url: string, path: string, n: (typeof NET
   const first = await read(page);
   await scrollAll(page);
   await page.waitForTimeout(400);
-  const { cls } = await read(page);
+  const { cls, moved } = await read(page);
   await context.close();
-  return { lcp: first.lcp, cls };
+  return { lcp: first.lcp, cls, moved };
 }
 async function interact(browser: Browser, url: string) {
   const context = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
@@ -157,12 +160,14 @@ notes.push(`The offline worker adds its own downloads in the background, after t
 const site = await serve('dist');
 const jobs = NETWORKS.flatMap((n) => PAGES.flatMap((path) => Array.from({ length: RUNS }, () => ({ n, path }))));
 const seen = new Map<string, { lcp: number[]; cls: number[] }>();
+let worst: { path: string; cls: number; moved: string[] } = { path: '', cls: -1, moved: [] };
 await each(jobs, async (j) => {
   const r = await visit(browser, site.url, j.path, j.n);
   const key = `${j.n.name}|${j.path}`;
   const s = seen.get(key) ?? { lcp: [], cls: [] };
   s.lcp.push(r.lcp); s.cls.push(r.cls);
   seen.set(key, s);
+  if (r.cls > worst.cls) worst = { path: `${j.path} at ${j.n.name}`, cls: r.cls, moved: r.moved };
 });
 for (const n of NETWORKS) for (const p of PAGES) rows.push({ what: `LCP ${p} at ${n.name}`, got: median(seen.get(`${n.name}|${p}`)!.lcp), limit: n.lcp, unit: 'ms' });
 const shifts = [...seen].map(([key, s]) => ({ page: key.split('|')[1]!, cls: Math.max(...s.cls) })).sort((a, b) => b.cls - a.cls);
@@ -186,4 +191,5 @@ ${notes.map((n) => `- ${n}`).join('\n')}
 `;
 if (!process.env['CI']) writeFileSync('docs/measurements.md', report);
 console.log(report);
+console.log(`Most movement: ${worst.path}, ${worst.cls.toFixed(3)}\n  ${worst.moved.join('\n  ') || 'nothing moved'}\n`);
 if (rows.some((r) => r.got > r.limit)) { console.error('A budget is broken.'); process.exit(1); }
