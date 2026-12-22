@@ -156,24 +156,38 @@ export function start() {
   const jobs: InkJob[] = [];
   let shader: { stop: () => void } | null = null;
   const mm = gsap.matchMedia();
+  let gone = false;
+  let settle = 0;
+  let later = 0;
+  // Everything is in place. Only now does the room say so, and only now may the heavier ink follow.
+  const ready = () => {
+    if (root.dataset['tier']) return;
+    root.dataset['tier'] = 'full';
+    // Pictures and fonts can still move the page a little after load.
+    settle = window.setTimeout(() => ScrollTrigger.refresh(), 800);
+    if ('requestIdleCallback' in window) later = requestIdleCallback(() => void enhance(), { timeout: 6000 });
+  };
   mm.add({ narrow: VIEWS.narrow, wide: VIEWS.wide }, (context) => {
     jobs.length = 0;
     // The journey changes the page height, so it goes first and the other scenes measure after it.
-    const undo = [journey(context.conditions?.['wide'] === true), papers()];
-    inkReturns(jobs);
-    ScrollTrigger.sort();
+    const undo = [journey(context.conditions?.['wide'] === true)];
+    // One scene at a time. On a slow phone all of them at once would hold up a touch for a fifth of a second.
+    const rest = [() => void undo.push(papers()), () => inkReturns(jobs), () => ScrollTrigger.sort()];
+    let turn = 0;
+    const next = () => {
+      const scene = rest.shift();
+      if (!scene) return ready();
+      context.add(scene);
+      turn = window.setTimeout(next);
+    };
+    turn = window.setTimeout(next);
     return () => {
+      clearTimeout(turn);
       for (const j of jobs) { j.onDone?.(); j.figure.querySelector('.ink__full')?.removeAttribute('mask'); }
       for (const u of undo) u?.();
     };
   });
-  root.dataset['tier'] = 'full';
 
-  // Pictures and fonts can still move the page a little after load.
-  const refresh = () => ScrollTrigger.refresh();
-  const settle = setTimeout(refresh, 800);
-
-  let gone = false;
   const enhance = async () => {
     try {
       const { shaderFor, capable } = await import('./ink-shader.ts');
@@ -183,8 +197,6 @@ export function start() {
       // The Full tier stays exactly as it is.
     }
   };
-  const later = 'requestIdleCallback' in window ? requestIdleCallback(() => void enhance(), { timeout: 6000 }) : 0;
-
   return {
     stop() {
       gone = true;
