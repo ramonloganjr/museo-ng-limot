@@ -191,5 +191,5 @@ ${notes.map((n) => `- ${n}`).join('\n')}
 `;
 if (!process.env['CI']) writeFileSync('docs/measurements.md', report);
 console.log(report);
-console.log(`Most movement: ${worst.path}, ${worst.cls.toFixed(3)}\n  ${worst.moved.join('\n  ') || 'nothing moved'}\n`);
+console.log(`Most movement: ${worst.path}, ${worst.cls.toFixed(3)}\n  ${worst.moved.join('\n  ') || 'nothing moved'}\nNext: ${shifts.slice(1, 5).map((s) => `${s.page} ${s.cls.toFixed(3)}`).join(', ')}\n`);
 if (rows.some((r) => r.got > r.limit)) { console.error('A budget is broken.'); process.exit(1); }
