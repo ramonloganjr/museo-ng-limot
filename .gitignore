@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.lighthouseci/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+.DS_Store
