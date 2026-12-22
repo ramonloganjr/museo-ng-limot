@@ -80,7 +80,7 @@ export function packEntries(dist: string, pages: Page[], lang: Lang, date: strin
     };
     return html
       .replace(/<script[\s\S]*?<\/script>/g, '')
-      .replace(/<link[^>]*\srel="(?:canonical|alternate|manifest|modulepreload|preload)"[^>]*>|<meta[^>]*\s(?:property="og:|name="twitter:)[^>]*>/g, '')
+      .replace(/<link[^>]*\srel="(?:canonical|alternate|manifest|apple-touch-icon|modulepreload|preload)"[^>]*>|<meta[^>]*\s(?:property="og:|name="twitter:)[^>]*>/g, '')
       .replace(/<div class="save"[\s\S]*?<\/div>/g, '')
       .replace(/<section[^>]*\sdata-online[\s\S]*?<\/section>/g, '')
       .replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, url: string, text: string) => {
