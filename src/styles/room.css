@@ -47,7 +47,7 @@
 .letters { container-type: inline-size; position: relative; padding: 0 0 2.4rem; }
 .letter { position: relative; z-index: 1; background: var(--bond); border: var(--line); padding: clamp(1.4rem, 4vw, 3.4rem) clamp(1rem, 4vw, 3.2rem) clamp(1.8rem, 4vw, 3rem); font-family: var(--typed); display: grid; gap: 1.1rem; font-size: 1rem; line-height: 1.5; box-shadow: 6px 6px 0 -1.5px var(--bond), 6px 6px 0 0 var(--ink), 12px 12px 0 -1.5px var(--bond), 12px 12px 0 0 var(--ink), 18px 18px 0 -1.5px var(--bond), 18px 18px 0 0 var(--ink), 24px 24px 0 -1.5px var(--bond), 24px 24px 0 0 var(--ink), 30px 30px 0 -1.5px var(--bond), 30px 30px 0 0 var(--ink), 36px 36px 0 -1.5px var(--bond), 36px 36px 0 0 var(--ink); margin-right: 38px; margin-bottom: 38px; }
 .letter dl { display: grid; grid-template-columns: fit-content(38%) minmax(0, 1fr); gap: .1rem 1rem; }
-@container (max-width: 15rem) { .letter dl { grid-template-columns: minmax(0, 1fr); } .letter dt { margin-top: .6rem; } }
+@container (max-width: 15rem) { .letter { padding-inline: .5rem; } .letter dl { grid-template-columns: minmax(0, 1fr); } .letter dt { margin-top: .6rem; } }
 .letter mark { background: var(--folder); color: var(--folder-ink); padding: .1em .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .letter__sign svg { width: 13rem; color: var(--carbon); }
 .notes { display: grid; gap: 1.2rem; }
@@ -68,7 +68,7 @@
 .journey__stage svg { width: 100%; max-width: 36rem; margin-inline: auto; color: var(--carbon); }
 .journey__stage { position: relative; }
 .journey__left { position: absolute; right: 0; bottom: 0; text-align: right; line-height: 1; }
-.journey__left .cut { display: block; font-size: clamp(3rem, 14vw, 4rem); }
+.journey__left .cut { display: block; font-size: clamp(min(3rem, 14vw), 14vw, 4rem); white-space: nowrap; }
 .journey__trail { fill: none; stroke: var(--rule); stroke-width: 1.6; stroke-dasharray: 1 5; stroke-linecap: round; }
 .journey__route { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 .journey__was { fill: none; stroke: var(--carbon); stroke-width: 1.2; stroke-dasharray: 3 5; }

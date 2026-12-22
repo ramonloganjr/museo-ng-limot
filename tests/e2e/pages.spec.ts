@@ -23,6 +23,12 @@ for (const path of PAGES) {
         const text = n.textContent!.trim();
         if (text.length < 5 || !n.parentElement!.checkVisibility() || n.parentElement!.closest('.hidden, svg, script, style')) continue;
         const range = document.createRange();
+        // "4,66" on one line and "2" on the next is a different fact.
+        for (const m of n.textContent!.matchAll(/₱?\d[\d,.]*\d/g)) {
+          range.setStart(n, m.index);
+          range.setEnd(n, m.index + m[0].length);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`the number ${m[0]} is broken`);
+        }
         range.selectNodeContents(n);
         const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
         if (lines > 1 && text.length / lines < 3) bad.push(`"${text.slice(0, 30)}" on ${lines} lines`);

@@ -77,11 +77,15 @@ function journey(wide: boolean) {
   const steps = box.querySelector('.journey__steps')!;
   const LEG = 1;
   const HOLD = 0.7;
-  const tl = gsap.timeline({
+  // Counts a piece as gone once it has begun to turn away from the coin.
+  const count = (time: number) => say(Math.min(at.length - 1, Math.floor((time + HOLD * 0.8) / (LEG + HOLD))));
+  const tl: gsap.core.Timeline = gsap.timeline({
     defaults: { ease: EASE.read },
-    scrollTrigger: { trigger: steps, start: wide ? 'top 75%' : 'top 90%', end: wide ? 'bottom 100%' : 'bottom 104%', scrub: TIME.follow, invalidateOnRefresh: true },
-    // Counts a piece as gone once it has begun to turn away from the coin.
-    onUpdate: () => say(Math.min(at.length - 1, Math.floor((tl.time() + HOLD * 0.8) / (LEG + HOLD)))),
+    scrollTrigger: { trigger: steps, start: wide ? 'top 75%' : 'top 90%', end: wide ? 'bottom 100%' : 'bottom 104%', scrub: TIME.follow, invalidateOnRefresh: true,
+      // After a resize or a rotation GSAP moves the map in silence, with no update event. The sum must follow it,
+      // or the page would say a whole peso is left beside a finished map.
+      onRefresh: (self) => { if (self.animation) count(self.progress * self.animation.duration()); } },
+    onUpdate: () => count(tl.time()),
   });
   for (let i = 1; i < at.length; i++) {
     const t = (i - 1) * (LEG + HOLD);
@@ -92,7 +96,7 @@ function journey(wide: boolean) {
   // The map is taller than the window it is seen through, so it slides up with the coin.
   const spare = () => Math.min(0, svg.parentElement!.clientHeight - svg.clientHeight - 24);
   tl.to(svg, { y: spare, duration: tl.duration() * 0.72 }, tl.duration() * 0.14);
-  say(0);
+  count(0);
   return () => {
     box.classList.remove('is-live');
     left.textContent = stillLeft;

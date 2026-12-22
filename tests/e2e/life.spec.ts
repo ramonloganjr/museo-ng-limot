@@ -4,7 +4,6 @@ const MARK = '1987';
 test('a birth year fills the book and never leaves the page', async ({ page, context }) => {
   const sent: string[] = [];
   await page.goto('/panahon/');
-  await page.waitForLoadState('networkidle');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   context.on('request', (r) => sent.push(`${r.url()} ${r.postData() ?? ''} ${JSON.stringify(r.headers())}`));
 

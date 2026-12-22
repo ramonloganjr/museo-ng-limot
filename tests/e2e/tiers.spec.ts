@@ -60,8 +60,16 @@ test.describe('Core', () => {
       for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.card__days b'], ['/panahon/1998/', '.life__big .cut']] as const) {
         await page.goto(path);
         if (font) await page.evaluate((f) => { document.documentElement.style.setProperty('--narrow', f); document.documentElement.style.setProperty('--text', f); }, font);
-        const lines = await page.locator(number).evaluateAll((els) => els.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; }));
-        expect(Math.max(...lines), `${number} in ${font || 'the usual font'}`).toBe(1);
+        const broken = await page.locator(number).evaluateAll((els) => els.flatMap((e) => {
+          const text = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode()!;
+          return [...text.textContent!.matchAll(/\d[\d,]*/g)].filter((m) => {
+            const r = document.createRange();
+            r.setStart(text, m.index);
+            r.setEnd(text, m.index + m[0].length);
+            return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1;
+          }).map((m) => m[0]);
+        }));
+        expect(broken, `${number} in ${font || 'the usual font'}`).toEqual([]);
         expect(await sideways(page), path).toBeLessThanOrEqual(0);
       }
     }
@@ -131,6 +139,17 @@ test.describe('Full', () => {
     await expect(page.locator('.journey__left')).toContainText('0.11');
     // Ink that came back is remembered on this device only.
     expect(await page.evaluate(() => localStorage.getItem('museo:ink'))).toBeTruthy();
+  });
+  test('the sum left matches the map when a slow phone jumps down the page', async ({ page }) => {
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page)).not.toBe('core');
+    // The phone is busy while the page is measured again, so the jump and the new measurements land together.
+    await page.evaluate(() => {
+      scrollTo(0, document.documentElement.scrollHeight);
+      const start = performance.now();
+      while (performance.now() - start < 1100);
+    });
+    await expect(page.locator('[data-left]')).toHaveText('₱0.11');
   });
   test('only the journey sticks, for no more than three screens', async ({ page }) => {
     await page.goto(ROOM);
