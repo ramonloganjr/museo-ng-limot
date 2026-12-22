@@ -46,9 +46,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      # A download once hung here until the whole job was cancelled. Now it is stopped and tried once more.
-      - run: timeout 150 npx playwright install --with-deps ${{ matrix.browser }} || timeout 240 npx playwright install --with-deps ${{ matrix.browser }}
-        timeout-minutes: 8
+      # A browser download once hung until the whole job was cancelled, so it is stopped and tried once more.
+      # The system's own installer must never be stopped halfway: it keeps running and holds its lock. It retries slow downloads itself.
+      - run: |
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nDPkg::Lock::Timeout "300";\n' | sudo tee /etc/apt/apt.conf.d/99patient > /dev/null
+          npx playwright install-deps ${{ matrix.browser }}
+          timeout 150 npx playwright install ${{ matrix.browser }} || timeout 240 npx playwright install ${{ matrix.browser }}
+        timeout-minutes: 12
       - run: npm run build:preview
       - run: npx playwright test --project=${{ matrix.project }}
       - if: failure()
@@ -63,8 +67,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - run: timeout 150 npx playwright install --with-deps chromium || timeout 240 npx playwright install --with-deps chromium
-        timeout-minutes: 8
+      - run: |
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nDPkg::Lock::Timeout "300";\n' | sudo tee /etc/apt/apt.conf.d/99patient > /dev/null
+          npx playwright install-deps chromium
+          timeout 150 npx playwright install chromium || timeout 240 npx playwright install chromium
+        timeout-minutes: 12
       - run: npm run build:preview
         id: build
       # Three separate questions. One failure must not hide the other answers.
