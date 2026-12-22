@@ -1,6 +1,6 @@
 # Threat model
 
-One page, plus the rooms added in Phase 3. Reviewed 2026-12-22 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks are written but have never run, because nothing has been pushed.
+One page, plus the rooms added in Phase 3. Reviewed 2026-12-22 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks run on every change, except CodeQL, which waits until the repository is public.
 
 **What we protect:** the truth of each record, named people, visitors' privacy, the maintainers, and the site staying up.
 **What helps us:** the site is only files. There is no server code, database, login, or upload form, so there is little to break into. The accounts that can change those files are the real target.

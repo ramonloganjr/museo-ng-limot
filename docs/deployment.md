@@ -32,7 +32,9 @@ Do this before the first real record. Protected branches and secret scanning are
 /scripts/       @your-org/maintainers
 ```
 
-The workflows in `.github/workflows/` have never run on GitHub. Expect to adjust them once. GitHub's computers are slower than the one used here, so a speed budget may need a second look.
+The workflows in `.github/workflows/` first ran on GitHub on 2026-12-22, and were adjusted for its two-core computers. **CodeQL is skipped while the repository is private**, because GitHub requires a paid Code Security licence there. A skipped check counts as passed, so do not read it as a clean scan. It starts by itself once the repository is public.
+
+Each push to `main` and each pull request uses GitHub Actions minutes. A private repository on a free plan has a monthly limit.
 
 ## Build a release
 

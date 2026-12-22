@@ -202,7 +202,7 @@ The automatic checks also cover the keyboard, 200% text, high contrast, reduced 
 
 - **Small target.** Static files only, with a strict content security policy, no third-party scripts, and the standard security headers.
 - **Reviewed content.** A record needs two approvals tied to its exact text. Changing one letter cancels them.
-- **Careful supply chain.** Exact versions, no install scripts, a secret scan, and weekly workflows for package audits and CodeQL. The workflows have not run on GitHub yet.
+- **Careful supply chain.** Exact versions, no install scripts, a secret scan, and a package audit on every change and every week. CodeQL starts once the repository is public, because GitHub charges for it on private ones.
 - **Recovery.** Each release can be packed, restored, and checked file by file.
 
 **Found a vulnerability? Please do not open a public issue.** Follow the [security policy](SECURITY.md). The [threat model](docs/threat-model.md) says what is built, and what still needs the owner.
