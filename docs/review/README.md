@@ -1,6 +1,6 @@
 # Design review
 
-Phase 1 pages first, then the [Phase 2 rooms](#phase-2-rooms).
+Phase 1 pages first, then the [Phase 2 rooms](#phase-2-rooms) and the [Phase 3 rooms](#phase-3-rooms).
 
 Done on 2026-12-22 by the engineer who built the site. **This is a self-review, so treat it as a first opinion.** Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. Rebuild them with `npm run review:shots`.
 
@@ -94,3 +94,44 @@ Each new room was run with no script, in Lite Mode, with reduced motion, in dark
 - **Nasaan Na Sila is long:** about ten screens with only six cases. With fifty cases it will need pages, or a list that starts closed.
 - **The Filipino was written by the engineer.** A native editor should read it aloud, above all the story.
 - **The river, the houses, and the diagrams are placeholders** drawn by code. See the [art briefs](../art-briefs.md).
+
+# Phase 3 rooms
+
+Also a self-review, on 2026-12-22.
+
+## The swap test
+
+| Page | Answer | Why |
+|---|---|---|
+| [Limot Wrapped](wrapped.png) | No | A tear-off wall calendar with a bound edge. The cover shows the day the count stopped |
+| [Palusot Bingo](bingo.png) | No | The page is the card, ruled from edge to edge. A mark is a hole, and the folder shows through it |
+| [Boses ng Baha](boses.png) | No | The title stands in the water, and the surface of the water is the loudness of the recording |
+| [Bulwagan ng Tapang](tapang.png) | No | One verb fills the wall. Under it hangs the work itself: 118 time cards, one by one |
+| [Klase](klase.png), [a lesson](aralin.png) | Closest to failing | A ruled schedule is a common shape. The minutes, the quiz, and the key tie it to a classroom, but an artist could take it further |
+| [A quiz](pagsusulit.png) | No | A sheet of paper on a manila desk, with lines for a name and section |
+| [Tanong sa Museo](tanong.png) | No | A government service window: glass, speaking holes, a slot, and a slip to hand over |
+
+## Found while checking, and fixed
+
+| Problem | Why it mattered |
+|---|---|
+| The part of the Boses ng Baha title under water had a contrast of 1.5 to 1 | Large text needs 3 to 1. The tools could not see it, because the water is a drawing on top of the words. A test now measures the pixels |
+| In high contrast, the water covered the same title, and "Pakinggan" had no border | It did not look like a button |
+| In Lite Mode, the big verb in the Hall of Courage and the Tanong title ran off the page | Lite Mode has no narrow font, so words are wider there |
+| At 200% text, Klase and Palusot Bingo scrolled sideways, and one name in the search list was squeezed to a letter per line | Readers who need large text lost words |
+| Tanong answered "when" with "how much" for some questions, and pinned a word like "charges" to a person | Found by its own test. A wrong answer with a citation looks true |
+| 25 of the lines Tanong could say were not printed on the page it cited | A citation must lead to the sentence |
+| Long questions were cut off in the slip | A visitor could not see what they had written |
+
+## How it was checked
+
+As in Phase 2, and also: every quiz and key printed to one sheet of A4 and Letter; the pack opened from a folder with no connection in three browsers; saved recordings played with no signal, and gone when the room is removed; every winning line in Bingo with no script. Tanong answered several batches of questions it had never seen. None led to an accusation or a link that does not exist.
+
+## Still weak
+
+- **Tanong declines more than a visitor may like.** It prefers silence to a guess. Real questions from real people should be added to it.
+- **Nobody has heard the recordings on an iPhone.** The Safari engine used for testing cannot play MP3.
+- **The three sounds are made by a computer** and are only there to prove the room. The room has no weight until a person speaks in it.
+- **Limot Wrapped has little to say with six cases.** It will feel thin until there are more.
+- **The quizzes were not tried by a teacher or a class,** and are not matched to official learning standards.
+- **The Filipino was written by the engineer.** The Palusot Bingo lines and the Tanong refusals need a native editor most, because tone matters there.

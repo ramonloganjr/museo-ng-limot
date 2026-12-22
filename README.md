@@ -2,7 +2,7 @@
 
 An online museum of documented corruption in the Philippines. Filipino first, with a full English version.
 
-**Status: Phase 2, preview only.** Every person, place, case, and amount in it is fictional and labelled SAMPLE DATA. Nothing has been published.
+**Status: Phase 3, preview only.** Every person, place, case, and amount in it is fictional and labelled SAMPLE DATA. Nothing has been published.
 
 | Page | What a visitor does there |
 |---|---|
@@ -12,6 +12,12 @@ An online museum of documented corruption in the Philippines. Filipino first, wi
 | `/silid/ikaw-ang-engineer/` | Plays a fictional engineer who is handed an envelope. Five endings, and the river remembers each choice |
 | `/silid/magkano-dapat/` | Guesses a fair price, then opens the receipt |
 | `/silid/hindi-naitayo/` | Sees what the money in each case could have built, with the sum printed |
+| `/silid/limot-wrapped/` | Tears off the year, one number per leaf |
+| `/silid/palusot-bingo/` | Punches excuses during a hearing, and gets the question to ask next |
+| `/silid/boses-ng-baha/` | Listens to short recordings, or reads every word. Nothing plays by itself |
+| `/silid/bulwagan-ng-tapang/` | Meets the people who counted, spoke, and wrote, through the work they did |
+| `/klase/` | Takes a lesson, a one-page quiz, and a pack that works from a USB stick |
+| `/tanong/` | Asks a question. It answers only with sentences printed in the museum, or says it cannot |
 | `/nasaan-na-sila/` | Looks up what happened to every charge, per person |
 | `/panahon/` | Enters a birth year and sees the cases of their lifetime. The year never leaves the phone |
 | `/orasan/` | Sees how many days each case has waited for a final decision |
@@ -54,8 +60,9 @@ npm run serve
 | `npm run test:release` | Runs the real production build and proves it refuses and opens correctly |
 | `npm run test:e2e` | Browser tests on the built preview. Run `build:preview` first |
 | `npm run budgets` | Measures size and speed, and rewrites [docs/measurements.md](docs/measurements.md) |
-| `npm run lighthouse` | Lighthouse on eight pages. Set `CHROME_PATH` if Chrome is not installed |
+| `npm run lighthouse` | Lighthouse on fourteen pages. Set `CHROME_PATH` if Chrome is not installed |
 | `npm run review:hash` | Lists every record, its hash, and the approvals it still needs |
+| `npm run voice -- <id>` | Measures a recording: length, hash, and loudness |
 | `npm run archive` | Packs the finished site. Add `-- drill` to restore it and check every file |
 | `npm run secrets` | Looks for passwords and keys before you commit |
 | `npm run review:shots` | Screenshots of every page at five widths, into [docs/review](docs/review/README.md) |
@@ -81,7 +88,8 @@ Astro makes finished HTML. There is no server, database, login, cookie, or analy
 |---|---|
 | `content/` | Every published fact, plus the method memos |
 | `src/data/` | Schemas, the release gate, and the rules for status, clocks, and totals |
-| `src/integrations/` | The gate and the page checks that run inside every build |
+| `src/ask/` | Tanong sa Museo: the cards, the matching, and the test it must pass |
+| `src/integrations/` | The gate, the page checks, and the classroom pack, all inside every build |
 | `src/motion/` | The Full and Enhanced tiers |
 | `tests/` | Unit, release, and browser tests |
 | `docs/` | Everything below |
@@ -93,7 +101,7 @@ Two rules hold the design together. **No derived fact is typed by hand:** a stat
 - [Editor guide](docs/editor-guide.md): add, review, correct, and publish a record
 - [Threat model](docs/threat-model.md) and [deployment guide](docs/deployment.md)
 - [Measurements](docs/measurements.md) and [design review with screenshots](docs/review/README.md)
-- [Phase 1 plan](docs/plan.md), [Phase 2 plan](docs/plan-phase-2.md), [design directions](docs/design/directions.md), [decisions](docs/decisions/), and [briefs for the illustrator](docs/art-briefs.md)
+- [Phase 1 plan](docs/plan.md), [Phase 2 plan](docs/plan-phase-2.md), [Phase 3 plan](docs/plan-phase-3.md), [design directions](docs/design/directions.md), [decisions](docs/decisions/), and [briefs for the illustrator](docs/art-briefs.md)
 - [Third-party licences](THIRD-PARTY-LICENSES.txt), including GSAP's own terms
 
 No licence has been chosen yet for this code or for the dataset. Until the owner picks one, assume no permission to reuse.

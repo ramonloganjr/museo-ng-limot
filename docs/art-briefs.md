@@ -1,6 +1,6 @@
 # Briefs for the illustrator
 
-Five drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
+Eight drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
 
 ## For every piece
 
@@ -51,3 +51,21 @@ A cut through the ground: a river between its banks, a flood wall, three houses,
 **Where:** Ang Hindi Naitayo. **Now:** `src/art/buildings.ts`
 
 A classroom, a health centre, and a well with a pump. Each fits a square, is repeated up to a few hundred times, and must read at 20 pixels. Dashed lines only, because none of them exists.
+
+## 6. The work of people who did not look away
+
+**Where:** Bulwagan ng Tapang. **Now:** `src/art/deeds.ts`
+
+Four small things: an empty chair, a signed page, a sealed box, and a time card. Each is repeated up to 600 times, one for every thing the person counted, so it must read at 12 pixels wide. **No portraits and no silhouettes of people.** Most of those honoured there must not be recognised.
+
+## 7. The flood line
+
+**Where:** Boses ng Baha. **Now:** `src/art/waterline.ts`
+
+The surface of each band of water is the loudness of its recording, so the line itself stays in code. What is needed is the texture under it: mud, rain on the surface, and the stain a flood leaves on a wall. The title is read through the first band, so that texture must stay light.
+
+## 8. The service window
+
+**Where:** Tanong sa Museo, and its share card. **Now:** CSS, with the holes drawn in code
+
+The glass, the speaking holes, the slot, and the wooden counter of a records office. A Filipino who has queued for a document should know it at once. No seal, no portrait on the wall, and no real office.

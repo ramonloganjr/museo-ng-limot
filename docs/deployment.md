@@ -82,6 +82,9 @@ curl.exe -sI https://YOUR-DOMAIN/
 - Search works. It is the one page with a different security policy.
 - The share card shows correctly in Messenger, Viber, and Facebook. The cards were tested as images, not in those apps.
 - Save the Pork Barrel Room, turn on airplane mode, and open it.
+- **Play a recording in Boses ng Baha on a real iPhone and a real Android phone.** The iPhone was never tested. Then play one with JavaScript turned off, where the browser asks the host for the file by itself.
+- Ask Tanong sa Museo three of its own examples, and one accusation. The build log must say that it passed its test.
+- Download the classroom pack and open it from a USB stick on a school computer.
 
 HSTS tells browsers to use only https for one year, **including every subdomain**. Make sure all of them work over https first.
 

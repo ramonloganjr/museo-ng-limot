@@ -3,7 +3,7 @@
  * A card for sample records always carries the SAMPLE DATA band, because a card travels without its page.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
@@ -327,7 +327,9 @@ export function cardPng(name: string, lang: Lang): Uint8Array<ArrayBuffer> {
   const file = fileFor(svg);
   if (!existsSync(file)) {
     mkdirSync(cache, { recursive: true });
-    writeFileSync(file, new Resvg(svg, options).render().asPng());
+    // Written beside its final name first, so a build running at the same time never reads half a picture.
+    writeFileSync(`${file}.${process.pid}`, new Resvg(svg, options).render().asPng());
+    renameSync(`${file}.${process.pid}`, file);
   }
   return new Uint8Array(readFileSync(file));
 }

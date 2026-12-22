@@ -80,12 +80,55 @@ npm run serve
 
 Then read the page on a phone. Read the English and the Filipino.
 
+## The Hall of Courage
+
+Add an entry to `deeds` in the case file. The approvals of the case cover it.
+
+- Only a public official may have a name, for work done in office. For anyone else use `"kind": "private"`, a plain description in `called`, and the day they agreed in writing in `agreedOn`. Keep the letter out of this repository.
+- Do not describe a job that only one person held. "A warehouse worker" is safer than "the head of the Kathambuhay warehouse".
+- `drawing` counts the work itself: chairs, pages, boxes, or cards. The number must be in the source.
+- Testimony is still testimony. Say so in `attribution`.
+- **Ask the lawyer before the first real one.**
+
+## Voices of the Flood
+
+1. The speaker is an adult and signs a form for the audio, the transcript, and the translation. The form says how to withdraw, and that copies made by others cannot be recalled.
+2. Put the MP3 in `content/voices/<id>.mp3`. Mono, 32 to 48 kbps, two minutes or less. Remove location data from the file.
+3. Copy an existing `.json` beside it. Write everything that can be heard, with the second it starts. Use `voice` for words and `sound` for anything else.
+4. Measure it. This writes the length, the hash, and the waterline:
+
+```powershell
+npm run voice -- ulan-sa-yero
+```
+
+5. Listen once more for a name, a street, a school, or a voice in the background.
+
+**If a speaker withdraws,** write the date in `withdrawnOn` and set `status` to `draft`. Build and deploy the same day. No approval is needed.
+
+## Ask the Museum
+
+It can repeat only sentences that are already in the museum. You do not write answers. You write **questions**, in `content/tanong.json`.
+
+| Field | Meaning |
+|---|---|
+| `q` | The question, as a visitor would type it, with slang and without accents |
+| `from` | The cards it must answer with, such as `why:pagbasura-upuan`. A failed test prints the name of the card it gave |
+| `decline` | Use this in place of `from` when it must refuse, with the reason |
+| `show` | `fil` or `en`: print it on that page as an example |
+
+- **Each published case needs at least 3 questions.** With fewer, the window does not open, and the build log says why.
+- After you withdraw a case, its questions may stay. They then check that nothing is answered from it.
+- When someone finds a question it answers badly, add that question first, then fix the words.
+- `notes` repeat sentences from the memos. They must match the memo word for word, or the build stops.
+
 ## Change the shared files
 
 | File | What to remember |
 |---|---|
 | `content/unit-costs.json` | The cost of one classroom, health centre, or well. Use an official cost list, and write the year it is for. The Unbuilt Wing uses only amounts established by a court or found by an audit |
 | `content/story/engineer.json` | Fiction. Never base a page on a real person, town, or project. The build stops if a road loops, stops early, or has no honest ending, or if there are fewer than four endings |
+| `content/palusot.json` | General excuses only. No names, no titles, nothing about health, and nothing about the right to stay silent. Every excuse needs one question to ask. At least 16 |
+| `content/lessons/*.json` | The steps must add up to the length of the lesson. The quiz has 4 to 6 questions and must fit one sheet of paper. A teacher should read it first |
 | `content/tricks.json` | Describe what an outsider can see. Never write how to do it. Every sign needs one question to ask |
 
 ## Approve a record
@@ -108,7 +151,7 @@ npm run review:hash -- case:binhi
 
 The approval belongs to one exact version. **If anyone changes one letter afterwards, both approvals are void.** To object, use `"decision": "request-changes"`.
 
-Approval is also needed for `lobby`, `tricks`, `unit-costs`, `story:engineer`, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
+Approval is also needed for `lobby`, `tricks`, `unit-costs`, `story:engineer`, `palusot`, `tanong`, each voice, each lesson, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
 
 > The build counts names in a file. It cannot tell who typed them. The proof that two different people approved comes from GitHub: two approving reviews on a protected branch, with signed commits.
 
@@ -148,5 +191,9 @@ This project has had **no legal review**. Ask a Philippine lawyer, at least, abo
 - **Keeping an acquittal or dismissal on the page:** whether, how, and for how long
 - **Right of reply:** the wording, any deadline, and how proof of identity is stored and deleted
 - **Copyright:** archiving court records, audits, and news reports, and quoting them
+- **Witnesses and whistleblowers:** what may be said about them in the Hall of Courage, and which laws protect them
+- **Recordings:** the consent form, withdrawal, voices as personal data, and stories told by people in evacuation centres
+- **Palusot Bingo:** whether using it during a live hearing can be read as pointing at the person speaking
+- **Ask the Museum:** who answers for what it repeats, and how long an old answer lives in a screenshot
 - **Pending cases:** what may be said while a court is still deciding
 - **The organisation:** who is legally the publisher, and insurance

@@ -1,6 +1,6 @@
 # Threat model
 
-One page. Reviewed 2026-12-22 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks are written but have never run, because nothing has been pushed.
+One page, plus the rooms added in Phase 3. Reviewed 2026-12-22 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks are written but have never run, because nothing has been pushed.
 
 **What we protect:** the truth of each record, named people, visitors' privacy, the maintainers, and the site staying up.
 **What helps us:** the site is only files. There is no server code, database, login, or upload form, so there is little to break into. The accounts that can change those files are the real target.
@@ -8,7 +8,7 @@ One page. Reviewed 2026-12-22 against the code in this repository. **Built** mea
 | Threat | How it could happen | Built | Owner |
 |---|---|---|---|
 | **Defacement** | Stolen GitHub, Cloudflare, or domain account. A poisoned package | Strict security policy: no outside scripts, no inline scripts except by hash. Exact package versions, no install scripts, weekly audit, CodeQL. Restore package with a hash for every file | Passkeys on all three accounts. Registrar lock and DNSSEC. Two people able to recover each account |
-| **Denial of service** | A flood of traffic, or a takedown at one host | Small static files: the lobby is 57 KB. Opened and saved pages work offline. The site can move to a new host as one package | Real second host. DNS that can be switched without the first host |
+| **Denial of service** | A flood of traffic, or a takedown at one host | Small static files: the lobby is about 58 KB. Opened and saved pages work offline. The site can move to a new host as one package | Real second host. DNS that can be switched without the first host |
 | **Pressured or compromised editor** | Bribe, threat, or stolen laptop | Two approvals tied to a hash of the exact text, for records, links, memos, and settings. Any edit voids them. A record can be taken down without waiting for approvals. Full history in Git | Protected main branch, two GitHub reviews, code owners, signed commits. An agreed private way to ask for help. A person outside the country who can roll back |
 | **False documents** | A forged ruling or edited scan sent as proof | Every real source needs a URL, access date, and file hash. Every fact needs a page or paragraph. News alone needs two publishers. No upload form or tip line | Reviewers get documents from the issuing office, not from the sender |
 | **Disappearing sources** | An official page moves or is deleted | An archive link, or a written reason why not, is required. The stored hash shows if a file changed | Lawful copies kept in two places. Check links every quarter |
@@ -17,10 +17,21 @@ One page. Reviewed 2026-12-22 against the code in this repository. **Built** mea
 ## Visitors
 
 - The birth year stays on the phone. It appears in a link only if the visitor presses Share, and the page says so.
-- Choices in Ikaw ang Engineer are written only after the # in the address, which browsers do not send. They stay in the browser's own history. A price guess is never written anywhere.
+- Choices in Ikaw ang Engineer are written only after the # in the address, which browsers do not send. They stay in the browser's own history. A price guess, the holes in a bingo card, and a question to Tanong are never written anywhere.
 - No cookies, accounts, analytics, or outside requests. Lite Mode, ink, and saved pages are kept on the device, with one button to erase them.
 - The host still sees IP addresses, as every host does. Keep its logs and analytics off or short.
 - A shared phone can show saved pages. The privacy page has the erase button for this reason.
+
+## People who speak or act
+
+| Threat | Built | Owner |
+|---|---|---|
+| **A speaker is recognised and harmed** | No name field. The build stops if a transcript holds a phone number, an email, a home address, or the name of anyone in a case. No recording with a voice is accepted without signed consent from an adult | A person who knows the place listens for clues: a school, a job, a dialect, a voice. Offer to re-record with another reader. **Lawyer first** |
+| **A speaker changes their mind** | Writing the date in `withdrawnOn` stops every build until the story is down. Saved copies on phones go at the next connection | Answer the same day. Keep the signed forms away from this repository. Copies made by others cannot be recalled, so the form must say so |
+| **A whistleblower is exposed by a kind room** | A private person has no name field in the Hall of Courage, and the day they agreed in writing is required | Never describe a job only one person had. Ask the lawyer about witness protection before the first real deed |
+| **Tanong is made to accuse someone, and the screenshot travels** | It can repeat only printed sentences. 24 traps per person run in every build. The question stands in quotation marks above the refusal | Try new tricks on it each quarter, and add every one that worked to the test |
+| **Someone fakes a screenshot of an answer** | Every answer names its page, so anyone can compare | Say in public that only the page counts |
+| **A bingo card becomes a list of enemies** | The build stops if an excuse holds a name or a title. The page says an excuse is not proof | Never print a card for one hearing or one person |
 
 ## What this does not solve
 
