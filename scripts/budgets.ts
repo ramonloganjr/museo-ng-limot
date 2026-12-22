@@ -48,7 +48,12 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   await page.goto(site.url + path, { waitUntil: 'networkidle' });
   if (workers) await page.waitForTimeout(2500);
   if (scroll) {
-    if (best) await page.waitForFunction((t) => document.documentElement.dataset['tier'] === t, best, { timeout: 15_000 });
+    // Bytes are weighed here, not pictures. A computer without a graphics chip may download the effect and then rightly not use it.
+    const arrived = async () => (best === 'enhanced' ? sent.some((s) => /\/ink-worker[.-]/.test(s.path)) : (await page.evaluate(() => document.documentElement.dataset['tier'])) === best);
+    for (const end = Date.now() + 20_000; best && !(await arrived()); await page.waitForTimeout(100)) {
+      if (Date.now() < end) continue;
+      throw new Error(`${path} never reached "${best}". ${JSON.stringify(await page.evaluate(() => ({ tier: document.documentElement.dataset['tier'] ?? 'core', cores: navigator.hardwareConcurrency, memory: (navigator as { deviceMemory?: number }).deviceMemory, still: matchMedia('(prefers-reduced-motion: reduce)').matches })))} Sent: ${sent.map((s) => s.path).filter((p) => p.endsWith('.js')).join(' ')}`);
+    }
     await scrollAll(page);
   }
   await context.close();
