@@ -1,7 +1,8 @@
 .find { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 0; display: grid; gap: 1.4rem; }
 .find h1 { max-width: 9em; }
 .find form { display: grid; gap: .6rem; border-block: var(--line); padding: 1rem 0 1.2rem; }
-.find form[hidden] { display: none; }
+/* There from the first paint, so the list below never jumps when the script lands. Before that, the button leads to the full list. */
+@media (scripting: none) { .find form { display: none; } }
 .find label { font-weight: 600; }
 .find form div { display: flex; flex-wrap: wrap; gap: .6rem; }
 .find input { flex: 1 1 14rem; min-width: 0; max-width: 34rem; min-height: 3rem; padding: .3rem .8rem; border: var(--line); border-radius: 0; background: var(--bond); font-size: 1.125rem; }

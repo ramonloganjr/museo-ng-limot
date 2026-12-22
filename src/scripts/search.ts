@@ -8,7 +8,6 @@ if (box && form) {
   const input = form.querySelector('input')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
   const list = form.querySelector('ol')!;
-  form.hidden = false;
   let index: Promise<Pagefind> | null = null;
   const load = () => (index ??= (import(/* @vite-ignore */ new URL('/pagefind/pagefind.js', location.origin).href) as Promise<Pagefind>).catch((e) => { index = null; throw e; }));
 

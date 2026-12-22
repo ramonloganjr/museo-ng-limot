@@ -29,7 +29,7 @@ const groups = [
     data-one={fil ? '1 pahina ang may "%q"' : '1 page mentions "%q"'}
     data-failed={fil ? 'Hindi ma-load ang paghahanap. Nasa ibaba pa rin ang buong listahan.' : 'Search could not load. The full list is still below.'}>
     <h1>{fil ? 'Talaan ng museo' : 'Index of the museum'}</h1>
-    <form action="#listahan" hidden>
+    <form action="#listahan">
       <label for="q">{fil ? 'Salita, pangalan, o lugar' : 'A word, name, or place'}</label>
       <div><input id="q" type="search" autocomplete="off" enterkeyhint="search" /><button class="plainbtn" type="submit">{fil ? 'Hanapin' : 'Search'}</button></div>
       <p role="status"></p>
