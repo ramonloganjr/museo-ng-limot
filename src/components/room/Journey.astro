@@ -1,0 +1,62 @@
+---
+/** The peso's journey. As a still, every office holds the piece it tore off. In motion, you watch it happen. */
+import { engraving, wedges } from '../../art/coin.ts';
+import { route, STAGE } from '../../art/route.ts';
+import type { Amount, Room } from '../../data/schema.ts';
+import { formatAmount, share } from '../../i18n/format.ts';
+import { plain, type Lang } from '../../i18n/text.ts';
+import T from '../T.astro';
+interface Props { room: Room; amounts: Amount[]; lang: Lang }
+const { room, amounts, lang } = Astro.props;
+const fil = lang === 'fil';
+const pesos = (id: string) => { const v = amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
+const total = pesos(room.journey.totalAmountId);
+const stops = [...room.journey.stops, { ...room.journey.arrived, id: 'bukid' }].map((s) => ({ ...s, share: pesos(s.amountId) / total, amount: amounts.find((a) => a.id === s.amountId)! }));
+let left = 1;
+const steps = stops.map((s, i) => { const last = i === stops.length - 1; if (!last) left -= s.share; return { ...s, last, left: Math.round(left * 100) / 100 }; });
+const r = route(room.journey.stops.length);
+const pieces = wedges(stops.map((s) => s.share), 0.02, 11);
+const SCALE = 0.46;
+/** Where a torn piece rests: pushed outward along its own middle, turned a little. */
+const rest = pieces.map((p, i) => {
+  const a = (p.mid - 0.25) * Math.PI * 2;
+  const n = r.nodes[i + 1]!;
+  const last = i === pieces.length - 1;
+  return { x: n.x + (last ? 0 : Math.cos(a) * 5), y: n.y + (last ? 0 : Math.sin(a) * 5), turn: last ? 0 : i % 2 ? -9 : 8 };
+});
+---
+<div class="journey" data-journey data-at={r.at.map((n) => n.toFixed(4)).join(' ')} data-balance={['₱1.00', ...steps.map((s) => share(s.left))].join(' ')}>
+  <div class="journey__stage" aria-hidden="true">
+    <p class="journey__left"><span class="cut" data-left>{share(steps.at(-1)!.left)}</span> <span class="label">{fil ? 'ang natitira' : 'left'}</span></p>
+    <svg viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} focusable="false">
+      <defs>
+        <g id="jr-coin" set:html={engraving()} />
+        {pieces.map((p, i) => <clipPath id={`jr-w${i}`}><path d={p.d} /></clipPath>)}
+      </defs>
+      <path class="journey__trail" d={r.d} />
+      <path class="journey__route" id="jr-route" d={r.d} />
+      {r.nodes.map((n, i) => <circle class="journey__node" cx={n.x} cy={n.y} r={i === 0 ? 5 : 4} />)}
+      {pieces.map((_, i) => (
+        <g class="journey__piece" data-piece={i} data-turn={rest[i]!.turn} data-dx={(rest[i]!.x - r.nodes[i + 1]!.x).toFixed(1)} data-dy={(rest[i]!.y - r.nodes[i + 1]!.y).toFixed(1)} transform={`translate(${rest[i]!.x.toFixed(1)} ${rest[i]!.y.toFixed(1)}) rotate(${rest[i]!.turn})`}>
+          <g transform={`scale(${SCALE})`} clip-path={`url(#jr-w${i})`}><circle r="103" class="journey__paper" /><use href="#jr-coin" /></g>
+        </g>
+      ))}
+      <g class="journey__names">
+        <text x="74" y="22" text-anchor="middle">{fil ? 'Badyet' : 'Budget'}</text>
+        {steps.map((s, i) => { const n = r.nodes[i + 1]!; const right = n.x > STAGE.w / 2; const words = plain(s.office[lang]); const two = words.length > 15; const cut = two ? words.lastIndexOf(' ') : words.length; const x = right ? STAGE.w - 6 : 6; return (
+          <text x={x} y={n.y + (i === 4 ? 62 : 60)} text-anchor={right ? 'end' : 'start'}>{two ? <Fragment><tspan>{words.slice(0, cut)}</tspan><tspan x={x} dy="16">{words.slice(cut + 1)}</tspan></Fragment> : words}</text>
+        ); })}
+      </g>
+    </svg>
+  </div>
+  <ol class="journey__steps">
+    {steps.map((s) => (
+      <li class="step">
+        <h3><T text={s.office} lang={lang} /></h3>
+        <p class="step__cut cut">{s.last ? (fil ? `${share(s.share)} ang dumating` : `${share(s.share)} arrived`) : `${fil ? 'Bawas' : 'Taken'}: ${share(s.share)}`}</p>
+        <p><T text={s.note} lang={lang} /></p>
+        <p class="typed">{formatAmount(s.amount.value, lang)}.{!s.last && <Fragment>{' '}{fil ? 'Natitira' : 'Left'}: {share(s.left)}.</Fragment>}</p>
+      </li>
+    ))}
+  </ol>
+</div>

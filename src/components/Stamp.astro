@@ -1,0 +1,19 @@
+---
+import type { ChargeState } from '../data/legal.ts';
+import { formatDate } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { STATUS, ui } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
+import T from './T.astro';
+interface Props { state: ChargeState; lang: Lang }
+const { state, lang } = Astro.props;
+const t = ui(lang);
+const s = STATUS[state.status];
+const finality = !state.current
+  ? { icon: 'pending' as const, text: t('pending') }
+  : state.final
+    ? { icon: 'final' as const, text: `${t('final')}: ${formatDate(state.finalOn!, lang)}` }
+    : { icon: 'appeal' as const, text: state.onAppeal ? t('onAppeal') : state.appealOpen ? t('appealOpen') : t('notFinal') };
+---
+<p class="stamp" data-status={state.status}><Icon name={state.status} /><b>{s.word[lang]}</b><span><T text={s.term} lang={lang} /></span></p>
+<p class="finality"><Icon name={finality.icon} />{finality.text}</p>

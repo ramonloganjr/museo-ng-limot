@@ -1,0 +1,14 @@
+---
+/** The peso as a ruled strip of manila. Ten columns, ten centavos each. Its width is the amount. */
+import { share } from '../../i18n/format.ts';
+interface Props { from: number; to: number; text: string; loss?: boolean }
+const { from, to, text, loss = false } = Astro.props;
+const size = to - from;
+const place = size >= 0.4 ? 'on' : from >= 0.5 ? 'before' : 'after';
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+---
+<div class="strip" data-place={place} data-torn={from > 0 ? 'both' : to < 1 ? 'right' : 'none'}>
+  {from > 0 && <svg class="strip__gap" width={pct(from)} height="100%" aria-hidden="true"></svg>}
+  <svg class="strip__piece" width={pct(size)} height="100%" aria-hidden="true"></svg>
+  <p class:list={['strip__num', 'cut', { 'strip__num--loss': loss }]}><span aria-hidden="true">{share(size)}</span><small>{text}</small></p>
+</div>

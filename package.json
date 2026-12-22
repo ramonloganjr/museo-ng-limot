@@ -33,5 +33,14 @@
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "tsx scripts/build.ts",
+    "check": "astro check",
+    "test": "vitest run",
+    "fonts": "tsx scripts/build-fonts.ts",
+    "data:cpi": "tsx scripts/fetch-cpi.ts"
   }
 }

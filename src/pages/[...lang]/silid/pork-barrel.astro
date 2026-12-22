@@ -1,0 +1,47 @@
+---
+import '../../../styles/room.css';
+import { engraving } from '../../../art/coin.ts';
+import Ink from '../../../components/room/Ink.astro';
+import Plain from '../../../components/room/Plain.astro';
+import Strip from '../../../components/room/Strip.astro';
+import Sources from '../../../components/Sources.astro';
+import T from '../../../components/T.astro';
+import Verified from '../../../components/Verified.astro';
+import type { SceneId } from '../../../data/schema.ts';
+import { caseById, rooms } from '../../../data/site.ts';
+import { langPaths, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const room = rooms.find((r) => r.id === 'pork-barrel')!;
+const file = caseById(room.caseId);
+const scene = (id: SceneId) => room.scenes.find((s) => s.id === id)!;
+const claims = (id: SceneId) => scene(id).claimIds.map((c) => file.claims.find((x) => x.id === c)!);
+const piso = scene('piso');
+---
+<Base lang={lang} path="/silid/pork-barrel/" title={room.title[lang]} description={room.lead[lang]} tab="room" card="pork-barrel" isSample={room.isSample}>
+  <header class="room-head on-folder sheet-head" data-from="room">
+    <h1><T text={room.title} lang={lang} /></h1>
+    <div class="room-head__foot">
+      <p><T text={room.lead} lang={lang} /></p>
+      <Verified date={room.lastVerified} lang={lang} />
+    </div>
+  </header>
+
+  <section class="scene s-piso" aria-labelledby="piso">
+    <Strip from={0} to={1} text={fil ? 'buo pa' : 'still whole'} />
+    <div class="s-piso__in">
+      <Ink id="piso" viewBox={[-101, -101, 202, 202]} rows={9} lang={lang}><Fragment set:html={engraving()} /></Ink>
+      <div class="scene__say">
+        <h2 id="piso"><T text={piso.title} lang={lang} /></h2>
+        {piso.body.map((p) => <p><T text={p} lang={lang} /></p>)}
+        <Plain text={piso.plain} lang={lang} />
+        <Sources claims={claims('piso')} lang={lang} context={piso.title[lang]} />
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../../motion/boot.ts';
+  </script>
+</Base>

@@ -1,0 +1,186 @@
+@layer reset, tokens, base, parts;
+
+@font-face { font-family: Archivo; src: url('../assets/fonts/archivo.woff2') format('woff2'); font-weight: 400 800; font-stretch: 62% 100%; font-display: swap; }
+@font-face { font-family: Archivo; src: url('../assets/fonts/peso.woff2') format('woff2'); font-weight: 400 800; font-stretch: 62% 100%; font-display: swap; unicode-range: U+20B1; }
+@font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/courier-prime.woff2') format('woff2'); font-display: swap; }
+/* Courier Prime has no peso sign. Archivo's is used, so the glyph never comes from an unknown font. */
+@font-face { font-family: 'Courier Prime'; src: url('../assets/fonts/peso.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+20B1; }
+/* Stand-ins with matched widths, so the page does not move when the real fonts land. */
+@font-face { font-family: 'Museo Text Stand-in'; src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue'); size-adjust: 100%; }
+@font-face { font-family: 'Museo Narrow Stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'); font-weight: 400 900; size-adjust: 68%; }
+
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  * { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button, input { font: inherit; color: inherit; }
+  table { border-collapse: collapse; }
+  dd { margin: 0; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f8f5;
+    --ink: #17203d;
+    --folder: #e6c987;
+    --folder-ink: #17203d;
+    --link: #2b4ba0;
+    --stamp: #9e1b1b;
+    --carbon: #2b4ba0;
+    --bond: #ffffff;
+    --rule: color-mix(in srgb, var(--ink) 26%, transparent);
+    --line: 1.5px solid var(--ink);
+
+    --text: Archivo, 'Museo Text Stand-in', system-ui, sans-serif;
+    --narrow: Archivo, 'Museo Narrow Stand-in', 'Arial Narrow', sans-serif;
+    --typed: 'Courier Prime', 'Courier New', monospace;
+
+    --gutter: max(clamp(1rem, 5.2vw, 8rem), env(safe-area-inset-left), env(safe-area-inset-right));
+    --measure: 58ch;
+    --tap: 2.75rem;
+
+    /* Paper, ink, stamps. Dry and weighted: no bounce, no float. */
+    --ease-paper: cubic-bezier(.3, .05, .2, 1);
+    --ease-press: cubic-bezier(.7, 0, .9, .4);
+    --quick: 120ms;
+    --turn: 320ms;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10162b;
+      --ink: #f7f8f5;
+      --link: #9db4ff;
+      --stamp: #ff8a7a;
+      --carbon: #9db4ff;
+      --bond: #161e38;
+    }
+  }
+  /* Manila stays manila after dark, so it always takes the light-mode inks. */
+  .on-folder {
+    --ink: #17203d;
+    --link: #2b4ba0;
+    --stamp: #9e1b1b;
+    --carbon: #2b4ba0;
+    --rule: color-mix(in srgb, #17203d 30%, transparent);
+    background: var(--folder);
+    color: var(--ink);
+  }
+  /* Lite Mode uses the phone's own fonts, which saves the largest download on the page. */
+  :root[data-lite] { --text: system-ui, sans-serif; --narrow: 'Roboto Condensed', 'Arial Narrow', sans-serif-condensed, system-ui, sans-serif; --typed: ui-monospace, monospace; }
+}
+
+@layer base {
+  /* Grows past 1440px so a television is not a stretched phone. Stays at the visitor's own size below that. */
+  html { font-size: clamp(100%, .5rem + .56vw, 190%); -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+  body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); overflow-wrap: break-word; }
+  h1, h2, h3, .cut { font-family: var(--narrow); font-stretch: 62%; font-weight: 800; line-height: 1.02; word-spacing: .07em; text-wrap: balance; }
+  h1 { font-size: clamp(2.9rem, 1.7rem + 5.4vw, 7.2rem); line-height: 1; }
+  h2 { font-size: clamp(2.3rem, 1.6rem + 3.2vw, 5rem); }
+  h3 { font-size: clamp(1.5rem, 1.3rem + .9vw, 2.2rem); line-height: 1.02; }
+  p, li, dd { max-width: var(--measure); text-wrap: pretty; }
+  a { color: var(--link); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: .16em; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .on-folder :focus-visible, .on-folder:focus-visible { outline-color: var(--ink); }
+  .typed { font-family: var(--typed); font-size: .9375rem; line-height: 1.4; }
+  .label { font-size: .875rem; font-weight: 600; line-height: 1.3; }
+  .nums { font-variant-numeric: tabular-nums; }
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  ::selection { background: var(--folder); color: var(--folder-ink); }
+}
+
+@layer parts {
+  .skip { position: absolute; left: var(--gutter); top: 0; z-index: 9; padding: .8rem 1.1rem; background: var(--ink); color: var(--paper); transform: translateY(-110%); }
+  .skip:focus { transform: none; }
+
+  .sample { background: #17203d; color: #f7f8f5; padding: .3rem var(--gutter); font-size: .875rem; line-height: 1.35; }
+  .sample p { max-width: none; }
+  .sample b { font-weight: 800; }
+
+  .top { padding: .35rem var(--gutter) 0; }
+  .top__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: var(--tap); }
+  .wordmark { margin-right: auto; font-family: var(--narrow); font-stretch: 62%; font-weight: 800; font-size: 1.5rem; word-spacing: .07em; line-height: var(--tap); color: var(--ink); text-decoration: none; }
+  .top__tool { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); justify-content: center; gap: .45rem; font-size: .9375rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+  a.top__tool { text-decoration: underline; }
+  .switch { width: 2.1rem; height: 1.15rem; border: var(--line); padding: 1px; }
+  .switch::before { content: ''; display: block; width: 50%; height: 100%; background: var(--ink); opacity: .45; }
+  [aria-pressed='true'] .switch { background: var(--folder); }
+  [aria-pressed='true'] .switch::before { margin-left: 50%; opacity: 1; background: var(--folder-ink); }
+
+  /* File tabs. The open folder's tab joins the sheet below it. */
+  .tabs { display: flex; flex-wrap: wrap; align-items: end; gap: 0 .16rem; margin-inline: calc(var(--gutter) * -1); padding-inline: calc(var(--gutter) - .35rem); border-bottom: var(--line); }
+  .tab { position: relative; display: flex; align-items: center; min-height: var(--tap); padding: 0 .43rem; margin-bottom: -1.5px; background: var(--folder); color: var(--folder-ink); border: 1.5px solid var(--ink); border-radius: .5rem .5rem 0 0; font-stretch: 68%; font-weight: 600; font-size: 1rem; text-decoration: none; }
+  .tab:nth-child(even) { min-height: calc(var(--tap) + .4rem); }
+  .tab:hover { text-decoration: underline; }
+  .tab[aria-current] { min-height: calc(var(--tap) + .55rem); border-bottom-color: var(--folder); font-weight: 800; }
+  [data-surface='paper'] .tab[aria-current] { background: var(--paper); color: var(--ink); border-bottom-color: var(--paper); }
+  @media (min-width: 48rem) { .tabs { gap: 0 .5rem; } .tab { padding-inline: 1.25rem; font-size: 1.0625rem; font-stretch: 80%; } }
+
+  /* The main action is a folder tab that sticks out of the sheet's left edge. */
+  .pull { display: inline-flex; align-items: center; min-height: 3.5rem; padding: .7rem 2.3rem .7rem var(--gutter); margin-left: calc(var(--gutter) * -1); background: var(--folder); color: var(--folder-ink); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 .6rem .6rem 0; font-family: var(--narrow); font-stretch: 72%; font-weight: 800; font-size: 1.45rem; line-height: 1.1; text-decoration: none; transition: padding var(--turn) var(--ease-paper); cursor: pointer; }
+  .pull:hover { padding-right: 3.2rem; text-decoration: underline; }
+
+  .drawer { border-block: var(--line); }
+  .drawer + .drawer { border-top: 0; }
+  .drawer > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: .5rem 0; cursor: pointer; font-weight: 600; list-style: none; }
+  .drawer > summary::-webkit-details-marker { display: none; }
+  /* The handle of a filing drawer. */
+  .drawer > summary::after { content: ''; flex: none; width: 2.6rem; height: .7rem; border: 2px solid currentColor; border-top: 0; border-radius: 0 0 .5rem .5rem; transition: translate var(--quick) var(--ease-paper); }
+  .drawer[open] > summary::after { translate: 0 .35rem; }
+  .drawer > summary:hover { text-decoration: underline; }
+  .drawer__in { padding: .4rem 0 1.4rem; display: grid; gap: 1.3rem; }
+  .source { display: grid; gap: .3rem; }
+  .source blockquote { font-weight: 600; max-width: var(--measure); }
+  .source ul { display: grid; gap: .5rem; }
+
+  .plain { border-left: .5rem solid var(--folder); padding-left: 1rem; }
+  .plain strong { display: block; font-size: .875rem; }
+
+  .stamp { --turned: -1.6deg; display: inline-grid; grid-template-columns: auto 1fr; gap: 0 .55rem; align-items: center; width: fit-content; max-width: 100%; padding: .4rem .7rem .45rem; color: var(--stamp); border: 2.5px solid currentColor; rotate: var(--turned); }
+  .stamp svg { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; }
+  .stamp b { font-family: var(--narrow); font-stretch: 70%; font-weight: 800; font-size: 1.32rem; line-height: 1.05; }
+  .stamp span { font-size: .875rem; line-height: 1.25; }
+  /* One frame per status, so the shape alone tells them apart. */
+  .stamp[data-status='accused'] { border-style: dashed; border-width: 2px; }
+  .stamp[data-status='convicted'] { outline: 2.5px solid var(--stamp); outline-offset: 3px; margin: 5px; }
+  .stamp[data-status='acquitted'] { border-radius: 2rem; padding-inline: 1.1rem 1.4rem; --turned: 1.2deg; }
+  .stamp[data-status='dismissed'] { border-inline-width: 0; border-block-width: 2.5px; --turned: -.8deg; }
+  .finality { display: flex; align-items: center; gap: .45rem; font-size: .9375rem; }
+  .finality svg { flex: none; width: 1.1rem; height: 1.1rem; }
+
+  .foot { margin-top: 6rem; border-top: var(--line); padding: 1.6rem var(--gutter) calc(2rem + env(safe-area-inset-bottom)); display: grid; gap: 1.6rem; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .foot a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  @media (min-width: 60rem) { .foot { grid-template-columns: 5fr 7fr; } }
+
+  .notice { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; padding: .6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom)); border-top: var(--line); }
+  .notice[hidden] { display: none; }
+  .notice button { min-height: var(--tap); padding: 0 .9rem; background: none; border: var(--line); font-weight: 600; cursor: pointer; }
+
+  :root[data-lite] .lite-hide { display: none; }
+}
+
+/* A folder tab opens into its room. Browsers without this simply follow the link. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.tab[data-to='room'] { view-transition-name: folder-room; }
+.tab[data-to='life'] { view-transition-name: folder-life; }
+.tab[data-to='clock'] { view-transition-name: folder-clock; }
+.tab[data-to='tricks'] { view-transition-name: folder-tricks; }
+.tab[data-to='method'] { view-transition-name: folder-method; }
+.tab[aria-current] { view-transition-name: none; }
+.sheet-head[data-from='room'] { view-transition-name: folder-room; }
+.sheet-head[data-from='life'] { view-transition-name: folder-life; }
+.sheet-head[data-from='clock'] { view-transition-name: folder-clock; }
+.sheet-head[data-from='tricks'] { view-transition-name: folder-tricks; }
+.sheet-head[data-from='method'] { view-transition-name: folder-method; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.3, .05, .2, 1); }
+:root[data-lite]::view-transition-group(*), :root[data-lite]::view-transition-old(*), :root[data-lite]::view-transition-new(*) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+:root[data-lite] *, :root[data-lite] ::before, :root[data-lite] ::after { transition-duration: 0s !important; }
+@media (forced-colors: active) { .stamp, .tab, .pull { border-color: currentColor; } .switch::before { background: ButtonText; } }
+@media print { .top, .foot, .notice, .sample { position: static; } .drawer > .drawer__in { display: grid; } }

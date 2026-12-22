@@ -188,6 +188,9 @@ export const Room = z.strictObject({
         plain: Text,
         claimIds: z.array(Id).min(1),
         details: z.array(Text).default([]),
+        /** Figures a drawing is built from, so the drawing can never disagree with the text. */
+        count: z.strictObject({ part: z.number().int().nonnegative(), whole: z.number().int().positive(), unit: Text }).optional(),
+        price: z.strictObject({ item: Text, billed: Pesos, market: Pesos }).optional(),
       }),
     )
     .min(6)

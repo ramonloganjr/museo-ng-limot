@@ -1,0 +1,12 @@
+---
+/** "Last verified", and a stale mark after 90 days. The browser checks again, because a page can outlive its build. */
+import { isStale } from '../data/legal.ts';
+import { today } from '../data/site.ts';
+import { formatDate } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { ui } from '../i18n/ui.ts';
+interface Props { date: string; lang: Lang }
+const { date, lang } = Astro.props;
+const t = ui(lang);
+---
+<p class="verified label" data-verified={date}>{t('verified')}: <time datetime={date}>{formatDate(date, lang)}</time>. <strong data-stale hidden={!isStale(date, today)}>{t('stale')}.</strong></p>

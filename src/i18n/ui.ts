@@ -7,7 +7,7 @@ const dict = {
   siteLine: { fil: 'Museo ng dokumentadong korapsyon sa Pilipinas', en: 'A museum of documented corruption in the Philippines' },
   skip: { fil: 'Lumaktaw sa nilalaman', en: 'Skip to content' },
   sampleShort: { fil: 'SAMPLE DATA', en: 'SAMPLE DATA' },
-  sampleLong: { fil: 'Kathang-isip ang lahat ng tao, lugar, at halaga rito.', en: 'Every person, place, and amount here is fictional.' },
+  sampleLong: { fil: 'Kathang-isip ang lahat dito.', en: 'Everything here is fictional.' },
   otherLang: { fil: 'English', en: 'Filipino' },
   lite: { fil: 'Lite', en: 'Lite' },
   liteHint: { fil: 'Tipid sa data: walang galaw, walang dagdag na larawan', en: 'Saves data: no motion, no extra images' },

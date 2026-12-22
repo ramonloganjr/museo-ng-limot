@@ -242,7 +242,15 @@
         "k-binhi-resibo",
         "k-binhi-presyo"
       ],
-      "details": []
+      "details": [],
+      "price": {
+        "item": {
+          "fil": "Binhi, isang sako",
+          "en": "Seeds, one sack"
+        },
+        "billed": 2400,
+        "market": 1200
+      }
     },
     {
       "id": "bukid",
@@ -264,7 +272,15 @@
         "k-binhi-11",
         "k-binhi-magsasaka"
       ],
-      "details": []
+      "details": [],
+      "count": {
+        "part": 71,
+        "whole": 640,
+        "unit": {
+          "fil": "magsasaka",
+          "en": "farmers"
+        }
+      }
     },
     {
       "id": "hukuman",

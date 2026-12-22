@@ -1,0 +1,23 @@
+---
+import type { SourceRef } from '../data/schema.ts';
+import { sourceById } from '../data/site.ts';
+import { formatDate, formatRef } from '../i18n/format.ts';
+import type { Lang } from '../i18n/text.ts';
+import { SOURCE_TYPE, ui } from '../i18n/ui.ts';
+interface Props { refs: SourceRef[]; lang: Lang }
+const { refs, lang } = Astro.props;
+const t = ui(lang);
+---
+<ul>
+  {refs.map((r) => {
+    const s = sourceById(r.sourceId);
+    return (
+      <li class="typed">
+        <span class="label">{SOURCE_TYPE[s.type][lang]}</span><br />
+        {s.url ? <a href={s.url} rel="noopener noreferrer" lang="en">{s.title}</a> : <span lang="fil">{s.title}</span>}, {formatRef(r, lang)}.<br />
+        <span lang="fil">{s.publisher}</span>, {formatDate(s.date, lang)}.
+        {s.url ? <Fragment>{' '}{t('opened')} {formatDate(s.accessedOn!, lang)}. {s.archiveUrl && <a href={s.archiveUrl} rel="noopener noreferrer">{t('archive')}</a>}</Fragment> : <Fragment>{' '}{t('noLink')}</Fragment>}
+      </li>
+    );
+  })}
+</ul>

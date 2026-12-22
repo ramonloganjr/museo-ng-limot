@@ -1,0 +1,21 @@
+---
+import type { Claim } from '../data/schema.ts';
+import type { Lang } from '../i18n/text.ts';
+import { ui } from '../i18n/ui.ts';
+import Refs from './Refs.astro';
+import T from './T.astro';
+interface Props { claims: Claim[]; lang: Lang; context?: string }
+const { claims, lang, context } = Astro.props;
+---
+<details class="drawer">
+  <summary><span>{ui(lang)('sources')} ({claims.length}){context && <span class="hidden">: {context}</span>}</span></summary>
+  <div class="drawer__in">
+    {claims.map((c) => (
+      <div class="source">
+        <blockquote><T text={c.statement} lang={lang} /></blockquote>
+        {c.attribution && <p><T text={c.attribution} lang={lang} />.</p>}
+        <Refs refs={c.sourceRefs} lang={lang} />
+      </div>
+    ))}
+  </div>
+</details>
