@@ -34,6 +34,18 @@ async function each<T, R>(items: readonly T[], work: (item: T) => Promise<R>): P
 }
 const median = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
+/**
+ * The site keeps its heaviest effect from weak devices, and GitHub's computers have two cores. This weighs what a strong phone gets.
+ * It is text on purpose: tsx adds a helper to functions, and the browser does not know that helper.
+ */
+const STRONG_PHONE = `
+  Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => 8 });
+  new MutationObserver((_, o) => {
+    if (!document.documentElement) return;
+    document.documentElement.setAttribute('data-force-shader', '');
+    o.disconnect();
+  }).observe(document, { childList: true });
+`;
 async function weigh(browser: Browser, path: string, scroll = false, workers = false, best?: string) {
   const site = await serve('dist');
   const sent: { path: string; bytes: number }[] = [];
@@ -43,9 +55,9 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   }));
   const context = await browser.newContext({ ...PHONE, serviceWorkers: workers ? 'allow' : 'block' });
   const page = await context.newPage();
-  // The site keeps its heaviest effect from weak devices, and GitHub's computers have two cores. This weighs what a strong phone gets.
-  if (scroll) await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => 8 }); new MutationObserver((_, o) => { document.documentElement?.setAttribute('data-force-shader', ''); if (document.documentElement) o.disconnect(); }).observe(document, { childList: true }); });
+  if (scroll) await page.addInitScript({ content: STRONG_PHONE });
   await page.goto(site.url + path, { waitUntil: 'networkidle' });
+  if (scroll && (await page.evaluate(() => navigator.hardwareConcurrency)) !== 8) throw new Error('The page was not shown a strong phone.');
   if (workers) await page.waitForTimeout(2500);
   if (scroll) {
     // Bytes are weighed here, not pictures. A computer without a graphics chip may download the effect and then rightly not use it.
