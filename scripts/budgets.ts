@@ -9,7 +9,9 @@ import { serve } from './serve.ts';
 
 const KB = 1024;
 const PHONE = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/'];
+const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/'];
+/** Rooms with a script of their own, and the tier each one ends on. */
+const ROOMS = { 'Pork Barrel': ['/silid/pork-barrel/', 'enhanced'], 'Magkano Dapat': ['/silid/magkano-dapat/', 'full'], 'Ikaw ang Engineer': ['/silid/ikaw-ang-engineer/', 'full'], 'Hindi Naitayo': ['/silid/hindi-naitayo/', undefined] } as const;
 const NETWORKS = [
   { name: '1.6 Mbps, 150 ms', down: 1.6e6, latency: 150, lcp: 2500 },
   { name: '400 Kbps, 400 ms', down: 4e5, latency: 400, lcp: 4000 },
@@ -18,10 +20,10 @@ const RUNS = 3;
 type Row = { what: string; got: number; limit: number; unit: 'KB' | 'ms' | '' };
 const rows: Row[] = [];
 const notes: string[] = [];
-const isMotion = (p: string) => /\/_astro\/(room|ink-shader|ink-worker)[.-]/.test(p);
+const isMotion = (p: string) => /\/_astro\/(gsap|room|receipts|flood|ink-shader|ink-worker)[.-]/.test(p);
 const median = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
-async function weigh(browser: Browser, path: string, scroll = false, workers = false) {
+async function weigh(browser: Browser, path: string, scroll = false, workers = false, best?: string) {
   const site = await serve('dist');
   const sent: { path: string; bytes: number }[] = [];
   site.server.on('request', (req, res: ServerResponse) => res.on('finish', () => {
@@ -34,13 +36,13 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   await page.goto(site.url + path, { waitUntil: 'networkidle' });
   if (workers) await page.waitForTimeout(2500);
   if (scroll) {
-    await page.waitForFunction(() => document.documentElement.dataset['tier'] === 'enhanced', null, { timeout: 15_000 });
+    if (best) await page.waitForFunction((t) => document.documentElement.dataset['tier'] === t, best, { timeout: 15_000 });
     await scrollAll(page);
   }
   await context.close();
   await site.close();
   const sum = (keep: (p: string) => boolean) => sent.filter((s) => keep(s.path)).reduce((n, s) => n + s.bytes, 0) / KB;
-  return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/room\./.test(p)), shader: sum((p) => /\/ink-(shader|worker)[.-]/.test(p)), requests: sent.length };
+  return { all: sum(() => true), js: sum((p) => p.endsWith('.js') && !isMotion(p)), fonts: sum((p) => p.endsWith('.woff2')), room: sum((p) => /\/(gsap|room|receipts|flood)[.-]/.test(p)), shader: sum((p) => /\/ink-(shader|worker)[.-]/.test(p)), requests: sent.length };
 }
 async function scrollAll(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -86,6 +88,11 @@ async function interact(browser: Browser, url: string) {
   await page.locator('#lite').tap();
   await page.waitForTimeout(500);
   worst = Math.max(worst, (await read(page)).inp);
+  for (const [path, taps] of [['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']], ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']]] as const) {
+    await page.goto(url + path, { waitUntil: 'networkidle' });
+    for (const t of taps) { await page.locator(t).first().tap(); await page.waitForTimeout(400); }
+    worst = Math.max(worst, (await read(page)).inp);
+  }
   await page.goto(`${url}/panahon/`, { waitUntil: 'networkidle' });
   await page.locator('.years').fill('1998');
   await page.locator('.life__form button').tap();
@@ -96,20 +103,21 @@ async function interact(browser: Browser, url: string) {
 }
 
 const browser = await chromium.launch();
-const [weights, room, visitWithWorker, roomWithWorker] = await Promise.all([
+const [weights, rooms, visitWithWorker, roomWithWorker] = await Promise.all([
   Promise.all(PAGES.map(async (p) => ({ p, ...(await weigh(browser, p)) }))),
-  weigh(browser, '/silid/pork-barrel/', true), weigh(browser, '/', false, true), weigh(browser, '/silid/pork-barrel/', false, true),
+  Promise.all(Object.entries(ROOMS).map(async ([name, [path, best]]) => ({ name, ...(await weigh(browser, path, true, false, best)) }))), weigh(browser, '/', false, true), weigh(browser, '/silid/pork-barrel/', false, true),
 ]);
 const lobby = weights[0]!;
+const room = rooms[0]!;
 const roomFirst = weights[1]!;
 // A size that is too good to be true means the scale is broken, not that the page is light.
-if (lobby.all < 20 || lobby.js < 1 || lobby.fonts < 10 || room.room < 20 || room.shader < 5) throw new Error(`The byte count is not believable: ${JSON.stringify({ lobby, room })}`);
+if (rooms.filter((r) => r.room > 20).length !== 3 || lobby.all < 20 || lobby.js < 1 || lobby.fonts < 10 || room.room < 20 || room.shader < 5) throw new Error(`The byte count is not believable: ${JSON.stringify({ lobby, room })}`);
 rows.push(
   { what: 'Lobby, whole first load', got: lobby.all, limit: 100, unit: 'KB' },
   { what: 'JavaScript on first load, heaviest page', got: Math.max(...weights.map((w) => w.js)), limit: 35, unit: 'KB' },
   { what: 'Fonts on first load, heaviest page', got: Math.max(...weights.map((w) => w.fonts)), limit: 45, unit: 'KB' },
-  { what: 'Pork Barrel Room, read to the end, every tier', got: room.all, limit: 350, unit: 'KB' },
-  { what: 'GSAP bundle, loaded after the text', got: room.room, limit: 60, unit: 'KB' },
+  ...rooms.map((r): Row => ({ what: `${r.name}, read to the end, every tier`, got: r.all, limit: 350, unit: 'KB' })),
+  ...rooms.filter((r) => r.room).map((r): Row => ({ what: `${r.name}, GSAP bundle, loaded after the text`, got: r.room, limit: 60, unit: 'KB' })),
   { what: 'Enhanced tier extra (shader)', got: room.shader, limit: 75, unit: 'KB' },
 );
 notes.push(`Heaviest page outside the room: ${weights.filter((w) => w.p !== '/silid/pork-barrel/').sort((a, b) => b.all - a.all).map((w) => `${w.p} ${w.all.toFixed(1)} KB`)[0]}.`);

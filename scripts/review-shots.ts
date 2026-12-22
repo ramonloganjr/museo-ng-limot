@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { serve } from './serve.ts';
 
 const out = process.argv[2] ?? 'docs/review';
-const PAGES: Record<string, string> = { lobby: '/', room: '/silid/pork-barrel/', panahon: '/panahon/', 'panahon-1998': '/panahon/1998/', orasan: '/orasan/', kaso: '/kaso/binhing-hindi-dumating/', paraan: '/paraan/', metodo: '/metodo/', memo: '/metodo/pagpili/', hanap: '/hanap/', offline: '/offline/', '404': '/wala-rito/' };
+const PAGES: Record<string, string> = { lobby: '/', room: '/silid/pork-barrel/', panahon: '/panahon/', 'panahon-1998': '/panahon/1998/', orasan: '/orasan/', kaso: '/kaso/binhing-hindi-dumating/', paraan: '/paraan/', 'paraan-ghost': '/paraan/ghost-project/', silid: '/silid/', nasaan: '/nasaan-na-sila/', magkano: '/silid/magkano-dapat/', 'hindi-naitayo': '/silid/hindi-naitayo/', engineer: '/silid/ikaw-ang-engineer/', 'engineer-wakas': '/silid/ikaw-ang-engineer/#bumigay', metodo: '/metodo/', memo: '/metodo/pagpili/', hanap: '/hanap/', offline: '/offline/', '404': '/wala-rito/' };
 const SIZES = [[280, 653], [360, 740], [768, 1024], [1440, 900], [2560, 1440]] as const;
 const TALL = 620;
 mkdirSync(out, { recursive: true });

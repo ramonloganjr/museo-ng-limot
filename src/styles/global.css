@@ -74,6 +74,18 @@
     background: var(--folder);
     color: var(--ink);
   }
+  /* A blueprint is dark in both color schemes, so it always takes the light-on-dark inks. */
+  .on-blueprint {
+    --line: 1.5px solid #f7f8f5;
+    --paper: #17203d;
+    --ink: #f7f8f5;
+    --link: #9db4ff;
+    --stamp: #ff8a7a;
+    --carbon: #9db4ff;
+    --rule: color-mix(in srgb, #f7f8f5 30%, transparent);
+    background: var(--paper);
+    color: var(--ink);
+  }
   /* Lite Mode uses the phone's own fonts, which saves the largest download on the page. */
   /* The stand-ins are fonts the phone already has, so Lite Mode downloads nothing and keeps the same line breaks. */
   :root[data-lite] .tab { font-size: 1.1rem; }
@@ -125,6 +137,7 @@
   .tab:hover { text-decoration: underline; }
   .tab[aria-current] { min-height: calc(var(--tap) + .55rem); border-bottom-color: var(--folder); font-weight: 800; }
   [data-surface='paper'] .tab[aria-current] { background: var(--paper); color: var(--ink); border-bottom-color: var(--paper); }
+  [data-surface='blueprint'] .tab[aria-current] { background: #17203d; color: #f7f8f5; border-bottom-color: #17203d; }
   @media (max-width: 21.5rem) { .tabs { gap: 0 .1rem; } .tab { padding-inline: .27rem; } }
   /* A folded phone: one line each for the label, the name, and the tabs, so the page itself comes first. */
   @media (max-width: 19rem) {

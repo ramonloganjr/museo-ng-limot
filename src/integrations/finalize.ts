@@ -53,7 +53,7 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
   for (const p of pages) {
     if (!p.html.includes('%SAVE_URLS:')) continue;
     // The larger tiers are left out. A saved room is the Core version, which is complete on its own.
-    const urls = [p.path, ...assetsOf(dist, p.html).filter((a) => !/\/(room|ink-shader|ink-worker)[.-]/.test(a))];
+    const urls = [p.path, ...assetsOf(dist, p.html).filter((a) => !/\/(gsap|room|receipts|flood|ink-shader|ink-worker)[.-]/.test(a))];
     rooms[p.path] = urls;
     const kb = Math.ceil(urls.reduce((n, u) => n + wireSize(u === p.path ? p.file : join(dist, u)), 0) / 1024);
     p.html = p.html.replaceAll(`%SAVE_URLS:${p.path}%`, urls.join(' ')).replaceAll(`%SAVE_KB:${p.path}%`, String(kb));

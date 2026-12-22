@@ -1,8 +1,8 @@
 /** "The Unbuilt Wing": how many of one thing an amount would have paid for. */
 import type { Amount, AmountType, CaseFile, Cpi } from './schema.ts';
 
-/** Strongest record first. An allegation is never turned into a building. */
-const PROVEN: AmountType[] = ['court-established', 'audited', 'charged'];
+/** Strongest record first. An allegation or a charge is not a finding, so neither is ever turned into a building. */
+const PROVEN: AmountType[] = ['court-established', 'audited'];
 
 /** One exact amount per case, from the strongest record that has one. */
 export function wingAmount(file: Pick<CaseFile, 'amounts'>): Amount | null {

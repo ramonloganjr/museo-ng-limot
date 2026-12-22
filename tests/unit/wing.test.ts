@@ -11,11 +11,11 @@ describe('the Unbuilt Wing', () => {
   it('uses the strongest record, never the largest', () => {
     expect(wingAmount({ amounts: [amount('audited', 900), amount('court-established', 500), amount('charged', 700)] })!.type).toBe('court-established');
   });
-  it('never turns an allegation, a range, or an unknown amount into a building', () => {
-    expect(wingAmount({ amounts: [amount('alleged', 1_000_000), amount('audited', null), amount('charged', null, { value: { kind: 'range', min: 1, max: 9 } })] })).toBeNull();
+  it('never turns an allegation, a charge, a range, or an unknown amount into a building', () => {
+    expect(wingAmount({ amounts: [amount('alleged', 1_000_000), amount('charged', 1_000_000), amount('audited', null), amount('court-established', null, { value: { kind: 'range', min: 1, max: 9 } })] })).toBeNull();
   });
   it('leaves out money that another record already covers', () => {
-    expect(wingAmount({ amounts: [amount('audited', 900, { countInTotals: false }), amount('charged', 700)] })!.type).toBe('charged');
+    expect(wingAmount({ amounts: [amount('court-established', 900, { countInTotals: false }), amount('audited', 700)] })!.type).toBe('audited');
   });
   it('moves the amount to the year of the unit cost, then rounds down', () => {
     const r = unbuilt(amount('audited', 1000), { pesos: 300, year: 2024 }, { values: { '2010': 50, '2024': 100 } });

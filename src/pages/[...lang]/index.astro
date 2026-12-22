@@ -2,7 +2,7 @@
 import Coin from '../../components/Coin.astro';
 import Refs from '../../components/Refs.astro';
 import T from '../../components/T.astro';
-import { content, featured, published, rooms } from '../../data/site.ts';
+import { content, exhibits, featured, published, tricks } from '../../data/site.ts';
 import { langPaths, href, plain, type Lang } from '../../i18n/text.ts';
 import { ui } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
@@ -15,7 +15,6 @@ const arrived = featured ? pesos(featured.room.journey.arrived.amountId) / pesos
 // A number stays on the same line as the thing it counts.
 const together = (s: string) => s.replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
 const fact = { fil: together(lobby.fact.fil), en: together(lobby.fact.en) };
-const tricks = content.tricks.map((x) => ({ ...x, n: published.filter((f) => f.case.tricks.includes(x.id)).length })).filter((x) => x.n > 0);
 const about = `${ui(lang)('siteLine')}.`;
 const limits = ui(lang)('scope');
 ---
@@ -47,14 +46,13 @@ const limits = ui(lang)('scope');
       <li class="cell cell--trick">
         <h3>{fil ? '2. Paraan ng pagkuha' : '2. How it was taken'}</h3>
         <ul class="tricks">
-          {tricks.map((x) => <li><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a> <span class="typed">{x.n}<span class="hidden"> {fil ? 'kaso' : x.n === 1 ? 'case' : 'cases'}</span></span></li>)}
+          {tricks.map((x) => <li><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a> <span class="typed">{x.cases.length}<span class="hidden"> {fil ? 'kaso' : x.cases.length === 1 ? 'case' : 'cases'}</span></span></li>)}
         </ul>
       </li>
       <li class="cell cell--room">
         <h3>{fil ? '3. Silid' : '3. Room'}</h3>
         <ul class="rooms">
-          {rooms.map((r) => <li><a href={href(`/silid/${r.id}/`, lang)}><T text={r.title} lang={lang} /></a></li>)}
-          <li><a href={href('/orasan/', lang)} lang="fil">Orasan ng Hustisya</a></li>
+          {exhibits.filter((x) => x.id !== 'panahon').map((x) => <li><a href={href(x.path, lang)}><T text={x.name} lang={lang} /></a></li>)}
         </ul>
       </li>
     </ol>

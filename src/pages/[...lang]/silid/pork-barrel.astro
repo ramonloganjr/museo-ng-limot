@@ -199,6 +199,7 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
 
   <FiveMinutes id="ombudsman-info" lang={lang} />
   <script>
-    import '../../../motion/boot.ts';
+    import { boot } from '../../../motion/boot.ts';
+    boot(() => import('../../../motion/room.ts'));
   </script>
 </Base>

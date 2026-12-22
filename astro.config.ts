@@ -17,7 +17,13 @@ export default defineConfig({
       assetsInlineLimit: 0,
       cssTarget: ['chrome111', 'firefox114', 'safari16.4'],
       // GSAP's terms ask that its notices stay in the file people receive.
-      rolldownOptions: { output: { comments: { legal: true, annotation: false, jsdoc: false } } },
+      rolldownOptions: {
+        output: {
+          comments: { legal: true, annotation: false, jsdoc: false },
+          // What the rooms share travels as one file. Split up, it compresses worse and breaks the 60 KB budget.
+          codeSplitting: { groups: [{ name: 'gsap', test: /gsap[\\/](index|gsap-core|CSSPlugin|utils[\\/](paths|matrix))\.js$|src[\\/]motion[\\/]tokens\.ts$/ }] },
+        },
+      },
     },
     ssr: { external: ['@resvg/resvg-js', 'sharp'] },
   },

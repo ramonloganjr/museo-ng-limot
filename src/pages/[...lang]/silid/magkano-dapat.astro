@@ -1,0 +1,90 @@
+---
+/**
+ * A guess, then the receipt. The slider and the two bars share one scale, so the comparison works without a script.
+ * No score and no storage: the point is the gap, not how well anyone guessed.
+ */
+import '../../../styles/receipts.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Refs from '../../../components/Refs.astro';
+import SaveRoom from '../../../components/SaveRoom.astro';
+import T from '../../../components/T.astro';
+import { adjustForInflation } from '../../../data/money.ts';
+import { content, prices } from '../../../data/site.ts';
+import { formatDate, peso } from '../../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (prices.length ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const nice = (n: number) => { const p = 10 ** Math.floor(Math.log10(n)); return Math.max(1, Math.round(n / p) * p); };
+const items = prices.map(({ p, f }) => {
+  const times = p.paid / p.fair;
+  const now = adjustForInflation({ kind: 'exact', pesos: p.paid }, p.date, content.cpi);
+  // A rounded figure says so. 5.97 times is "about 6 times", never "6 times".
+  const about = (exact: number, shown: number) => (Math.abs(exact - shown) < 1e-9 ? '' : fil ? 'Mga ' : 'About ');
+  const [x, above] = [Math.round(times * 10) / 10, (times - 1) * 100];
+  return { p, f, now, times: times >= 1.95 ? `${about(times, x)}${x} ${fil ? 'beses ng tamang presyo' : 'times the fair price'}` : `${about(above, Math.round(above))}${Math.round(above)}% ${fil ? 'mas mataas sa tamang presyo' : 'above the fair price'}` };
+});
+const W = 1000;
+---
+<Base lang={lang} path="/silid/magkano-dapat/" tab="room" card="magkano"
+  title={fil ? 'Magkano Dapat?' : 'How Much Should It Cost?'}
+  description={fil ? 'Hulaan ang tamang presyo ng isang bagay, saka tingnan kung magkano ang binayaran ng gobyerno ayon sa audit.' : 'Guess the fair price of one item, then see what the government paid according to an audit.'}>
+  <div class="till on-folder sheet-head" data-from="room">
+    <header class="till__head">
+      <h1>{fil ? 'Magkano dapat?' : 'How much should it cost?'}</h1>
+      <p>{fil ? 'Ilagay ang marka sa presyong sa tingin mo ay tama. Saka buksan ang resibo.' : 'Move the marker to the price you think is fair. Then open the receipt.'}</p>
+    </header>
+    <ul class="receipts" data-less={fil ? 'Hula mo: %g. Mas mababa ito nang %d kaysa sa tamang presyo.' : 'Your guess: %g. That is %d below the fair price.'} data-more={fil ? 'Hula mo: %g. Mas mataas ito nang %d kaysa sa tamang presyo.' : 'Your guess: %g. That is %d above the fair price.'} data-same={fil ? 'Hula mo: %g. Iyon mismo ang tamang presyo.' : 'Your guess: %g. That is the fair price.'}>
+      {items.map(({ p, f, now, times }) => (
+        <li class="receipt" data-fair={p.fair}>
+          <p class="label">{formatDate(p.date, lang)}</p>
+          <h2><T text={p.item} lang={lang} /></h2>
+          <div class="receipt__guess">
+            <label for={`hula-${p.id}`}>{fil ? 'Tamang presyo, sa tingin mo' : 'The fair price, in your view'}<span class="hidden">: {plain(p.item[lang])}</span></label>
+            <output class="cut nums" for={`hula-${p.id}`} aria-live="off"></output>
+            <input id={`hula-${p.id}`} type="range" min="0" max={p.scaleMax} step={nice(p.scaleMax / 100)} value={p.scaleMax / 2} autocomplete="off" />
+            <p class="receipt__scale typed" aria-hidden="true"><span>{peso(0)}</span><span>{peso(p.scaleMax)}</span></p>
+          </div>
+          <details>
+            <summary><span><span class="when-shut">{fil ? 'Buksan ang resibo' : 'Open the receipt'}</span><span class="when-open">{fil ? 'Isara ang resibo' : 'Close the receipt'}</span><span class="hidden">: {plain(p.item[lang])}</span></span></summary>
+            <div class="receipt__in">
+              <p class="receipt__said" role="status"></p>
+              <dl>
+                <div>
+                  <dt>{fil ? 'Tamang presyo' : 'Fair price'}</dt><dd class="cut nums">{peso(p.fair)}</dd>
+                  <dd class="receipt__bar"><svg viewBox={`0 0 ${W} 10`} preserveAspectRatio="none" aria-hidden="true"><rect data-bar class="bar bar--fair" x="0" y="0" height="10" width={Math.round((p.fair / p.scaleMax) * W)} /></svg></dd>
+                </div>
+                <div>
+                  <dt>{fil ? 'Binayaran, ayon sa audit' : 'Paid, according to an audit'}</dt><dd class="cut nums receipt__paid">{peso(p.paid)}</dd>
+                  <dd class="receipt__bar"><svg viewBox={`0 0 ${W} 10`} preserveAspectRatio="none" aria-hidden="true"><rect data-bar class="bar bar--paid" x="0" y="0" height="10" width={Math.round((p.paid / p.scaleMax) * W)} /></svg></dd>
+                </div>
+              </dl>
+              <p class="receipt__times">{times}.</p>
+              <p><T text={p.note} lang={lang} /></p>
+              {now && <p class="typed">{fil ? `Ang ${peso(p.paid)} noong ${now.fromYear} ay tinatayang ${peso(now.min)} sa presyo ng ${now.toYear}.` : `${peso(p.paid)} in ${now.fromYear} is about ${peso(now.min)} in ${now.toYear} prices.`}</p>}
+              <div class="receipt__refs"><p class="label">{fil ? 'Saan galing ang binayaran' : 'Where the price paid is from'}</p><Refs refs={p.paidRefs} lang={lang} /></div>
+              <div class="receipt__refs"><p class="label">{fil ? 'Saan galing ang tamang presyo' : 'Where the fair price is from'}</p><Refs refs={p.fairRefs} lang={lang} /></div>
+              <p><a href={href(`/kaso/${f.case.slug}/`, lang)}>{fil ? 'Ang buong kaso' : 'The whole case'}: <T text={f.case.title} lang={lang} /></a></p>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <section class="till__how">
+    <h2>{fil ? 'Ano ang "tamang presyo"?' : 'What is a "fair price"?'}</h2>
+    <div>
+      <p>{fil ? 'Presyo ito sa isang opisyal na dokumento mula sa parehong panahon. Kapag walang ganoong dokumento, wala rito ang bagay.' : 'It is a price from an official document of the same period. An item with no such document is not shown here.'}</p>
+      <p>{fil ? 'Magkaiba ang presyo dahil sa brand, sukat, at layo ng paghahatid. Kaya dahilan ang malaking agwat para magtanong. Hindi pa ito patunay.' : 'Prices also differ by brand, size, and delivery distance. So a large gap is a reason to ask. It is not proof.'}</p>
+      <p><a href={href('/paraan/overpricing/', lang)}>{fil ? 'Paano mapapansin ang overpricing' : 'How to notice overpricing'}</a></p>
+      <SaveRoom path="/silid/magkano-dapat/" lang={lang} />
+    </div>
+  </section>
+  <FiveMinutes id="philgeps-bukas" lang={lang} />
+</Base>
+<script>
+  import '../../../scripts/guess.ts';
+  import { boot } from '../../../motion/boot.ts';
+  boot(() => import('../../../motion/receipts.ts'));
+</script>

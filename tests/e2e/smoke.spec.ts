@@ -13,6 +13,30 @@ test('a visitor follows the peso from the lobby to the end of the room', async (
   await expect(page.locator('.five a.pull')).toHaveAttribute('href', /^https:\/\/www\.ombudsman\.gov\.ph\//);
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
+test('a visitor takes the envelope, signs, and sees the wall give way', async ({ page }) => {
+  test.slow();
+  await page.goto('/silid/ikaw-ang-engineer/');
+  await expect.poll(() => tier(page), { timeout: 12_000 }).toBe('full');
+  for (const to of ['kinuha', 'pumirma', 'bumigay']) await page.locator(`.choice[href="#${to}"]`).filter({ visible: true }).click();
+  await expect(page.locator('#bumigay')).toBeVisible();
+  await expect(page.locator('.leaf').filter({ visible: true })).toHaveCount(1);
+  // The wall in two pieces, at rest: the picture the page was printed with.
+  const wall = page.locator('#bumigay [data-wall-shape]');
+  const printed = /id="bumigay"[\s\S]*?data-wall-shape[^>]*? d="([^"]+)"/.exec(await (await page.request.get('/silid/ikaw-ang-engineer/')).text())![1]!;
+  await expect.poll(() => wall.getAttribute('d'), { timeout: 12_000 }).toBe(printed);
+  expect(await sideways(page)).toBeLessThanOrEqual(0);
+});
+test('a receipt opens on the two prices, and the list can be filtered', async ({ page }) => {
+  await page.goto('/silid/magkano-dapat/');
+  await page.locator('.receipt summary').first().click();
+  await expect(page.locator('.receipt__paid').first()).toBeVisible();
+  await expect(page.locator('.receipt__said').first()).toContainText('Hula mo');
+  await page.goto('/nasaan-na-sila/');
+  await page.locator('.thumb', { has: page.locator('[value=acquitted]') }).click();
+  await expect(page.locator('.slip[data-r=convicted]').filter({ visible: true })).toHaveCount(0);
+  await expect(page.locator('.slip[data-r=acquitted]').first()).toBeVisible();
+  expect(await sideways(page)).toBeLessThanOrEqual(0);
+});
 test('the peso sign and enye come from our own fonts', async ({ page }) => {
   await page.goto(ROOM);
   await page.evaluate(() => document.fonts.ready);

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, PAGES, sideways, test } from './helpers.ts';
 
-const LABELLED = /\/(kaso|panahon|orasan|paraan|silid)\/|^\/(en\/)?$/;
+const LABELLED = /\/(kaso|panahon|orasan|paraan|silid|nasaan-na-sila)\/|^\/(en\/)?$/;
 
 for (const path of PAGES) {
   test(`${path} is accessible, labelled, and never scrolls sideways`, async ({ page }, info) => {

@@ -25,6 +25,8 @@ function build(env: Record<string, string>) {
   });
 }
 
+const edit = (dir: string, file: string, change: (o: Record<string, any>) => void) => { const p = join(dir, file); const o = JSON.parse(readFileSync(p, 'utf8')); change(o); writeFileSync(p, JSON.stringify(o)); };
+
 describe('astro build in production', () => {
   it('refuses the sample records and writes nothing', async () => {
     const r = await build({ SITE_URL: 'https://museo.ph' });
@@ -60,18 +62,32 @@ describe('astro build in production', () => {
     expect(readFileSync(join(r.dir, '_headers'), 'utf8')).not.toContain('X-Robots-Tag');
     expect(readdirSync(join(r.dir, 'datos')).some((n) => n.includes('SAMPLE'))).toBe(false);
   });
+  it('takes down the story and the building costs with their rooms, and no link is left pointing at them', async () => {
+    const f = releasableFixture(2);
+    edit(f.dir, 'unit-costs.json', (o) => { o.status = 'draft'; });
+    edit(f.dir, 'story/engineer.json', (o) => { o.status = 'draft'; });
+    const r = await build({ SITE_URL: 'https://museo.ph', MUSEO_CONTENT_DIR: f.dir });
+    f.cleanup();
+    expect(r.log).toContain('Complete!');
+    expect(r.code).toBe(0);
+    for (const gone of ['ikaw-ang-engineer', 'hindi-naitayo']) {
+      expect(existsSync(join(r.dir, 'silid', gone)), gone).toBe(false);
+      const files = readdirSync(r.dir, { recursive: true, encoding: 'utf8' }).filter((n) => /\.(html|xml|json|csv)$/.test(n));
+      expect(files.filter((n) => readFileSync(join(r.dir, n), 'utf8').includes(gone)), gone).toEqual([]);
+    }
+    expect(existsSync(join(r.dir, 'silid/magkano-dapat/index.html'))).toBe(true);
+  });
   it('takes down the featured case with no new approvals, and leaves no trace of it', async () => {
     const f = releasableFixture(2);
-    const edit = (file: string, change: (o: Record<string, any>) => void) => { const p = join(f.dir, file); const o = JSON.parse(readFileSync(p, 'utf8')); change(o); writeFileSync(p, JSON.stringify(o)); };
-    edit('cases/binhi.json', (o) => { o.case.status = 'draft'; });
-    edit('rooms/pork-barrel.json', (o) => { o.status = 'draft'; });
-    edit('lobby.json', (o) => { o.status = 'draft'; });
+    edit(f.dir, 'cases/binhi.json', (o) => { o.case.status = 'draft'; });
+    edit(f.dir, 'rooms/pork-barrel.json', (o) => { o.status = 'draft'; });
+    edit(f.dir, 'lobby.json', (o) => { o.status = 'draft'; });
     const binhi = JSON.parse(readFileSync(join(f.dir, 'cases/binhi.json'), 'utf8')) as { people: { name: string }[]; case: { slug: string; title: { fil: string; en: string } }; charges: { docket: string }[] };
     const r = await build({ SITE_URL: 'https://museo.ph', MUSEO_CONTENT_DIR: f.dir });
     f.cleanup();
     expect(r.log).toContain('Complete!');
     expect(r.code).toBe(0);
-    expect(existsSync(join(r.dir, 'silid'))).toBe(false);
+    expect(existsSync(join(r.dir, 'silid/pork-barrel'))).toBe(false);
     const words = [binhi.case.slug, binhi.case.title.fil, binhi.case.title.en, ...binhi.people.map((p) => p.name), ...binhi.charges.map((c) => c.docket)];
     const files = readdirSync(r.dir, { recursive: true, encoding: 'utf8' });
     const text = files.filter((n) => /\.(html|js|css|json|csv|xml|txt|svg|webmanifest)$/.test(n));

@@ -38,12 +38,12 @@
 | The Playbook teaches the trick | Steps describe what an outsider would see. Every sign comes with a question, never a method |
 | The game says that honesty is easy, or useless | Refusing costs the job or the promotion in both honest endings, and still changes the flood |
 | Game choices leak | The open page is only in the part of the address after `#`, which browsers never send. Nothing is stored |
-| "What it could have built" exaggerates | Strongest proven amount only, never an allegation. Rounded down, formula printed, cases never added together |
+| "What it could have built" exaggerates | Only an amount found by a court or an audit, never an allegation or a charge. Rounded down, formula printed, cases never added together |
 | A guess page that shames visitors | No score, no streak, nothing stored |
 
 ## Assumptions
 
 - "Fair price" means a documented reference price from the same period. A page with no such document does not exist.
-- One amount per case is used in the Unbuilt Wing: established by a court, then audited, then charged.
+- One amount per case is used in the Unbuilt Wing: established by a court, or else audited. A case with neither is left out, and the page says how many.
 - Only two official channels were opened and checked, so rooms share them. The project lookup pages of the public works department refused or came back empty when opened by a program, so they are not linked.
 - Phase 3 is not started.

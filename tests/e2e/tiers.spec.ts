@@ -40,7 +40,7 @@ test.describe('Core', () => {
     await page.goto(ROOM);
     await page.waitForTimeout(1500);
     expect(await tier(page)).toBe('core');
-    expect(asked.filter((u) => /\/(room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
+    expect(asked.filter((u) => /\/(gsap|room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
     await readable(page);
   });
   test('Lite Mode loads no fonts, no motion code, and keeps every fact', async ({ page }) => {
@@ -49,7 +49,7 @@ test.describe('Core', () => {
     page.on('request', (r) => asked.push(r.url()));
     await page.goto(ROOM);
     await page.waitForTimeout(1500);
-    expect(asked.filter((u) => /\.woff2|\/(room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
+    expect(asked.filter((u) => /\.woff2|\/(gsap|room|ink-shader|ink-worker)[.-]/.test(u))).toEqual([]);
     await expect(page.locator('#lite')).toHaveAttribute('aria-pressed', 'true');
     await readable(page);
     expect(await sideways(page)).toBeLessThanOrEqual(0);
@@ -57,7 +57,7 @@ test.describe('Core', () => {
   test('Lite Mode never breaks a number across two lines, whatever font the phone has', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('museo:lite', '1'));
     for (const font of ['', 'Verdana, sans-serif']) {
-      for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.card__days b'], ['/panahon/1998/', '.life__big .cut']] as const) {
+      for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.card__days b'], ['/panahon/1998/', '.life__big .cut'], ['/silid/magkano-dapat/', '.receipt output'], ['/silid/hindi-naitayo/', '.level__n b']] as const) {
         await page.goto(path);
         if (font) await page.evaluate((f) => { document.documentElement.style.setProperty('--narrow', f); document.documentElement.style.setProperty('--text', f); }, font);
         const broken = await page.locator(number).evaluateAll((els) => els.flatMap((e) => {
@@ -89,7 +89,7 @@ test('nothing moves when our fonts arrive late', async ({ page }) => {
     w.cls = 0;
     new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number })[]) w.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
   });
-  for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/metodo/halaga/', '/en/', '/en/orasan/']) {
+  for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/paraan/ghost-project/', '/nasaan-na-sila/', '/silid/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/metodo/', '/metodo/halaga/', '/en/', '/en/orasan/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);
@@ -99,7 +99,7 @@ test('nothing moves when our fonts arrive late', async ({ page }) => {
 
 test.describe('Full', () => {
   test('blocked motion scripts leave a complete page and no error', async ({ page }) => {
-    await page.route(/\/_astro\/(room|boot|pork-barrel).*\.js/, (r) => r.abort());
+    await page.route(/\/_astro\/(gsap|room|boot|pork-barrel).*\.js/, (r) => r.abort());
     await page.goto(ROOM);
     await walk(page);
     expect(await tier(page)).toBe('core');

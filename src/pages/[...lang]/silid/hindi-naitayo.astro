@@ -1,0 +1,91 @@
+---
+/**
+ * The Unbuilt Wing. One floor per case, drawn with buildings that do not exist.
+ * Only money found by a court or an audit is used, one amount per case, and the cases are never added together.
+ */
+import '../../../styles/wing.css';
+import { ACROSS, block, BUILDING, SQUARE } from '../../../art/buildings.ts';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Refs from '../../../components/Refs.astro';
+import SaveRoom from '../../../components/SaveRoom.astro';
+import T from '../../../components/T.astro';
+import Verified from '../../../components/Verified.astro';
+import { content, floors, published } from '../../../data/site.ts';
+import { unbuilt } from '../../../data/wing.ts';
+import { formatNumber, peso, pesoShort } from '../../../i18n/format.ts';
+import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
+import { AMOUNT } from '../../../i18n/ui.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (floors.length ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const { unitCosts, cpi } = content;
+const units = unitCosts.items.map((u, i) => ({ ...u, key: `u${i}`, art: BUILDING[u.id] ?? BUILDING['silid-aralan']! }));
+const year = (y: number) => cpi.values[String(y)]!.toFixed(1);
+// The smallest floor is read first, so the building grows on the way down.
+const stack = floors.map(({ f, amount }) => ({ f, amount, made: units.map((u) => ({ u, r: unbuilt(amount, u, cpi) })) })).sort((a, b) => a.made[0]!.r.pesos - b.made[0]!.r.pesos);
+const most = stack.at(-1)!;
+const left = published.length - floors.length;
+const name = (u: (typeof units)[number], n: number) => (n === 1 ? u.one : u.many);
+---
+<Base lang={lang} path="/silid/hindi-naitayo/" tab="room" card="hindi-naitayo" surface="blueprint"
+  title={fil ? 'Ang Hindi Naitayo' : 'The Unbuilt Wing'}
+  description={fil ? `Ang pera sa kasong ${plain(most.f.case.title.fil)} ay katumbas ng ${formatNumber(most.made[0]!.r.count)} ${plain(name(units[0]!, most.made[0]!.r.count).fil)}.` : `The money in the case ${plain(most.f.case.title.en)} equals ${formatNumber(most.made[0]!.r.count)} ${plain(name(units[0]!, most.made[0]!.r.count).en)}.`}>
+  <svg class="wing__ink" width="0" height="0" aria-hidden="true" focusable="false"><defs>{units.map((u) => <pattern id={`p-${u.id}`} width={SQUARE} height={SQUARE} patternUnits="userSpaceOnUse"><g fill="none" stroke="#f7f8f5" stroke-width=".9" set:html={u.art} /></pattern>)}</defs></svg>
+  <div class="wing on-blueprint sheet-head" data-from="room">
+    <header class="wing__head">
+      <h1>{fil ? 'Ang hindi naitayo' : 'The unbuilt wing'}</h1>
+      <p>{fil ? 'Walang gusaling ganito. Ito ang katumbas ng pera sa bawat kaso, ayon sa hukuman o audit.' : 'None of these buildings exist. This is what the money in each case equals, as found by a court or an audit.'}</p>
+      <form class="wing__pick" aria-label={fil ? 'Pumili ng itatayo' : 'Choose what to build'}>
+        <fieldset>
+          <legend>{fil ? 'Ano ang itatayo mo?' : 'What would you build?'}</legend>
+          {units.map((u, i) => <label><input type="radio" name="u" value={u.key} checked={i === 0} /><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" set:html={u.art} /><span><T text={u.one} lang={lang} /></span></label>)}
+        </fieldset>
+      </form>
+      <div class="wing__cost">
+        {units.map((u) => <div data-unit={u.key}><p><strong>{fil ? <>Isang <T text={u.one} lang={lang} /></> : <>One <T text={u.one} lang={lang} /></>}: <span class="nums">{peso(u.pesos)}</span></strong> {fil ? `sa presyo ng ${u.year}.` : `in ${u.year} prices.`}</p><Refs refs={u.sourceRefs} lang={lang} /></div>)}
+        <Verified date={unitCosts.lastVerified} lang={lang} />
+      </div>
+    </header>
+
+    <ol class="stack">
+      {stack.map(({ f, amount, made }) => (
+        <li class="level">
+          <div class="level__say">
+            <h2><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></h2>
+            <p><strong class="nums">{amount.value.kind === 'exact' && peso(amount.value.pesos)}</strong> <T text={amount.label} lang={lang} />, {amount.date.slice(0, 4)}. {AMOUNT[amount.type].word[lang]}.</p>
+            <details><summary>{fil ? 'Pinagmulan ng halaga' : 'Source of the amount'}<span class="hidden">: {plain(f.case.title[lang])}</span></summary><Refs refs={amount.sourceRefs} lang={lang} /></details>
+          </div>
+          {made.map(({ u, r }) => {
+            const b = block(r.count);
+            return (
+              <div class="level__made" data-unit={u.key}>
+                <p class="level__n"><b class="cut nums">{formatNumber(r.count)}</b> <span><T text={name(u, r.count)} lang={lang} /></span></p>
+                <svg class="level__draw" viewBox={b.box} aria-hidden="true" focusable="false">
+                  {b.full > 0 && <rect width={ACROSS * SQUARE} height={b.full} fill={`url(#p-${u.id})`} />}
+                  {b.part > 0 && <rect y={b.full} width={b.part} height={SQUARE} fill={`url(#p-${u.id})`} />}
+                </svg>
+                <p class="level__sum typed">
+                  {r.adjusted && <span>{peso(r.then)} × {year(r.toYear)} / {year(r.fromYear)} = {peso(r.pesos)} {fil ? `sa presyo ng ${r.toYear}` : `in ${r.toYear} prices`}.</span>}
+                  <span>{peso(r.pesos)} / {peso(u.pesos)} = {(Math.floor((r.pesos / u.pesos) * 100) / 100).toFixed(2)}. {fil ? 'Ibinaba sa' : 'Rounded down to'} {formatNumber(r.count)}.</span>
+                </p>
+              </div>
+            );
+          })}
+        </li>
+      ))}
+    </ol>
+
+    <div class="wing__how">
+      <h2>{fil ? 'Paano ito kinuwenta' : 'How this was worked out'}</h2>
+      <div>
+        <p class="typed">{fil ? 'halaga × CPI ng taon ng presyo / CPI ng taon ng halaga / presyo ng isa' : 'amount × CPI in the year of the cost / CPI in the year of the amount / cost of one'}</p>
+        <p>{fil ? `Tantiya lang ito. Bahagyang binilog ang CPI na nakasulat dito. ${cpi.baseYear} ang batayang taon ng CPI (consumer price index) ng Philippine Statistics Authority. Hindi kasama ang lupa, gamit, at tauhan, maliban kung nasa pinagmulan.` : `This is an estimate. The CPI figures printed here are slightly rounded. The Philippine Statistics Authority's CPI (consumer price index) uses ${cpi.baseYear} as its base year. Land, equipment, and staff are not included unless the source says so.`}</p>
+        <p>{fil ? `${floors.length} sa ${published.length} kaso ang narito.${left ? ` ${left} ang wala, dahil walang tiyak na halagang nakita ang hukuman o audit.` : ''} Hindi pinagsama ang mga kaso, dahil magkakaiba ang uri ng halaga.` : `${floors.length} of ${published.length} cases are here.${left ? ` ${left} ${left === 1 ? 'is' : 'are'} missing, because no court or audit found an exact amount.` : ''} The cases are not added together, because their amounts are of different types.`}</p>
+        <p><a href={href('/metodo/halaga/', lang)}>{fil ? 'Tungkol sa mga halaga at sa CPI' : 'About amounts and the CPI'}</a></p>
+        <SaveRoom path="/silid/hindi-naitayo/" lang={lang} />
+      </div>
+    </div>
+  </div>
+  <FiveMinutes id="philgeps-bukas" lang={lang} />
+</Base>

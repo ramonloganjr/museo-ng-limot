@@ -1,0 +1,81 @@
+---
+/**
+ * A gamebook. Every page is in this document and every choice is an ordinary link, so it works without a script,
+ * offline, and with the browser's own Back button. The open page is named only after the # in the address,
+ * which a browser never sends to a server. Nothing about the choices is stored.
+ */
+import '../../../styles/story.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import SaveRoom from '../../../components/SaveRoom.astro';
+import Flood from '../../../components/story/Flood.astro';
+import T from '../../../components/T.astro';
+import { story, tricks } from '../../../data/site.ts';
+import type { StoryPage } from '../../../data/story.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import { ui } from '../../../i18n/ui.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (story ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const { pages, planMetres, start, title, lead } = story!;
+const first = [...pages].sort((a, b) => Number(b.id === start) - Number(a.id === start));
+const number = new Map(first.map((p, i) => [p.id, i + 1]));
+const endings = pages.filter((p) => p.ending).length;
+const m = (n: number) => (fil ? `${n} metro` : `${n} ${n === 1 ? 'metre' : 'metres'}`);
+const caption = ({ scene: s }: StoryPage): string => [
+  s.wall === 0 ? (fil ? `Wala pang pader. ${m(planMetres)} ang nasa plano.` : `There is no wall yet. The plan says ${m(planMetres)}.`) : fil ? `Pader: ${s.wall} sa ${m(planMetres)} na nasa plano.` : `Wall: ${s.wall} of the ${m(planMetres)} in the plan.`,
+  s.broken ? (fil ? 'Bumigay ito.' : 'It gave way.') : s.steel === 'thin' ? (fil ? 'Kulang ang bakal.' : 'It is short of steel.') : s.steel === 'full' ? (fil ? 'Sapat ang bakal.' : 'It has enough steel.') : '',
+  s.river === 0 ? (fil ? 'Nasa loob pa ng pampang ang ilog.' : 'The river is inside its banks.') : fil ? `Ilog: ${m(s.river)} mula sa lupa.` : `River: ${m(s.river)} above the ground.`,
+  s.river === 0 ? '' : s.village === 0 ? (fil ? 'Tuyo ang barangay.' : 'The village is dry.') : fil ? `Tubig sa barangay: ${m(s.village)}.` : `Water in the village: ${m(s.village)}.`,
+].filter(Boolean).join(' ');
+const trickOf = (p: StoryPage) => tricks.find((x) => x.id === p.ending?.trickId);
+---
+<Base lang={lang} path="/silid/ikaw-ang-engineer/" tab="room" card="ikaw-ang-engineer" surface="paper" title={title[lang]} description={lead[lang]}>
+  <header class="intro sheet-head" data-from="room">
+    <h1><T text={title} lang={lang} /></h1>
+    <div>
+      <p class="intro__lead"><T text={lead} lang={lang} /></p>
+      <p class="label">{fil ? 'Kathang-isip ang kuwentong ito. Hindi iniipon at hindi ipinapadala ang mga pipiliin mo.' : 'This story is fiction. Your choices are not kept and not sent.'}</p>
+      <SaveRoom path="/silid/ikaw-ang-engineer/" lang={lang} />
+    </div>
+  </header>
+  <div class="book">
+    {first.map((p) => (
+      <section class="leaf" id={p.id} tabindex="-1" aria-labelledby={`t-${p.id}`}>
+        <figure class="leaf__scene">
+          <Flood scene={p.scene} plan={planMetres} />
+          <figcaption class="typed">{caption(p)}</figcaption>
+        </figure>
+        <div class="leaf__text">
+          <div class="leaf__name">
+            <p class="label">{p.ending ? (fil ? `Wakas. Isa ito sa ${endings}.` : `An ending. One of ${endings}.`) : <T text={p.when} lang={lang} />}<span class="leaf__turn"> {fil ? 'Pahina' : 'Page'} {number.get(p.id)}</span></p>
+            <h2 id={`t-${p.id}`}><T text={p.title} lang={lang} /></h2>
+            {p.ending && <p class="label"><T text={p.when} lang={lang} /></p>}
+          </div>
+          <div class="leaf__body">{p.body.map((b) => <p><T text={b} lang={lang} /></p>)}</div>
+        </div>
+        {p.choices.length > 0 && (
+          <div class="choices" role="group" aria-label={fil ? 'Ano ang gagawin mo?' : 'What do you do?'}>
+            {p.choices.map((c) => <a class="choice" href={`#${c.to}`}><span class="cut"><T text={c.text} lang={lang} /></span><span class="leaf__turn"> ({fil ? 'pahina' : 'page'} {number.get(c.to)})</span></a>)}
+          </div>
+        )}
+        {p.ending && (
+          <div class="after">
+            <p class="after__meaning"><T text={p.ending.meaning} lang={lang} /></p>
+            <div class="after__go">
+              <a class="pull" href={`#${start}`}>{fil ? 'Magsimula ulit' : 'Start again'}</a>
+              {trickOf(p) && <a href={href(`/paraan/${trickOf(p)!.id}/`, lang)}>{fil ? 'Paano mapapansin' : 'How to notice'}: <T text={trickOf(p)!.name} lang={lang} /></a>}
+            </div>
+          </div>
+        )}
+      </section>
+    ))}
+    <p class="book__note label">{ui(lang)('placeholderArt')}</p>
+  </div>
+  <FiveMinutes id="ombudsman-info" lang={lang} />
+</Base>
+<script>
+  import '../../../scripts/story.ts';
+  import { boot } from '../../../motion/boot.ts';
+  boot(() => import('../../../motion/flood.ts'));
+</script>

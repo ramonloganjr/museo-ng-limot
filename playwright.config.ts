@@ -1,9 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** Runs against the built preview in dist/, served with its real security headers. Build first: npm run build:preview */
-const PORT = 4319;
+const PORT = Number(process.env['E2E_PORT'] ?? 4319);
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Give each run its own port and folder to run parts of the suite side by side.
+  outputDir: `test-results/${PORT}`,
   fullyParallel: true,
   workers: process.env['CI'] ? 2 : 9,
   forbidOnly: !!process.env['CI'],

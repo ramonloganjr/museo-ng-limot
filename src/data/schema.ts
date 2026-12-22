@@ -272,7 +272,7 @@ export const Story = z.strictObject({
     when: Text,
     title: Text,
     body: z.array(Text).min(1).max(4),
-    /** What stands beside the river on this page, in metres. The drawing and its caption are both made from this. */
+    /** Metres above the ground of the village. A river of 0 is still inside its banks. The drawing and its caption are both made from this. */
     scene: z.strictObject({ wall: Metres, steel: z.enum(['none', 'thin', 'full']), broken: z.boolean(), river: Metres, village: Metres }),
     choices: z.array(z.strictObject({ text: Text, to: Id })).max(3).default([]),
     /** Only on the last page of a path. `honest` marks an ending reached by refusing. */

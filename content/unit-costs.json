@@ -43,13 +43,13 @@
       ]
     },
     {
-      "id": "balon",
+      "id": "poso",
       "one": {
-        "fil": "balon na may bomba",
+        "fil": "poso",
         "en": "well with a pump"
       },
       "many": {
-        "fil": "balon na may bomba",
+        "fil": "poso",
         "en": "wells with pumps"
       },
       "pesos": 1300000,

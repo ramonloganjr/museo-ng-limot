@@ -26,12 +26,13 @@ test('a saved room opens offline, with its content date', async ({ page, context
   await page.goto(site.url + ROOM);
   const button = page.locator('[data-save] button');
   await expect(button).toHaveText(/I-save ang silid na ito \(\d+\sKB\)/);
+  const date = /Petsa ng nilalaman: (.+\d{4})/.exec((await page.locator('footer').textContent())!)![1]!;
   await button.click();
   await expect(page.locator('[data-save] [role=status]')).toContainText('Naka-save na');
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('main h2')).toHaveCount(8);
-  await expect(page.locator('#notice')).toContainText('Offline ka. Ang binabasa mo ay mula noong Disyembre 10, 2026.');
+  await expect(page.locator('#notice')).toContainText(`Offline ka. Ang binabasa mo ay mula noong ${date}.`);
   // It keeps its own type and layout, not a bare page.
   expect(await page.evaluate(() => document.fonts.check('800 40px Archivo', 'ng'))).toBe(true);
   await context.setOffline(false);

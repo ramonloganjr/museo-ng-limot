@@ -2,14 +2,13 @@
 /** The list below is complete without a script. The search index loads only when someone searches. */
 import '../../styles/find.css';
 import { getCollection } from 'astro:content';
-import { content, published, rooms } from '../../data/site.ts';
+import { exhibits, published, tricks } from '../../data/site.ts';
 import { href, langPaths, plain, type Lang } from '../../i18n/text.ts';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 const memos = (await getCollection('method', (m) => m.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
-const used = content.tricks.filter((x) => published.some((f) => f.case.tricks.includes(x.id)));
 const thisYear = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Manila', year: 'numeric' }).format(new Date());
 const tagOf = (f: (typeof published)[number]) => {
   const years = f.case.dateRanges.flatMap((d) => [d.from.slice(0, 4), d.to?.slice(0, 4) ?? thisYear]).sort();
@@ -17,9 +16,9 @@ const tagOf = (f: (typeof published)[number]) => {
 };
 // Every line says what is inside, the way a records clerk labels a drawer.
 const groups = [
-  { name: fil ? 'Mga silid' : 'Rooms', items: [...rooms.map((r) => ({ path: `/silid/${r.id}/`, text: r.title[lang], tag: fil ? `${r.scenes.length} eksena` : `${r.scenes.length} scenes` })), { path: '/panahon/', text: 'Sa Panahon Mo', tag: `1950-${thisYear}` }, { path: '/orasan/', text: 'Orasan ng Hustisya', tag: fil ? `${published.length} orasan` : `${published.length} clocks` }] },
+  { name: fil ? 'Mga silid' : 'Rooms', items: exhibits.map((x) => ({ path: x.path, text: x.name[lang], tag: x.tag[lang] })) },
   { name: fil ? 'Mga kaso' : 'Cases', items: published.map((f) => ({ path: `/kaso/${f.case.slug}/`, text: f.case.title[lang], tag: tagOf(f) })) },
-  { name: fil ? 'Mga paraan' : 'Tricks', items: used.map((x) => ({ path: `/paraan/${x.id}/`, text: x.name[lang], tag: `${published.filter((f) => f.case.tricks.includes(x.id)).length} ${fil ? 'sa' : 'of'} ${published.length}` })) },
+  { name: fil ? 'Mga paraan' : 'Tricks', items: tricks.map((x) => ({ path: `/paraan/${x.id}/`, text: x.name[lang], tag: `${x.cases.length} ${fil ? 'sa' : 'of'} ${published.length}` })) },
   { name: fil ? 'Mga memo' : 'Memos', items: memos.map((m) => ({ path: `/metodo/${m.id.split('/')[1]}/`, text: m.data.subject, tag: `Memo ${String(m.data.order).padStart(2, '0')}` })) },
 ];
 ---

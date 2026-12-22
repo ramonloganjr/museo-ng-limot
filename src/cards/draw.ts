@@ -9,12 +9,15 @@ import { join, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { Resvg } from '@resvg/resvg-js';
 import { engraving, wedges } from '../art/coin.ts';
+import { ACROSS, BUILDING, SQUARE } from '../art/buildings.ts';
+import { BANK, fallen, HOUSES, PALM, planned, RAIN, water } from '../art/flood.ts';
 import { TRICK_ART } from '../art/tricks.ts';
 import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState } from '../data/legal.ts';
+import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, caseById, content, exhibits, featured, lifetimeCases, published, rooms, today, tricks, yearOf } from '../data/site.ts';
-import { formatDate, formatNumber } from '../i18n/format.ts';
+import { anySample, caseById, content, exhibits, featured, floors, lifetimeCases, prices, published, rooms, story, today, tricks, yearOf } from '../data/site.ts';
+import { formatDate, formatNumber, peso } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
 
@@ -98,10 +101,10 @@ const bottom = (y: number, f: ReturnType<typeof fit>) => y + f.lines.length * f.
 
 const PAD = 64;
 const TOP = 74;
-function frame(lang: Lang, sample: boolean, body: string, background = PAPER): string {
+function frame(lang: Lang, sample: boolean, body: string, background = PAPER, ink = INK): string {
   const t = ui(lang);
   const band = sample ? `<rect width="${W}" height="54" fill="${INK}"/><text x="${PAD}" y="37" font-size="29" fill="${PAPER}" ${attrs('text')}><tspan font-weight="800">${t('sampleShort')}.</tspan> ${esc(t('sampleLong'))}</text>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${background}"/>${body}${band}<text x="${PAD}" y="${H - 34}" font-size="38" fill="${INK}" ${attrs('narrow')}>Museo ng Limot</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${background}"/>${body}${band}<text x="${PAD}" y="${H - 34}" font-size="38" fill="${ink}" ${attrs('narrow')}>Museo ng Limot</text></svg>`;
 }
 
 function coin(x: number, y: number, r: number, share: number, start: number): string {
@@ -169,6 +172,35 @@ const draw: Record<string, (lang: Lang) => string> = {
     const head = fit(fil ? 'Nasaan na sila?' : 'Where are they now?', 'narrow', 1072, 230, 210, 90);
     return frame(lang, anySample, block(PAD, TOP + 26, head, 'narrow') + `<rect x="${PAD}" y="336" width="1072" height="8" fill="${INK}"/>` + block(PAD, 372, fit(text, 'narrow', 1072, 160, 80, 44), 'narrow'));
   },
+  magkano: (lang) => {
+    const fil = lang === 'fil';
+    const { p } = prices[0]!;
+    // The card asks and never tells, so the guess is still worth making.
+    const head = fit(fil ? 'Magkano dapat?' : 'How much should it cost?', 'narrow', 1072, 200, 190, 90);
+    const y = Math.round(bottom(TOP + 26, head) + 14);
+    const ticks = Array.from({ length: 11 }, (_, i) => `M${PAD + i * 107.2} 520v-26`).join('');
+    return frame(lang, p.isSample, block(PAD, TOP + 26, head, 'narrow') + block(PAD, y, fit(`${plain(p.item[lang])}, ${formatDate(p.date, lang)}`, 'narrow', 1072, 90, 72, 40), 'narrow') + `<path d="M${PAD} 520h1072${ticks}" stroke="${INK}" stroke-width="4" fill="none"/><text x="${PAD}" y="484" font-size="30" fill="${INK}" ${attrs('text')}>${peso(0)}</text><text x="${W - PAD}" y="484" text-anchor="end" font-size="30" fill="${INK}" ${attrs('text')}>${peso(p.scaleMax)}</text>`, FOLDER);
+  },
+  'ikaw-ang-engineer': (lang) => {
+    const worst = [...story!.pages].sort((a, b) => b.scene.village - a.scene.village)[0]!.scene;
+    const line = `fill="${PAPER}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
+    const none = `fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"`;
+    const art = `<svg y="250" width="${W}" height="${H - 250}" viewBox="180 0 1160 367" preserveAspectRatio="xMidYMax slice"><path d="${RAIN}" ${none} opacity=".35"/><path d="${HOUSES}" ${line}/><path d="${PALM}" ${none}/><path d="${water(worst.river, worst.village, worst.wall, worst.broken)}" fill="${BLUE}" fill-opacity=".86"/><path d="${BANK}" fill="${FOLDER}" stroke="${INK}" stroke-width="3"/><path d="${fallen(worst.wall)}" ${line}/><path d="${planned(story!.planMetres)}" ${none} stroke-dasharray="9 8"/></svg>`;
+    return frame(lang, anySample, art + block(PAD, TOP + 22, fit(plain(story!.title[lang]), 'narrow', 1072, 130, 128, 70), 'narrow') + block(PAD, TOP + 150, fit(plain(exhibits.find((x) => x.id === 'engineer')!.does[lang]), 'narrow', 1072, 60, 52, 34), 'narrow'), PAPER, PAPER);
+  },
+  'hindi-naitayo': (lang) => {
+    const fil = lang === 'fil';
+    const u = content.unitCosts.items[0]!;
+    const all = floors.map(({ f, amount }) => ({ f, n: unbuilt(amount, u, content.cpi).count })).sort((a, b) => b.n - a.n);
+    const { f, n } = all[0]!;
+    const what = plain((n === 1 ? u.one : u.many)[lang]);
+    const lead = fit(fil ? `${formatNumber(n)} ${what} ang hindi naitayo` : `${formatNumber(n)} ${what} never built`, 'narrow', 1072, 210, 150, 70);
+    const cell = 67;
+    const top = Math.round(bottom(TOP + 26, lead) + 70);
+    const drawn = Array.from({ length: Math.min(n, ACROSS * Math.floor((H - 78 - top) / cell)) }, (_, i) => `<g transform="translate(${PAD + (i % ACROSS) * cell} ${top + Math.floor(i / ACROSS) * cell}) scale(${cell / SQUARE})">${BUILDING[u.id] ?? BUILDING['silid-aralan']}</g>`).join('');
+    const about = fit(`${plain(f.case.title[lang])}. ${fil ? 'Tantiya ito.' : 'This is an estimate.'}`, 'text', 1072, 44, 32, 22);
+    return frame(lang, anySample, block(PAD, TOP + 26, lead, 'narrow', PAPER) + block(PAD, Math.round(bottom(TOP + 26, lead) + 14), about, 'text', PAPER) + `<g fill="none" stroke="${PAPER}" stroke-width="1">${drawn}</g>`, INK, PAPER);
+  },
   metodo: (lang) => {
     const fil = lang === 'fil';
     const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
@@ -217,7 +249,7 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw).filter((n) => n !== 'pork-barrel' || rooms.some((r) => r.id === n)),
+  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story)),
   ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),
   ...Array.from({ length: yearOf(today) - FIRST_YEAR + 1 }, (_, i) => `panahon-${FIRST_YEAR + i}`),

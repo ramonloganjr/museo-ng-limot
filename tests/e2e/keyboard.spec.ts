@@ -1,12 +1,12 @@
 import { expect, ROOM, test } from './helpers.ts';
 
-for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/privacy/', '/hanap/']) {
+for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/metodo/privacy/', '/hanap/']) {
   test(`${path} can be walked with Tab alone, in order, with a visible mark`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip')).toBeFocused();
-    const total = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('a[href], button, input, summary')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !(e as HTMLButtonElement).disabled).length);
+    const total = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('a[href], button, input, summary')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !(e as HTMLButtonElement).disabled && !e.matches('[type=radio]:not(:checked)')).length);
     const seen: { id: number; ring: boolean; shown: boolean; name: string }[] = [];
     for (let i = 0; i < total + 5; i++) {
       const now = await page.evaluate(() => {
@@ -14,7 +14,8 @@ for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dum
         if (!e || e === document.body) return null;
         const all = [...document.querySelectorAll('*')];
         const r = e.getBoundingClientRect();
-        const s = getComputedStyle(e);
+        // A radio button here is drawn by its label, so the label carries the mark.
+        const s = getComputedStyle(e.matches('[type=radio]') ? e.closest('label')! : e);
         return { id: all.indexOf(e), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, shown: r.bottom > 0 && r.top < innerHeight && r.width > 0, name: `${e.tagName} ${e.textContent?.trim().slice(0, 24)}` };
       });
       if (!now) break;

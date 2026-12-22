@@ -19,7 +19,7 @@ interface Props {
   isSample?: boolean;
   index?: boolean;
   /** What the open tab joins onto. */
-  surface?: 'folder' | 'paper';
+  surface?: 'folder' | 'paper' | 'blueprint';
 }
 const { lang, path, title, description, tab, card = 'lobby', isSample = anySample, index = true, surface = 'folder' } = Astro.props;
 const t = ui(lang);

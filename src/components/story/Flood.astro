@@ -1,0 +1,19 @@
+---
+/** One still picture of the river. Its caption says the same thing in words. */
+import { BANK, FLOOD_BOX, fallen, gauge, HOUSES, level, PALM, planned, RAIN, steel, wall, water, type Scene } from '../../art/flood.ts';
+interface Props { scene: Scene; plan: number }
+const { scene: s, plan } = Astro.props;
+const g = gauge();
+---
+<svg class="flood" viewBox={FLOOD_BOX.join(' ')} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-wall={s.wall} data-steel={s.steel} data-broken={s.broken ? '' : undefined} data-river={s.river} data-village={s.village}>
+  {s.river > 0 && <path class="flood__rain" d={RAIN} />}
+  <path class="flood__house" d={HOUSES} />
+  <path class="flood__palm" d={PALM} />
+  <path class="flood__water" data-water d={water(level(s.river), s.village, s.wall, s.broken)} />
+  <path class="flood__bank" d={BANK} />
+  <path class="flood__gauge" d={g.pole} />
+  {g.marks.map((m) => <text class="flood__mark" x="466" y={m.y + 8} text-anchor="end">{m.m}</text>)}
+  <path class="flood__wall" data-wall-shape d={s.broken ? fallen(s.wall) : wall(s.wall)} />
+  <path class="flood__steel" data-steel-shape d={s.broken ? '' : steel(s.wall, s.steel)} />
+  <path class="flood__plan" d={planned(plan)} />
+</svg>

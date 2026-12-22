@@ -1,6 +1,6 @@
 # Briefs for the illustrator
 
-Three drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
+Five drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
 
 ## For every piece
 
@@ -39,3 +39,15 @@ The site has no paper texture today, and a fake one was not added. Please scan t
 3. Stamp-pad ink: a full print, a dry print, and a double print
 4. A manila folder, inside and out, with its tab
 5. Blank thermal receipt paper, fresh and faded
+
+## 4. The river, the wall, and the village
+
+**Where:** every page of Ikaw ang Engineer, and its share card. **Now:** `src/art/flood.ts`
+
+A cut through the ground: a river between its banks, a flood wall, three houses, and a coconut palm. It is also a chart. The wall, the river, and the water in the village are drawn to one scale from the numbers of the page, and the script moves them, so the artist draws the houses, the palm, the banks, and the texture of the water and concrete. The outlines of the wall and the water surface stay in code. The middle 600 of 1440 units is all a phone shows. No people, and no body in the water.
+
+## 5. The buildings that were never built
+
+**Where:** Ang Hindi Naitayo. **Now:** `src/art/buildings.ts`
+
+A classroom, a health centre, and a well with a pump. Each fits a square, is repeated up to a few hundred times, and must read at 20 pixels. Dashed lines only, because none of them exists.

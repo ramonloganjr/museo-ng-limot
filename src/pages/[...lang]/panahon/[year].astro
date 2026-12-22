@@ -1,6 +1,7 @@
 ---
 /** Reached only from a link someone chose to share. The visitor's own year never leads here by itself. */
 import '../../../styles/life.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
 import Ledger from '../../../components/life/Ledger.tsx';
 import { FIRST_YEAR, lifetime } from '../../../data/lifetime.ts';
 import { lifetimeCases, today, yearOf } from '../../../data/site.ts';
@@ -23,4 +24,5 @@ const l = lifetime(year, cases);
     <p>{fil ? 'May nagbahagi sa iyo ng taong ito. Palitan ng sarili mong taon para makita ang edad mo.' : 'Someone shared this year with you. Change it to your own to see your age.'}</p>
   </div>
   <Ledger client:load lang={lang} cases={cases} thisYear={yearOf(today)} initial={year} />
+  <FiveMinutes id="ombudsman-info" lang={lang} />
 </Base>
