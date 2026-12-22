@@ -105,7 +105,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
         <p class="label">{t('contentDate')}: {formatDate(contentDate, lang)}</p>
       </div>
     </footer>
-    <div class="notice on-folder" id="notice" role="status" hidden data-offline={`${t('offline')} ${formatDate(contentDate, lang)}.`} data-updated={t('updated')} data-reload={t('reload')}></div>
+    <div class="notice on-folder" id="notice" role="status" data-offline={`${t('offline')} ${formatDate(contentDate, lang)}.`} data-updated={t('updated')} data-reload={t('reload')}></div>
     <script>
       import '../scripts/site.ts';
     </script>

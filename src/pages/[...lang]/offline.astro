@@ -11,6 +11,7 @@ const fil = lang === 'fil';
   <OutCard title={fil ? 'Wala pa sa phone mo ang pahinang ito' : 'This page is not on your phone yet'} rows={fil
     ? [{ name: 'Dahilan', text: 'Walang signal, at hindi mo pa ito nabuksan dati.' }, { name: 'Balik', text: 'Pag may signal na.' }]
     : [{ name: 'Reason', text: 'There is no signal, and you have not opened this page before.' }, { name: 'Due back', text: 'When the signal returns.' }]}>
+    <button class="plainbtn" type="button" data-again hidden>{fil ? 'Subukan ulit' : 'Try again'}</button>
     <div data-kept hidden>
       <h2>{fil ? 'Nasa phone mo na' : 'Already on your phone'}</h2>
       <ul class="toc"></ul>
@@ -18,6 +19,12 @@ const fil = lang === 'fil';
   </OutCard>
 </Base>
 <script>
+  // The worker shows this page at the address that was asked for, so trying again means loading that address again.
+  const again = document.querySelector<HTMLButtonElement>('[data-again]');
+  if (again && !location.pathname.endsWith('/offline/')) {
+    again.hidden = false;
+    again.addEventListener('click', () => location.reload());
+  }
   /** Lists what can really be read right now, using each saved page's own title. */
   const box = document.querySelector<HTMLElement>('[data-kept]');
   if (box && 'caches' in window) {

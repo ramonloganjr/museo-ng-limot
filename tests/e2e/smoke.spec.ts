@@ -70,3 +70,15 @@ test('a visitor reads every word of a recording without playing it', async ({ pa
   await expect(page.locator('.band__words li').first()).toBeVisible();
   expect(await page.locator('audio').evaluateAll((as) => (as as HTMLAudioElement[]).every((a) => a.paused))).toBe(true);
 });
+
+test('Lite chosen in one tab reaches the other open tabs', async ({ page, context }) => {
+  await page.goto('/orasan/');
+  const other = await context.newPage();
+  await other.goto('/');
+  await page.locator('#lite').click();
+  await expect(other.locator('html')).toHaveAttribute('data-lite', '');
+  await expect(other.locator('#lite')).toHaveAttribute('aria-pressed', 'true');
+  await other.locator('#lite').click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-lite');
+  await expect(page.locator('#lite')).toHaveAttribute('aria-pressed', 'false');
+});

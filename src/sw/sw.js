@@ -16,8 +16,10 @@ const isAsset = (path) => path.startsWith('/_astro/');
 /** Everything a saved room holds besides its page. The page's own script reads a saved recording straight from here. */
 const isFile = (path) => isAsset(path) || path.startsWith('/boses/');
 
+const SHELL_FILES = __SHELL__;
+const fill = async () => (await caches.open(SHELL)).addAll(SHELL_FILES);
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(__SHELL__)).then(() => self.skipWaiting()));
+  e.waitUntil(fill().then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
@@ -28,7 +30,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (isAsset(url.pathname)) e.respondWith(asset(e.request));
+  if (isAsset(url.pathname)) e.respondWith(asset(e));
   else if (e.request.mode === 'navigate') e.respondWith(page(e, url.pathname));
 });
 self.addEventListener('message', (e) => {
@@ -37,38 +39,66 @@ self.addEventListener('message', (e) => {
 });
 
 const tell = async (data) => { for (const c of await self.clients.matchAll()) c.postMessage(data); };
-const find = async (path) => (await (await caches.open(PAGES)).match(path)) ?? (await (await caches.open(SAVED)).match(path));
 const gone = (res) => res.status === 404 || res.status === 410;
+const isPage = (res) => /^text\/html\b/i.test(res.headers.get('content-type') ?? '');
 
-async function asset(request) {
-  const hit = await caches.match(request.url, { ignoreVary: true });
+/*
+ * Storage can be full, broken, or switched off. That may cost the visitor a kept copy, but never the page itself.
+ * So reading answers "nothing kept", and writing answers false. Neither one throws.
+ */
+/** Looks without creating an empty cache, which `caches.open` would do. */
+const held = (path, cacheName) => caches.match(path, { ignoreVary: true, ...(cacheName && { cacheName }) }).catch(() => undefined);
+const find = async (path) => (await held(path, PAGES)) ?? (await held(path, SAVED));
+/** The shell is made when a worker is installed, and only "erase everything" removes it. Without it, nothing more is written. */
+const may = () => caches.keys().then((all) => all.some((k) => k.startsWith('museo-shell-')), () => false);
+async function put(name, path, res) {
+  try {
+    if (!(await may())) return false;
+    await (await caches.open(name)).put(path, res);
+    // Erased while this was being written.
+    if (!(await may())) await caches.delete(name);
+    return true;
+  } catch {
+    return false;
+  }
+}
+/** An outdated copy is worse than none. If the new words do not fit, the old ones go, and that may make the room they need. */
+async function replace(name, path, res, changed) {
+  if ((await put(name, path, res.clone())) || !changed || !(await held(path, name))) return;
+  await (await caches.open(name)).delete(path);
+  await put(name, path, res);
+}
+
+async function asset(event) {
+  const { url } = event.request;
+  const hit = await held(url);
   if (hit) return hit;
-  const res = await fetch(request);
-  if (res.ok) await (await caches.open(ASSETS)).put(request.url, res.clone());
+  const res = await fetch(event.request);
+  if (res.ok) event.waitUntil(put(ASSETS, url, res.clone()));
   return res;
 }
 
 /** Replaces every kept copy of a page. Returns true when the words changed. */
 async function store(path, res) {
-  const saved = await caches.open(SAVED);
-  const pages = await caches.open(PAGES);
   if (gone(res)) {
-    await Promise.all([saved.delete(path), pages.delete(path)]);
+    for (const name of [SAVED, PAGES]) if (await held(path, name)) await (await caches.open(name)).delete(path);
     return true;
   }
-  if (!res.ok || PRIVATE.test(path)) return false;
+  // A picture or a text file opened in its own tab is not a page of the museum.
+  if (!res.ok || !isPage(res) || PRIVATE.test(path)) return false;
+  // Read to the end first. If the signal drops part way this throws, and the copy we have stays whole.
+  const words = await res.clone().text();
   const old = await find(path);
-  const changed = !!old && (await old.text()) !== (await res.clone().text());
-  if (await saved.match(path)) await saved.put(path, res.clone());
-  await pages.put(path, res);
+  const changed = !!old && (await old.text()) !== words;
+  if (await held(path, SAVED)) await replace(SAVED, path, res.clone(), changed);
+  await replace(PAGES, path, res, changed);
   return changed;
 }
 
 async function page(event, path) {
   const cached = await find(path);
   const net = fetch(event.request).then((res) => {
-    const copy = res.clone();
-    const stored = store(path, copy);
+    const stored = store(path, res.clone()).catch(() => false);
     event.waitUntil(stored);
     return { res, stored };
   });
@@ -79,16 +109,17 @@ async function page(event, path) {
     event.waitUntil(net.then(async ({ stored }) => { if (await stored) await tell({ type: 'updated', path }); }).catch(() => {}));
     return cached;
   } catch {
-    return cached ?? (await caches.match(path.startsWith('/en/') ? '/en/offline/' : '/offline/')) ?? Response.error();
+    return cached ?? (await held(path.startsWith('/en/') ? '/en/offline/' : '/offline/')) ?? Response.error();
   }
 }
 
 /** The first page is read before this worker exists, so the page asks for it to be kept. */
 async function keep(path, assets) {
   if (PRIVATE.test(path)) return;
+  // A page opened after "erase everything" starts afresh, even if the browser revived the old worker for it.
+  if (!(await may())) await fill().catch(() => {});
   if (!(await find(path))) await fetch(path).then((res) => store(path, res)).catch(() => {});
-  const cache = await caches.open(ASSETS);
-  for (const a of assets) if (isAsset(a) && !(await caches.match(a))) await cache.add(a).catch(() => {});
+  for (const a of assets) if (isAsset(a) && !(await held(a))) await fetch(a).then((res) => res.ok && put(ASSETS, a, res)).catch(() => {});
 }
 
 /** On every visit and every reconnection: has anything been corrected since these copies were made? */
@@ -103,24 +134,46 @@ async function check(client) {
     return;
   }
   client?.postMessage({ type: 'online' });
-  const meta = await caches.open(META);
-  const known = (await (await meta.match('/version.json'))?.json())?.version ?? VERSION;
+  if (!(await may())) return;
+  const known = (await (await held('/version.json', META))?.json())?.version ?? VERSION;
   if (known !== latest.version) {
-    const saved = await caches.open(SAVED);
-    const paths = new Set();
-    for (const name of [PAGES, SAVED]) for (const r of await (await caches.open(name)).keys()) { const p = new URL(r.url).pathname; if (!isFile(p)) paths.add(p); }
     try {
-      for (const path of paths) if (await store(path, await fetch(path, { cache: 'reload' }))) await tell({ type: 'updated', path });
-      const wanted = new Set();
-      for (const [path, urls] of Object.entries(latest.rooms)) if (await saved.match(path)) for (const u of urls) { wanted.add(u); if (isFile(u) && !(await saved.match(u))) await saved.add(u); }
-      for (const r of await saved.keys()) { const p = new URL(r.url).pathname; if (isFile(p) && !wanted.has(p)) await saved.delete(r); }
-      const current = new Set(latest.assets);
-      const assets = await caches.open(ASSETS);
-      for (const r of await assets.keys()) if (!current.has(new URL(r.url).pathname)) await assets.delete(r);
+      await refresh(latest);
     } catch {
-      // The signal dropped part way. The old version number stays, so the next visit tries again.
+      // The signal dropped, or the server was busy, part way. The old version number stays, so the next visit tries again.
       return;
     }
   }
-  await meta.put('/version.json', new Response(JSON.stringify({ version: latest.version }), { headers: { 'content-type': 'application/json' } }));
+  await put(META, '/version.json', new Response(JSON.stringify({ version: latest.version }), { headers: { 'content-type': 'application/json' } }));
+}
+
+/** Brings every kept page and saved room up to date, then drops the files nothing uses any more. */
+async function refresh(latest) {
+  const saved = await caches.open(SAVED);
+  const paths = new Set();
+  for (const cache of [await caches.open(PAGES), saved]) for (const r of await cache.keys()) { const p = new URL(r.url).pathname; if (!isFile(p)) paths.add(p); }
+  for (const path of paths) {
+    const res = await fetch(path, { cache: 'reload' });
+    // A busy server is not an answer. Moving on would leave this page outdated until the next release.
+    if (!res.ok && !gone(res)) throw new Error('busy');
+    if (await store(path, res)) await tell({ type: 'updated', path });
+  }
+  const wanted = new Set();
+  for (const [path, urls] of Object.entries(latest.rooms)) {
+    if (!(await saved.match(path))) continue;
+    let whole = true;
+    for (const u of urls.filter(isFile)) {
+      if (await saved.match(u)) continue;
+      const res = await fetch(u);
+      if (!res.ok) throw new Error('not there yet');
+      whole = whole && (await put(SAVED, u, res));
+    }
+    // No space for all of it. A room missing its files would open broken, so it is no longer called saved.
+    if (whole) for (const u of urls) wanted.add(u);
+    else await saved.delete(path);
+  }
+  for (const r of await saved.keys()) { const p = new URL(r.url).pathname; if (isFile(p) && !wanted.has(p)) await saved.delete(r); }
+  const current = new Set(latest.assets);
+  const assets = await caches.open(ASSETS);
+  for (const r of await assets.keys()) if (!current.has(new URL(r.url).pathname)) await assets.delete(r);
 }

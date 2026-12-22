@@ -144,7 +144,7 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
   const assets = walk(join(dist, '_astro')).map((f) => `/_astro/${relative(join(dist, '_astro'), f).replaceAll('\\', '/')}`).sort();
   const version = hash(pages.map((p) => p.path + hash(p.html)).sort().join() + assets.join());
   const shell = [...new Set(pages.filter((p) => p.path.endsWith('/offline/')).flatMap((p) => [p.path, ...assetsOf(dist, p.html)]))];
-  const worker = readFileSync('src/sw/sw.js', 'utf8').replace("'__VERSION__'", JSON.stringify(version)).replace('__SHELL__))', `${JSON.stringify(shell)}))`);
+  const worker = readFileSync('src/sw/sw.js', 'utf8').replace("'__VERSION__'", JSON.stringify(version)).replace(/__SHELL__(?=;)/, () => JSON.stringify(shell));
   writeFileSync(join(dist, 'sw.js'), (await transform(worker, { minify: true, target: 'es2022', legalComments: 'none' })).code);
   writeFileSync(join(dist, 'version.json'), JSON.stringify({ version, rooms, assets }));
 

@@ -9,7 +9,7 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-save]')) {
   let saved = false;
   const show = () => { button.textContent = box.dataset[saved ? 'remove' : 'keep']!; };
   void (async () => {
-    saved = !!(await (await caches.open(SAVED)).match(path));
+    saved = !!(await caches.match(path, { cacheName: SAVED }));
     if (saved) status.textContent = box.dataset['saved']!;
     show();
     delete box.dataset['wait'];

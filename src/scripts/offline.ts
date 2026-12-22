@@ -2,9 +2,9 @@
 export function offline(): void {
   const notice = document.getElementById('notice');
   if (!notice || !import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  // The box is always on the page and only its words come and go. A screen reader announces changes in a box it already knows.
   const say = (text: string | null, reload = false) => {
     notice.replaceChildren();
-    notice.hidden = text === null;
     if (text === null) return;
     const p = document.createElement('p');
     p.textContent = text;
@@ -17,6 +17,8 @@ export function offline(): void {
     notice.append(b);
   };
   let updated = false;
+  let erased = false;
+  addEventListener('museo:erased', () => { erased = true; });
   // Phones say they are online before the signal really carries anything, so a failed check tries again.
   let wait = 2000;
   const again = () => {
@@ -33,8 +35,9 @@ export function offline(): void {
       say(notice.dataset['updated']!, true);
     }
   });
-  const check = async () => (await navigator.serviceWorker.ready).active?.postMessage({ type: 'check' });
+  const check = async () => { if (!erased) (await navigator.serviceWorker.ready).active?.postMessage({ type: 'check' }); };
   const begin = async () => {
+    if (erased) return;
     try {
       await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
       const { active } = await navigator.serviceWorker.ready;

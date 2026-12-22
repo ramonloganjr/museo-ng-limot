@@ -197,9 +197,9 @@
   @media (min-width: 60rem) { .foot { grid-template-columns: 5fr 7fr; } }
 
   .notice { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; padding: .6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom)); border-top: var(--line); }
+  .notice:empty { padding: 0; border: 0; }
   .notice button { min-height: var(--tap); padding: 0 .9rem; background: none; border: var(--line); font-weight: 600; cursor: pointer; }
 
-  :root[data-lite] .lite-hide { display: none; }
 }
 
 /* A folder tab opens into its room. Browsers without this simply follow the link. */
