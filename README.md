@@ -190,13 +190,13 @@ Lab measurements from 2026-12-22, on a computer slowed down to act like a cheap 
 
 | What | Measured | Limit |
 |---|---|---|
-| First visit to the lobby | 58 KB | 100 KB |
-| JavaScript on first load, heaviest page | 20 KB | 35 KB |
+| First visit to the lobby | 59 KB | 100 KB |
+| JavaScript on first load, heaviest page | 21 KB | 35 KB |
 | Main content visible at 400 Kbps, slowest page | 2.2 s | 4.0 s |
-| Layout shift, worst page | 0.021 | 0.050 |
+| Layout shift, worst page | 0.014 | 0.050 |
 | Lighthouse accessibility, 14 pages | 100 | 100 |
 
-The automatic checks also cover the keyboard, 200% text, high contrast, reduced motion, no JavaScript, and widths from 280 pixels. **Not tested yet:** a real iPhone, a person using a screen reader, and real visitors.
+The automatic checks also cover the keyboard, 200% text, high contrast, reduced motion, no JavaScript, and widths from 280 pixels. **Not tested yet:** a real iPhone, a person using a screen reader, and real visitors. The [quality audit](docs/qa-audit.md) lists what was found and fixed.
 
 ## Security
 
