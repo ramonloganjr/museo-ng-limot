@@ -111,27 +111,25 @@ async function visit(browser: Browser, url: string, path: string, n: (typeof NET
   await context.close();
   return { lcp: first.lcp, cls, moved };
 }
+/** Each tap waits for the one before it, as a person would. Lite is last: it stays on, and it would quiet the pages after it. */
+const TAPS: [string, string[]][] = [
+  ['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']],
+  ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']], ['/silid/palusot-bingo/', ['.spot label', '[data-new]']], ['/tanong/', ['[data-ask] >> nth=1', '[data-ask] >> nth=7']],
+  ['/panahon/', ['.life__form button']], ['/silid/pork-barrel/', ['details.drawer summary', '#lite']],
+];
 async function interact(browser: Browser, url: string) {
   const context = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
   const page = await context.newPage();
   await slow(context, page, NETWORKS[0]!);
   await page.addInitScript(watch);
-  let worst = 0;
-  await page.goto(`${url}/silid/pork-barrel/`, { waitUntil: 'networkidle' });
-  await page.locator('details.drawer summary').first().tap();
-  await page.locator('#lite').tap();
-  await page.waitForTimeout(500);
-  worst = Math.max(worst, (await read(page)).inp);
-  for (const [path, taps] of [['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']], ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']], ['/silid/palusot-bingo/', ['.spot label', '[data-new]']], ['/tanong/', ['[data-ask] >> nth=1', '[data-ask] >> nth=7']]] as const) {
+  let worst = { ms: 0, path: '' };
+  for (const [path, taps] of TAPS) {
     await page.goto(url + path, { waitUntil: 'networkidle' });
-    for (const t of taps) { await page.locator(t).first().tap(); await page.waitForTimeout(400); }
-    worst = Math.max(worst, (await read(page)).inp);
+    if (path === '/panahon/') await page.locator('.years').fill('1998');
+    for (const t of taps) { await page.locator(t).first().tap(); await page.waitForTimeout(700); }
+    const { inp } = await read(page);
+    if (inp > worst.ms) worst = { ms: inp, path };
   }
-  await page.goto(`${url}/panahon/`, { waitUntil: 'networkidle' });
-  await page.locator('.years').fill('1998');
-  await page.locator('.life__form button').tap();
-  await page.waitForTimeout(700);
-  worst = Math.max(worst, (await read(page)).inp);
   await context.close();
   return worst;
 }
@@ -172,7 +170,8 @@ await each(jobs, async (j) => {
 for (const n of NETWORKS) for (const p of PAGES) rows.push({ what: `LCP ${p} at ${n.name}`, got: median(seen.get(`${n.name}|${p}`)!.lcp), limit: n.lcp, unit: 'ms' });
 const shifts = [...seen].map(([key, s]) => ({ page: key.split('|')[1]!, cls: Math.max(...s.cls) })).sort((a, b) => b.cls - a.cls);
 rows.push({ what: `CLS, worst page (${shifts[0]!.page}), read to the end`, got: shifts[0]!.cls, limit: 0.05, unit: '' });
-rows.push({ what: 'Slowest tap in the lab, a stand-in for INP', got: await interact(browser, site.url), limit: 200, unit: 'ms' });
+const tap = await interact(browser, site.url);
+rows.push({ what: `Slowest tap in the lab (${tap.path}), a stand-in for INP`, got: tap.ms, limit: 200, unit: 'ms' });
 await site.close();
 await browser.close();
 
