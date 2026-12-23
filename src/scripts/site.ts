@@ -6,6 +6,8 @@ import { appearance } from './theme.ts';
 refreshDates();
 appearance();
 offline();
+// Pages dissolve into each other. Firefox 162 ends the half of the page being left early and logs that as an error, and it is not one.
+addEventListener('pageswap', (e) => { e.viewTransition?.ready.catch(() => {}); });
 const root = document.documentElement;
 const lite = document.getElementById('lite') as HTMLButtonElement | null;
 if (lite) {
