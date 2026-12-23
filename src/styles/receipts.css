@@ -1,57 +1,37 @@
-/* Receipts hanging from one rail. Each is only as long as what is printed on it. */
-.till { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 6vw, 6rem); border-bottom: 1.5px solid #17203d; }
-.till__head { display: grid; gap: .8rem; }
-.till__head h1 { max-width: 7em; font-size: clamp(2.9rem, 1.5rem + 8vw, 10rem); line-height: .94; }
-.till__head p { font-size: 1.1875rem; font-weight: 600; max-width: 18.4em; }
-.receipts { margin-top: clamp(1.6rem, 4vw, 4rem); border-top: .5rem solid #17203d; display: grid; gap: 2.2rem 1.6rem; align-items: start; }
-.receipt { position: relative; max-width: 30rem; width: 100%; padding: 1.1rem 1rem 1.4rem; background: #fff; display: grid; gap: .5rem; align-content: start; }
-/* The torn edge. */
-.receipt::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: .55rem; background: conic-gradient(from -45deg at 50% 100%, #0000 90deg, #fff 0) 0 0 / .9rem .55rem repeat-x; rotate: 180deg; }
-.receipt h2 { font-size: clamp(1.8rem, 1.5rem + 1vw, 2.6rem); }
-.receipt__guess { container-type: inline-size; display: grid; margin-top: .4rem; }
-.receipt__guess label { font-weight: 600; }
-.receipt__guess output { font-size: min(clamp(2.4rem, 2rem + 1.4vw, 3.6rem), 21cqi); min-height: 1.02em; white-space: nowrap; }
-.receipt__scale { display: flex; justify-content: space-between; }
+/** Magkano Dapat? The slider and the two bars share one scale, so a guess can be compared by eye. */
+.receipts, .receipts > div { display: grid; gap: var(--s4); align-items: start; align-content: start; }
+.receipt { display: grid; gap: var(--s5); align-content: start; }
+.receipt__guess { container-type: inline-size; display: grid; }
+.receipt__guess label { font: var(--type-small); font-weight: 600; }
+.receipt__guess output { font-size: min(var(--figure-m), 16cqi); line-height: 1.15; min-height: 1.15em; white-space: nowrap; }
+.receipt__scale { display: flex; justify-content: space-between; max-width: none; }
 
-/* A ruler with one marker. The input itself is 44px tall, so the whole rule is the target. */
-.receipt input[type='range'] { --thumb: 1.5rem; appearance: none; width: 100%; height: 3.2rem; margin: 0; background: linear-gradient(#17203d, #17203d) 0 100% / 100% 2px no-repeat, repeating-linear-gradient(90deg, #17203d 0 1.5px, #0000 1.5px calc((100% - 1.5px) / 10)) calc(var(--thumb) / 2) 100% / calc(100% - var(--thumb) + 1.5px) .8rem no-repeat; cursor: pointer; border-radius: 0; }
-.receipt input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 3.2rem; background: linear-gradient(#17203d, #17203d) 50% 100% / 3px 55% no-repeat, linear-gradient(#17203d, #17203d) 0 0 / 100% 55% no-repeat; border: 0; }
-.receipt input::-moz-range-thumb { width: var(--thumb); height: 3.2rem; background: linear-gradient(#17203d, #17203d) 50% 100% / 3px 55% no-repeat, linear-gradient(#17203d, #17203d) 0 0 / 100% 55% no-repeat; border: 0; border-radius: 0; }
+/* The input is 44px tall, so the whole track is the target and not only its line. */
+.receipt input { --thumb: 1.75rem; --track: linear-gradient(var(--edge), var(--edge)) calc(var(--thumb) / 2) 50% / calc(100% - var(--thumb)) .3rem no-repeat; appearance: none; width: 100%; height: var(--tap); margin: 0; background: var(--track); border-radius: var(--r-pill); cursor: pointer; }
+.receipt input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb); border: .4rem solid var(--accent); border-radius: 50%; background: #ffffff; transition: scale var(--fast) var(--ease); }
+.receipt input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: .4rem solid var(--accent); border-radius: 50%; background: #ffffff; }
+.receipt input:active::-webkit-slider-thumb { scale: 1.12; }
+.receipt input:focus-visible { outline-offset: -4px; border-radius: var(--r-pill); }
 .receipt input::-moz-range-track { background: none; }
 
-.receipt summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 3rem; margin: .3rem -1rem 0; padding: .4rem 1rem; border-block: 1.5px dashed #17203d; font-weight: 700; }
-.receipt summary::-webkit-details-marker { display: none; }
-.receipt summary:hover span { text-decoration: underline; }
-.receipt [open] summary { font-weight: 600; }
 .receipt :not([open]) > summary .when-open, .receipt [open] > summary .when-shut { display: none; }
-.receipt__in { display: grid; gap: .9rem; padding-top: 1rem; }
-.receipt__said:empty { display: none; }
-.receipt__said { font-weight: 600; }
-.receipt dl { display: grid; gap: .9rem; }
-.receipt dt { font-size: .9375rem; font-weight: 600; }
-.receipt dd.cut { font-size: 2rem; white-space: nowrap; }
-.receipt__paid { color: var(--stamp); }
-/* Lines up with the ruler above: both stop half a marker short of the edge. */
-.receipt__bar { padding-inline: .75rem; border-bottom: 1.5px solid #17203d; }
-.receipt__bar svg { width: 100%; height: 1.1rem; }
-.bar--fair { fill: #17203d; }
-.bar--paid { fill: var(--stamp); }
-.receipt__times { font-weight: 700; }
-.receipt__refs { border-top: 1px solid var(--rule); padding-top: .6rem; }
-.receipt__refs ul { margin-top: .2rem; }
-.receipt__in > p a { display: inline-flex; align-items: center; min-height: var(--tap); flex-wrap: wrap; gap: 0 .3em; }
-.is-unrolling { overflow: clip; overflow-clip-margin: .6rem; }
+/* Half a thumb from the edge, like the slider, so both read against the same scale. */
+.receipt .drawer > :is(summary, .drawer__in) { padding-inline: .875rem; }
+.receipt__said:empty { margin-bottom: calc(var(--s6) * -1); }
+.receipt dl { container-type: inline-size; display: grid; gap: var(--s4); }
+.receipt dt { font: var(--type-small); color: var(--ink-2); }
+.receipt dd.figure { font-size: min(var(--figure-s), 16cqi); line-height: 1.2; white-space: nowrap; }
+.receipt__bar { padding-top: .35rem; max-width: none; }
+.receipt__bar svg { width: 100%; height: .75rem; border-radius: var(--r-pill); background: var(--hair); }
+.bar--fair { fill: var(--link); }
+.bar--paid { fill: var(--ink); }
+.receipt__refs { display: grid; gap: var(--s2); border-top: 1px solid var(--hair); padding-top: var(--s4); }
+.is-unrolling { overflow: clip; }
 
-.till__how { padding: clamp(3rem, 7vw, 7rem) var(--gutter) 0; display: grid; gap: 1.2rem 5vw; }
-.till__how div { display: grid; gap: .9rem; justify-items: start; }
-.till__how a { display: inline-flex; align-items: center; min-height: var(--tap); }
-
-@media (min-width: 40rem) { .receipts { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 72rem) { .receipts { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } }
-@media (min-width: 60rem) { .till__how { grid-template-columns: 5fr 7fr; } .till__how h2 { font-size: clamp(2.2rem, 3.4vw, 4rem); } }
+@container page (min-width: 48rem) { .receipts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (forced-colors: active) {
-  .receipt { border: 1.5px solid; }
-  .receipt input[type='range'] { appearance: auto; }
+  .receipt input { appearance: auto; }
   .receipt input::-webkit-slider-thumb { appearance: auto; }
   .bar { fill: CanvasText; }
 }
+@media print { .receipts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); } }

@@ -6,6 +6,8 @@
 import '../../../styles/voices.css';
 import { LINE, waterline } from '../../../art/waterline.ts';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
 import SaveRoom from '../../../components/SaveRoom.astro';
 import T from '../../../components/T.astro';
 import { voices } from '../../../data/site.ts';
@@ -19,47 +21,47 @@ const wordless = voices.every((v) => v.consent === null);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const seconds = (s: number) => (fil ? `${Math.round(s)} segundo` : `${Math.round(s)} seconds`);
 ---
-<Base lang={lang} path="/silid/boses-ng-baha/" tab="room" card="boses-ng-baha" surface="paper"
+<Base lang={lang} path="/silid/boses-ng-baha/" tab="room" card="boses-ng-baha"
   title={fil ? 'Boses ng Baha' : 'Voices of the Flood'}
   description={fil ? `${voices.length} maikling rekording mula sa baha, at ang buong nakasulat na bersiyon ng bawat isa.` : `${voices.length} short recording${voices.length === 1 ? '' : 's'} from the flood, each with a full transcript.`}>
-  <div class="tide sheet-head" data-from="room">
-    <header class="tide__sky">
-      <p>{fil ? 'Makinig, o basahin. Walang tutunog hangga\'t hindi mo pinipindot.' : 'Listen, or read. Nothing plays until you press it.'}</p>
-      {wordless && <p>{fil ? 'Wala pang boses dito. Tunog lang na gawa ng computer ang mga ito, habang hinihintay ang mga taong pumayag nang nakasulat na magkuwento.' : 'There are no voices here yet. These are only sounds made by a computer, while we wait for people who agree in writing to tell their stories.'}</p>}
-      <h1>{fil ? 'Boses ng Baha' : 'Voices of the Flood'}</h1>
-    </header>
+  <PageHead lang={lang} title={fil ? 'Boses ng Baha' : 'Voices of the Flood'} lede={fil ? 'Makinig, o basahin. Walang tutunog hangga\'t hindi mo pinipindot.' : 'Listen, or read. Nothing plays until you press it.'}>
+    <SaveRoom path="/silid/boses-ng-baha/" lang={lang} />
+  </PageHead>
+  <div class="tide bleed">
+    {wordless && <div class="column"><div class="remark"><Icon name="info" /><p>{fil ? 'Wala pang boses dito. Tunog lang na gawa ng computer ang mga ito, habang hinihintay ang mga taong pumayag nang nakasulat na magkuwento.' : 'There are no voices here yet. These are only sounds made by a computer, while we wait for people who agree in writing to tell their stories.'}</p></div></div>}
     {voices.map((v, i) => (
-      <section class="band" data-depth={Math.min(i, 3)} aria-labelledby={`v-${v.id}`}>
+      <section class="band on-deep" data-depth={Math.min(i, 3)} aria-labelledby={`v-${v.id}`}>
         <div class="band__line" aria-hidden="true">
           <svg viewBox={`0 0 ${LINE[0]} ${LINE[1]}`} preserveAspectRatio="none" focusable="false"><path d={waterline(v.levels)} /></svg>
           <svg class="band__played" viewBox={`0 0 ${LINE[0]} ${LINE[1]}`} preserveAspectRatio="none" focusable="false"><path d={waterline(v.levels, false)} /></svg>
         </div>
-        <div class="band__in">
+        <div class="column band__in">
           <div class="band__play">
             <h2 id={`v-${v.id}`}><T text={v.title} lang={lang} /></h2>
             <p><T text={v.place} lang={lang} />, {formatDate(v.when, lang)}. <T text={v.speaker} lang={lang} /></p>
-            <button class="band__go" type="button" hidden>{fil ? 'Pakinggan' : 'Listen'}<span class="hidden">: {plain(v.title[lang])}</span></button>
+            <button class="btn band__go" type="button" hidden><Icon name="play" />{fil ? 'Pakinggan' : 'Listen'}<span class="hidden">: {plain(v.title[lang])}</span></button>
             <audio controls preload="none" src={v.url} aria-label={plain(v.title[lang])}></audio>
-            <p class="band__size">{seconds(v.seconds)}, {v.kb} KB. <a href={v.url} download={`${v.id}.mp3`}>{fil ? 'I-download' : 'Download'}<span class="hidden">: {plain(v.title[lang])}</span></a></p>
+            <p class="band__size meta">{seconds(v.seconds)}, {v.kb} KB. <a href={v.url} download={`${v.id}.mp3`}>{fil ? 'I-download' : 'Download'}<span class="hidden">: {plain(v.title[lang])}</span></a></p>
             <p class="band__status" role="status" data-wait-text={fil ? `Kinukuha ang ${v.kb} KB.` : `Getting ${v.kb} KB.`} data-failed={fil ? 'Hindi nakuha ang tunog. Nakasulat pa rin ang lahat ng maririnig.' : 'The sound could not be loaded. Everything in it is still written here.'}></p>
           </div>
           <div class="band__words">
             <h3>{fil ? 'Lahat ng maririnig' : 'Everything that can be heard'}<span class="hidden">: {plain(v.title[lang])}</span></h3>
-            <ol>{v.transcript.map((l) => <li data-at={l.at}><time class="typed" datetime={`PT${l.at}S`}>{clock(l.at)}</time> <span>{l.kind === 'sound' ? <>{fil ? 'Tunog' : 'Sound'}: <T text={l.text} lang={lang} /></> : <q><T text={l.text} lang={lang} /></q>}</span></li>)}</ol>
+            <ol>{v.transcript.map((l) => <li data-at={l.at}><time class="nums" datetime={`PT${l.at}S`}>{clock(l.at)}</time> <span>{l.kind === 'sound' ? <>{fil ? 'Tunog' : 'Sound'}: <T text={l.text} lang={lang} /></> : <q><T text={l.text} lang={lang} /></q>}</span></li>)}</ol>
           </div>
         </div>
       </section>
     ))}
-    <section class="tide__floor">
-      <h2>{fil ? 'Bago magkuwento ang isang tao' : 'Before anyone tells a story'}</h2>
-      <ol>
-        <li>{fil ? 'Pumipirma siya ng pahintulot para sa tunog, sa nakasulat na bersiyon, at sa salin. Nasa hustong gulang siya.' : 'They sign a consent for the sound, the transcript, and the translation. They are an adult.'}</li>
-        <li>{fil ? 'Siya ang unang makakarinig at makakabasa. Puwede niyang ipatanggal ang kahit anong bahagi.' : 'They hear and read it first. They can have any part removed.'}</li>
-        <li>{fil ? 'Walang pangalan, tirahan, o contact na ilalathala.' : 'No name, address, or contact detail is published.'}</li>
-        <li>{fil ? 'Puwede niyang bawiin ang pahintulot kahit kailan. Tatanggalin namin ang kuwento, pati ang naka-save na kopya sa susunod na koneksiyon ng phone.' : 'They can withdraw at any time. We remove the story, and saved copies are removed the next time a phone connects.'}</li>
-      </ol>
-      <p><a href={href('/metodo/privacy/', lang)}>{fil ? 'Ang buong memo tungkol sa privacy' : 'The full privacy memo'}</a></p>
-      <SaveRoom path="/silid/boses-ng-baha/" lang={lang} />
+    <section class="tide__floor on-deep" aria-labelledby="pahintulot">
+      <div class="column">
+        <h2 id="pahintulot">{fil ? 'Bago magkuwento ang isang tao' : 'Before anyone tells a story'}</h2>
+        <ol>
+          <li>{fil ? 'Pumipirma siya ng pahintulot para sa tunog, sa nakasulat na bersiyon, at sa salin. Nasa hustong gulang siya.' : 'They sign a consent for the sound, the transcript, and the translation. They are an adult.'}</li>
+          <li>{fil ? 'Siya ang unang makakarinig at makakabasa. Puwede niyang ipatanggal ang kahit anong bahagi.' : 'They hear and read it first. They can have any part removed.'}</li>
+          <li>{fil ? 'Walang pangalan, tirahan, o contact na ilalathala.' : 'No name, address, or contact detail is published.'}</li>
+          <li>{fil ? 'Puwede niyang bawiin ang pahintulot kahit kailan. Tatanggalin namin ang kuwento, pati ang naka-save na kopya sa susunod na koneksiyon ng phone.' : 'They can withdraw at any time. We remove the story, and saved copies are removed the next time a phone connects.'}</li>
+        </ol>
+        <a class="go" href={href('/metodo/privacy/', lang)}>{fil ? 'Ang buong memo tungkol sa privacy' : 'The full privacy memo'}<Icon name="next" class="icon--next" /></a>
+      </div>
     </section>
   </div>
   <FiveMinutes id="ombudsman-info" lang={lang} />

@@ -1,34 +1,21 @@
-.find { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 0; display: grid; gap: 1.4rem; }
-.find h1 { max-width: 9em; }
-.find form { display: grid; gap: .6rem; border-block: var(--line); padding: 1rem 0 1.2rem; }
+.find { display: grid; gap: var(--s6); margin-bottom: calc(var(--s12) - var(--section)); }
+.find form { display: grid; gap: var(--s3); }
 /* There from the first paint, so the list below never jumps when the script lands. Before that, the button leads to the full list. */
 @media (scripting: none) { .find form { display: none; } }
-.find label { font-weight: 600; }
-.find form div { display: flex; flex-wrap: wrap; gap: .6rem; }
-.find input { flex: 1 1 14rem; min-width: 0; max-width: 34rem; min-height: 3rem; padding: .3rem .8rem; border: var(--line); border-radius: 0; background: var(--bond); font-size: 1.125rem; }
-.hits { display: grid; gap: 1rem; }
-.find form > button { justify-self: start; }
-.hits a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: 1.1875rem; }
-.hits mark { background: var(--folder); color: var(--folder-ink); }
-/* Set like the index at the back of a book: narrow columns, no boxes. */
-.toc-groups { columns: 17rem; column-gap: 4vw; column-rule: 1px solid var(--rule); }
-.toc-groups section { break-inside: avoid; padding-bottom: 1.8rem; }
-.toc-groups h2, .find h2 { font-size: 1.75rem; border-bottom: var(--line); padding-bottom: .3rem; }
-.toc a span:first-child { flex: 1 1 7rem; text-decoration: underline; }
-.toc .typed { flex: none; font-size: .875rem; color: var(--ink); }
-.toc a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: .3rem; text-decoration: none; min-height: var(--tap); border-bottom: 1px solid var(--rule); }
+.find__box { position: relative; display: flex; flex-wrap: wrap; gap: .625rem; }
+.find__box > .icon { position: absolute; left: 1rem; top: .8125rem; color: var(--ink-2); pointer-events: none; }
+.find__box .field { flex: 1 1 9.5rem; width: auto; max-width: 36rem; padding-left: 2.875rem; font-size: 1.125rem; border-radius: var(--r-pill); }
+.find__box .field:focus-visible { border-radius: var(--r-pill); }
+.find form > .btn { justify-self: start; }
+.hits { display: grid; }
+.hits li { padding-block: var(--s4); border-top: 1px solid var(--hair); }
+.hits a { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--type-strong); letter-spacing: -.01em; }
+.hits p { font: var(--type-small); color: var(--ink-2); }
+.hits mark { color: var(--ink); }
 
-/* An OUT guide: the tab stands above the row of folders so a clerk sees the gap at once. */
-.out { padding: clamp(2rem, 5svh, 5rem) var(--gutter) 0; }
-.out__tab { width: max-content; max-width: 100%; margin: 0 0 -1.5px auto; padding: .16em .3em 0; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: .09em .09em 0 0; background: var(--folder); color: var(--folder-ink); font-size: clamp(min(7rem, 34vw), min(24vw, 30svh), 22rem); line-height: .8; position: relative; }
-.out__card { border: 1.5px solid var(--ink); background: var(--folder); color: var(--folder-ink); padding: clamp(1.2rem, 3vw, 3rem); display: grid; gap: 1.6rem; }
-.out__card h1 { font-size: clamp(min(2.4rem, 12vw), 1.6rem + 3vw, 5.4rem); max-width: 9em; }
-.out__side { display: grid; gap: 1.2rem; align-content: start; }
-.out__side dl { border-block: 1.5px solid #17203d; }
-.out__side dl div { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: .5rem 0; }
-.out__side dl div + div { border-top: 1px dashed #17203d; }
-.out__side dt { flex: 0 0 5.6rem; font-weight: 700; }
-.out__side dd { flex: 1 1 12rem; }
-.out__side .pull { margin-left: calc(clamp(1.2rem, 3vw, 3rem) * -1); padding-left: clamp(1.2rem, 3vw, 3rem); }
-@media (min-width: 60rem) { .out__card { grid-template-columns: 7fr 5fr; gap: 4vw; } }
-@media (min-width: 60rem) { .out__side .pull { margin-left: 0; border-left: 1.5px solid var(--ink); } }
+/* Balanced columns: four lists of very different lengths, with no gaps between them. */
+.toc { columns: 21rem 3; column-gap: var(--s6); }
+.toc section { break-inside: avoid; padding-bottom: var(--s8); }
+.toc h2 { font: var(--type-sub); letter-spacing: var(--track-sub); margin-bottom: var(--s3); }
+.toc .row { flex-wrap: wrap; gap: 0 1rem; }
+.toc .row__in { flex: 1 1 8rem; }

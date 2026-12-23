@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatDate, howMany, monthName, plural } from '../../src/i18n/format.ts';
+import { pieces } from '../../src/i18n/text.ts';
 
 describe('counts in English', () => {
   it('says one case, not one cases', () => {
@@ -14,5 +15,19 @@ describe('dates', () => {
     expect(formatDate('2014-03', 'fil')).toBe('Marso 2014');
     expect(formatDate('2014-03-18', 'fil')).toBe('Marso 18, 2014');
     expect([monthName('2014-03-18', 'fil'), monthName('2014-12', 'en')]).toEqual(['Marso', 'December']);
+  });
+});
+
+describe('where a line may break', () => {
+  it('breaks a long pair after the stroke, and a case number after its hyphen', () => {
+    expect(pieces('Request for Complaint/Case Information')).toEqual(['Request for Complaint/', 'Case Information']);
+    expect(pieces('HALIMBAWA-0140')).toEqual(['HALIMBAWA-', '0140']);
+  });
+  it('leaves words, dates, and amounts whole', () => {
+    for (const whole of ['isa-isa', '₱1,500,000', '12/18', 'Marso 18, 2014']) expect(pieces(whole)).toEqual([whole]);
+  });
+  it('loses no letter', () => {
+    const text = 'Desisyon sa HALIMBAWA-0140 at 0141, Complaint/Case, 2009-2011';
+    expect(pieces(text).join('')).toBe(text);
   });
 });

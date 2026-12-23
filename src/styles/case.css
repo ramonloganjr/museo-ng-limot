@@ -1,33 +1,26 @@
-.case-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 2rem; border-bottom: 1.5px solid #17203d; display: grid; gap: 1.2rem; justify-items: start; }
-.case-head h1 { font-size: clamp(min(3rem, 13.5vw), min(13.5vw, 22svh), 13rem); max-width: 8.5em; }
-.case-head__sum { font-size: clamp(1.15rem, 1rem + .6vw, 1.6rem); line-height: 1.45; max-width: 26.4em; }
-.case-head dl { display: grid; gap: .5rem; border-top: var(--line); padding-top: .9rem; width: 100%; }
-.case-head dl div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.case-head dt { flex: 0 1 11rem; }
-.case-head dd { flex: 1 1 13rem; }
-.case-head dt { font-weight: 700; }
+.case { display: grid; gap: var(--s8); }
+.case__facts { display: grid; gap: var(--s5) clamp(2rem, 5vw, 5rem); }
+.case__facts dt { font: var(--type-small); font-weight: 600; color: var(--ink-2); margin-bottom: .15rem; }
+@container page (min-width: 60rem) { .case__facts { grid-template-columns: 5fr 6fr; } }
 
-.sheet { padding: clamp(2.4rem, 5vw, 5rem) var(--gutter) 0; display: grid; gap: 1.2rem; }
-.sheet h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.6rem); }
-.sheet .docket__person:first-child { border-top: var(--line); }
-@media (min-width: 60rem) {
-  .sheet { grid-template-columns: minmax(12rem, 3fr) 9fr; column-gap: 4vw; }
-  .sheet h2 { max-width: 5.5em; }
+/* The kinds of amount stand side by side and are never added together. */
+.money { display: grid; gap: var(--s4); }
+.money__group { display: grid; gap: var(--s5); align-content: start; }
+.money__group h3 { margin-bottom: .2rem; }
+.money__group dl > div { padding-block: var(--s4); border-top: 1px solid var(--hair); }
+.money__group dl > div:last-child { padding-bottom: 0; }
+.money__group dt { font: var(--type-small); color: var(--ink-2); }
+.money__group dl b { display: block; font-size: min(var(--figure-xs), 9cqi); line-height: 1.25; letter-spacing: -.02em; }
+.money__group small { font: var(--type-note); color: var(--ink-2); }
+@container page (min-width: 60rem) {
+  .money__group { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 4vw, 4rem); }
+  .money__group > :not(:first-child) { grid-column: 2; }
+  .money__group dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s6) var(--s8); }
+  .money__group dl > div { padding: 0; border: 0; }
 }
-.money { display: grid; gap: 2rem; }
-.money__group { border-top: var(--line); padding-top: .8rem; }
-.money__group ul { margin-top: .6rem; }
-.money__group li { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.2rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
-/* The amount drops to its own line when it is long, so the label is never squeezed. */
-.money__group li > span { flex: 1 1 45%; }
-.money__group li > small { flex: 1 0 100%; }
-.money__group b { margin-left: auto; text-align: right; font-size: 1.125rem; }
-.money__now { grid-column: 1 / -1; text-align: right; }
-.money small, .facts small { font-size: .9375rem; }
-.money li > :first-child small { display: block; }
-.facts li { padding: .8rem 0; border-top: 1px solid var(--rule); display: grid; gap: .2rem; }
-.facts li:first-child { border-top: var(--line); }
-.facts del { text-decoration-thickness: .1em; }
-.facts ins { text-decoration: none; font-weight: 700; }
-.case-tricks li { max-width: none; border-top: var(--line); padding: .5rem 0 1.1rem; }
-.case-tricks a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: clamp(1.8rem, 1.5rem + 1.4vw, 3rem); }
+
+.says-list li { padding-block: var(--s4); border-top: 1px solid var(--hair); max-width: 40em; }
+.says-list li:first-child { border-top: 0; padding-top: 0; }
+.says-list small { display: block; margin-top: .2rem; font: var(--type-small); color: var(--ink-2); }
+.says-list del { color: var(--ink-2); }
+.says-list ins { text-decoration: none; font-weight: 600; }

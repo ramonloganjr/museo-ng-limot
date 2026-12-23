@@ -1,10 +1,18 @@
 ---
-import '../styles/global.css';
-import archivo from '../assets/fonts/archivo.woff2?url';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/parts.css';
+import '../styles/frame.css';
+import '../styles/print.css';
+import { mark } from '../art/icon.ts';
+import type { IconName } from '../art/icons.ts';
+import inter from '../assets/fonts/inter.woff2?url';
+import Icon from '../components/Icon.astro';
 import { anySample, contentDate, release } from '../data/site.ts';
 import { formatDate } from '../i18n/format.ts';
 import { href, plain, type Lang } from '../i18n/text.ts';
 import { ui } from '../i18n/ui.ts';
+import { token } from '../styles/palette.ts';
 
 interface Props {
   lang: Lang;
@@ -18,28 +26,36 @@ interface Props {
   /** Pages with no records, such as the search page, carry no sample label of their own. */
   isSample?: boolean;
   index?: boolean;
-  /** What the open tab joins onto. */
-  surface?: 'folder' | 'paper' | 'blueprint';
 }
-const { lang, path, title, description, tab, card = 'lobby', isSample = anySample, index = true, surface = 'folder' } = Astro.props;
+const { lang, path, title, description, tab, card = 'lobby', isSample = anySample, index = true } = Astro.props;
 const t = ui(lang);
-const other: Lang = lang === 'fil' ? 'en' : 'fil';
+const fil = lang === 'fil';
+const other: Lang = fil ? 'en' : 'fil';
 const abs = (p: string) => new URL(p, Astro.site).href;
 const full = path === '/' ? `${t('siteName')}: ${plain(title)}` : `${plain(title)} | ${t('siteName')}`;
 const lost = path === '/404/';
 const noindex = release === 'preview' || !index;
-const tabs = [
+const tabs: { id: NonNullable<Props['tab']> & IconName; path: string; name: string }[] = [
   { id: 'room', path: '/silid/', name: t('navRoom') },
   { id: 'life', path: '/panahon/', name: t('navLife') },
   { id: 'clock', path: '/orasan/', name: t('navClock') },
   { id: 'tricks', path: '/paraan/', name: t('navTricks') },
   { id: 'method', path: '/metodo/', name: t('navMethod') },
-] as const;
+];
+const more = [
+  { path: '/metodo/', name: t('navMethod') },
+  { path: '/metodo/pagwawasto/', name: fil ? 'Mga pagwawasto' : 'Corrections' },
+  { path: '/metodo/sagot/', name: fil ? 'Karapatang sumagot' : 'Right of reply' },
+  { path: '/metodo/datos/', name: fil ? 'Kunin ang datos' : 'Get the data' },
+  { path: '/metodo/privacy/', name: 'Privacy' },
+  { path: '/hanap/', name: t('search') },
+];
 const cardUrl = abs(`/cards/${lang}/${card}.png`);
 // The card is labelled by what the card shows, which on a page without records is the lobby's peso.
 const cardAlt = `${(card === 'metodo' ? isSample : anySample) ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
-// Runs before first paint so Lite Mode never starts a font download it does not need.
-const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}catch(e){}var c=navigator.connection;if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){d.documentElement.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${archivo}';d.head.appendChild(p)}})(document)`;
+// Runs before first paint, so Lite Mode never starts a font download it does not need, a phone with little memory never has to blur anything,
+// and a browser that cannot keep pages, as inside some chat apps, leaves no empty place for the save button.
+const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=localStorage.getItem('museo:lite')}catch(e){}var c=n.connection;if(n.deviceMemory<3)r.setAttribute('data-solid','');if(!n.serviceWorker||!window.caches)r.setAttribute('data-nosave','');if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){r.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${inter}';d.head.appendChild(p)}})(document)`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -49,8 +65,8 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
     <title>{full}</title>
     <meta name="description" content={plain(description)} />
     <script is:inline set:html={boot} />
-    <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10162b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={token('canvas')} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={token('canvas', '(prefers-color-scheme: dark)')} media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!lost && <Fragment>
       <link rel="canonical" href={abs(href(path, lang))} />
@@ -64,7 +80,7 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
     <meta name="museo:content-date" content={contentDate} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t('siteName')} />
-    <meta property="og:locale" content={lang === 'fil' ? 'fil_PH' : 'en_PH'} />
+    <meta property="og:locale" content={fil ? 'fil_PH' : 'en_PH'} />
     <meta property="og:title" content={plain(title)} />
     <meta property="og:description" content={`${isSample ? `${t('sampleShort')}. ` : ''}${plain(description)}`} />
     <meta property="og:url" content={abs(href(path, lang))} />
@@ -74,39 +90,37 @@ const boot = `(function(d){var l=null;try{l=localStorage.getItem('museo:lite')}c
     <meta property="og:image:alt" content={cardAlt} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body data-surface={surface}>
+  <body>
     <a class="skip" href="#laman">{t('skip')}</a>
     {isSample && <aside class="sample" aria-label={t('sampleShort')}><p><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</p></aside>}
     <header class="top">
-      <div class="top__row">
-        <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}>{t('siteName')}</a>
-        <a class="top__tool" href={href(lost ? '/' : path, other)} lang={other} hreflang={other}>{t('otherLang')}</a>
-        <button class="top__tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" data-wait><span class="switch"></span>{t('lite')}</button>
-        <span class="hidden" id="lite-hint">{t('liteHint')}</span>
+      <div class="top__in">
+        <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}><svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true" set:html={mark} />{t('siteName')}</a>
+        <nav class="tabs" aria-label={t('navLabel')}>
+          <ul>
+            {tabs.map((x) => <li><a class="tab" href={href(x.path, lang)} aria-current={x.id !== tab ? undefined : x.path === path ? 'page' : 'true'}><Icon name={x.id} />{x.name}</a></li>)}
+          </ul>
+        </nav>
+        <div class="tools">
+          <a class="tool" href={href('/hanap/', lang)} aria-current={path === '/hanap/' ? 'page' : undefined}><Icon name="search" /><span class="hidden">{t('search')}</span></a>
+          <a class="tool" href={href(lost ? '/' : path, other)} lang={other} hreflang={other}><span class="long">{t('otherLang')}</span><span class="short">{other === 'en' ? 'EN' : 'FIL'}<span class="hidden"> {t('otherLang')}</span></span></a>
+          <button class="tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" data-wait>{t('lite')}<span class="switch"></span></button>
+          <span class="hidden" id="lite-hint">{t('liteHint')}</span>
+        </div>
       </div>
-      <nav class="tabs" aria-label={t('navLabel')}>
-        {tabs.map((x) => <a class="tab" data-to={x.id} href={href(x.path, lang)} aria-current={x.id !== tab ? undefined : x.path === path ? 'page' : 'true'}>{x.name}</a>)}
-      </nav>
     </header>
     <main id="laman" data-pagefind-body={index ? '' : undefined} data-pagefind-meta={index ? 'title[data-title]' : undefined} data-title={index ? plain(title) : undefined}><slot /></main>
     <footer class="foot">
-      <div>
-        <p><strong>{t('siteLine')}.</strong></p>
-        <p>{t('scope')}</p>
-      </div>
-      <div>
-        <ul>
-          <li><a href={href('/metodo/', lang)}>{t('navMethod')}</a></li>
-          <li><a href={href('/metodo/pagwawasto/', lang)}>{lang === 'fil' ? 'Mga pagwawasto' : 'Corrections'}</a></li>
-          <li><a href={href('/metodo/sagot/', lang)}>{lang === 'fil' ? 'Karapatang sumagot' : 'Right of reply'}</a></li>
-          <li><a href={href('/metodo/datos/', lang)}>{lang === 'fil' ? 'Kunin ang datos' : 'Get the data'}</a></li>
-          <li><a href={href('/metodo/privacy/', lang)}>Privacy</a></li>
-          <li><a href={href('/hanap/', lang)}>{t('search')}</a></li>
-        </ul>
-        <p class="label">{t('contentDate')}: {formatDate(contentDate, lang)}</p>
+      <div class="foot__in">
+        <div class="foot__about">
+          <p><strong>{t('siteLine')}.</strong></p>
+          <p class="meta">{t('scope')}</p>
+        </div>
+        <ul>{more.map((x) => <li><a href={href(x.path, lang)}>{x.name}</a></li>)}</ul>
+        <p class="note foot__date">{t('contentDate')}: {formatDate(contentDate, lang)}</p>
       </div>
     </footer>
-    <div class="notice on-folder" id="notice" role="status" data-offline={`${t('offline')} ${formatDate(contentDate, lang)}.`} data-updated={t('updated')} data-reload={t('reload')}></div>
+    <div class="notice" id="notice" role="status" data-offline={`${t('offline')} ${formatDate(contentDate, lang)}.`} data-updated={t('updated')} data-reload={t('reload')}></div>
     <script>
       import '../scripts/site.ts';
     </script>

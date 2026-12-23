@@ -6,9 +6,10 @@ const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 const fil = lang === 'fil';
 const now = yearOf(today);
 const decades = Array.from({ length: Math.floor((now - 1950) / 10) + 1 }, (_, i) => 1950 + i * 10).map((d) => ({ d, n: published.filter((f) => f.case.era === `${d}s`).length }));
+const most = Math.max(1, ...decades.map((x) => x.n));
 ---
-<table class="tally">
+<table class="table tally">
   <caption class="hidden">{fil ? 'Bilang ng kaso sa museo bawat dekada' : 'Number of cases in the museum per decade'}</caption>
   <thead><tr><th scope="col">{fil ? 'Dekada' : 'Decade'}</th><th scope="col">{fil ? 'Kaso' : 'Cases'}</th><td></td></tr></thead>
-  <tbody>{decades.map(({ d, n }) => <tr><th scope="row">{d}s</th><td>{n}</td><td aria-hidden="true">{'/'.repeat(n)}</td></tr>)}</tbody>
+  <tbody>{decades.map(({ d, n }) => <tr><th scope="row">{d}s</th><td>{n}</td><td aria-hidden="true"><svg class="tally__bar" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width={(n / most) * 100} height="8" /></svg></td></tr>)}</tbody>
 </table>

@@ -1,0 +1,20 @@
+---
+/** A page that has nothing to show, says why, and offers the next step. */
+import type { IconName } from '../art/icons.ts';
+import Icon from './Icon.astro';
+interface Props { icon: IconName; title: string; lines: string[] }
+const { icon, title, lines } = Astro.props;
+---
+<section class="empty">
+  <span class="tile"><Icon name={icon} /></span>
+  <h1>{title}</h1>
+  {lines.map((x) => <p class="lede">{x}</p>)}
+  <slot />
+</section>
+<style is:global>
+  .empty { display: grid; justify-items: start; gap: var(--s4); max-width: 42rem; padding-block: clamp(1rem, 6svh, 5rem); }
+  .empty .tile { width: 3.5rem; height: 3.5rem; border-radius: var(--r-m); margin-bottom: var(--s2); }
+  .empty .tile .icon { width: 1.75rem; height: 1.75rem; }
+  .empty h2 { margin-block: var(--s6) var(--s3); }
+  .empty [data-kept], .empty .group { width: 100%; }
+</style>

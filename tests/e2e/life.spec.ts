@@ -48,6 +48,16 @@ test('amounts are shown by type, with no grand total', async ({ page }) => {
   await expect(page.locator('.sums')).toContainText('unknown amount');
 });
 
+test('what an amount means is always written under it, never squeezed in beside it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'it sets its own widths');
+  await page.goto('/panahon/1998/');
+  const beside: number[] = [];
+  for (let width = 280; width <= 1560; width += 40) {
+    await page.setViewportSize({ width, height: 900 });
+    if (await page.locator('.sums > div').evaluateAll((rows) => rows.some((r) => { const [note, sum] = ['.sums__note', '.figure'].map((c) => r.querySelector(c)?.getBoundingClientRect()); return note && sum && note.top < sum.bottom - 2; }))) beside.push(width);
+  }
+  expect(beside).toEqual([]);
+});
 test('a year with no cases says so without claiming nothing happened', async ({ page }) => {
   await page.goto('/en/panahon/2026/');
   await expect(page.locator('.life__sum')).toContainText('That does not mean nothing happened');

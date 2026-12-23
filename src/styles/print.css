@@ -1,0 +1,44 @@
+/**
+ * Paper. What only works on a screen is left out, what was folded away is open,
+ * and nothing is cut where the cut would change its meaning: a charge is never parted from its result.
+ */
+@media print {
+  /* Ten points for a reader who never changed the size of their text, and larger for one who did. */
+  :root { font-size: 83.33%; --fill: #ffffff; --fill-2: #ffffff; --tint: #ffffff; --hair: #999999; --section: 2.5rem; --gutter: 0rem; }
+  /* A sheet can be printed while a drawing is still moving. It always gets the finished one. */
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .skip, .tabs, .tools, .notice, .save, .btn, .head__back, .foot ul, .way__boxes, .receipt__guess, .receipt summary { display: none; }
+  /* An arrow says "tap here", and a tall line is there for a thumb. */
+  .drawer__sign, .icon--next, .row > .icon:last-child, .room__go, .choice > .icon { display: none; }
+  .go, .open, .row, .drawer > summary { min-height: 0; padding: 0; margin-block: 0; }
+  .row, .room { min-height: 0; padding-block: .4rem; }
+
+  /* A grid that is cut by the end of a sheet can print one part over another. A plain flow cannot. */
+  body, main, main > .part, .ways__in, .rcase, .money, .money__group, .scene, .scene__say, .docket, .person__in, .charges, .receipts > div, .receipt, .hall, .book, .memo { display: block; min-height: 0; }
+  /* Letters are smaller on paper, but every page keeps its plain layout: a size of `normal` answers no `@container page`. */
+  main { container-type: normal; padding-top: 1rem; }
+  /* The room that the tab bar takes on a phone is not needed here, and the footer is two lines under a rule. */
+  body { padding-bottom: 0; }
+  .foot { margin-top: var(--s8); padding: var(--s3) 0 0; border-top: 1px solid var(--hair); }
+  .foot__in { gap: var(--s2); }
+  main > * + *, main > astro-island > * { margin-top: var(--section); }
+  main > .head { margin-bottom: 0; }
+  .part > * + *, .rcase > * + *, .money > * + *, .money__group > * + *, .drawer__in > * + *, .scene > * + *, .scene__say > * + *, .person__in > * + *, .ways__in > * + *, .docket > * + *, .receipts > div > * + *, .receipt > * + *, .hall > * + *, .memo > * + * { margin-top: var(--s5); }
+  .top { position: relative; }
+  .top::before { background: none; border: 0; }
+
+  /* A card is a grey area on a screen. Grey areas are not printed, so on paper it is a line and what follows it. */
+  .card { padding: var(--s4) 0 0; border-top: 2px solid var(--ink); border-radius: 0; }
+  .drawer > .drawer__in { display: block; padding: var(--s2) 0 0; }
+  .remark, .panel, .five, .plate { margin-inline: 0; padding: 0; }
+
+  h1, h2, h3, summary, .rcase__head, .person__who, .leaf__name, .money__group > :first-child { break-after: avoid; }
+  .charge, .person__who, dl > div, .source, .refs > li, .stamp, .step, .slot, .foot, .remark, .row, .lane, .deed, .way, .five, .receipt, .letter, .level, .leaf__scene, tr, figure { break-inside: avoid; }
+
+  /* The address is the useful part of a link that leaves the museum. */
+  .five .btn { display: block; border: 0; background: none; color: var(--link); text-align: left; }
+  .five .btn .icon { display: none; }
+  .five .btn::after, .source a[href^='http']::after { content: ': ' attr(href); font-weight: 400; }
+}
+/* On its own, because a browser that does not know this name drops the whole rule it stands in. */
+@media print { .drawer::details-content { content-visibility: visible; } }

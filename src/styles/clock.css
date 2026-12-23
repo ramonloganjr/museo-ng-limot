@@ -1,38 +1,39 @@
-/* Almost nothing on the page but the count. */
-.clock { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 7vw, 8rem); display: grid; align-content: space-between; gap: 2rem; min-height: min(86svh, 80rem); }
-.clock h1 { display: grid; font-size: inherit; line-height: 1; }
-.clock__n { font-size: clamp(min(6rem, 44vw), min(45vw, 68svh), 78rem); line-height: .8; margin-left: -.03em; letter-spacing: -.01em; padding-bottom: .1em; }
-.clock__what { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 4.4rem); max-width: 14em; margin-top: 1.1rem; }
-.clock > p { justify-self: end; max-width: 19.5em; }
+/** Orasan ng Hustisya. One number, and then one line per case on a shared scale of years. */
+.clock { display: grid; gap: var(--s6); align-content: center; min-height: min(78svh, 46rem); }
+.clock h1 { display: grid; gap: var(--s2); font: inherit; letter-spacing: inherit; }
+/* A number may never break across lines: "4,66" is a different fact. It is sized by the screen, for as many digits as it has. */
+.clock__n { --fit: 33vw; font-size: min(var(--fit), 25rem, 56svh); line-height: .82; letter-spacing: -.055em; margin-left: -.04em; padding-bottom: .13em; white-space: nowrap; }
+.clock__n[data-long] { --fit: 27vw; }
+.clock__what { font: var(--type-hero); letter-spacing: var(--track-hero); max-width: 13em; text-wrap: balance; }
+/* In Lite Mode the font is unknown, so the count is sized for the widest one. */
+:root[data-lite] .clock__n { --fit: 27vw; letter-spacing: -.03em; }
+:root[data-lite] .clock__n[data-long] { --fit: 22vw; }
 
-.cards { padding: 0 var(--gutter); }
-.cards > p { margin-top: .8rem; }
-.scale { margin-top: 2.4rem; }
-.scale svg { width: 100%; height: .6rem; fill: currentColor; }
-.scale p { display: flex; justify-content: space-between; max-width: none; }
-.card { max-width: none; padding: 1.2rem 0 2rem; border-top: var(--line); display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: end; }
-.card h3 a { color: inherit; display: inline-flex; align-items: center; min-height: var(--tap); }
-.card__days { text-align: right; }
-.card__days b { font-size: clamp(min(2.6rem, 14vw), 2rem + 3.4vw, 6.4rem); line-height: .86; }
-/* A line per case, every one as wide as the scale above it, so the same year sits at the same place in each row. */
-.card__line { grid-column: 1 / -1; position: relative; height: 1.5rem; }
-.card__line svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.lanes { container-type: inline-size; overflow-x: clip; }
+.scale { margin-top: var(--s10); }
+.scale p { display: flex; justify-content: space-between; max-width: none; padding-bottom: var(--s1); font-variant-numeric: tabular-nums; }
+.scale svg { width: 100%; height: .5rem; fill: var(--edge); }
+.lane { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2) var(--s4); align-items: end; padding-block: var(--s5) var(--s8); border-top: 1px solid var(--hair); }
+.lane h3 a { display: inline-flex; align-items: center; min-height: var(--tap); color: inherit; text-decoration: none; }
+.lane h3 a:hover { text-decoration: underline; }
+.lane__days { max-width: none; text-align: right; font: var(--type-small); color: var(--ink-2); }
+.lane__days b { font-size: min(var(--figure-m), 19cqi); line-height: 1; white-space: nowrap; color: var(--ink); margin-right: .06em; }
+/* Every line is as wide as the scale above it, so the same year sits at the same place in each row. */
+.lane__line { --bar-colour: var(--ink-2); grid-column: 1 / -1; position: relative; height: 1.5rem; }
+.lane[data-running] .lane__line { --bar-colour: var(--link); }
+.lane__line svg { width: 100%; height: 100%; fill: var(--bar-colour); }
+.lane__tick { fill: var(--fill-2); }
 /* An open clock runs off the edge of the page. The extra piece lies outside the scale. A border, because high-contrast mode hides backgrounds. */
-.card[data-running] .card__line::after { content: ''; position: absolute; left: 100%; top: .5rem; width: var(--gutter); border-top: .5rem solid; }
-.card__tick { fill: var(--rule); }
-.punch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 2.4rem; }
-.punch div { display: flex; gap: .7rem; }
-.punch dt { font-weight: 700; }
-.card__state { grid-column: 1 / -1; display: grid; gap: .3rem; }
-@media (min-width: 60rem) {
-  .cards > ol { margin-top: .4rem; }
-  .card { grid-template-columns: 5fr 5fr auto; }
-  .card h3 { align-self: center; }
-  .card__days { grid-column: 3; grid-row: 1; }
-  .punch { grid-column: 1; align-self: start; }
-  .card__state { grid-column: 2 / -1; }
+.lane[data-running] .lane__line::after { content: ''; position: absolute; left: 100%; top: .5rem; width: calc((100cqi - 100%) / 2); border-top: .5rem solid var(--bar-colour); }
+.punch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s6); font: var(--type-small); font-variant-numeric: tabular-nums; }
+.punch div { display: flex; align-items: baseline; gap: .5rem; }
+.punch dt { flex: none; padding: .1rem .4rem; border-radius: .375rem; background: var(--fill-2); font: 600 .75rem/1.3 var(--font); letter-spacing: .02em; }
+.lane__state { grid-column: 1 / -1; display: grid; gap: var(--s1); }
+@container page (max-width: 15.5rem) { .lane { grid-template-columns: minmax(0, 1fr); } .lane__days { text-align: left; } }
+@container page (min-width: 60rem) {
+  .punch { grid-column: 1; align-self: start; padding-top: .15rem; }
+  .lane { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5rem); }
+  .lane__state { grid-column: 2; }
 }
-
-/* A number may never break across lines: "4,66" is a different fact. In Lite Mode the font is unknown, so the count is sized for the widest one. */
-.clock__n, .card__days b { white-space: nowrap; }
-:root[data-lite] .clock__n { font-family: system-ui, sans-serif; font-size: min(33vw, 48svh); }
+@media (forced-colors: active) { .lane__line svg, .scale svg { fill: CanvasText; } .lane__tick { opacity: .4; } }
+@media print { .clock { min-height: 0; } .clock__n { font-size: 9rem; } }

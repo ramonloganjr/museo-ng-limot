@@ -1,25 +1,29 @@
-/* An index printed by frequency, like the back of a book that keeps losing the same argument. */
-.tricks-head { padding: clamp(1.8rem, 5vw, 5rem) var(--gutter) 1.8rem; border-bottom: 1.5px solid #17203d; display: grid; gap: 1rem; }
-.tricks-head h1 { max-width: 7em; }
-/* On a narrow phone the Filipino title is within a hair of one line. Two lines from the start, or it re-wraps when our font lands. */
-@media (max-width: 23rem) { .tricks-head h1 { max-width: 6.7em; } }
-.index { padding: 0 var(--gutter); }
-.trick { max-width: none; padding: clamp(1.4rem, 3vw, 3rem) 0; border-bottom: var(--line); display: grid; gap: 1rem; scroll-margin-top: 1rem; }
-.trick h2 { overflow-wrap: normal; hyphens: manual; }
-.trick h2 a { display: inline-block; padding-block: max(0px, (var(--tap) - 1em) / 2); color: inherit; text-decoration-thickness: .05em; text-underline-offset: .1em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-.trick h2 a:hover { text-decoration-color: currentColor; }
-.trick[data-size='1'] h2 { font-size: clamp(min(2rem, 9vw), 8.5vw, 4.2rem); }
-.trick[data-size='2'] h2 { font-size: clamp(min(2.7rem, 12vw), 12vw, 7.4rem); }
-.trick[data-size='3'] h2 { font-size: clamp(min(3.3rem, 14.5vw), 14.5vw, 10.5rem); }
-.trick[data-size='4'] h2 { font-size: clamp(min(4rem, 18.5vw), 18.5vw, 15rem); line-height: .94; }
-.trick:target h2 { text-decoration: underline; text-decoration-color: var(--folder); text-decoration-thickness: .12em; }
-.trick__plain { font-size: 1.1875rem; font-weight: 600; max-width: 18.4em; }
-.trick h3 { font: 600 .9375rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; margin-bottom: .3rem; }
-.trick__signs li { padding: .45rem 0 .45rem 2rem; border-top: 1px solid var(--rule); position: relative; }
-.trick__signs li::before { content: ''; position: absolute; left: 0; top: .72rem; width: 1.05rem; height: 1.05rem; border: var(--line); }
-.trick__cases a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.index__note { padding: 1.6rem var(--gutter) 0; font-weight: 600; }
-@media (min-width: 60rem) {
-  .trick { grid-template-columns: 5fr 4.5fr 3.5fr; column-gap: 3vw; }
-  .trick h2 { grid-column: 1 / -1; }
+/** Mga paraan. One card per trick, the most used one first and widest. */
+.tricks { display: grid; gap: var(--s4); }
+.trick { container-type: inline-size; display: grid; gap: var(--s5); align-content: start; }
+.trick:target { box-shadow: 0 0 0 3px var(--link); }
+.trick__what { display: grid; gap: var(--s2); justify-items: start; }
+.trick__often { display: grid; gap: var(--s2); }
+.often { width: 100%; height: .375rem; border-radius: 1rem; fill: var(--fill-2); }
+.often__n { fill: var(--link); }
+.trick__list { display: grid; gap: var(--s2); align-content: start; }
+.trick__list h3 { font: var(--type-strong); }
+.trick__list li { display: flex; gap: .6rem; }
+.trick__list li > .icon { margin-top: .2rem; color: var(--ink-2); }
+@container page (min-width: 48rem) {
+  .tricks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trick:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); grid-template-rows: 1fr auto auto; }
+  .trick:first-child > .diagram { grid-row: 1 / -1; }
+  .trick:first-child > :not(.diagram) { grid-column: 2; }
+  .trick:first-child > .trick__what { align-self: end; }
+  .trick:first-child h2 { font: var(--type-title); letter-spacing: var(--track-title); }
 }
+@container page (min-width: 72rem) {
+  .tricks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .trick { grid-column: span 2; }
+  /* A last row with two cards left fills the width instead of leaving a hole. */
+  .trick:nth-last-child(2):nth-child(3n + 2), .trick:last-child:nth-child(3n) { grid-column: span 3; }
+}
+@media (forced-colors: active) { .often { fill: Canvas; outline: 1px solid; } .often__n { fill: Highlight; } }
+/* Two cards across and two down on a sheet, and none is cut by the end of it. */
+@media print { .tricks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s8); } .trick { gap: var(--s3); break-inside: avoid; } .trick > .diagram { width: 60%; } }

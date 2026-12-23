@@ -4,9 +4,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Page } from '@playwright/test';
-import sharp from 'sharp';
 import { packEntries, START } from '../../src/integrations/pack.ts';
-import { expect, PAGES, sideways, test } from './helpers.ts';
+import { contrast, expect, PAGES, sideways, test } from './helpers.ts';
 
 const VOICES = '/silid/boses-ng-baha/';
 const BINGO = '/silid/palusot-bingo/';
@@ -46,18 +45,26 @@ test.describe('Boses ng Baha', () => {
     await expect(page.locator('.band__go').first()).toBeEnabled();
     for (const band of await page.locator('.band').all()) expect(await band.locator('.band__words li').filter({ visible: true }).count()).toBeGreaterThan(1);
   });
-  test('the part of the title that is under water can still be read', async ({ page }) => {
+  test('every heading and every line under water can be read, down to the floor', async ({ page }) => {
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto(VOICES);
       await page.evaluate(() => document.fonts.ready);
-      const box = (await page.locator('h1').boundingBox())!;
-      const clip = { x: box.x + box.width * .55, y: box.y + box.height * .8, width: box.width * .4, height: box.height * .12 };
-      const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-      const seen = new Map<number, number>();
-      for (let i = 0; i < data.length; i += info.channels) { const c = data.readUIntBE(i, 3); seen.set(c, (seen.get(c) ?? 0) + 1); }
-      const light = [...seen].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255].reduce((sum, v, i) => { const x = v / 255; return sum + [.2126, .7152, .0722][i]! * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, .05));
-      expect(Math.max(...light) / Math.min(...light), colorScheme).toBeGreaterThan(3);
+      const words = await page.locator('.band h2, .band__words li, .tide__floor h2, .tide__floor li').filter({ visible: true }).all();
+      expect(words.length).toBeGreaterThan(12);
+      for (const text of words) expect(await contrast(text), `${colorScheme}: ${(await text.textContent())!.trim().slice(0, 40)}`).toBeGreaterThan(4.5);
+    }
+  });
+  test('the glass bars can still be read over the darkest water', async ({ page }) => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(VOICES);
+      await page.evaluate(() => document.fonts.ready);
+      const tabs = page.locator('.tabs .tab');
+      // The bar sits at the top of a wide screen and at the bottom of a phone, so the floor is brought to wherever it is.
+      const bar = (await tabs.first().boundingBox())!;
+      await page.locator('.tide__floor').evaluate((floor, y) => { const r = floor.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - y); }, bar.y + bar.height / 2);
+      for (const tab of await tabs.all()) expect(await contrast(tab), `${colorScheme}: ${await tab.innerText()}`).toBeGreaterThan(4.5);
     }
   });
   test.describe('without a script', () => {
@@ -180,6 +187,9 @@ test.describe('Classroom Mode', () => {
     await p.goto(pathToFileURL(join(dir, 'museo/tanong/index.html')).href);
     await p.locator('.slip button').click();
     await expect(p.locator('#lahat h2')).toBeInViewport();
+    // Search, the other language, and the Lite switch need the site, so the copy may not offer them.
+    await expect(p.locator('header button, header a[hreflang], a[href*="hanap"]')).toHaveCount(0);
+    for (const bar of ['.top', '.foot']) await expect(p.locator(bar)).not.toContainText('Hanapin');
     expect(missing).toEqual([]);
     await context.close();
     rmSync(dir, { recursive: true, force: true });

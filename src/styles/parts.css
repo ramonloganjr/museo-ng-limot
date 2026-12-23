@@ -1,0 +1,155 @@
+/** The shared parts. A page adds only the layout of its own exhibit. */
+@layer parts {
+  /* One stroke weight at every size: the line is set in the page's units, not the drawing's. */
+  .icon { flex: none; width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: .1rem; stroke-linecap: round; stroke-linejoin: round; }
+  .icon > * { vector-effect: non-scaling-stroke; }
+  .icon--s { width: 1.125rem; height: 1.125rem; }
+
+  /* Buttons. One prominent button per view, quiet ones beside it. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; max-width: 100%; padding: .6rem min(1.375rem, 6vw); border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font: var(--type-strong); letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--fast) linear, scale var(--fast) var(--ease); }
+  .btn:hover { background: var(--accent-2); }
+  .btn:active { scale: .97; }
+  .btn .icon { width: 1.25rem; height: 1.25rem; }
+  .btn > .icon:last-child:not(:first-child) { margin-right: -.25rem; }
+  .btn--quiet { background: var(--fill-2); color: var(--ink); }
+  .btn--quiet:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 9%); }
+  .on-deep .btn:not(.btn--quiet) { background: var(--ink); color: var(--canvas); }
+  .on-deep .btn:not(.btn--quiet):hover { background: color-mix(in srgb, var(--ink), var(--canvas) 11%); }
+  .btn:disabled { opacity: .5; cursor: default; scale: none; }
+
+  /* A link on a line of its own. Always tall enough for a thumb. */
+  .go { display: inline-block; min-height: var(--tap); padding-block: .6rem; font-weight: 500; text-decoration: none; }
+  .go:hover, .open:hover { text-decoration: underline; }
+  /* The arrow follows the last word, wherever the line breaks. */
+  .go .icon, .open .icon { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .15em; vertical-align: -.18em; transition: translate var(--fast) var(--ease); }
+  /* A heading that opens its own page. */
+  /* The target reaches 44px around the line, whatever size the line is, without moving what is above or below it. */
+  .open { --reach: max(0px, (var(--tap) - 1lh) / 2); display: inline-block; min-height: var(--tap); padding-block: var(--reach); margin-block: calc(var(--reach) * -1); color: inherit; text-decoration: none; }
+  .open .icon { width: .82em; height: .82em; vertical-align: -.09em; color: var(--link); }
+  :is(.go, .open):hover .icon--next { translate: .15rem 0; }
+
+  /* Cards and grouped lists. */
+  .card { background: var(--fill); border-radius: var(--r-l); padding: var(--pad); max-width: none; }
+  .group { background: var(--fill); border-radius: var(--r-l); overflow: clip; }
+  .group > li { max-width: none; position: relative; }
+  .group > li + li::before { content: ''; position: absolute; top: 0; inset-inline: var(--inset, var(--pad-s)) 0; border-top: 1px solid var(--hair); }
+  .row { display: flex; align-items: center; gap: .875rem; min-height: 3.25rem; padding: .75rem var(--pad-s); color: var(--ink); text-decoration: none; transition: background-color var(--fast) linear; }
+  .row:hover { background: var(--fill-2); }
+  .row:focus-visible { outline-offset: -3px; border-radius: var(--r-m); }
+  .row__in { flex: 1; display: grid; gap: .1rem; }
+  .row__name { font: var(--type-strong); letter-spacing: -.01em; }
+  .row__more { color: var(--ink-2); font: var(--type-small); }
+  .row > .icon:last-child { width: 1.125rem; height: 1.125rem; color: var(--edge); }
+  .tile { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r-s); background: var(--tint); color: var(--link); }
+
+  /* A disclosure. The same row everywhere: words left, chevron right. */
+  .drawer { background: var(--fill); border-radius: var(--r-m); max-width: none; }
+  /* The radius is set again here: a summary cannot inherit it, because the browser puts a slot of its own in between. */
+  .drawer > summary { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .6rem var(--pad-s); border-radius: var(--r-m); font: var(--type-strong); letter-spacing: -.01em; transition: background-color var(--fast) linear; }
+  .drawer > summary:hover { background: var(--fill-2); }
+  .drawer[open] > summary { border-radius: var(--r-m) var(--r-m) 0 0; }
+  .drawer > summary > .icon { width: 1.25rem; height: 1.25rem; color: var(--ink-2); }
+  .drawer > summary > .drawer__sign { margin-left: auto; transition: rotate var(--calm) var(--ease); }
+  .drawer[open] > summary > .drawer__sign { rotate: 180deg; }
+  .drawer__in { padding: .35rem var(--pad-s) 1.25rem; display: grid; gap: var(--s6); }
+  .card .drawer, .group .drawer { background: var(--fill-2); }
+  .card .drawer > summary:hover, .group .drawer > summary:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 6%); }
+  .drawers { display: grid; gap: var(--s2); }
+  /* The same disclosure on a line of text: no box until it opens. */
+  .drawer.drawer--small { background: none; width: 100%; }
+  .drawer.drawer--small > summary { width: fit-content; min-height: var(--tap); padding: 0; border-radius: .25rem; gap: .4rem; color: var(--link); font: var(--type-small); font-weight: 500; }
+  .drawer.drawer--small > summary:hover { background: none; text-decoration: underline; }
+  .drawer.drawer--small > summary > .drawer__sign { width: 1rem; height: 1rem; color: currentColor; }
+  .drawer.drawer--small > .drawer__in { padding: .25rem 0 .75rem; }
+
+  .source { display: grid; gap: var(--s2); }
+  .source blockquote { font-weight: 600; max-width: var(--measure); }
+  .source ul, .refs { display: grid; gap: var(--s3); }
+  .refs > li { display: flex; gap: .7rem; font: var(--type-small); max-width: 44em; }
+  .refs .icon { width: 1.125rem; height: 1.125rem; margin-top: .1rem; color: var(--ink-2); }
+  .refs b { display: block; }
+  .refs span { color: var(--ink-2); }
+
+  /* A legal status. Word, icon, and frame all differ, and the colour never does. No outcome is drawn larger or louder than another. */
+  .stamp { display: inline-grid; grid-template-columns: auto 1fr; gap: 0 .7rem; align-items: center; width: fit-content; max-width: 100%; padding: .6rem 1rem .65rem .75rem; color: var(--ink); background: var(--raised); border: 1.5px solid var(--edge); border-radius: var(--r-s); }
+  .stamp .icon { grid-row: 1 / 3; width: 1.625rem; height: 1.625rem; }
+  .stamp b { font: var(--type-strong); letter-spacing: -.01em; }
+  .stamp span { font: var(--type-note); letter-spacing: 0; color: var(--ink-2); }
+  .stamp[data-status='accused'] { border-style: dashed; }
+  .stamp[data-status='convicted'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .stamp[data-status='acquitted'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); border-radius: var(--r-pill); padding-inline: 1.1rem 1.5rem; }
+  .stamp[data-status='dismissed'] { border-color: var(--ink); box-shadow: inset 0 1px 0 0 var(--ink), inset 0 -1px 0 0 var(--ink); border-inline-color: transparent; border-radius: 0; }
+  .finality { display: flex; align-items: center; gap: .4rem; font: var(--type-small); color: var(--ink-2); }
+  .finality .icon { width: 1.0625rem; height: 1.0625rem; }
+
+  /* A short remark set apart from the text around it. */
+  .remark { display: flex; gap: .875rem; padding: 1rem var(--pad-s); border-radius: var(--r-m); background: var(--tint); max-width: 44rem; }
+  .remark > .icon { margin-top: .1rem; color: var(--link); }
+  .remark strong { display: block; }
+
+  /* Choose one of a few. Works without a script, because the control is a radio button inside its label. */
+  .pick { display: flex; flex-wrap: wrap; gap: var(--s2); max-width: none; }
+  .pick label { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); padding: .45rem 1rem; border-radius: var(--r-pill); background: var(--fill-2); font: var(--type-small); font-weight: 500; cursor: pointer; transition: background-color var(--fast) linear, color var(--fast) linear, scale var(--fast) var(--ease); }
+  .pick label:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 9%); }
+  .pick label:active { scale: .97; }
+  /* The real control fills its label, so a finger exploring with a screen reader finds it where it is seen. */
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick label:has(:checked) { background: var(--accent); color: var(--on-accent); }
+  .on-deep .pick label:has(:checked) { background: var(--ink); color: var(--canvas); }
+  .pick label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+
+  .field { display: block; width: 100%; min-height: 3rem; padding: .7rem 1rem; border: 1px solid var(--edge); border-radius: var(--r-s); background: var(--raised); color: var(--ink); font: var(--type-body); transition: border-color var(--fast) linear, box-shadow var(--fast) linear; }
+  .field::placeholder { color: var(--ink-2); opacity: 1; }
+  .field:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; border-radius: var(--r-s); }
+  .field[aria-invalid='true'] { border-color: var(--alert); box-shadow: inset 0 0 0 1px var(--alert); }
+  /* A promise about the visitor's data, always with the same shield. */
+  .promise { display: flex; gap: .5rem; font: var(--type-note); letter-spacing: 0; color: var(--ink-2); }
+  .wrong { display: flex; align-items: center; gap: .4rem; color: var(--alert); font: var(--type-small); font-weight: 500; }
+
+  .table { width: 100%; font: var(--type-small); font-variant-numeric: tabular-nums; }
+  .table th, .table td { padding: .8rem .75rem .8rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--hair); }
+  .table thead th { font: var(--type-note); color: var(--ink-2); font-weight: 600; padding-block: .4rem; }
+  .table tbody tr:last-child > * { border-bottom: 0; }
+
+  /* The top of every page: where you are, what this is, and what you can do with the whole of it. */
+  .head { display: grid; justify-items: start; gap: var(--s4); }
+  main > .head { margin-bottom: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem) - var(--section)); }
+  .head__back { display: inline-flex; align-items: center; gap: .15rem; min-height: var(--tap); margin: -.6rem 0 -.75rem -.35rem; padding-right: .5rem; font: var(--type-small); font-weight: 500; text-decoration: none; }
+  .head__back:hover { text-decoration: underline; }
+  .head__back .icon { width: 1.25rem; height: 1.25rem; }
+  .head h1 { max-width: 15em; }
+  .head__do { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: var(--s1); max-width: none; }
+
+  /* A heading and what it introduces. Side by side when there is room. */
+  .part { display: grid; gap: var(--s5); align-content: start; }
+  .part > h2 { max-width: 16em; }
+  @container page (min-width: 60rem) {
+    .part--split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 clamp(2rem, 5vw, 5rem); }
+    .part--split > :first-child { grid-row: 1 / span 9; }
+    .part--split > :not(:first-child) { grid-column: 2; }
+    .part--split > :nth-child(n + 3) { margin-top: var(--s5); }
+  }
+
+  /* Paragraphs one after another, with their links. */
+  .prose { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+  /* A sum written out in words. */
+  .sum { padding: 1rem var(--pad-s); border-radius: var(--r-m); background: var(--fill); font: var(--type-strong); max-width: none; }
+
+  /* A tinted panel: the one place on a page where the visitor is asked to do something. */
+  .panel { display: grid; gap: var(--s3); align-content: start; padding: var(--pad-l); border-radius: var(--r-xl); background: var(--tint); }
+
+  /* A panel of its own colour. It reaches both edges of a phone and is a rounded sheet on a wide screen. */
+  .plate { margin-inline: calc(var(--gutter) * -1); padding: clamp(1.75rem, 1.2rem + 2.6vw, 4rem) var(--gutter); }
+  @container page (min-width: 48rem) { .plate { margin-inline: 0; padding-inline: clamp(1.75rem, 1rem + 2.6vw, 4rem); border-radius: var(--r-xl); } }
+
+  .verified strong { color: var(--caution); }
+
+  /* Very large text on a small screen. The words take the whole width, and what only decorates them steps aside. */
+  @container page (max-width: 15.5rem) {
+    :is(.row, .room, .way__rooms a) > .tile, .row > .icon:last-child, .drawer > summary > .icon:not(.drawer__sign) { display: none; }
+    .row { flex-wrap: wrap; }
+    .row > .row__more { flex: 1 0 100%; }
+    .stamp { grid-template-columns: minmax(0, 1fr); }
+    .stamp .icon { grid-row: auto; }
+  }
+}

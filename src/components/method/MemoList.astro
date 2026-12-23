@@ -1,0 +1,20 @@
+---
+/** The memos, in reading order. A memo page lists the others at its end. */
+import { getCollection } from 'astro:content';
+import { isIcon } from '../../art/icons.ts';
+import { href, type Lang } from '../../i18n/text.ts';
+import Icon from '../Icon.astro';
+interface Props { lang: Lang; except?: string }
+const { lang, except } = Astro.props;
+const memos = (await getCollection('method', (m) => m.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order)
+  .map((m) => ({ ...m.data, slug: m.id.split('/')[1]! })).filter((m) => m.slug !== except);
+---
+<ul class="group memos">
+  {memos.map((m) => (
+    <li><a class="row" href={href(`/metodo/${m.slug}/`, lang)}>
+      <span class="tile"><Icon name={isIcon(m.slug) ? m.slug : 'document'} /></span>
+      <span class="row__in"><span class="row__name">{m.subject}</span><span class="row__more">{m.summary}</span></span>
+      <Icon name="next" />
+    </a></li>
+  ))}
+</ul>

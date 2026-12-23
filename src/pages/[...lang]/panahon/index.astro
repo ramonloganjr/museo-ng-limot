@@ -2,6 +2,8 @@
 import '../../../styles/life.css';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
 import Ledger from '../../../components/life/Ledger.tsx';
+import { ledgerMarks } from '../../../components/life/marks.ts';
+import PageHead from '../../../components/PageHead.astro';
 import { lifetimeCases, today, yearOf } from '../../../data/site.ts';
 import { langPaths, type Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
@@ -12,10 +14,7 @@ const fil = lang === 'fil';
 <Base lang={lang} path="/panahon/" tab="life" card="panahon"
   title={fil ? 'Sa Panahon Mo' : 'In Your Lifetime'}
   description={fil ? 'Ilagay ang taon ng kapanganakan mo. Tingnan kung ilang taon ka nang mangyari ang bawat kaso.' : 'Enter your year of birth. See how old you were when each case happened.'}>
-  <div class="sheet-head on-folder life-head" data-from="life">
-    <h1>{fil ? 'Ilang taon ka noon?' : 'How old were you then?'}</h1>
-    <p>{fil ? 'May libro ang museo ng mga taon at mga kaso. Blangko ang isang hanay: ang edad mo.' : 'The museum keeps a book of years and cases. One column is blank: your age.'}</p>
-  </div>
-  <Ledger client:load lang={lang} cases={lifetimeCases(lang)} thisYear={yearOf(today)} />
+  <PageHead lang={lang} back={null} title={fil ? 'Ilang taon ka noon?' : 'How old were you then?'} lede={fil ? 'May libro ang museo ng mga taon at mga kaso. Blangko ang isang hanay: ang edad mo.' : 'The museum keeps a book of years and cases. One column is blank: your age.'} />
+  <Ledger client:load lang={lang} cases={lifetimeCases(lang)} marks={ledgerMarks} thisYear={yearOf(today)} />
   <FiveMinutes id="ombudsman-info" lang={lang} />
 </Base>

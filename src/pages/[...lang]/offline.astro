@@ -1,22 +1,23 @@
 ---
 /** Shown when there is no signal and this page was never opened before. */
 import { langPaths, type Lang } from '../../i18n/text.ts';
-import OutCard from '../../components/OutCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 ---
-<Base lang={lang} path="/offline/" index={false} isSample={false} surface="paper" title={fil ? 'Walang signal' : 'No signal'} description={fil ? 'Hindi pa naka-save ang pahinang ito.' : 'This page is not saved yet.'}>
-  <OutCard title={fil ? 'Wala pa sa phone mo ang pahinang ito' : 'This page is not on your phone yet'} rows={fil
-    ? [{ name: 'Dahilan', text: 'Walang signal, at hindi mo pa ito nabuksan dati.' }, { name: 'Balik', text: 'Pag may signal na.' }]
-    : [{ name: 'Reason', text: 'There is no signal, and you have not opened this page before.' }, { name: 'Due back', text: 'When the signal returns.' }]}>
-    <button class="plainbtn" type="button" data-again hidden>{fil ? 'Subukan ulit' : 'Try again'}</button>
+<Base lang={lang} path="/offline/" index={false} isSample={false} title={fil ? 'Walang signal' : 'No signal'} description={fil ? 'Hindi pa naka-save ang pahinang ito.' : 'This page is not saved yet.'}>
+  <EmptyState icon="offline" title={fil ? 'Wala pa sa phone mo ang pahinang ito' : 'This page is not on your phone yet'} lines={fil
+    ? ['Walang signal, at hindi mo pa ito nabuksan dati. Subukan ulit pag may signal na.']
+    : ['There is no signal, and you have not opened this page before. Try again when the signal returns.']}>
+    <button class="btn" type="button" data-again hidden><Icon name="again" />{fil ? 'Subukan ulit' : 'Try again'}</button>
     <div data-kept hidden>
       <h2>{fil ? 'Nasa phone mo na' : 'Already on your phone'}</h2>
-      <ul class="toc"></ul>
+      <ul class="group"></ul>
     </div>
-  </OutCard>
+  </EmptyState>
 </Base>
 <script>
   // The worker shows this page at the address that was asked for, so trying again means loading that address again.
@@ -43,7 +44,9 @@ const fil = lang === 'fil';
     for (const [path, title] of seen) {
       const a = document.createElement('a');
       a.href = path;
+      a.className = 'row';
       const words = document.createElement('span');
+      words.className = 'row__name';
       words.textContent = title;
       a.append(words);
       const li = document.createElement('li');

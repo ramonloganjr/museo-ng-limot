@@ -4,4 +4,4 @@ import type { Lang } from '../../i18n/text.ts';
 import { SOURCE_TYPE } from '../../i18n/ui.ts';
 const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 ---
-<ol class="rank">{SOURCE_TYPES.map((t) => <li>{SOURCE_TYPE[t][lang]}</li>)}</ol>
+<ol class="rank card">{SOURCE_TYPES.map((t) => <li>{SOURCE_TYPE[t][lang]}</li>)}</ol>

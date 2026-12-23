@@ -14,17 +14,17 @@ const withoutHas = (page: Page) => page.route(/\.css$/, async (r) => { const res
 
 async function filters(page: Page) {
   await page.goto(LEDGER);
-  const all = await page.locator('.slip').count();
-  await expect(shown(page, '.slip')).toHaveCount(all);
+  const all = await page.locator('.charge').count();
+  await expect(shown(page, '.charge')).toHaveCount(all);
   let sum = 0;
   for (const status of ['accused', 'charged', 'convicted', 'acquitted', 'dismissed']) {
     const thumb = page.locator('.thumb', { has: page.locator(`[value=${status}]`) });
     await thumb.click();
-    const said = digits((await thumb.locator('.typed').textContent())!.split(' ')[0]!);
-    await expect(shown(page, '.slip'), status).toHaveCount(said);
-    await expect(shown(page, `.slip[data-r=${status}]`), status).toHaveCount(said);
+    const said = digits((await thumb.locator('.thumb__n').textContent())!.split(' ')[0]!);
+    await expect(shown(page, '.charge'), status).toHaveCount(said);
+    await expect(shown(page, `.charge[data-r=${status}]`), status).toHaveCount(said);
     // Nobody is reduced to the result that was filtered for.
-    for (const who of await shown(page, '.who').all()) await expect(who.locator('.who__tally')).toBeVisible();
+    for (const person of await shown(page, '.person').all()) await expect(person.locator('.person__tally')).toBeVisible();
     await expect(shown(page, '.reg__none')).toHaveCount(said ? 0 : 1);
     sum += said;
   }
@@ -32,8 +32,8 @@ async function filters(page: Page) {
   for (const status of ['any', 'accused', 'charged', 'convicted', 'acquitted', 'dismissed']) for (const end of ['any', 'final', 'open']) {
     await page.locator('.thumb', { has: page.locator(`[name=r][value=${status}]`) }).click();
     await page.locator('.thumb', { has: page.locator(`[name=e][value=${end}]`) }).click();
-    const want = await page.locator(`.slip${status === 'any' ? '' : `[data-r=${status}]`}${end === 'any' ? '' : `[data-e=${end}]`}`).count();
-    await expect(shown(page, '.slip'), `${status} and ${end}`).toHaveCount(want);
+    const want = await page.locator(`.charge${status === 'any' ? '' : `[data-r=${status}]`}${end === 'any' ? '' : `[data-e=${end}]`}`).count();
+    await expect(shown(page, '.charge'), `${status} and ${end}`).toHaveCount(want);
     await expect(shown(page, '.reg__none'), `${status} and ${end}`).toHaveCount(want ? 0 : 1);
   }
 }
@@ -63,7 +63,7 @@ test.describe('without a script', () => {
     const all = await roads(page);
     expect(new Set(all.map((r) => r.at(-1))).size).toBe(5);
     for (const r of all) expect(r.length, r.join(' > ')).toBeGreaterThanOrEqual(3);
-    await shown(page, '.after__go .pull').click();
+    await shown(page, '.after__go .btn').click();
     await expect(shown(page, '.leaf h2')).toHaveText('Ang sobre');
   });
   test('a choice is a plain link, and Back undoes it', async ({ page }) => {
@@ -78,7 +78,7 @@ test.describe('without a script', () => {
     await page.goto(RECEIPTS);
     for (const r of await page.locator('.receipt').all()) {
       await r.locator('summary').click();
-      const prices = (await r.locator('dd.cut').allTextContents()).map(digits);
+      const prices = (await r.locator('dd.figure').allTextContents()).map(digits);
       expect(prices[1]!).toBeGreaterThan(prices[0]!);
       expect(await r.locator('.receipt__refs a, .receipt__refs li').count()).toBeGreaterThanOrEqual(2);
     }
@@ -109,7 +109,7 @@ test.describe('without a script', () => {
     await expect(shown(page, '.level__made')).toHaveCount(await page.locator('.level__made').count());
     await page.goto(LEDGER);
     await expect(page.locator('.thumbs')).toBeHidden();
-    await expect(shown(page, '.slip')).toHaveCount(await page.locator('.slip').count());
+    await expect(shown(page, '.charge')).toHaveCount(await page.locator('.charge').count());
   });
 });
 
@@ -142,6 +142,16 @@ test('a guess is put into words, and is not kept anywhere', async ({ page }) => 
   expect(new URL(page.url()).search + new URL(page.url()).hash).toBe('');
 });
 
+test('the numbers on the ruler are always in the picture, on a folded phone and with very large text', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'it sets its own sizes');
+  await page.goto(STORY);
+  for (const [width, height, zoom] of [[280, 653, 100], [280, 653, 200], [360, 740, 200], [844, 390, 100], [2560, 1440, 200]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate((z) => { document.documentElement.style.fontSize = `${z}%`; }, zoom);
+    const cut = await page.locator('.flood').first().evaluate((svg) => { const r = svg.getBoundingClientRect(); return [...svg.querySelectorAll('.flood__mark')].filter((m) => { const q = m.getBoundingClientRect(); return q.left < r.left || q.top < r.top; }).length; });
+    expect(cut, `${width} by ${height} at ${zoom}% text`).toBe(0);
+  }
+});
 test('the river ends exactly where the printed picture has it, on every page of every road', async ({ page }) => {
   test.slow();
   const picture = () => shown(page, '.leaf .flood').evaluate((s) => [...s.querySelectorAll('[data-water], [data-wall-shape], [data-steel-shape]')].map((e) => e.getAttribute('d')));
@@ -238,22 +248,22 @@ for (const path of [RECEIPTS, STORY]) test(`${path} loads no motion code in Lite
 });
 test('every room in the museum ends with one thing to do in five minutes', async ({ page }) => {
   await page.goto('/silid/');
-  const rooms = await page.locator('a.folder, .folder a').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
+  const rooms = await page.locator('a.room').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
   expect(rooms).toHaveLength(13);
   for (const path of [...rooms, '/panahon/1998/', '/paraan/', TRICK]) {
     await page.goto(path);
     await expect(page.locator('.five'), path).toHaveCount(1);
-    await expect(page.locator('.five a.pull'), path).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('.five a.btn'), path).toHaveAttribute('href', /^https:\/\//);
   }
 });
 test('drawings stay visible in high-contrast themes, light and dark', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' });
     await page.goto(TRICK);
-    // Ink on white paper: the ink may not turn into the paper's colour.
-    expect(await page.locator('.diagram').evaluate((e) => getComputedStyle(e).color), colorScheme).toBe('rgb(23, 32, 61)');
+    // Dark ink on pale paper: the ink may not turn into the paper's colour.
+    expect(await page.locator('.diagram').evaluate((e) => getComputedStyle(e).color), colorScheme).toBe('rgb(29, 29, 31)');
     await page.goto(WING);
     // Pale ink: the sheet behind it stays dark.
-    expect(await page.locator('.level__draw').first().evaluate((e) => getComputedStyle(e).backgroundColor), colorScheme).toBe('rgb(23, 32, 61)');
+    expect(await page.locator('.level__draw').first().evaluate((e) => getComputedStyle(e).backgroundColor), colorScheme).toBe('rgb(20, 36, 92)');
   }
 });

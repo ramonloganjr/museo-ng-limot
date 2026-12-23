@@ -1,42 +1,37 @@
-/* A gamebook under a cut through the river. The picture runs the full width, and the words sit on the bank below it. */
-.intro { padding: clamp(1.4rem, 3.4vw, 3.4rem) var(--gutter) clamp(1.4rem, 3vw, 3rem); display: grid; gap: 1rem 5vw; }
-.intro h1 { font-size: clamp(2.7rem, 1.5rem + 6.4vw, 8.4rem); line-height: .94; }
-.intro div { display: grid; gap: .7rem; align-content: end; justify-items: start; }
-.intro__lead { font-size: 1.125rem; font-weight: 600; max-width: 21.8em; }
-
+/** Ikaw ang Engineer. A picture of the river, what happened, and what you do about it. */
+.book { display: grid; gap: var(--s8); }
+.leaf { display: grid; gap: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); }
 .leaf:focus { outline: none; }
-.leaf__scene { border-block: 1.5px solid var(--ink); }
-.flood { display: block; width: 100%; max-width: none; height: max(min(15rem, 66vw), 27.78vw); max-height: max(62svh, 10rem); }
-.flood__water { fill: var(--carbon); fill-opacity: .86; }
-.flood__bank { fill: var(--folder); stroke: var(--ink); stroke-width: 2.5; }
-.flood__house, .flood__wall { fill: var(--bond); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
-.flood__palm, .flood__gauge, .flood__steel { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
-.flood__steel { stroke-width: 2; }
-.flood__plan { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 7; }
-.flood__rain { fill: none; stroke: var(--ink); stroke-width: 1.6; opacity: .38; }
-.flood__mark { font: 800 24px var(--narrow); font-stretch: 70%; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
-.leaf__scene figcaption { padding: .6rem var(--gutter); border-top: 1.5px solid var(--ink); background: var(--folder); color: #17203d; }
+.leaf__scene { container-type: inline-size; overflow: clip; border-radius: var(--r-xl); background: var(--fill); }
+.leaf__scene figcaption { max-width: none; padding: .85rem var(--pad) 1rem; border-top: 1px solid var(--hair); }
 
-.leaf__text { padding: clamp(1.4rem, 3vw, 3rem) var(--gutter) 0; display: grid; gap: 1rem 5vw; }
-.leaf__name { display: grid; gap: .4rem; align-content: start; }
-.leaf__body { display: grid; gap: .9rem; font-size: 1.125rem; }
+/* Never so tall for its width that the numbers on the ruler fall outside the picture. */
+.flood { display: block; width: 100%; max-width: none; height: clamp(min(13rem, 66cqi), 27.78cqi, 24rem); max-height: max(48svh, 10rem); background: var(--fill); }
+.flood__water { fill: var(--link); fill-opacity: .88; }
+.flood__bank { fill: var(--fill-2); stroke: var(--ink); stroke-width: 2; }
+.flood__house, .flood__wall { fill: var(--raised); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.flood__palm, .flood__gauge, .flood__steel { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.flood__plan { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 7; }
+.flood__rain { fill: none; stroke: var(--ink-2); stroke-width: 1.4; opacity: .45; }
+.flood__mark { font: 700 21px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--fill); stroke-width: 6px; }
 
-.choices { margin-top: clamp(1.6rem, 3vw, 3rem); border-block: var(--line); display: grid; }
-.choice { display: flex; flex-wrap: wrap; align-items: center; min-height: 5.4rem; padding: 1rem var(--gutter); color: var(--ink); text-decoration: none; }
-.choice + .choice { border-top: var(--line); }
-.choice .cut { font-size: clamp(1.7rem, 1.4rem + 1.5vw, 3rem); text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; max-width: 16em; }
-.choice:hover, .choice:focus-visible { background: var(--folder); color: #17203d; }
-.choice:focus-visible { outline-color: #17203d; outline-offset: -6px; }
+.leaf__text { display: grid; gap: var(--s4) clamp(2rem, 5vw, 5rem); }
+.leaf__name { display: grid; gap: var(--s1); align-content: start; }
 
-.after { padding: clamp(1.8rem, 4vw, 4rem) var(--gutter) 0; display: grid; gap: 1.6rem; }
-.after__meaning { font-size: 1.25rem; font-weight: 700; max-width: 19.5em; }
-.after__go { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2.4rem; }
-.after__go a:not(.pull) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .3em; min-height: var(--tap); }
+/* Every choice is the same size and the same colour. The page does not hint at the right one. */
+.choices { display: grid; gap: var(--s3); }
+.choice { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; padding: 1rem var(--pad-s); border-radius: var(--r-l); background: var(--tint); color: var(--ink); font: var(--type-sub); letter-spacing: var(--track-sub); text-decoration: none; transition: background-color var(--fast) linear, scale var(--calm) var(--ease); }
+.choice .icon { color: var(--link); transition: translate var(--fast) var(--ease); }
+.choice:hover { background: color-mix(in srgb, var(--tint), var(--accent) 12%); }
+.choice:hover .icon { translate: .2rem 0; }
+.choice:active { scale: .985; }
+.choice:focus-visible { border-radius: var(--r-l); }
 
-.book__note { padding: 2rem var(--gutter) 0; }
+.after { display: grid; gap: var(--s6); }
+.after__go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
 
 /* One page at a time. A browser that cannot do this, and a printer, get the whole book with page numbers to turn to. */
-.leaf + .leaf { margin-top: 5rem; }
+.leaf + .leaf { margin-top: var(--s16); }
 @supports selector(:has(a)) {
   @media screen {
     .book:has(.leaf:target) .leaf:not(:target), .book:not(:has(.leaf:target)) .leaf ~ .leaf { display: none; }
@@ -44,13 +39,12 @@
     .leaf__turn { display: none; }
   }
 }
-@media (min-width: 60rem) {
-  .intro { grid-template-columns: 7fr 5fr; }
-  .leaf__text { grid-template-columns: 5fr 7fr; }
-  .leaf__name h2 { font-size: clamp(3rem, 4.6vw, 6.4rem); }
-  .choices { grid-template-columns: 1fr 1fr; }
-  .choice { min-height: 9rem; }
-  .choice + .choice { border-top: 0; border-left: var(--line); }
-  .choices:has(.choice:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@container page (min-width: 60rem) {
+  .leaf__text { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .leaf__name h2 { font: var(--type-title); letter-spacing: var(--track-title); }
+  .choices { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .choice { min-height: 6.5rem; padding-inline: 1.5rem; }
 }
-@media (forced-colors: active) { .flood { forced-color-adjust: none; } }
+@media (forced-colors: active) { .flood { forced-color-adjust: none; } .choice { border: 1px solid; } }
+/* Two pages of the story on a sheet, and neither is cut. */
+@media print { .leaf { gap: var(--s3); break-inside: avoid; } .leaf + .leaf { margin-top: var(--s8); } .leaf__scene { border-radius: 0; } .leaf__scene figcaption { padding: .3rem 0 0; border: 0; } .flood { width: 74%; height: auto; max-height: none; aspect-ratio: 3.6; } .choices { display: block; } .choice { min-height: 0; padding: .3rem 0; font: var(--type-strong); } }

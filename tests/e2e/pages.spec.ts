@@ -17,39 +17,72 @@ for (const path of PAGES) {
     const levels = await page.locator('h1,h2,h3,h4').evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
     levels.forEach((l, i) => i && expect(l - levels[i - 1]!, `heading ${i + 1} of ${path}`).toBeLessThanOrEqual(1));
 
-    // A squeezed column can stack a word one letter per line without ever overflowing.
-    const stacked = () => page.evaluate(() => {
+    // A squeezed column can stack a word one letter per line, and a card can cut a word off, and the page never scrolls sideways.
+    const lost = () => page.evaluate(() => {
       const bad: string[] = [];
+      const edges = new Map<Element, [left: number, right: number]>();
+      /** How far to the left and right a word inside this element can be seen. */
+      const seen = (e: Element | null): [number, number] => {
+        if (!e) return [0, document.documentElement.clientWidth];
+        const known = edges.get(e);
+        if (known) return known;
+        const { overflowX, position } = getComputedStyle(e);
+        let edge = /auto|scroll/.test(overflowX) ? [-Infinity, Infinity] as [number, number] : seen(position === 'fixed' ? null : e.parentElement);
+        if (/clip|hidden/.test(overflowX)) { const r = e.getBoundingClientRect(); edge = [Math.max(edge[0], r.left), Math.min(edge[1], r.right)]; }
+        edges.set(e, edge);
+        return edge;
+      };
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n = walk.nextNode(); n; n = walk.nextNode()) {
         const text = n.textContent!.trim();
-        if (text.length < 5 || !n.parentElement!.checkVisibility() || n.parentElement!.closest('.hidden, svg, script, style')) continue;
+        if (!text || !n.parentElement!.checkVisibility({ visibilityProperty: true }) || n.parentElement!.closest('.hidden, .skip, svg, script, style')) continue;
         const range = document.createRange();
-        // "4,66" on one line and "2" on the next is a different fact.
-        for (const m of n.textContent!.matchAll(/₱?\d[\d,.]*\d/g)) {
+        range.selectNodeContents(n);
+        const [left, right] = seen(n.parentElement);
+        if ([...range.getClientRects()].some((r) => r.left < left - 1.5 || r.right > right + 1.5)) bad.push(`"${text.slice(0, 30)}" is cut off`);
+        // "4,66" on one line and "2" on the next is a different fact. A word of six letters fits on any line, so one that is broken was squeezed.
+        for (const m of n.parentElement!.closest('code') ? [] : n.textContent!.matchAll(/₱?\d[\d,.]*\d|(?<![\p{L}\p{N}])\p{L}{2,6}(?![\p{L}\p{N}])/gu)) {
           range.setStart(n, m.index);
           range.setEnd(n, m.index + m[0].length);
-          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`the number ${m[0]} is broken`);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`"${m[0]}" is broken`);
         }
+        if (text.length < 5) continue;
         range.selectNodeContents(n);
         const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
         if (lines > 1 && text.length / lines < 3) bad.push(`"${text.slice(0, 30)}" on ${lines} lines`);
       }
       return bad;
     });
-    // 280 is a folded phone. 320 is a 1280px window at 400% zoom.
-    const widths = info.project.name === 'phone' ? [280, 320, 360, 600] : [768, 1024, 1440, 2560, 3840];
+    // 280 and 344 are the outer screens of folding phones. 320 is a 1280px window at 400% zoom.
+    const widths = info.project.name === 'phone' ? [280, 320, 344, 360, 412, 600] : [768, 820, 1024, 1180, 1440, 2560, 3840];
     for (const width of widths) {
       await page.setViewportSize({ width, height: width === 320 ? 256 : 800 });
       expect(await sideways(page), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
-      expect(await stacked(), `squeezed words at ${width}px`).toEqual([]);
+      expect(await lost(), `lost words at ${width}px`).toEqual([]);
     }
     await page.setViewportSize(info.project.use.viewport!);
-    // Text at twice the size, on the narrowest phone we test for it.
-    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    expect(await sideways(page), 'sideways scroll with 200% text').toBeLessThanOrEqual(0);
-    expect(await stacked(), 'squeezed words with 200% text').toEqual([]);
-    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    // Everything that folds out is open from here on, because what is inside it has to work too.
+    await page.locator('details').evaluateAll((all) => all.forEach((d) => { (d as HTMLDetailsElement).open = true; }));
+    // Text at twice the size. Then the same before Inter lands, when a font the phone already has stands in for it.
+    const style = (css: Record<string, string>) => page.locator('html').evaluate((e, css) => Object.entries(css).forEach(([k, v]) => e.style.setProperty(k, v)), css);
+    await style({ 'font-size': '200%' });
+    for (const state of ['in Inter', 'before Inter lands']) {
+      if (state !== 'in Inter') await style({ '--font': "'Museo Arial', 'Museo Roboto', sans-serif", '--font-display': "'Museo Arial Display', 'Museo Roboto Display', sans-serif" });
+      // A tablet too. It has room for two columns of normal letters, and not for two of these.
+      for (const width of info.project.name === 'phone' ? [360] : [768, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await sideways(page), `sideways scroll at ${width}px with 200% text ${state}`).toBeLessThanOrEqual(0);
+        expect(await lost(), `lost words at ${width}px with 200% text ${state}`).toEqual([]);
+      }
+    }
+    await page.setViewportSize(info.project.use.viewport!);
+    await style({ 'font-size': '', '--font': '', '--font-display': '' });
+    // The same from the browser's own setting, which moves every breakpoint too.
+    const browser = await page.context().newCDPSession(page);
+    await browser.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    expect(await sideways(page), 'sideways scroll when the browser is set to large text').toBeLessThanOrEqual(0);
+    expect(await lost(), 'lost words when the browser is set to large text').toEqual([]);
+    await browser.send('Page.setFontSizes', { fontSizes: { standard: 16 } });
 
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -59,17 +92,77 @@ for (const path of PAGES) {
   });
 }
 
-test('every control is at least 44 pixels tall on a phone', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone');
-  const small: string[] = [];
+for (const [language, there] of [['Filipino', (p: string) => !p.startsWith('/en/')], ['English', (p: string) => p.startsWith('/en/')]] as const) {
+  test(`every control is at least 44 pixels tall on a phone, in ${language}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone');
+    const small: string[] = [];
+    for (const path of PAGES.filter(there)) {
+      await page.goto(path);
+      small.push(...(await page.locator('a, button, input, textarea, summary').evaluateAll((els, path) => els
+        // A link inside a sentence may be as tall as its line. A link that is the whole paragraph is a button in all but name.
+        .filter((e) => {
+          const sentence = e.closest('p, .memo li');
+          return e.checkVisibility() && !e.matches('.skip') && (!e.closest('p, dd, .source, .memo li') || sentence?.textContent!.trim() === e.textContent!.trim());
+        })
+        .map((e) => ({ e, r: e.getBoundingClientRect() }))
+        .filter(({ r }) => r.height > 0 && r.height < 43.5)
+        .map(({ e, r }) => `${path} ${e.tagName} "${e.textContent?.trim().slice(0, 30)}" ${Math.round(r.height)}px`), path)));
+    }
+    expect(small).toEqual([]);
+  });
+}
+
+test('the page you are on has a line in the bar, not only a colour', async ({ page }) => {
+  for (const [path, place] of [['/paraan/', '.tab'], ['/silid/magkano-dapat/', '.tab'], ['/en/kaso/binhing-hindi-dumating/', '.tab'], ['/hanap/', '.tool']] as const) {
+    await page.goto(path);
+    const marks = await page.locator(place).evaluateAll((all) => all.map((e) => { const line = getComputedStyle(e, '::after'); return { here: e.hasAttribute('aria-current'), line: line.content !== 'none' && parseFloat(line.borderTopWidth) >= 2 }; }));
+    expect(marks.filter((m) => m.here), path).toHaveLength(1);
+    expect(marks.filter((m) => m.here !== m.line), path).toEqual([]);
+  }
+});
+
+test('paper gets the plain layout, however wide the sheet is', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one printer is enough');
+  await page.setViewportSize({ width: 1300, height: 900 });
+  // On a wide screen each of these stands beside something else.
+  for (const [path, part] of [['/nasaan-na-sila/', '.reg__list'], ['/metodo/privacy/', '.memo > p:not(.memo__by)'], ['/kaso/binhing-hindi-dumating/', '.money__group dl']] as const) {
+    await page.emulateMedia({ media: 'screen' });
+    await page.goto(path);
+    const from = () => page.locator(part).first().evaluate((e) => e.getBoundingClientRect().left - e.closest('main')!.getBoundingClientRect().left);
+    expect(await from(), `${path} on a screen`).toBeGreaterThan(300);
+    await page.emulateMedia({ media: 'print' });
+    expect(await from(), `${path} on paper`).toBeLessThan(40);
+  }
+});
+
+test('on paper every word can be read, nothing is wider than the sheet, and no button is printed', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one printer is enough');
+  // An A4 sheet between its margins, printed by someone whose screen is dark.
+  await page.setViewportSize({ width: 703, height: 1000 });
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  const bad: string[] = [];
   for (const path of PAGES.filter((p) => !p.startsWith('/en/'))) {
     await page.goto(path);
-    small.push(...(await page.locator('a, button, input, textarea, summary').evaluateAll((els, path) => els
-      // A link inside a sentence may be as tall as its line. A link that is the whole paragraph is a button in all but name.
-      .filter((e) => e.checkVisibility() && !e.matches('.skip') && (!e.closest('p, dd, .sums, .source, .typed') || (e.closest('p') && e.closest('p')!.textContent!.trim() === e.textContent!.trim())))
-      .map((e) => ({ e, r: e.getBoundingClientRect() }))
-      .filter(({ r }) => r.height > 0 && r.height < 43.5)
-      .map(({ e, r }) => `${path} ${e.tagName} "${e.textContent?.trim().slice(0, 30)}" ${Math.round(r.height)}px`), path)));
+    bad.push(...(await page.evaluate(() => {
+      const found: string[] = [];
+      const light = (css: string) => (css.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number).reduce((sum, v, i) => { const x = v / 255; return sum + [.2126, .7152, .0722][i]! * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, .05);
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const box = n.parentElement!;
+        if (!n.textContent!.trim() || box.closest('svg, script, style, template, .hidden') || !box.checkVisibility()) continue;
+        // Printers leave out grey areas, so the ground is always white.
+        if (1.05 / light(getComputedStyle(box).color) < 4.5) found.push(`"${n.textContent!.trim().slice(0, 30)}" is too pale`);
+      }
+      for (const e of document.querySelectorAll('button, .btn')) if (e.checkVisibility() && !e.closest('.five')) found.push(`the button "${e.textContent!.trim()}"`);
+      if (document.getAnimations().some((a) => a.playState === 'running')) found.push('something still moves');
+      return [...new Set(found)];
+    })).map((what) => `${path} ${what}`));
+    if (await sideways(page) > 0) bad.push(`${path} is wider than the sheet`);
   }
-  expect(small).toEqual([]);
+  expect(bad).toEqual([]);
+  // Only the drawers that the reader opened are printed. With none open, their heading is not printed either.
+  await page.goto('/tanong/');
+  await expect(page.locator('#lahat')).toBeHidden();
+  await page.locator('#lahat .drawers > .drawer').first().evaluate((d) => { (d as HTMLDetailsElement).open = true; });
+  await expect(page.locator('#lahat')).toBeVisible();
 });

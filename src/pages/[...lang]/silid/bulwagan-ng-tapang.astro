@@ -1,18 +1,21 @@
 ---
 /**
- * Hall of Courage. One verb per person, as wide as the hall, and beside it the work itself drawn from the record's own count.
+ * Hall of Courage. One verb per person, and under it the work itself, drawn from the record's own count.
  * The data format has no name field for a private person, so a witness cannot be named here even by mistake.
  */
 import '../../../styles/courage.css';
 import { layout, MARKS, MARK } from '../../../art/deeds.ts';
+import Drawer from '../../../components/Drawer.astro';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
 import Refs from '../../../components/Refs.astro';
 import SaveRoom from '../../../components/SaveRoom.astro';
 import T from '../../../components/T.astro';
 import { chargeState } from '../../../data/legal.ts';
 import { deeds } from '../../../data/site.ts';
 import { howMany } from '../../../i18n/format.ts';
-import { href, langPaths, plain, type Lang } from '../../../i18n/text.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
 import { ROLE, tally } from '../../../i18n/ui.ts';
 import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = () => (deeds.length ? langPaths() : []);
@@ -22,44 +25,44 @@ const halls = deeds.map(({ d, f }) => ({ d, f, ends: tally(f.charges.map((c) => 
 const used = [...new Set(deeds.map(({ d }) => d.drawing.mark))];
 const last = halls.length;
 ---
-<Base lang={lang} path="/silid/bulwagan-ng-tapang/" tab="room" card="bulwagan-ng-tapang" surface="paper"
+<Base lang={lang} path="/silid/bulwagan-ng-tapang/" tab="room" card="bulwagan-ng-tapang"
   title={fil ? 'Bulwagan ng Tapang' : 'Hall of Courage'}
   description={fil ? `${last} tao na hindi pumikit: ${halls.map(({ d }) => d.verb.fil.toLowerCase()).join(', ')}.` : `${howMany(last, 'person', 'people')} who did not look away: they ${halls.map(({ d }) => d.verb.en.toLowerCase()).join(', ')}.`}>
-  <svg class="hall__ink" width="0" height="0" aria-hidden="true" focusable="false"><defs>{used.flatMap((m) => (['part', 'rest'] as const).map((k) => <pattern id={`m-${m}-${k}`} width={MARK} height={MARK} patternUnits="userSpaceOnUse"><g class="mark" set:html={MARKS[m][k]} /></pattern>))}</defs></svg>
-  <div class="hall sheet-head" data-from="room">
-    <header class="hall__head">
-      <h1>{fil ? 'Bulwagan ng Tapang' : 'Hall of Courage'}</h1>
-      <p>{fil ? `${last} tao na hindi pumikit.` : `${howMany(last, 'person', 'people')} who did not look away.`}</p>
-    </header>
+  <PageHead lang={lang} title={fil ? 'Bulwagan ng Tapang' : 'Hall of Courage'} lede={fil ? `${last} tao na hindi pumikit.` : `${howMany(last, 'person', 'people')} who did not look away.`}>
+    <SaveRoom path="/silid/bulwagan-ng-tapang/" lang={lang} />
+  </PageHead>
+  <div class="hall">
+    <svg class="hall__ink" width="0" height="0" aria-hidden="true" focusable="false"><defs>{used.flatMap((m) => (['part', 'rest'] as const).map((k) => <pattern id={`m-${m}-${k}`} width={MARK} height={MARK} patternUnits="userSpaceOnUse"><g class="mark" set:html={MARKS[m][k]} /></pattern>))}</defs></svg>
     {halls.map(({ d, f, art, ends }) => (
-      <section class="deed" aria-labelledby={d.id}>
-        <h2 id={d.id}><b class="deed__verb" data-len={d.verb[lang].length}>{d.verb[lang]}</b> <span><T text={d.did} lang={lang} /></span></h2>
-        <figure class="deed__work">
-          <svg viewBox={art.box} aria-hidden="true" focusable="false">
-            {art.part.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#m-${d.drawing.mark}-part)`} />)}
-            {art.rest.map((r) => <rect class={art.part.length ? 'deed__rest' : undefined} x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#m-${d.drawing.mark}-rest)`} />)}
-          </svg>
-          <figcaption><T text={d.drawing.caption} lang={lang} /></figcaption>
-        </figure>
-        <div class="deed__say">
-          <p class="deed__who"><strong>{d.who.kind === 'public-official' ? d.who.name : <T text={d.who.called} lang={lang} />}</strong> {d.who.kind === 'public-official' ? <T text={d.who.office} lang={lang} /> : ROLE[d.role][lang]}</p>
-          {d.story.map((s) => <p><T text={s} lang={lang} /></p>)}
-          <p class="deed__cost"><strong>{fil ? 'Ang naging kapalit' : 'What it cost'}:</strong> {d.cost ? <T text={d.cost} lang={lang} /> : fil ? 'walang nakasulat sa rekord.' : 'the record does not say.'}</p>
-          {d.attribution && <p><T text={d.attribution} lang={lang} />.</p>}
-          <p class="deed__case"><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a> {ends}</p>
-          <details class="drawer"><summary><span>{fil ? 'Buksan ang pinagmulan' : 'Open the source'}<span class="hidden">: {plain(d.verb[lang])}</span></span></summary><div class="drawer__in source"><Refs refs={d.sourceRefs} lang={lang} /></div></details>
+      <section class="card deed" aria-labelledby={d.id}>
+        <div class="deed__in">
+          <h2 id={d.id}><b class="figure deed__verb" data-len={d.verb[lang].length}>{d.verb[lang]}</b> <span><T text={d.did} lang={lang} /></span></h2>
+          <figure class="deed__work">
+            <svg viewBox={art.box} aria-hidden="true" focusable="false">
+              {art.part.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#m-${d.drawing.mark}-part)`} />)}
+              {art.rest.map((r) => <rect class={art.part.length ? 'deed__rest' : undefined} x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#m-${d.drawing.mark}-rest)`} />)}
+            </svg>
+            <figcaption class="meta"><T text={d.drawing.caption} lang={lang} /></figcaption>
+          </figure>
+          <div class="deed__say">
+            <p class="deed__who"><strong>{d.who.kind === 'public-official' ? d.who.name : <T text={d.who.called} lang={lang} />}</strong> <span>{d.who.kind === 'public-official' ? <T text={d.who.office} lang={lang} /> : ROLE[d.role][lang]}</span></p>
+            {d.story.map((s) => <p><T text={s} lang={lang} /></p>)}
+            <p><strong>{fil ? 'Ang naging kapalit' : 'What it cost'}:</strong> {d.cost ? <T text={d.cost} lang={lang} /> : fil ? 'walang nakasulat sa rekord.' : 'the record does not say.'}</p>
+            {d.attribution && <p class="meta"><T text={d.attribution} lang={lang} />.</p>}
+            <p class="deed__case"><a class="go" href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /><Icon name="next" class="icon--next" /></a> <span class="meta">{ends}</span></p>
+            <Drawer lang={lang} icon="document" label={fil ? 'Pinagmulan' : 'Source'} about={d.verb}><div class="drawer__in"><Refs refs={d.sourceRefs} lang={lang} /></div></Drawer>
+          </div>
         </div>
       </section>
     ))}
   </div>
-  <section class="hall__why">
-    <h2>{fil ? 'Bakit walang pangalan ang iba?' : 'Why do some have no name?'}</h2>
-    <div>
+  <section class="part part--split" aria-labelledby="bakit">
+    <h2 id="bakit">{fil ? 'Bakit walang pangalan ang iba?' : 'Why do some have no name?'}</h2>
+    <div class="prose">
       <p>{fil ? 'Opisyal ng gobyerno lang ang pinapangalanan dito. Pribadong tao ang mga saksi at mamamahayag. Trabaho nila ang inilalarawan namin, hindi kung sino sila.' : 'Only public officials are named here. Witnesses and reporters are private people. We describe the work, not who they are.'}</p>
       <p>{fil ? 'May nakasulat na pagpayag ang bawat pribadong tao bago siya ilarawan. Kapag binawi niya ito, tatanggalin namin ang tala.' : 'Every private person agrees in writing before being described. If they withdraw, we remove the entry.'}</p>
       <p>{fil ? 'Hindi tumatanggap ng sumbong ang museo. Kung may alam ka, kumausap muna ng abogadong pinagkakatiwalaan mo, saka ng opisyal na tanggapan.' : 'The museum does not take tips. If you know something, talk first to a lawyer you trust, and then to an official office.'}</p>
-      <p><a href={href('/metodo/pagpili/', lang)}>{fil ? 'Sino ang pinapangalanan ng museo' : 'Who the museum names'}</a></p>
-      <SaveRoom path="/silid/bulwagan-ng-tapang/" lang={lang} />
+      <a class="go" href={href('/metodo/pagpili/', lang)}>{fil ? 'Sino ang pinapangalanan ng museo' : 'Who the museum names'}<Icon name="next" class="icon--next" /></a>
     </div>
   </section>
   <FiveMinutes id="philgeps-bukas" lang={lang} />

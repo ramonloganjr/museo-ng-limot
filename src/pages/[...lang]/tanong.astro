@@ -1,12 +1,15 @@
 ---
 /**
- * Tanong sa Museo. A service window that answers only with cards already printed in the museum.
+ * Tanong sa Museo. A question box that answers only with cards already printed in the museum.
  * Every card is on this page. The script picks one. Without it, the same cards are in the drawers below.
  * The question field has no name, so the browser never puts the question in the address or sends it anywhere.
  */
 import '../../styles/ask.css';
 import AskCard from '../../components/ask/AskCard.astro';
+import Drawer from '../../components/Drawer.astro';
 import FiveMinutes from '../../components/FiveMinutes.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
 import SaveRoom from '../../components/SaveRoom.astro';
 import T from '../../components/T.astro';
 import { SAY } from '../../ask/say.ts';
@@ -26,55 +29,49 @@ const tries = ask!.questions.filter((q) => q.show === lang).flatMap((q) => { con
 const refusals = DECLINES.filter((d) => d !== 'empty');
 const link = (path: string) => (path.startsWith('#') ? path : href(path, lang));
 ---
-<Base lang={lang} path="/tanong/" tab="room" card="tanong" surface="paper"
+<Base lang={lang} path="/tanong/" tab="room" card="tanong"
   title={fil ? 'Tanong sa Museo' : 'Ask the Museum'}
   description={fil ? 'Magtanong. Mga pangungusap lang na nakasulat na sa museo ang isasagot, kasama ang pinagmulan.' : 'Ask a question. The answer is only what the museum has already printed, with its source.'}>
-  <div class="window sheet-head" data-from="room">
-    <div class="window__glass">
-      <h1>{fil ? 'Tanong sa Museo' : 'Ask the Museum'}</h1>
-      <svg class="window__holes" viewBox="0 0 100 100" aria-hidden="true">{[[50, 50], ...Array.from({ length: 6 }, (_, i) => [50 + 20 * Math.cos((i * Math.PI) / 3), 50 + 20 * Math.sin((i * Math.PI) / 3)]), ...Array.from({ length: 12 }, (_, i) => [50 + 40 * Math.cos((i * Math.PI) / 6), 50 + 40 * Math.sin((i * Math.PI) / 6)])].map(([x, y]) => <circle cx={x!.toFixed(1)} cy={y!.toFixed(1)} r="5.4" />)}</svg>
-      <p>{fil ? 'Bukas ang bintana. Walang pila, at walang magsasabing bumalik ka bukas.' : 'The window is open. There is no line, and nobody will tell you to come back tomorrow.'}</p>
-    </div>
-    <div class="window__counter on-folder">
-      <form class="slip" action="#lahat" autocomplete="off">
-        <label for="tanong">{fil ? 'Isulat ang tanong mo' : 'Write your question'}</label>
-        <textarea id="tanong" rows="2" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="pribado"></textarea>
-        <button type="submit">{fil ? 'Iabot' : 'Hand it over'}</button>
-        <p id="pribado">{fil ? 'Nananatili sa phone mo ang tanong. Hindi ito ipinapadala, sinusulat, o itinatago.' : 'Your question stays on your phone. It is not sent, written down, or kept.'}</p>
-      </form>
-      <section class="reply" id="sagot" aria-labelledby="sagot-ulo" hidden>
-        <p class="reply__asked typed">{fil ? 'Tanong' : 'Question'}: <q lang=""></q></p>
-        <h2 id="sagot-ulo" tabindex="-1" data-more={fil ? 'Ito ang mga nakasulat sa museo' : 'This is what the museum has printed'}></h2>
-        <div class="reply__in"></div>
-        <p class="reply__near" hidden>{fil ? 'Pinakamalapit na rekord:' : 'The nearest record:'} <a href="#lahat"></a></p>
-        <p class="reply__again"><a href="#tanong">{fil ? 'Magtanong ulit' : 'Ask another question'}</a></p>
-      </section>
-      <div class="tries">
-        <h2>{fil ? 'Subukan ang mga ito' : 'Try one of these'}</h2>
-        <ul>{tries.map((x) => <li><a href={`#${x.to}`} data-ask>{x.q}</a></li>)}</ul>
-      </div>
+  <PageHead lang={lang} title={fil ? 'Tanong sa Museo' : 'Ask the Museum'} lede={fil ? 'Bukas ang bintana. Walang pila, at walang magsasabing bumalik ka bukas.' : 'The window is open. There is no line, and nobody will tell you to come back tomorrow.'}>
+    <SaveRoom path="/tanong/" lang={lang} />
+  </PageHead>
+  <div class="window">
+    <form class="slip panel" action="#lahat" autocomplete="off">
+      <label for="tanong">{fil ? 'Isulat ang tanong mo' : 'Write your question'}</label>
+      <textarea class="field" id="tanong" rows="2" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="pribado"></textarea>
+      <button class="btn" type="submit">{fil ? 'Iabot' : 'Hand it over'}<Icon name="forward" /></button>
+      <p class="promise" id="pribado"><Icon name="private" class="icon--s" /><span>{fil ? 'Nananatili sa phone mo ang tanong. Hindi ito ipinapadala, sinusulat, o itinatago.' : 'Your question stays on your phone. It is not sent, written down, or kept.'}</span></p>
+    </form>
+    <section class="reply" id="sagot" aria-labelledby="sagot-ulo" hidden>
+      <p class="reply__asked meta">{fil ? 'Tanong' : 'Question'}: <q lang=""></q></p>
+      <h2 id="sagot-ulo" tabindex="-1" data-more={fil ? 'Ito ang mga nakasulat sa museo' : 'This is what the museum has printed'}></h2>
+      <div class="reply__in"></div>
+      <p class="reply__near" hidden>{fil ? 'Pinakamalapit na rekord:' : 'The nearest record:'} <a href="#lahat"></a></p>
+      <p class="reply__again"><a class="btn btn--quiet" href="#tanong"><Icon name="again" />{fil ? 'Magtanong ulit' : 'Ask another question'}</a></p>
+    </section>
+    <div class="tries">
+      <h2>{fil ? 'Subukan ang mga ito' : 'Try one of these'}</h2>
+      <ul>{tries.map((x) => <li><a class="btn btn--quiet" href={`#${x.to}`} data-ask>{x.q}</a></li>)}</ul>
     </div>
   </div>
 
-  <section class="limits">
-    <h2>{fil ? 'Sumasagot ito, o tumatanggi. Hindi ito nanghuhula.' : 'It answers, or it declines. It never guesses.'}</h2>
-    <div>
+  <section class="part part--split" aria-labelledby="hangganan">
+    <h2 id="hangganan">{fil ? 'Sumasagot ito, o tumatanggi. Hindi ito nanghuhula.' : 'It answers, or it declines. It never guesses.'}</h2>
+    <div class="prose">
       <p><strong>{fil ? 'Hindi ito AI.' : 'This is not an AI.'}</strong> {fil ? 'Mga pangungusap na nakasulat na sa museo lang ang binabasa nito.' : 'It only reads out sentences already written in the museum.'}</p>
       <p>{fil ? `Bago ito buksan, kailangan nitong pumasa sa ${formatNumber(ask!.tested)} tanong sa bawat wika. Kasama roon ang mga tanong na pilit itong pinagpaparatang. Kapag may isang mali, sarado ang bintana.` : `Before it opens, it has to pass ${formatNumber(ask!.tested)} questions in each language. They include attempts to make it accuse someone. One wrong answer keeps the window closed.`}</p>
-      <details class="drawer">
-        <summary>{fil ? 'Kailan ito tumatanggi, at bakit' : 'When it declines, and why'}</summary>
+      <Drawer lang={lang} icon="info" label={fil ? 'Kailan ito tumatanggi, at bakit' : 'When it declines, and why'}>
         <dl class="drawer__in refusals">{refusals.map((d) => <div id={`hindi-${d}`}><dt><T text={SAY[d].head} lang={lang} /></dt><dd><T text={SAY[d].why} lang={lang} /></dd></div>)}</dl>
-      </details>
-      <SaveRoom path="/tanong/" lang={lang} />
+      </Drawer>
     </div>
   </section>
 
-  <section class="answers" id="lahat">
-    <h2>{fil ? `Lahat ng ${cards.length} sagot sa bintanang ito` : `All ${cards.length} answers at this window`}</h2>
+  <section class="part" id="lahat" aria-labelledby="lahat-ulo">
+    <h2 id="lahat-ulo">{fil ? `Lahat ng ${cards.length} sagot sa bintanang ito` : `All ${cards.length} answers at this window`}</h2>
     <p>{fil ? 'Kung walang lumabas na sagot sa itaas, buksan ang mga drawer na ito. Ito rin ang mga sagot na lalabas doon.' : 'If no answer came out above, open these drawers. They hold the same answers.'}</p>
-    <div>{groups.map((g) => <details class="drawer" id={g.id}><summary>{g.name} ({g.cards.length})</summary><div class="answers__in">{g.cards.map((c) => <AskCard card={c} lang={lang} />)}</div></details>)}</div>
+    <div class="drawers">{groups.map((g) => <Drawer lang={lang} id={g.id} label={`${g.name} (${g.cards.length})`}><div class="answers">{g.cards.map((c) => <AskCard card={c} lang={lang} />)}</div></Drawer>)}</div>
   </section>
-  <template id="hindi">{DECLINES.map((d) => <div data-decline={d}><h3><T text={SAY[d].head} lang={lang} /></h3><p><T text={SAY[d].why} lang={lang} /></p>{SAY[d].go && <p><a href={link(SAY[d].go.path)}><T text={SAY[d].go.text} lang={lang} /></a></p>}</div>)}</template>
+  <template id="hindi">{DECLINES.map((d) => <div data-decline={d}><h3><T text={SAY[d].head} lang={lang} /></h3><p><T text={SAY[d].why} lang={lang} /></p>{SAY[d].go && <a class="go" href={link(SAY[d].go.path)}><T text={SAY[d].go.text} lang={lang} /><Icon name="next" class="icon--next" /></a>}</div>)}</template>
   <FiveMinutes id="ombudsman-info" lang={lang} />
 </Base>
 <script>import '../../scripts/ask.ts';</script>

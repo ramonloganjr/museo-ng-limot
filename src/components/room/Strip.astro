@@ -1,14 +1,17 @@
 ---
-/** The peso as a ruled strip of manila. Ten columns, ten centavos each. Its width is the amount. */
+/** The peso as a bar. Blue is the money still there, black is the piece this scene is about, grey is what was already gone. */
 import { share } from '../../i18n/format.ts';
-interface Props { from: number; to: number; text: string; loss?: boolean }
-const { from, to, text, loss = false } = Astro.props;
-const size = to - from;
-const place = size >= 0.4 ? 'on' : from >= 0.5 ? 'before' : 'after';
+import type { Lang } from '../../i18n/text.ts';
+interface Props { from: number; to: number; text: string; lang: Lang; loss?: boolean }
+const { from, to, text, lang, loss = false } = Astro.props;
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 ---
-<div class="strip" data-place={place} data-torn={from > 0 ? 'both' : to < 1 ? 'right' : 'none'}>
-  {from > 0 && <svg class="strip__gap" width={pct(from)} height="100%" aria-hidden="true"></svg>}
-  <svg class="strip__piece" width={pct(size)} height="100%" aria-hidden="true"></svg>
-  <p class:list={['strip__num', 'cut', { 'strip__num--loss': loss }]}><span aria-hidden="true">{share(size)}</span><small>{text}</small></p>
+<div class:list={['strip', { 'strip--loss': loss }]}>
+  <p class="strip__num"><b class="figure">{share(to - from)}</b> <span>{text}</span></p>
+  {loss && <p class="strip__left">{lang === 'fil' ? 'Natitira' : 'Left'}: <b>{share(from)}</b></p>}
+  <svg class="strip__bar" width="100%" height="16" aria-hidden="true" focusable="false">
+    <rect class="strip__gone" width="100%" height="100%" />
+    {from > 0 && <rect class="strip__kept" width={pct(from)} height="100%" />}
+    <rect class="strip__piece" x={pct(from)} width={pct(to - from)} height="100%" data-slide={loss ? '' : undefined} />
+  </svg>
 </div>

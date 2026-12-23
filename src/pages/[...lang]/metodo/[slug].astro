@@ -7,10 +7,12 @@ import Corrections from '../../../components/method/Corrections.astro';
 import Coverage from '../../../components/method/Coverage.astro';
 import DataFiles from '../../../components/method/DataFiles.astro';
 import Inflation from '../../../components/method/Inflation.astro';
+import MemoList from '../../../components/method/MemoList.astro';
 import ReplyAddress from '../../../components/method/ReplyAddress.astro';
 import SourceRank from '../../../components/method/SourceRank.astro';
+import PageHead from '../../../components/PageHead.astro';
 import { formatDate } from '../../../i18n/format.ts';
-import { href, type Lang } from '../../../i18n/text.ts';
+import type { Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
 export async function getStaticPaths() {
   return (await getCollection('method')).map((memo) => {
@@ -22,22 +24,16 @@ const { lang, slug, memo } = Astro.props as { lang: Lang; slug: string; memo: Co
 const fil = lang === 'fil';
 const { Content } = await render(memo);
 const m = memo.data;
-const all = (await getCollection('method', (x) => x.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
-const next = all[all.findIndex((x) => x.id === memo.id) + 1];
 const usesRecords = slug === 'pagwawasto' || slug === 'datos' || slug === 'pagpili';
 ---
-<Base lang={lang} path={`/metodo/${slug}/`} tab="method" card="metodo" surface="paper" isSample={usesRecords ? undefined : false} title={m.subject} description={m.summary}>
+<Base lang={lang} path={`/metodo/${slug}/`} tab="method" card="metodo" isSample={usesRecords ? undefined : false} title={m.subject} description={m.summary}>
+  <PageHead lang={lang} back={{ path: '/metodo/', name: fil ? 'Metodo' : 'Method' }} title={m.subject} lede={m.summary} />
   <article class="memo">
-    <header class="memo__head">
-      <p class="memo__kind typed" lang="en">MEMORANDUM {String(m.order).padStart(2, '0')}</p>
-      <dl class="typed">
-        <div><dt>{fil ? 'PARA SA' : 'TO'}</dt><dd>{fil ? 'Lahat ng bumibisita' : 'Every visitor'}</dd></div>
-        <div><dt>{fil ? 'MULA SA' : 'FROM'}</dt><dd>{fil ? 'Mga patnugot ng Museo ng Limot' : 'The editors of Museo ng Limot'}</dd></div>
-        <div><dt>{fil ? 'PETSA' : 'DATE'}</dt><dd><time datetime={m.updated}>{formatDate(m.updated, lang)}</time></dd></div>
-        <div><dt>{fil ? 'PAKSA' : 'SUBJECT'}</dt><dd><h1>{m.subject}</h1></dd></div>
-      </dl>
-    </header>
-    <div class="memo__body"><Content components={{ AmountTypes, ClearMemory, Corrections, Coverage, DataFiles, Inflation, ReplyAddress, SourceRank }} /></div>
-    {next && <p class="memo__next"><a href={href(`/metodo/${next.id.split('/')[1]}/`, lang)}>{fil ? 'Kasunod na memo' : 'Next memo'}: {next.data.subject}</a></p>}
+    <p class="memo__by meta">{fil ? `Memo ${m.order}, mula sa mga patnugot ng Museo ng Limot` : `Memo ${m.order}, from the editors of Museo ng Limot`}.<br /><time datetime={m.updated}>{formatDate(m.updated, lang)}</time></p>
+    <Content components={{ AmountTypes, ClearMemory, Corrections, Coverage, DataFiles, Inflation, ReplyAddress, SourceRank }} />
   </article>
+  <section class="part" aria-labelledby="iba">
+    <h2 id="iba">{fil ? 'Iba pang memo' : 'Other memos'}</h2>
+    <MemoList lang={lang} except={slug} />
+  </section>
 </Base>

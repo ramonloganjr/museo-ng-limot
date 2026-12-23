@@ -1,8 +1,11 @@
 ---
 import type { Text } from '../data/schema.ts';
-import { segments, type Lang } from '../i18n/text.ts';
+import { pieces, segments, type Lang } from '../i18n/text.ts';
 interface Props { text: Text | string; lang: Lang }
 const { text, lang } = Astro.props;
 const parts = segments(typeof text === 'string' ? text : text[lang]);
 ---
-{parts.map((p) => (p.lang && p.lang !== lang ? <span lang={p.lang}>{p.text}</span> : <Fragment>{p.text}</Fragment>))}
+{parts.map((p) => {
+  const text = pieces(p.text).map((x, i) => <Fragment>{i > 0 && <wbr />}{x}</Fragment>);
+  return p.lang && p.lang !== lang ? <span lang={p.lang}>{text}</span> : text;
+})}

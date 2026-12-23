@@ -1,6 +1,8 @@
 ---
 /** One lesson plan, laid out as the form a teacher already knows: field on the left, answer on the right. */
 import '../../../../styles/class.css';
+import Icon from '../../../../components/Icon.astro';
+import PageHead from '../../../../components/PageHead.astro';
 import T from '../../../../components/T.astro';
 import { contentDate, exhibits, lessons } from '../../../../data/site.ts';
 import { formatDate } from '../../../../i18n/format.ts';
@@ -14,48 +16,47 @@ let at = 0;
 const steps = l.steps.map((s) => { const from = at; at += s.minutes; return { ...s, from, to: at }; });
 const min = fil ? 'minuto' : 'minutes';
 ---
-<Base lang={lang} path={`/klase/${l.id}/`} tab="room" card="klase" surface="paper"
+<Base lang={lang} path={`/klase/${l.id}/`} tab="room" card="klase"
   title={plain(l.title[lang])} description={plain(l.question[lang])}>
-  <article class="lesson sheet-head" data-from="room">
-    <header class="lesson__head">
-      <p class="label"><a href={href('/klase/', lang)}>{fil ? 'Klase' : 'Class'}</a> <T text={l.title} lang={lang} />. <T text={l.subject} lang={lang} />, {l.minutes} {min}.</p>
-      <h1><T text={l.question} lang={lang} /></h1>
-    </header>
-    <div class="field">
+  <PageHead lang={lang} title={l.question} back={{ path: '/klase/', name: fil ? 'Klase sa museo' : 'The museum in class' }}>
+    <p class="meta"><T text={l.title} lang={lang} />. <T text={l.subject} lang={lang} />, {l.minutes} {min}.</p>
+  </PageHead>
+  <article class="plan">
+    <section class="plan__part">
       <h2>{fil ? 'Silid' : 'Room'}</h2>
-      <div><p><a class="lesson__room cut" href={href(room.path, lang)}><T text={room.name} lang={lang} /></a></p><p><T text={room.does} lang={lang} /></p></div>
-    </div>
-    <div class="field">
+      <div class="prose"><a class="go plan__room" href={href(room.path, lang)}><T text={room.name} lang={lang} /><Icon name="next" class="icon--next" /></a><p><T text={room.does} lang={lang} /></p></div>
+    </section>
+    <section class="plan__part">
       <h2>{fil ? 'Layunin' : 'Goals'}</h2>
-      <ul>{l.goals.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
-    </div>
-    <div class="field">
+      <ul class="plan__list">{l.goals.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
+    </section>
+    <section class="plan__part">
       <h2>{fil ? 'Kagamitan' : 'Materials'}</h2>
-      <ul>{l.needs.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
-    </div>
-    <div class="field">
+      <ul class="plan__list">{l.needs.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
+    </section>
+    <section class="plan__part">
       <h2>{fil ? 'Pamamaraan' : 'Procedure'}</h2>
       <ol class="steps">
         {steps.map((s) => (
           <li>
             <svg viewBox={`0 0 ${l.minutes} 1`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="steps__all" width={l.minutes} height="1" /><rect class="steps__now" x={s.from} width={s.minutes} height="1" /></svg>
-            <h3><T text={s.name} lang={lang} /> <span class="typed">{s.from}-{s.to}</span><span class="hidden"> {min}</span></h3>
+            <h3><T text={s.name} lang={lang} /> <span class="steps__when">{s.from}-{s.to}</span><span class="hidden"> {min}</span></h3>
             {s.body.map((b) => <p><T text={b} lang={lang} /></p>)}
           </li>
         ))}
       </ol>
-    </div>
-    <div class="field">
+    </section>
+    <section class="plan__part">
       <h2>{fil ? 'Mag-ingat' : 'Take care'}</h2>
-      <ul>{l.care.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
-    </div>
-    <div class="field">
+      <ul class="plan__list">{l.care.map((g) => <li><T text={g} lang={lang} /></li>)}</ul>
+    </section>
+    <section class="plan__part">
       <h2>{fil ? 'Pagtataya' : 'Assessment'}</h2>
-      <div>
+      <div class="prose">
         <p>{fil ? `${l.quiz.length} tanong na may pagpipilian at isang bukás na tanong. Kasya sa isang papel.` : `${l.quiz.length} multiple-choice questions and one open question. It fits on one sheet of paper.`}</p>
-        <p class="program__sheets"><a href={href(`/klase/${l.id}/pagsusulit/`, lang)}>{fil ? 'Buksan ang pagsusulit' : 'Open the quiz'}</a> <a href={href(`/klase/${l.id}/susi/`, lang)}>{fil ? 'Buksan ang susi' : 'Open the answer key'}</a></p>
+        <p class="program__sheets"><a class="btn" href={href(`/klase/${l.id}/pagsusulit/`, lang)}><Icon name="document" />{fil ? 'Buksan ang pagsusulit' : 'Open the quiz'}</a> <a class="btn btn--quiet" href={href(`/klase/${l.id}/susi/`, lang)}><Icon name="right" />{fil ? 'Buksan ang susi' : 'Open the answer key'}</a></p>
       </div>
-    </div>
-    <p class="label lesson__date">{fil ? 'Museo ng Limot. Nilalaman hanggang' : 'Museo ng Limot. Content up to'} {formatDate(contentDate, lang)}. {fil ? 'Hindi pa naitutugma sa opisyal na kurikulum.' : 'Not yet matched to the official curriculum.'}</p>
+    </section>
+    <p class="note plan__date">{fil ? 'Museo ng Limot. Nilalaman hanggang' : 'Museo ng Limot. Content up to'} {formatDate(contentDate, lang)}. {fil ? 'Hindi pa naitutugma sa opisyal na kurikulum.' : 'Not yet matched to the official curriculum.'}</p>
   </article>
 </Base>

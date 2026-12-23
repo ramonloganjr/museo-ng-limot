@@ -27,13 +27,18 @@ export const caseById = (id: string): CaseFile => {
   if (!f) throw new Error(`No case "${id}"`);
   return f;
 };
+/** The part of the money that reached the people it was for, as a fraction. Every drawing of the peso takes its ink from this. */
+export const arrivedShare = (room: (typeof rooms)[number]): number => {
+  const pesos = (id: string) => { const v = caseById(room.caseId).amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
+  return pesos(room.journey.arrived.amountId) / pesos(room.journey.totalAmountId);
+};
 /** What the lobby leads with. Null once an editor withdraws it, and then the lobby opens without a case. */
 export const featured = (() => {
   const { lobby } = content;
   const room = rooms.find((r) => r.id === lobby.roomId);
   if (lobby.status !== 'published' || !room) return null;
   const file = caseById(room.caseId);
-  return { room, file, claim: file.claims.find((c) => c.id === lobby.claimId)! };
+  return { room, file, claim: file.claims.find((c) => c.id === lobby.claimId)!, share: arrivedShare(room) };
 })();
 const sources = new Map([...content.files.flatMap((f) => f.sources), ...content.unitCosts.sources].map((s) => [s.id, s]));
 

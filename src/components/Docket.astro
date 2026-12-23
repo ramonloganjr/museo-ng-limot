@@ -1,56 +1,69 @@
 ---
-/** Outcomes per person, then per charge. There is deliberately no overall label for a person. */
+/**
+ * Outcomes per person, then per charge. There is deliberately no overall label for a person.
+ * The case file and the register both print this, so a charge reads the same wherever it appears.
+ */
 import { chargeState } from '../data/legal.ts';
 import type { CaseFile } from '../data/schema.ts';
 import { formatDate } from '../i18n/format.ts';
 import type { Lang } from '../i18n/text.ts';
-import { STATUS } from '../i18n/ui.ts';
+import { STATUS, tally } from '../i18n/ui.ts';
+import Drawer from './Drawer.astro';
 import Refs from './Refs.astro';
 import Stamp from './Stamp.astro';
 import T from './T.astro';
-interface Props { file: CaseFile; lang: Lang; level?: 'h3' | 'h2' }
-const { file, lang, level: Tag = 'h3' } = Astro.props;
+interface Props { file: CaseFile; lang: Lang; level?: 'h3' | 'h2'; /** Adds the person's full count of results, for a page that can hide some of them. */ counted?: boolean }
+const { file, lang, level: Tag = 'h3', counted = false } = Astro.props;
 const fil = lang === 'fil';
 const people = file.people.map((p) => ({ p, charges: file.charges.filter((c) => c.personId === p.id).map((c) => ({ c, state: chargeState(c, file.outcomes) })) }));
 ---
 <ul class="docket">
   {people.map(({ p, charges }) => (
-    <li class="docket__person">
-      <div class="docket__who">
-        <Tag>{p.name}</Tag>
-        <p><T text={p.role} lang={lang} />, {formatDate(p.roleDates.from, lang)} {fil ? 'hanggang' : 'to'} {p.roleDates.to ? formatDate(p.roleDates.to, lang) : fil ? 'ngayon' : 'present'}</p>
-        {p.reply && <p class="docket__reply"><strong>{fil ? 'Ang sagot' : 'The reply'} ({formatDate(p.reply.date, lang)}):</strong> <T text={p.reply.text} lang={lang} /></p>}
+    <li class="card person">
+      <div class="person__in">
+        <div class="person__who">
+          <Tag>{p.name}</Tag>
+          <p class="meta"><T text={p.role} lang={lang} />, {formatDate(p.roleDates.from, lang)} {fil ? 'hanggang' : 'to'} {p.roleDates.to ? formatDate(p.roleDates.to, lang) : fil ? 'ngayon' : 'present'}</p>
+          {counted && <p class="person__tally">{tally(charges.map((x) => x.state.status), lang)}</p>}
+          {p.reply && <p class="person__reply small"><strong>{fil ? 'Ang sagot' : 'The reply'} ({formatDate(p.reply.date, lang)}):</strong> <T text={p.reply.text} lang={lang} /></p>}
+        </div>
+        <ul class="charges">
+          {charges.map(({ c, state }) => (
+            <li class="charge" data-r={state.status} data-e={state.final ? 'final' : 'open'}>
+              <div class="charge__what">
+                <p class="strong"><T text={c.offense} lang={lang} /></p>
+                <p class="meta"><T text={c.docket} lang={lang} />. {c.stage === 'filed' ? (fil ? 'Isinampa' : 'Filed') : (fil ? 'Inireklamo' : 'Complaint made')}: {formatDate(c.filingDate, lang)}.{state.current && ` ${fil ? 'Desisyon' : 'Ruling'}: ${formatDate(state.current.date, lang)}.`}</p>
+                {state.earlier.map((o) => <p class="meta">{fil ? 'Naunang desisyon' : 'Earlier ruling'}: {STATUS[o.result].word[lang]}, {formatDate(o.date, lang)}.</p>)}
+              </div>
+              <div class="charge__mark"><Stamp state={state} lang={lang} /></div>
+              <Drawer lang={lang} small label={fil ? 'Pinagmulan' : 'Source'} about={`${p.name}, ${c.docket}`}><div class="drawer__in"><Refs refs={[...c.sourceRefs, ...(state.current?.sourceRefs ?? [])]} lang={lang} /></div></Drawer>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul class="docket__charges">
-        {charges.map(({ c, state }) => (
-          <li>
-            <div>
-              <p class="docket__offense"><T text={c.offense} lang={lang} /></p>
-              <p class="typed">{c.docket}. {c.stage === 'filed' ? (fil ? 'Isinampa' : 'Filed') : (fil ? 'Inireklamo' : 'Complaint made')}: {formatDate(c.filingDate, lang)}.</p>
-              {state.earlier.map((o) => <p class="typed">{fil ? 'Naunang desisyon' : 'Earlier ruling'}: {STATUS[o.result].word[lang]}, {formatDate(o.date, lang)}.</p>)}
-              <details class="docket__src"><summary>{fil ? 'Pinagmulan' : 'Source'}<span class="hidden">: {p.name}, {c.docket}</span></summary><Refs refs={[...c.sourceRefs, ...(state.current?.sourceRefs ?? [])]} lang={lang} /></details>
-            </div>
-            <div class="docket__mark"><Stamp state={state} lang={lang} /></div>
-          </li>
-        ))}
-      </ul>
     </li>
   ))}
 </ul>
 <style is:global>
-  .docket__person { border-top: var(--line); padding: 1.3rem 0 2.2rem; display: grid; gap: 1.2rem; max-width: none; }
-  .docket__who { display: grid; gap: .4rem; align-content: start; }
-  .docket__reply { border-left: 2px solid var(--ink); padding-left: .8rem; margin-top: .4rem; }
-  .docket__charges { display: grid; }
-  .docket__charges > li { display: grid; gap: .9rem; padding: 1rem 0; max-width: none; }
-  .docket__charges > li + li { border-top: 1px solid var(--rule); }
-  .docket__offense { font-weight: 600; }
-  .docket__mark { display: grid; gap: .5rem; justify-items: start; align-content: start; }
-  .docket__src summary { min-height: var(--tap); display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; color: var(--link); }
-  .docket__src ul { display: grid; gap: .6rem; padding-bottom: .6rem; }
-  @media (min-width: 60rem) {
-    .docket__person { grid-template-columns: 4fr 8fr; column-gap: 4vw; }
-    .docket__charges > li { grid-template-columns: 1fr minmax(0, min(19rem, 50%)); column-gap: 2rem; }
-    .docket__charges > li:first-child { padding-top: 0; }
+  .docket { display: grid; gap: var(--s4); }
+  .person { container-type: inline-size; }
+  .person__in { display: grid; gap: var(--s6) clamp(2rem, 4vw, 4rem); }
+  .person__who { display: grid; gap: var(--s2); align-content: start; }
+  .person__tally { font-weight: 600; }
+  .person__reply { margin-top: var(--s2); padding: .75rem min(1rem, 4.4vw); border-radius: var(--r-s); background: var(--raised); }
+  .charges { display: grid; }
+  .charge { display: grid; gap: var(--s4) var(--s8); max-width: none; padding-top: var(--s5); border-top: 1px solid var(--hair); }
+  .charge:not(:last-child) { padding-bottom: var(--s3); }
+  .charge .drawer { margin-top: calc(var(--s2) * -1); }
+  .charge__mark { display: grid; gap: var(--s2); justify-items: start; align-content: start; }
+  .charge__what { display: grid; gap: var(--s1); align-content: start; justify-items: start; }
+  /* The card decides, not the screen: the same card is wide in a case file and narrow beside the register's filters. */
+  @container (min-width: 34rem) {
+    .charge { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .charge .drawer { grid-column: 1 / -1; }
+  }
+  @container (min-width: 56rem) {
+    .person__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    .charge:first-child { padding-top: 0; border-top: 0; }
   }
 </style>

@@ -1,0 +1,163 @@
+/**
+ * The design system's values. Every page takes its type, colour, space, shape, and motion from here,
+ * so one edit changes the whole museum. docs/design/system.md explains how to use them.
+ */
+@layer reset, tokens, base, parts;
+
+@font-face { font-family: Inter; src: url('../assets/fonts/inter.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Inter; src: url('../assets/fonts/inter-peso.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+20B1; }
+/* Stand-ins: fonts a phone already has, set to Inter's measured width and height, so nothing moves when Inter lands.
+   Headlines use Inter's tighter optical size, so they need stand-ins of their own. */
+@font-face { font-family: 'Museo Arial'; src: local('Arial'), local('Liberation Sans'); font-weight: 400 500; size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Arial'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 600 700; size-adjust: 99%; ascent-override: 97.9%; descent-override: 24.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Roboto'; src: local('Roboto'); font-weight: 400 500; size-adjust: 105.4%; ascent-override: 91.9%; descent-override: 22.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Roboto'; src: local('Roboto Bold'), local('Roboto'); font-weight: 600 700; size-adjust: 106%; ascent-override: 91.4%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Arial Display'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 400 700; size-adjust: 95.8%; ascent-override: 101.1%; descent-override: 25.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Museo Roboto Display'; src: local('Roboto Bold'), local('Roboto'); font-weight: 400 700; size-adjust: 102%; ascent-override: 95%; descent-override: 23.6%; line-gap-override: 0%; }
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Neutral. Depth comes from these fills, not from shadows. */
+    --canvas: #ffffff;
+    --fill: #f5f5f7;
+    --fill-2: #e8e8ed;
+    --raised: #ffffff;
+    --ink: #1d1d1f;
+    --ink-2: #56565c;
+    --edge: #7c7c84;
+    --hair: rgb(0 0 0 / .12);
+
+    /* Primary: the blue ink of an engraved banknote. One accent, for actions and for what the records show. */
+    --accent: #1f4ac7;
+    --accent-2: #183ca6;
+    --on-accent: #ffffff;
+    --link: #1f4ac7;
+    --tint: #e9eefc;
+
+    /* Semantic. Never used for a legal status: those are told apart by word, icon, and shape. */
+    --caution: #6b4500;
+    --caution-tint: #fff3d6;
+    --alert: #b3261e;
+
+    /* Flood water, from the surface down to the floor. The same in both colour schemes, always under white text. */
+    --water-1: #2a50bd;
+    --water-2: #213f98;
+    --water-3: #1a3078;
+    --water-4: #14245c;
+    --water-5: #0e1a45;
+
+    --glass: rgb(255 255 255 / .78);
+
+    /* Type. One family. Inter's own optical sizes do what a separate headline font would. */
+    --font: Inter, 'Museo Arial', 'Museo Roboto', system-ui, sans-serif;
+    --font-display: Inter, 'Museo Arial Display', 'Museo Roboto Display', system-ui, sans-serif;
+    --type-hero: 700 clamp(2.5rem, 1.45rem + 4.65vw, 5.25rem)/1.04 var(--font-display);
+    --type-title: 700 clamp(2.125rem, 1.55rem + 2.55vw, 3.5rem)/1.07 var(--font-display);
+    --type-head: 700 clamp(1.625rem, 1.4rem + 1vw, 2.25rem)/1.15 var(--font-display);
+    --type-sub: 600 clamp(1.25rem, 1.18rem + .3vw, 1.4375rem)/1.26 var(--font);
+    --type-lede: 400 clamp(1.1875rem, 1.12rem + .3vw, 1.375rem)/1.42 var(--font);
+    --type-strong: 600 1.0625rem/1.35 var(--font);
+    --type-body: 400 1.0625rem/1.5 var(--font);
+    --type-small: 400 .9375rem/1.45 var(--font);
+    --type-note: 400 .8125rem/1.4 var(--font);
+    /* Numbers that carry the story, from an amount in a list to the one figure of a scene. A number that is itself the picture, such as the clock, is fitted to its own box instead. */
+    --figure-xs: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+    --figure-s: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+    --figure-m: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+    --figure-l: clamp(3rem, 2.2rem + 3.6vw, 5.5rem);
+    --track-hero: -.031em;
+    --track-title: -.028em;
+    --track-head: -.022em;
+    --track-sub: -.014em;
+    --track-body: -.006em;
+
+    /* Space, in steps of 4 pixels. */
+    --s1: .25rem;
+    --s2: .5rem;
+    --s3: .75rem;
+    --s4: 1rem;
+    --s5: 1.25rem;
+    --s6: 1.5rem;
+    --s8: 2rem;
+    --s10: 2.5rem;
+    --s12: 3rem;
+    --s16: 4rem;
+    --section: clamp(3.5rem, 2.6rem + 4vw, 6.5rem);
+    /* The space around words follows the screen, never the reader's own text size. Very large letters get that room instead. */
+    --gutter: max(min(clamp(1rem, 4.4vw, 3rem), 5vw), env(safe-area-inset-left), env(safe-area-inset-right));
+    --pad-s: min(1.25rem, 5.6vw);
+    --pad: min(clamp(1.25rem, 1rem + 1.2vw, 2rem), 5.6vw);
+    --pad-l: min(clamp(1.25rem, 1rem + 1.4vw, 2.25rem), 5.6vw);
+    --wide: 70rem;
+    /* About 62 characters. In em, not ch: a zero is wider in our font than in the stand-ins, so ch made columns jump when it landed. */
+    --measure: 33em;
+    --tap: 2.75rem;
+
+    /* Shape. A corner inside a card is the card's corner less its padding. */
+    --r-s: .625rem;
+    --r-m: .875rem;
+    --r-l: 1.25rem;
+    --r-xl: 1.75rem;
+    --r-pill: 99rem;
+
+    /* Motion. Quick to answer, slow to settle, never bouncing. */
+    --ease: cubic-bezier(.32, .72, 0, 1);
+    --fast: 160ms;
+    --calm: 340ms;
+
+    /* The height the bars take from the screen, so nothing hides behind them. */
+    --bar: 3.25rem;
+    --tabbar: calc(3.5rem + env(safe-area-inset-bottom));
+    /* What the top bar covers once the page has moved. That is its height, or nothing where enlarged letters give it two lines: it then scrolls away. */
+    --pin: clamp(0rem, max(100vw - 24.5rem, 16.5px - 1rem) * 999, var(--bar));
+  }
+  @media (min-width: 56.25rem) { :root { --pin: clamp(0rem, (100vw - 55.2rem) * 999, var(--bar)); } }
+  /* Paper is white in every theme. */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #000000;
+      --fill: #1c1c1e;
+      --fill-2: #2c2c2e;
+      --raised: #2c2c2e;
+      --ink: #f5f5f7;
+      --ink-2: #b0b0b8;
+      --edge: #8e8e93;
+      --hair: rgb(255 255 255 / .17);
+      --accent: #3f66e6;
+      --accent-2: #3558d2;
+      --link: #9ab2ff;
+      --tint: #1a2547;
+      --caution: #ffd27a;
+      --caution-tint: #33270a;
+      --alert: #ff9a90;
+      --glass: rgb(22 22 24 / .78);
+    }
+  }
+  /* A sheet of deep blue: a blueprint, or flood water. Dark in both colour schemes, so it always takes the light inks. On paper it is white like the rest. */
+  @media screen {
+    .on-deep {
+      --canvas: #14245c;
+      --fill: #1e3073;
+      --fill-2: #2a3d86;
+      --raised: #1e3073;
+      --ink: #ffffff;
+      --ink-2: #c5d0f5;
+      --edge: #93a5e0;
+      --hair: rgb(255 255 255 / .24);
+      --link: #b9c8ff;
+      --tint: #2a3d86;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+  }
+
+  /* Lite Mode downloads no font. The phone's own system font sets every page. */
+  :root[data-lite] { --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-display: var(--font); --track-hero: -.022em; --track-title: -.02em; --track-head: -.015em; --track-sub: -.01em; --track-body: 0em; }
+  @media (prefers-contrast: more) {
+    :root { --ink-2: var(--ink); --hair: var(--edge); --edge: var(--ink); --glass: var(--canvas); }
+  }
+  @media (prefers-reduced-transparency: reduce) { :root { --glass: var(--canvas); } }
+  :root:is([data-lite], [data-solid]) { --glass: var(--canvas); }
+}

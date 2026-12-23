@@ -1,8 +1,10 @@
 ---
 /** The Playbook, one trick per page: a diagram, then each sign with the question to ask, then the cases that used it. */
 import '../../../styles/playbook.css';
-import { TRICK_ART, TRICK_BOX } from '../../../art/tricks.ts';
+import Diagram from '../../../components/Diagram.astro';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
 import T from '../../../components/T.astro';
 import { published, tricks } from '../../../data/site.ts';
 import { href, LANGS, plain, type Lang } from '../../../i18n/text.ts';
@@ -13,38 +15,28 @@ const fil = lang === 'fil';
 const at = tricks.findIndex((x) => x.id === id);
 const trick = tricks[at]!;
 const next = tricks[(at + 1) % tricks.length]!;
-const art = TRICK_ART[id];
-if (!art) throw new Error(`The trick "${id}" has no diagram`);
 ---
 <Base lang={lang} path={`/paraan/${id}/`} tab="tricks" card={`paraan-${id}`} title={trick.name[lang]} description={trick.plain[lang]}>
-  <article class="play">
-    <div class="play__sheet on-folder sheet-head" data-from="tricks">
-      <header>
-        <h1><T text={trick.name} lang={lang} /></h1>
-        <p class="play__plain"><T text={trick.plain} lang={lang} /></p>
-      </header>
-      <div class="play__show">
-        <svg class="diagram" viewBox={TRICK_BOX.join(' ')} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" set:html={art} />
-        <button class="plainbtn" type="button" id="ulit" data-wait>{fil ? 'Ulitin ang drawing' : 'Play the drawing again'}</button>
-      </div>
-      <ol class="play__steps">{trick.steps.map((s) => <li><T text={s} lang={lang} /></li>)}</ol>
+  <PageHead lang={lang} back={{ path: '/paraan/', name: fil ? 'Mga paraan' : 'All tricks' }} title={trick.name} lede={trick.plain} />
+  <div class="play">
+    <div class="card play__show">
+      <Diagram id={id} />
+      <button class="btn btn--quiet" type="button" id="ulit" data-wait><Icon name="again" />{fil ? 'Ulitin ang drawing' : 'Play the drawing again'}</button>
     </div>
+    <ol class="play__steps">{trick.steps.map((s) => <li><T text={s} lang={lang} /></li>)}</ol>
+  </div>
 
-    <section class="asks" aria-labelledby="itanong">
-      <h2 id="itanong">{fil ? 'Kapag nakita mo ito, itanong mo ito' : 'If you see this, ask this'}</h2>
-      <ul>{trick.signs.map((s, i) => <li><p class="asks__sign"><T text={s} lang={lang} /></p><p class="asks__q cut"><T text={trick.ask[i]!} lang={lang} /></p></li>)}</ul>
-      <p class="asks__note">{fil ? 'Ang palatandaan ay hindi patunay. Dahilan lang ito para magtanong at humingi ng rekord.' : 'A sign is not proof. It is only a reason to ask and to request the record.'}</p>
-    </section>
+  <section class="part" aria-labelledby="itanong">
+    <h2 id="itanong">{fil ? 'Kapag nakita mo ito, itanong mo ito' : 'If you see this, ask this'}</h2>
+    <p>{fil ? 'Ang palatandaan ay hindi patunay. Dahilan lang ito para magtanong at humingi ng rekord.' : 'A sign is not proof. It is only a reason to ask and to request the record.'}</p>
+    <ul class="signs">{trick.signs.map((s, i) => <li class="card sign"><p class="sign__see"><Icon name="search" class="icon--s" /><T text={s} lang={lang} /></p><p class="sign__ask"><T text={trick.ask[i]!} lang={lang} /></p></li>)}</ul>
+  </section>
 
-    <section class="seen" aria-labelledby="nakita">
-      <h2 id="nakita">{fil ? `Nakita ito sa ${trick.cases.length} sa ${published.length} kaso sa museo` : `Seen in ${trick.cases.length} of ${published.length} cases in the museum`}</h2>
-      <ul>{trick.cases.map((f) => <li><a class="cut" href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a><p><T text={f.case.summary} lang={lang} /></p></li>)}</ul>
-    </section>
-  </article>
+  <section class="part" aria-labelledby="nakita">
+    <h2 id="nakita">{fil ? `Nakita ito sa ${trick.cases.length} sa ${published.length} kaso sa museo` : `Seen in ${trick.cases.length} of ${published.length} cases in the museum`}</h2>
+    <ul class="group">{trick.cases.map((f) => <li><a class="row" href={href(`/kaso/${f.case.slug}/`, lang)}><span class="row__in"><span class="row__name"><T text={f.case.title} lang={lang} /></span><span class="row__more"><T text={f.case.summary} lang={lang} /></span></span><Icon name="next" /></a></li>)}</ul>
+    {next.id !== id && <nav aria-label={fil ? 'Ibang paraan' : 'Other tricks'}><a class="go" href={href(`/paraan/${next.id}/`, lang)}>{fil ? 'Susunod na paraan' : 'Next trick'}: {plain(next.name[lang])}<Icon name="next" class="icon--next" /></a></nav>}
+  </section>
   <FiveMinutes id="philgeps-bukas" lang={lang} />
-  <nav class="play__next" aria-label={fil ? 'Ibang paraan' : 'Other tricks'}>
-    {next.id !== id && <a class="pull" href={href(`/paraan/${next.id}/`, lang)}>{fil ? 'Susunod' : 'Next'}: {plain(next.name[lang])}</a>}
-    <a href={href('/paraan/', lang)}>{fil ? `Lahat ng ${tricks.length} paraan` : `All ${tricks.length} tricks`}</a>
-  </nav>
 </Base>
 <script>import '../../../scripts/replay.ts';</script>

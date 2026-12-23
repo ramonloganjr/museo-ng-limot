@@ -18,6 +18,8 @@ export function segments(text: string): Segment[] {
   if (at < text.length) out.push({ text: text.slice(at), lang: null });
   return out;
 }
+/** Where a line may break inside "Complaint/Case" or a case number such as "ABC-0140": after the mark, never in the middle of a word or a number. */
+export const pieces = (text: string): string[] => text.split(/(?<=\p{L}\/)(?=\p{L})|(?<=[\p{L}\p{N}]-)(?=\p{N})/u);
 export const plain = (text: string): string => text.replace(MARK, '$2');
 export const pick = (text: Text, lang: Lang): string => text[lang];
 

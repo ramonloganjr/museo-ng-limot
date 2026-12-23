@@ -9,8 +9,8 @@ test('a visitor follows the peso from the lobby to the end of the room', async (
   await expect.poll(() => tier(page), { timeout: 12_000 }).not.toBe('core');
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 500) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(30); }
-  await expect(page.locator('.five a.pull')).toBeVisible();
-  await expect(page.locator('.five a.pull')).toHaveAttribute('href', /^https:\/\/www\.ombudsman\.gov\.ph\//);
+  await expect(page.locator('.five a.btn')).toBeVisible();
+  await expect(page.locator('.five a.btn')).toHaveAttribute('href', /^https:\/\/www\.ombudsman\.gov\.ph\//);
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
 test('a visitor takes the envelope, signs, and sees the wall give way', async ({ page }) => {
@@ -33,8 +33,8 @@ test('a receipt opens on the two prices, and the list can be filtered', async ({
   await expect(page.locator('.receipt__said').first()).toContainText('Hula mo');
   await page.goto('/nasaan-na-sila/');
   await page.locator('.thumb', { has: page.locator('[value=acquitted]') }).click();
-  await expect(page.locator('.slip[data-r=convicted]').filter({ visible: true })).toHaveCount(0);
-  await expect(page.locator('.slip[data-r=acquitted]').first()).toBeVisible();
+  await expect(page.locator('.charge[data-r=convicted]').filter({ visible: true })).toHaveCount(0);
+  await expect(page.locator('.charge[data-r=acquitted]').first()).toBeVisible();
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
 test('the peso sign and enye come from our own fonts', async ({ page }) => {
@@ -42,8 +42,10 @@ test('the peso sign and enye come from our own fonts', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(async () => {
     const ask = async (font: string, text: string) => (await document.fonts.load(font, text)).map((f) => f.status);
-    return [await ask('800 40px Archivo', '₱'), await ask('800 40px Archivo', 'ñ'), await ask('16px "Courier Prime"', '₱'), await ask('16px "Courier Prime"', 'ñ')];
+    return [await ask('700 40px Inter', '₱'), await ask('700 40px Inter', 'ñ'), await ask('400 17px Inter', '₱'), await ask('400 17px Inter', 'ñ')];
   });
+  // The page itself asks for that font, and does not only know it.
+  expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily.split(',')[0]!.replaceAll('"', ''))).toBe('Inter');
   for (const faces of loaded) { expect(faces.length).toBeGreaterThan(0); expect(new Set(faces)).toEqual(new Set(['loaded'])); }
 });
 test('a visitor asks the museum, and is refused when the question is an accusation', async ({ page }) => {

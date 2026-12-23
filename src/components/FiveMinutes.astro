@@ -4,26 +4,35 @@ import { content } from '../data/site.ts';
 import { formatDate } from '../i18n/format.ts';
 import type { Lang } from '../i18n/text.ts';
 import { ui } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
 import T from './T.astro';
 interface Props { id: string; lang: Lang }
 const { id, lang } = Astro.props;
 const c = content.channels.find((x) => x.id === id)!;
 const fil = lang === 'fil';
 ---
-<section class="five on-folder" aria-labelledby={`gawin-${c.id}`}>
-  <p class="label">{fil ? `Magagawa mo ito sa loob ng ${c.minutes} minuto` : `You can do this in ${c.minutes} minutes`}</p>
-  <h2 id={`gawin-${c.id}`}><T text={c.action} lang={lang} /></h2>
-  <ol>{c.steps.map((s) => <li><T text={s} lang={lang} /></li>)}</ol>
-  <a class="pull" href={c.url} rel="noopener noreferrer">{fil ? `Pumunta sa site ng ${c.office}` : `Go to the ${c.office} site`}</a>
-  <p class="label">{fil ? 'Opisyal na site ito ng gobyerno, hindi sa museo.' : 'This is an official government site, not part of the museum.'} {ui(lang)('opened')} {formatDate(c.verifiedOn, lang)}.</p>
+<section class="five" aria-labelledby={`gawin-${c.id}`}>
+  <div class="five__what">
+    <p class="five__time"><Icon name="clock" />{fil ? `Magagawa mo ito sa loob ng ${c.minutes} minuto` : `You can do this in ${c.minutes} minutes`}</p>
+    <h2 id={`gawin-${c.id}`}><T text={c.action} lang={lang} /></h2>
+  </div>
+  <div class="five__how">
+    <ol>{c.steps.map((s) => <li><T text={s} lang={lang} /></li>)}</ol>
+    <a class="btn" href={c.url} rel="noopener noreferrer">{fil ? `Pumunta sa site ng ${c.office}` : `Go to the ${c.office} site`}<Icon name="out" /></a>
+    <p class="note">{fil ? 'Opisyal na site ito ng gobyerno, hindi sa museo.' : 'This is an official government site, not part of the museum.'} {ui(lang)('opened')} {formatDate(c.verifiedOn, lang)}.</p>
+  </div>
 </section>
 <style is:global>
-  .five { margin: clamp(5rem, 11vw, 12rem) var(--gutter) 0; padding: clamp(1.4rem, 4vw, 4rem); border: 1.5px solid #17203d; display: grid; gap: 1.2rem; }
-  .five h2 { max-width: 12em; }
-  .five ol { counter-reset: s; display: grid; gap: .7rem; }
-  .five li { counter-increment: s; padding-left: 2.2rem; position: relative; }
-  .five li::before { content: counter(s) '.'; position: absolute; left: 0; font-weight: 800; }
-  .five .pull { margin-left: calc(clamp(1.4rem, 4vw, 4rem) * -1); padding-left: clamp(1.4rem, 4vw, 4rem); padding-right: min(2.3rem, 10%); background: #17203d; color: #f7f8f5; border-color: #17203d; justify-self: start; }
-  .five .pull:hover { padding-right: min(3.2rem, 14%); }
-  @media (min-width: 60rem) { .five { margin-left: 24vw; } }
+  .five { display: grid; gap: var(--s6) clamp(2rem, 5vw, 5rem); padding: min(clamp(1.5rem, 1rem + 2.4vw, 3.5rem), 6.7vw); border-radius: var(--r-xl); background: var(--tint); }
+  .five__what, .five__how { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+  .five__time { display: flex; align-items: center; gap: .5rem; font: var(--type-small); font-weight: 600; color: var(--link); }
+  .five__time .icon { width: 1.25rem; height: 1.25rem; }
+  .five ol { counter-reset: s; display: grid; gap: var(--s4); }
+  .five li { counter-increment: s; position: relative; padding-left: 2.5rem; }
+  .five li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--raised); color: var(--link); font: 600 .875rem/1 var(--font); }
+  /* The arrow follows the last word, so a long name can wrap on a narrow phone. */
+  .five .btn { display: inline-block; margin-top: var(--s2); padding-block: .78rem; text-wrap: balance; }
+  .five .btn .icon { display: inline-block; margin: 0 -.15rem 0 .35rem; vertical-align: -.22em; }
+  @container page (min-width: 60rem) { .five { grid-template-columns: 5fr 6fr; } }
+  @media (forced-colors: active) { .five { border: 1px solid; } }
 </style>

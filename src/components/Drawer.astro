@@ -1,0 +1,17 @@
+---
+/**
+ * A fold-out. One line stays in view, and the rest opens under it. This is the only place that writes a <summary>.
+ * `about` finishes the line for a screen reader, so ten lines that all say "Source" do not sound the same.
+ */
+import type { IconName } from '../art/icons.ts';
+import type { Text } from '../data/schema.ts';
+import type { Lang } from '../i18n/text.ts';
+import Icon from './Icon.astro';
+import T from './T.astro';
+interface Props { lang: Lang; label?: string; about?: Text | string; icon?: IconName; small?: boolean; id?: string; class?: string }
+const { lang, label, about, icon, small, id, class: className } = Astro.props;
+---
+<details class:list={['drawer', small && 'drawer--small', className]} id={id}>
+  <summary>{icon && <Icon name={icon} />}<span>{label}<slot name="label" />{about && <span class="hidden">: <T text={about} lang={lang} /></span>}</span><Icon name="open" class="drawer__sign" /></summary>
+  <slot />
+</details>

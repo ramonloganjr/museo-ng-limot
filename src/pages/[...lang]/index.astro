@@ -1,5 +1,9 @@
 ---
+import '../../styles/lobby.css';
+import { isIcon } from '../../art/icons.ts';
 import Coin from '../../components/Coin.astro';
+import Drawer from '../../components/Drawer.astro';
+import Icon from '../../components/Icon.astro';
 import Refs from '../../components/Refs.astro';
 import T from '../../components/T.astro';
 import { content, exhibits, featured, published, tricks } from '../../data/site.ts';
@@ -11,8 +15,6 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 const { lobby } = content;
-const pesos = (id: string) => { const v = featured!.file.amounts.find((a) => a.id === id)!.value; return v.kind === 'exact' ? v.pesos : NaN; };
-const arrived = featured ? pesos(featured.room.journey.arrived.amountId) / pesos(featured.room.journey.totalAmountId) : 0;
 // A number stays on the same line as the thing it counts.
 const together = (s: string) => s.replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
 const fact = { fil: together(lobby.fact.fil), en: together(lobby.fact.en) };
@@ -20,81 +22,38 @@ const about = `${ui(lang)('siteLine')}.`;
 const limits = ui(lang)('scope');
 ---
 <Base lang={lang} path="/" title={featured ? plain(lobby.fact[lang]) : about} description={featured ? plain(lobby.context[lang]) : limits} card="lobby">
-  {featured ? <section class="hero">
-    <Coin id="lobby" share={arrived} start={0.6} class="hero__coin" />
-    <div class="hero__text">
-      <h1><T text={fact} lang={lang} /></h1>
-      <p><T text={lobby.context} lang={lang} /></p>
-      <a class="pull" href={href(`/silid/${featured.room.id}/`, lang)}>{fil ? 'Sundan ang piso' : 'Follow the peso'}</a>
-      <details class="drawer hero__source">
-        <summary>{fil ? 'Saan galing ito?' : 'Where is this from?'}</summary>
-        <div class="drawer__in"><Refs refs={featured.claim.sourceRefs} lang={lang} /></div>
-      </details>
-    </div>
-  </section> : <section class="hero hero--plain"><div class="hero__text"><h1>{about}</h1><p>{limits}</p></div></section>}
+  {featured ? <section class="hero bleed">
+    <h1><T text={fact} lang={lang} /></h1>
+    <p class="lede"><T text={lobby.context} lang={lang} /></p>
+    <a class="btn" href={href(`/silid/${featured.room.id}/`, lang)}>{fil ? 'Sundan ang piso' : 'Follow the peso'}<Icon name="forward" /></a>
+    <Drawer lang={lang} class="hero__source" label={fil ? 'Saan galing ito?' : 'Where is this from?'}>
+      <div class="drawer__in"><Refs refs={featured.claim.sourceRefs} lang={lang} /></div>
+    </Drawer>
+    <Coin id="lobby" share={featured.share} start={-featured.share / 2} class="hero__coin" />
+  </section> : <section class="hero bleed"><h1>{about}</h1><p class="lede">{limits}</p></section>}
 
-  <section class="form" aria-labelledby="pasok">
+  <section class="part ways" aria-labelledby="pasok">
     <h2 id="pasok">{fil ? 'Tatlong paraan ng pagpasok' : 'Three ways in'}</h2>
-    <ol class="form__grid">
-      <li class="cell cell--year">
-        <h3>{fil ? '1. Taon ng kapanganakan' : '1. Year of birth'}</h3>
-        <a class="blank" href={href('/panahon/', lang)}>
-          <span class="blank__boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          {fil ? 'Punan ang taon mo' : 'Fill in your year'}
-        </a>
+    <ul class="ways__in">
+      <li class="card way way--year">
+        <h3>{fil ? 'Taon ng kapanganakan' : 'Year of birth'}</h3>
         <p>{fil ? 'Tingnan kung ano ang nangyari habang buhay ka. Hindi aalis sa phone mo ang taon.' : 'See what happened in your lifetime. The year never leaves your phone.'}</p>
+        <span class="way__boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <a class="btn" href={href('/panahon/', lang)}>{fil ? 'Punan ang taon mo' : 'Fill in your year'}</a>
       </li>
-      <li class="cell cell--trick">
-        <h3>{fil ? '2. Paraan ng pagkuha' : '2. How it was taken'}</h3>
-        <ul class="tricks">
-          {tricks.map((x) => <li><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a> <span class="typed">{x.cases.length}<span class="hidden"> {fil ? 'kaso' : x.cases.length === 1 ? 'case' : 'cases'}</span></span></li>)}
+      <li class="card way way--trick">
+        <h3>{fil ? 'Paraan ng pagkuha' : 'How it was taken'}</h3>
+        <ul class="group">
+          {tricks.map((x) => <li><a class="row" href={href(`/paraan/${x.id}/`, lang)}><span class="row__in row__name"><T text={x.name} lang={lang} /></span><span class="row__more">{x.cases.length} {fil ? 'kaso' : x.cases.length === 1 ? 'case' : 'cases'}</span><Icon name="next" /></a></li>)}
         </ul>
       </li>
-      <li class="cell cell--room">
-        <h3>{fil ? '3. Silid' : '3. Room'}</h3>
-        <ul class="rooms">
-          {exhibits.filter((x) => x.id !== 'panahon').map((x) => <li><a href={href(x.path, lang)}><T text={x.name} lang={lang} /></a></li>)}
+      <li class="card way way--room">
+        <h3>{fil ? 'Silid' : 'Room'}</h3>
+        <ul class="way__rooms">
+          {exhibits.filter((x) => x.id !== 'panahon').map((x) => <li><a href={href(x.path, lang)}><span class="tile">{isIcon(x.id) && <Icon name={x.id} />}</span><span class="row__name"><T text={x.name} lang={lang} /></span></a></li>)}
         </ul>
       </li>
-    </ol>
-    <p class="form__note">{fil ? `${published.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${howMany(published.length, 'case')} today. These are selected documented cases, not a count of all corruption.`} <a href={href('/metodo/pagpili/', lang)}>{fil ? 'Paano pinipili ang kaso' : 'How cases are chosen'}</a></p>
+    </ul>
+    <p class="meta">{fil ? `${published.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${howMany(published.length, 'case')} today. These are selected documented cases, not a count of all corruption.`} <a href={href('/metodo/pagpili/', lang)}>{fil ? 'Paano pinipili ang kaso' : 'How cases are chosen'}</a></p>
   </section>
 </Base>
-
-<style is:global>
-  .hero { position: relative; overflow: hidden; padding-inline: var(--gutter); }
-  .hero.hero--plain { min-height: 0; }
-  .hero--plain .hero__text { padding-top: clamp(2.5rem, 9svh, 7rem); }
-  .hero__coin { position: absolute; color: var(--carbon); max-width: none; width: 128vw; left: 14vw; top: calc(11.5rem - 128vw); }
-  .hero__text { position: relative; padding-top: 12rem; display: grid; justify-items: start; gap: 1rem; }
-  .hero h1 { max-width: 8.4em; font-size: clamp(2.6rem, 14.2vw, 4.6rem); }
-  .hero p { max-width: 19.5em; }
-  .hero__source { width: 100%; border-bottom: 0; }
-  @media (min-width: 44rem) {
-    .hero__coin { width: 78vw; left: 47vw; top: -12vw; }
-    .hero__text { padding-top: clamp(2.5rem, 7svh, 9rem); padding-bottom: 3rem; width: 41vw; gap: clamp(.9rem, 2.2svh, 1.8rem); }
-    .hero h1 { font-size: clamp(3.2rem, min(7.6vw, 11.6svh), 17rem); max-width: none; }
-    .hero { min-height: min(66rem, 88svh); }
-  }
-  .form { padding: clamp(3rem, 7vw, 7rem) var(--gutter) 0; }
-  .form h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3.4rem); margin-bottom: 1.2rem; }
-  .form__grid { border: var(--line); display: grid; }
-  .cell { max-width: none; padding: .7rem 1rem 1.4rem; display: grid; align-content: start; gap: .9rem; border-bottom: var(--line); }
-  .cell:last-child { border-bottom: 0; }
-  .cell h3 { font: 600 .9375rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
-  .blank { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-weight: 600; min-height: var(--tap); justify-self: start; }
-  .blank__boxes { display: inline-flex; }
-  .blank__boxes i { width: min(2.9rem, 17vw); height: min(3.7rem, 21.7vw); border: var(--line); margin-right: -1.5px; background: var(--bond); }
-  .tricks, .rooms { font-family: var(--narrow); font-stretch: 62%; font-weight: 800; font-size: clamp(min(1.75rem, 9vw), 1.5rem + 1.3vw, 2.9rem); line-height: 1.05; word-spacing: .07em; }
-  .tricks li { display: inline-block; margin-right: .5em; }
-  .tricks a, .rooms a { display: inline-block; padding-block: .3rem; min-height: var(--tap); text-decoration-thickness: .06em; }
-  .tricks .typed { vertical-align: super; font-weight: 400; }
-  .form__note { margin-top: 1rem; }
-  @media (min-width: 60rem) {
-    .form__grid { grid-template-columns: 4fr 6fr 8fr; }
-    .rooms { columns: 2; column-gap: 1.6rem; }
-    .rooms li { break-inside: avoid; }
-    .cell { border-bottom: 0; border-right: var(--line); min-height: 18rem; padding: .9rem 1.3rem 1.6rem; }
-    .cell:last-child { border-right: 0; }
-  }
-</style>

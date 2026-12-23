@@ -39,13 +39,40 @@ test('a saved room opens offline, with its content date', async ({ page, context
   await expect(page.locator('main h2')).toHaveCount(8);
   await expect(page.locator('#notice')).toContainText(`Offline ka. Ang binabasa mo ay mula noong ${date}.`);
   // It keeps its own type and layout, not a bare page.
-  expect(await page.evaluate(() => document.fonts.check('800 40px Archivo', 'ng'))).toBe(true);
+  await expect.poll(() => page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', '')))).toContain('Inter');
   await context.setOffline(false);
   await page.locator('[data-save] button').click();
   await expect(page.locator('[data-save] [role=status]')).toContainText('Inalis na');
   expect(await page.evaluate(() => caches.has('museo-saved'))).toBe(false);
 });
 
+test('saving says so at once, and a failed save offers another try', async ({ page }) => {
+  await page.addInitScript(() => {
+    const add = Cache.prototype.addAll;
+    let tries = 0;
+    Cache.prototype.addAll = async function (urls) {
+      await new Promise((go) => setTimeout(go, 700));
+      if (tries++ === 0) throw new TypeError('The signal was lost');
+      return add.call(this, urls);
+    };
+  });
+  await page.goto(site.url + ROOM);
+  const [button, status] = [page.locator('[data-save] button'), page.locator('[data-save] [role=status]')];
+  await button.click();
+  await expect(status).toContainText('Sine-save na');
+  await expect(button).toBeDisabled();
+  await expect(status).toContainText('Hindi na-save');
+  await button.click();
+  await expect(status).toContainText('Naka-save na');
+  await expect(button).toHaveText('Alisin sa phone na ito');
+});
+test('a browser that cannot keep pages has no save button, and no hole in its place', async ({ page }) => {
+  await page.addInitScript(() => { delete (Navigator.prototype as { serviceWorker?: unknown }).serviceWorker; });
+  await page.goto(site.url + ROOM);
+  await expect(page.locator('[data-save]')).toHaveCSS('display', 'none');
+  const [lede, date] = [(await page.locator('.head .lede').boundingBox())!, (await page.locator('.head .verified').boundingBox())!];
+  expect(date.y - lede.y - lede.height, 'space between the first sentence and the date').toBeLessThan(40);
+});
 test('a saved recording plays offline, and leaves with its room', async ({ page, context }) => {
   await page.goto(`${site.url}/silid/boses-ng-baha/`);
   const kept = () => page.evaluate(async () => (await (await caches.open('museo-saved')).keys()).map((r) => new URL(r.url).pathname).filter((p) => p.startsWith('/boses/')).length);

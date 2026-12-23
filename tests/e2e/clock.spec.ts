@@ -14,11 +14,11 @@ test.describe('Orasan', () => {
   test('a stopped clock stays stopped and an appealed one keeps running', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2030-06-01T04:00:00Z'));
     await page.goto('/orasan/');
-    const stopped = page.locator('.card', { hasText: 'Multo sa Payroll' });
-    await expect(stopped.locator('.card__days b')).toHaveText('6,150');
+    const stopped = page.locator('.lane', { hasText: 'Multo sa Payroll' });
+    await expect(stopped.locator('.lane__days b')).toHaveText('6,150');
     await expect(stopped).toContainText('Huminto na ang orasan');
-    const appealed = page.locator('.card', { hasText: 'Ang Binhing Hindi Dumating' });
-    await expect(appealed.locator('.card__days b')).toHaveText('5,919');
+    const appealed = page.locator('.lane', { hasText: 'Ang Binhing Hindi Dumating' });
+    await expect(appealed.locator('.lane__days b')).toHaveText('5,919');
     await expect(appealed).toContainText('May apela sa desisyon. Tumatakbo pa ang orasan.');
     await expect(appealed).toContainText('OUT');
     await expect(appealed.locator('.punch')).toContainText('wala pa');
@@ -28,20 +28,20 @@ test.describe('Orasan', () => {
     await page.clock.setFixedTime(new Date('2007-01-01T04:00:00Z'));
     await page.goto('/orasan/');
     await expect(page.locator('.clock__n')).toHaveText(printed);
-    expect(await page.locator('.card__days b').allTextContents()).not.toContainEqual(expect.stringContaining('-'));
+    expect(await page.locator('.lane__days b').allTextContents()).not.toContainEqual(expect.stringContaining('-'));
   });
   test('every row is drawn on the same scale of years', async ({ page }) => {
     await page.goto('/orasan/');
     const scale = await page.locator('.scale svg rect').evaluateAll((r) => r.map((e) => Math.round(e.getBoundingClientRect().left)));
     expect(scale.length).toBeGreaterThan(1);
-    for (const row of await page.locator('.card').all()) expect(await row.locator('.card__tick').evaluateAll((r) => r.map((e) => Math.round(e.getBoundingClientRect().left)))).toEqual(scale);
+    for (const row of await page.locator('.lane').all()) expect(await row.locator('.lane__tick').evaluateAll((r) => r.map((e) => Math.round(e.getBoundingClientRect().left)))).toEqual(scale);
     // An open clock still runs off the edge of the page, without making it scroll sideways.
-    const line = page.locator('.card[data-running] .card__line').first();
+    const line = page.locator('.lane[data-running] .lane__line').first();
     const reach = await line.evaluate((e) => e.getBoundingClientRect().right + parseFloat(getComputedStyle(e, '::after').width) - document.documentElement.clientWidth);
     expect(Math.abs(reach)).toBeLessThan(1);
   });
   test('marks a record stale on day 91, not day 90', async ({ page }) => {
-    const mark = page.locator('.card', { hasText: 'Ang Parola' }).locator('[data-stale]'); // verified 2026-12-10
+    const mark = page.locator('.lane', { hasText: 'Ang Parola' }).locator('[data-stale]'); // verified 2026-12-10
     await page.clock.setFixedTime(new Date('2027-03-10T04:00:00Z'));
     await page.goto('/orasan/');
     await expect(mark).toBeHidden();

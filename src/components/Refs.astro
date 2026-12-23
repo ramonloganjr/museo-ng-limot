@@ -1,22 +1,28 @@
 ---
+/** Where a statement comes from: what kind of document, which page, who published it, and when we opened it. */
 import type { SourceRef } from '../data/schema.ts';
 import { sourceById } from '../data/site.ts';
 import { formatDate, formatRef } from '../i18n/format.ts';
 import type { Lang } from '../i18n/text.ts';
 import { SOURCE_TYPE, ui } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
+import T from './T.astro';
 interface Props { refs: SourceRef[]; lang: Lang }
 const { refs, lang } = Astro.props;
 const t = ui(lang);
 ---
-<ul>
+<ul class="refs">
   {refs.map((r) => {
     const s = sourceById(r.sourceId);
     return (
-      <li class="typed">
-        <span class="label">{SOURCE_TYPE[s.type][lang]}</span><br />
-        {s.url ? <a href={s.url} rel="noopener noreferrer" lang="en">{s.title}</a> : <span lang="fil">{s.title}</span>}, {formatRef(r, lang)}.<br />
-        <span lang="fil">{s.publisher}</span>, {formatDate(s.date, lang)}.
-        {s.url ? <Fragment>{' '}{t('opened')} {formatDate(s.accessedOn!, lang)}. {s.archiveUrl && <a href={s.archiveUrl} rel="noopener noreferrer">{t('archive')}</a>}</Fragment> : <Fragment>{' '}{t('noLink')}</Fragment>}
+      <li>
+        <Icon name="document" />
+        <p>
+          <b>{SOURCE_TYPE[s.type][lang]}</b>{' '}
+          {s.url ? <a href={s.url} rel="noopener noreferrer" lang="en"><T text={s.title} lang={lang} /></a> : <T text={s.title} lang={lang} />}, {formatRef(r, lang)}.{' '}
+          <span><span lang="fil">{s.publisher}</span>, {formatDate(s.date, lang)}.{' '}
+          {s.url ? <Fragment>{t('opened')} {formatDate(s.accessedOn!, lang)}. {s.archiveUrl && <a href={s.archiveUrl} rel="noopener noreferrer">{t('archive')}</a>}</Fragment> : t('noLink')}</span>
+        </p>
       </li>
     );
   })}

@@ -125,7 +125,7 @@ function land(line: HTMLElement): () => void {
     }));
   }
   const mend = () => line.replaceChildren(...whole);
-  const tween = gsap.from(words, { scale: 1.12, duration: TIME.press, ease: EASE.press, stagger: 0.16, immediateRender: false, onComplete: mend });
+  const tween = gsap.from(words, { scale: 1.08, duration: TIME.press, ease: EASE.press, stagger: 0.12, immediateRender: false, onComplete: mend });
   return () => { tween.kill(); mend(); };
 }
 
@@ -139,7 +139,8 @@ function papers() {
   const receipt = document.querySelector('[data-receipt]');
   if (receipt && isAhead(receipt)) gsap.from(receipt, { yPercent: -62, ease: EASE.read, scrollTrigger: { trigger: receipt.parentElement, start: 'top 88%', end: 'top 30%', scrub: TIME.follow } });
 
-  for (const piece of all('.strip[data-torn="both"] .strip__piece')) if (isAhead(piece)) gsap.from(piece, { xPercent: 100, ease: EASE.paper, duration: TIME.tear, scrollTrigger: { trigger: piece, start: 'top 72%', once: true } });
+  // The piece turns from blue to black where it was torn off.
+  for (const piece of all('[data-slide]')) if (isAhead(piece)) gsap.from(piece, { scaleX: 0, transformOrigin: '100% 50%', ease: EASE.paper, duration: TIME.slide, scrollTrigger: { trigger: piece, start: 'top 80%', once: true } });
 
   // Words and stamps are pressed into place, never hidden first. On a slow phone a late frame must not
   // leave a blank where an acquittal belongs, so nothing here touches opacity and nothing is set early.
@@ -147,7 +148,7 @@ function papers() {
   let settle = () => {};
   if (line && isAhead(line)) ScrollTrigger.create({ trigger: line, start: 'top 72%', once: true, onEnter: () => { settle = land(line); } });
 
-  for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { immediateRender: false, scale: 1.3, duration: TIME.press, ease: EASE.press, clearProps: 'transform', scrollTrigger: { trigger: stamp, start: 'top 92%', once: true } });
+  for (const stamp of all('[data-docket] .stamp')) if (isAhead(stamp)) gsap.from(stamp, { immediateRender: false, scale: 1.08, duration: TIME.press, ease: EASE.press, clearProps: 'transform', scrollTrigger: { trigger: stamp, start: 'top 92%', once: true } });
   return () => settle();
 }
 

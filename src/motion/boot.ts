@@ -35,4 +35,7 @@ export function boot(load: () => Promise<{ start: () => Motion }>): void {
   else addEventListener('load', begin, { once: true });
   addEventListener('museo:lite', choose);
   still.addEventListener('change', choose);
+  // Paper gets the still version. A map caught halfway would print a sum that is not true yet.
+  addEventListener('beforeprint', stop);
+  addEventListener('afterprint', choose);
 }

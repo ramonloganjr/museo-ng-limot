@@ -1,0 +1,57 @@
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  /* min-width lets every grid and flex child shrink, so large text wraps instead of pushing the page sideways. */
+  * { margin: 0; min-width: 0; }
+  [hidden] { display: none !important; }
+  ul, ol { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { border: 0; background: none; padding: 0; cursor: pointer; }
+  table { border-collapse: collapse; }
+  dd { margin: 0; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer base {
+  /* Grows past 1440px so a television is not a stretched phone. Stays at the visitor's own size below that. */
+  html { font-size: clamp(100%, .5rem + .56vw, 190%); -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--pin) + 1rem) 0 calc(var(--tabbar) + 1rem); }
+  @media (min-width: 56.25rem) { html { scroll-padding-bottom: 1.5rem; } }
+  /* A word longer than its column breaks before it pushes the page sideways. `anywhere` also lets a button or a note shrink that far. */
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--canvas); color: var(--ink); font: var(--type-body); letter-spacing: var(--track-body); overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  /* In a table it would squeeze a column to one letter per line. */
+  table { overflow-wrap: break-word; }
+  caption { overflow-wrap: anywhere; }
+
+  h1, h2, h3 { text-wrap: balance; }
+  h1 { font: var(--type-title); letter-spacing: var(--track-title); }
+  h2 { font: var(--type-head); letter-spacing: var(--track-head); }
+  h3 { font: var(--type-sub); letter-spacing: var(--track-sub); }
+  h4, strong, b { font-weight: 600; }
+  p, li, dd { max-width: var(--measure); text-wrap: pretty; }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: .25rem; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  mark { background: var(--caution-tint); color: inherit; border-radius: .2em; box-shadow: 0 0 0 .12em var(--caution-tint); }
+
+  .lede { font: var(--type-lede); letter-spacing: -.012em; color: var(--ink-2); max-width: 31em; }
+  .small { font: var(--type-small); }
+  .meta { font: var(--type-small); color: var(--ink-2); }
+  .note { font: var(--type-note); letter-spacing: 0; color: var(--ink-2); }
+  .strong { font: var(--type-strong); letter-spacing: -.01em; }
+  .figure { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--track-title); font-variant-numeric: tabular-nums; }
+  .nums { font-variant-numeric: tabular-nums; }
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* One column for every page. Direct children sit in it, and .bleed reaches both edges of the screen. */
+  /* It is also the ruler for `@container page`: how many of the visitor's own letters fit across the screen. */
+  main { container: page / inline-size; flex: 1 0 auto; align-content: start; display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [wide-start] minmax(0, var(--wide)) [wide-end] minmax(var(--gutter), 1fr) [full-end]; row-gap: var(--section); padding-top: clamp(1.75rem, 1.1rem + 2.8vw, 4rem); }
+  /* An island's own element has no box, so the column is set on what is inside it. */
+  main > *, main > astro-island > * { grid-column: wide; }
+  main > .bleed { grid-column: full; }
+  /* The same column again, inside something that is full width. */
+  .column { width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
+  main:focus-visible { outline: none; }
+}

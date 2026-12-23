@@ -1,14 +1,17 @@
 /**
  * One diagram per trick, drawn from what an outsider could see. Three numbered moments each.
  * `s1` to `s3` say which moment a part belongs to. `put`, `line`, and `grow` say how it arrives.
- * The same drawing is used on the page and on the share card. Its words are the trick's `steps`.
+ * The same drawing is used on the pages and on the share card. Its words are the trick's `steps`.
  */
+import { BOX_INK, BOX_PAPER } from './inks.ts';
+
 const W = 360;
 export const TRICK_BOX = [0, 0, W, 240] as const;
-const PAPER = '#f7f8f5';
-const RED = '#9e1b1b';
+const PAPER = BOX_PAPER;
+/** What to look at: the money that went the wrong way. The only colour in a drawing. */
+const MARK = BOX_INK;
 
-const n = (i: 1 | 2 | 3, x: number, y: number) => `<g class="s${i} put"><circle cx="${x}" cy="${y}" r="12" fill="currentColor" stroke="none"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="${PAPER}" stroke="none">${i}</text></g>`;
+const n = (i: 1 | 2 | 3, x: number, y: number) => `<g class="s${i} put"><circle cx="${x}" cy="${y}" r="12" fill="currentColor" stroke="none"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${PAPER}" stroke="none">${i}</text></g>`;
 const put = (i: 1 | 2 | 3, art: string) => `<g class="s${i} put">${art}</g>`;
 const line = (i: 1 | 2 | 3, d: string, more = '') => `<path class="s${i} line" pathLength="1" d="${d}" ${more}/>`;
 const sheet = (x: number, y: number, w: number, h: number) => `<path d="M${x} ${y}h${w - 12}l12 12v${h - 12}h-${w}z" fill="${PAPER}"/><path d="M${x + w - 12} ${y}v12h12"/>`;
@@ -32,12 +35,12 @@ export const TRICK_ART: Record<string, string> = {
     line(2, 'M66 86q2 36 104 44'), line(2, 'M180 86v44'), line(2, 'M294 86q-2 36-104 44'), put(2, `<rect x="140" y="130" width="80" height="24" fill="${PAPER}"/><path d="M152 142h56"/>`), n(2, 128, 142),
     put(3, `<path d="M172 154v64M188 154v64"/><path d="${grass(50, 218, 260)}"/><path d="M76 218v-34M292 218v-34M76 188q40 8 88 2M196 190q50 6 96-2"/>`), n(3, 56, 190),
   ].join(''),
-  // One sack, two prices. The gap is the loss, so it is the only red in the drawing.
+  // One sack, two prices. The gap is the loss, so it is the only colour in the drawing.
   overpricing: [
     `<path d="M20 206h320"/>`,
     put(1, `<path d="M52 206q-8-30 4-46h30q12 16 4 46z" fill="${PAPER}"/><path d="M58 160q13-14 26 0M56 172h30"/>`), `<rect class="s1 grow" x="108" y="146" width="44" height="60" fill="${PAPER}"/>`, n(1, 130, 128),
     put(2, `<path d="M204 206q-8-30 4-46h30q12 16 4 46z" fill="${PAPER}"/><path d="M210 160q13-14 26 0M208 172h30"/>`), `<rect class="s2 grow" x="260" y="36" width="44" height="170" fill="${PAPER}"/>`, n(2, 282, 20),
-    line(3, 'M152 146h108'), `<g class="s3 put" stroke="${RED}"><path d="M260 146h44v-110h-44zM260 60l24-24M260 84l44-44M260 108l44-44M260 132l44-44M268 146l36-36M292 146l12-12" fill="none"/><path d="M316 36h10v110h-10"/></g>`, n(3, 342, 91),
+    line(3, 'M152 146h108'), `<g class="s3 put" stroke="${MARK}"><path d="M260 146h44v-110h-44zM260 60l24-24M260 84l44-44M260 108l44-44M260 132l44-44M268 146l36-36M292 146l12-12" fill="none"/><path d="M316 36h10v110h-10"/></g>`, n(3, 342, 91),
   ].join(''),
   // Three envelopes, one winner, one owner.
   'lutong-bidding': [
@@ -50,7 +53,7 @@ export const TRICK_ART: Record<string, string> = {
     '<g transform="translate(0 28)">',
     put(1, `<path d="M18 92l34-22 34 22zM24 92v50M42 92v50M62 92v50M80 92v50M16 142h72" fill="${PAPER}"/><path d="M96 98h108v44H96z" fill="${PAPER}"/><path d="M128 120h36m-10-8l10 8-10 8"/>`), n(1, 150, 80),
     put(2, `<path d="M204 124h62v18h-62z" fill="${PAPER}"/><path d="M272 96h64v72h-64zM272 120h64M272 144h64M304 96v24M288 120v24M320 120v24M304 144v24" fill="${PAPER}"/>`), n(2, 304, 78),
-    line(3, 'M204 104h26q14 0 14-16V44q0-16-16-16H52q-16 0-16 14v12m-8-9l8 9 8-9'), put(3, `<g stroke="${RED}">${bill(146, 17)}</g>`), n(3, 216, 28), '</g>',
+    line(3, 'M204 104h26q14 0 14-16V44q0-16-16-16H52q-16 0-16 14v12m-8-9l8 9 8-9'), put(3, `<g stroke="${MARK}">${bill(146, 17)}</g>`), n(3, 216, 28), '</g>',
   ].join(''),
   // Eight lines on the payroll, three people at work, one hand collecting the rest.
   'ghost-employee': [

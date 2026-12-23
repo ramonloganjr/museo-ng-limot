@@ -9,4 +9,4 @@ interface Props { date: string; lang: Lang }
 const { date, lang } = Astro.props;
 const t = ui(lang);
 ---
-<p class="verified label" data-verified={date}>{t('verified')}: <time datetime={date}>{formatDate(date, lang)}</time>. <strong data-stale hidden={!isStale(date, today)}>{t('stale')}.</strong></p>
+<p class="verified note" data-verified={date}>{t('verified')}: <time datetime={date}>{formatDate(date, lang)}</time>. <strong data-stale hidden={!isStale(date, today)}>{t('stale')}.</strong></p>

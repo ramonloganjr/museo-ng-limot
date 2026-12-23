@@ -2,13 +2,13 @@
 import type { Claim } from '../data/schema.ts';
 import type { Lang } from '../i18n/text.ts';
 import { ui } from '../i18n/ui.ts';
+import Drawer from './Drawer.astro';
 import Refs from './Refs.astro';
 import T from './T.astro';
 interface Props { claims: Claim[]; lang: Lang; context?: string }
 const { claims, lang, context } = Astro.props;
 ---
-<details class="drawer">
-  <summary><span>{ui(lang)('sources')} ({claims.length}){context && <span class="hidden">: {context}</span>}</span></summary>
+<Drawer lang={lang} icon="document" label={`${ui(lang)('sources')} (${claims.length})`} about={context}>
   <div class="drawer__in">
     {claims.map((c) => (
       <div class="source">
@@ -18,4 +18,4 @@ const { claims, lang, context } = Astro.props;
       </div>
     ))}
   </div>
-</details>
+</Drawer>

@@ -58,9 +58,9 @@ test.describe('Core', () => {
   test('Lite Mode never breaks a number across two lines, whatever font the phone has', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('museo:lite', '1'));
     for (const font of ['', 'Verdana, sans-serif']) {
-      for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.card__days b'], ['/panahon/1998/', '.life__big .cut'], ['/silid/magkano-dapat/', '.receipt output'], ['/silid/hindi-naitayo/', '.level__n b'], ['/silid/limot-wrapped/', '.leaf__n'], ['/tanong/', '.says__figure'], ['/silid/bulwagan-ng-tapang/', '.deed__verb'], ['/silid/palusot-bingo/', '.bingo__head h1'], ['/klase/', '.program__min b'], ['/silid/boses-ng-baha/', '.band__size']] as const) {
+      for (const [path, number] of [['/orasan/', '.clock__n'], ['/orasan/', '.lane__days b'], ['/panahon/1998/', '.life__big .figure'], ['/silid/magkano-dapat/', '.receipt output'], ['/silid/hindi-naitayo/', '.level__n b'], ['/silid/limot-wrapped/', '.leaf__n'], ['/tanong/', '.says__figure'], ['/silid/bulwagan-ng-tapang/', '.deed__verb'], ['/silid/palusot-bingo/', '.spot__says'], ['/klase/', '.program__min b'], ['/silid/boses-ng-baha/', '.band__size']] as const) {
         await page.goto(path);
-        if (font) await page.evaluate((f) => { document.documentElement.style.setProperty('--narrow', f); document.documentElement.style.setProperty('--text', f); }, font);
+        if (font) await page.evaluate((f) => { document.documentElement.style.setProperty('--font', f); document.documentElement.style.setProperty('--font-display', f); }, font);
         const broken = await page.locator(number).evaluateAll((els) => els.flatMap((e) => {
           const text = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode()!;
           return [...text.textContent!.matchAll(/\d[\d,]*/g)].filter((m) => {
@@ -157,6 +157,19 @@ test.describe('Full', () => {
       while (performance.now() - start < 1100);
     });
     await expect(page.locator('[data-left]')).toHaveText('₱0.11');
+  });
+  test('a room that is printed halfway puts the true sum on paper, then goes on', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'one printer is enough');
+    await page.goto(ROOM);
+    await expect.poll(() => tier(page)).not.toBe('core');
+    const left = page.locator('[data-left]');
+    await expect(left).toHaveText('₱1.00');
+    // This listener is added last, so it sees the page as the printer will.
+    await page.evaluate(() => addEventListener('beforeprint', () => { document.body.dataset['paper'] = `${document.querySelector('[data-left]')!.textContent} ${document.querySelectorAll('.is-live, .ink__full[mask]').length}`; }));
+    await page.pdf();
+    await expect(page.locator('body')).toHaveAttribute('data-paper', '₱0.11 0');
+    await expect.poll(() => tier(page)).not.toBe('core');
+    await expect(left).toHaveText('₱1.00');
   });
   test('only the journey sticks, for no more than three screens', async ({ page }) => {
     await page.goto(ROOM);

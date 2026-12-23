@@ -11,106 +11,49 @@ import { Resvg } from '@resvg/resvg-js';
 import { engraving, wedges } from '../art/coin.ts';
 import { ACROSS, BUILDING, SQUARE } from '../art/buildings.ts';
 import { BANK, fallen, HOUSES, PALM, planned, RAIN, water } from '../art/flood.ts';
+import { mark } from '../art/icon.ts';
+import { isIcon, strokes, type IconName } from '../art/icons.ts';
+import { withInks } from '../art/inks.ts';
 import { waterline } from '../art/waterline.ts';
 import { TRICK_ART } from '../art/tricks.ts';
 import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
-import { caseClock, chargeState } from '../data/legal.ts';
+import { caseClock, chargeState, LEGAL_STATUSES } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
 import { anySample, ask, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
 import { formatDate, formatNumber, howMany, peso, plural } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
+import { token } from '../styles/palette.ts';
+import { across, block, CAPS, fit, FONTS, foot, line, options, width } from './type.ts';
 
-const W = 1200;
-const H = 630;
-const INK = '#17203d';
-const PAPER = '#f7f8f5';
-const FOLDER = '#e6c987';
-const BLUE = '#2b4ba0';
-const RED = '#9e1b1b';
-const FAMILY = 'Archivo SemiBold';
-const FONTS = ['archivo-condensed', 'archivo-text', 'peso-condensed', 'peso-text'].map((f) => resolve('src/cards/fonts', `${f}.ttf`));
-const options = { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: FAMILY } };
+const [W, H] = [1200, 630];
+const [CANVAS, FILL, FILL_2, INK, INK_2, EDGE, ACCENT, TINT, BAND, BAND_INK] = ['canvas', 'fill', 'fill-2', 'ink', 'ink-2', 'edge', 'accent', 'tint', 'caution-tint', 'caution'].map((n) => token(n)) as [string, string, string, string, string, string, string, string, string, string];
+const [DEEP, PALE] = ['canvas', 'ink-2'].map((n) => token(n, '.on-deep {')) as [string, string];
+const WHITE = '#ffffff';
 
-type Cut = 'narrow' | 'text';
-const attrs = (cut: Cut) => (cut === 'narrow' ? `font-family="${FAMILY}" font-weight="800" font-stretch="extra-condensed" word-spacing="6"` : `font-family="${FAMILY}" font-weight="500" font-stretch="normal"`);
-const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-
-/** Advance widths read straight from the font file, which is far quicker than asking the renderer. */
-function advances(name: string): (ch: string) => number | undefined {
-  const b = readFileSync(resolve('src/cards/fonts', `${name}.ttf`));
-  const at = (tag: string) => { for (let i = 0; i < b.readUInt16BE(4); i++) if (b.toString('latin1', 12 + i * 16, 16 + i * 16) === tag) return b.readUInt32BE(20 + i * 16); throw new Error(`${name} has no ${tag} table`); };
-  const [cmap, hhea, hmtx, head] = [at('cmap'), at('hhea'), at('hmtx'), at('head')];
-  const longs = b.readUInt16BE(hhea + 34);
-  const em = b.readUInt16BE(head + 18);
-  let sub = -1;
-  for (let i = 0; i < b.readUInt16BE(cmap + 2); i++) { const o = cmap + b.readUInt32BE(cmap + 8 + i * 8); if (b.readUInt16BE(o) === 4) sub = o; }
-  if (sub < 0) throw new Error(`${name} has no usable character map`);
-  const n = b.readUInt16BE(sub + 6);
-  return (ch) => {
-    const code = ch.codePointAt(0)!;
-    for (let i = 0; i < n; i += 2) {
-      if (code > b.readUInt16BE(sub + 14 + i)) continue;
-      const first = b.readUInt16BE(sub + 16 + n + i);
-      if (code < first) return undefined;
-      const delta = b.readUInt16BE(sub + 16 + n * 2 + i);
-      const slot = sub + 16 + n * 3 + i;
-      const range = b.readUInt16BE(slot);
-      const glyph = range === 0 ? (code + delta) & 0xffff : (b.readUInt16BE(slot + range + (code - first) * 2) + delta) & 0xffff;
-      return glyph === 0 ? undefined : (b.readUInt16BE(hmtx + Math.min(glyph, longs - 1) * 4) * 100) / em;
-    }
-    return undefined;
-  };
-}
-const FACES: Record<Cut, ((ch: string) => number | undefined)[]> = { narrow: [advances('archivo-condensed'), advances('peso-condensed')], text: [advances('archivo-text'), advances('peso-text')] };
-/** Width at 100px. A character no card font can draw stops the build. */
-function width(text: string, cut: Cut): number {
-  let sum = 0;
-  for (const ch of text) {
-    const w = FACES[cut][0]!(ch) ?? FACES[cut][1]!(ch);
-    if (w === undefined) throw new Error(`Share cards cannot draw "${ch}" in "${text}"`);
-    sum += w;
-  }
-  return sum;
-}
-function wrap(text: string, cut: Cut, size: number, max: number): string[] {
-  const space = cut === 'narrow' ? 26 : 26;
-  const lines: string[] = [];
-  let line: string[] = [];
-  let used = 0;
-  for (const word of text.split(' ')) {
-    const w = width(word, cut);
-    if (line.length && ((used + space + w) * size) / 100 > max) { lines.push(line.join(' ')); line = []; used = 0; }
-    used += (line.length ? space : 0) + w;
-    line.push(word);
-  }
-  if (line.length) lines.push(line.join(' '));
-  return lines;
-}
-/** The largest size at which the text fits the box. */
-function fit(text: string, cut: Cut, max: number, height: number, from: number, to: number, leading = cut === 'narrow' ? 1 : 1.35) {
-  for (let size = from; size >= to; size -= 2) {
-    const lines = wrap(text, cut, size, max);
-    if (lines.length * size * leading <= height && lines.every((l) => (l.split(' ').reduce((n, w) => n + width(w, cut) + 26, -26) * size) / 100 <= max)) return { lines, size, leading };
-  }
-  throw new Error(`A share card cannot fit this text: "${text}"`);
-}
-const block = (x: number, y: number, f: ReturnType<typeof fit>, cut: Cut, fill = INK) =>
-  f.lines.map((l, i) => `<text x="${x}" y="${Math.round(y + f.size * 0.76 + i * f.size * f.leading)}" font-size="${f.size}" fill="${fill}" ${attrs(cut)}>${esc(l)}</text>`).join('');
-const bottom = (y: number, f: ReturnType<typeof fit>) => y + f.lines.length * f.size * f.leading;
-
+/** The room a card has: 64 from each side, below the sample band, above the name. */
 const PAD = 64;
-const TOP = 74;
-function frame(lang: Lang, sample: boolean, body: string, background = PAPER, ink = INK): string {
+const WIDE = W - PAD * 2;
+const TOP = 104;
+type Look = { background?: string; ink?: string; mark?: string };
+function frame(lang: Lang, sample: boolean, body: string, { background = CANVAS, ink = INK, mark: sign = ACCENT }: Look = {}): string {
   const t = ui(lang);
-  const band = sample ? `<rect width="${W}" height="54" fill="${INK}"/><text x="${PAD}" y="37" font-size="29" fill="${PAPER}" ${attrs('text')}><tspan font-weight="800">${t('sampleShort')}.</tspan> ${esc(t('sampleLong'))}</text>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${background}"/>${body}${band}<text x="${PAD}" y="${H - 34}" font-size="38" fill="${ink}" ${attrs('narrow')}>Museo ng Limot</text></svg>`;
+  const said = [`${t('sampleShort')}.`, t('sampleLong')] as const;
+  const [bold, rest] = [width(said[0], 'display', 27), width(said[1], 'text', 27)];
+  const from = (W - bold - rest - 9) / 2;
+  const band = sample ? `<rect width="${W}" height="56" fill="${BAND}"/>${line(from, 38, said[0], 'display', 27, BAND_INK)}${line(from + bold + 9, 38, said[1], 'text', 27, BAND_INK)}` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${background}"/>${body}${band}<g transform="translate(${PAD + 17} ${H - 51}) scale(1.7)" color="${sign}">${mark}</g>${line(PAD + 48, H - 40, 'Museo ng Limot', 'display', 31, ink)}</svg>`;
 }
+const box = (x: number, y: number, w: number, h: number, r: number, fill: string, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"${more}/>`;
+/** A line of `w`, with the part from the left filled in. */
+const bar = (x: number, y: number, w: number, h: number, part: number, on = ACCENT, off = FILL_2) => `${box(x, y, w, h, h / 2, off)}<svg x="${x}" y="${y}" width="${Math.max(h, w * part)}" height="${h}">${box(0, 0, w, h, h / 2, on)}</svg>`;
+const icon = (name: IconName, x: number, y: number, size: number, colour: string) => `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="${colour}" stroke-width="${Math.min(2, 52 / size)}" stroke-linecap="round" stroke-linejoin="round">${strokes(name)}</g>`;
+const tile = (name: IconName, x: number, y: number, size: number, off = TINT) => box(x, y, size, size, size * 0.24, off) + icon(name, x + size * 0.23, y + size * 0.23, size * 0.54, ACCENT);
 
 function coin(x: number, y: number, r: number, share: number, start: number): string {
   const [w] = wedges([share, 1 - share], start, 217);
-  return `<g transform="translate(${x} ${y}) scale(${r / 100})" color="${BLUE}"><g opacity=".24">${engraving()}</g><clipPath id="w"><path d="${w!.d}"/></clipPath><g clip-path="url(#w)">${engraving()}</g></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${r / 100})" color="${ACCENT}"><g opacity=".22">${engraving()}</g><clipPath id="w"><path d="${w!.d}"/></clipPath><g clip-path="url(#w)">${engraving()}</g></g>`;
 }
 const arrived = (room: Room) => {
   const file = caseById(room.caseId);
@@ -120,75 +63,75 @@ const arrived = (room: Room) => {
 
 const draw: Record<string, (lang: Lang) => string> = {
   lobby: (lang) => {
-    if (!featured) return frame(lang, anySample, block(PAD, TOP + 26, fit(ui(lang)('siteLine'), 'narrow', 1072, 400, 140, 60), 'narrow'));
-    const head = fit(plain(content.lobby.fact[lang]), 'narrow', 600, 400, 116, 60);
-    return frame(lang, content.lobby.isSample, coin(960, 360, 300, arrived(featured.room), 0.6) + block(PAD, TOP + 26, head, 'narrow'));
+    if (!featured) return frame(lang, anySample, block(PAD, TOP + 30, fit(ui(lang)('siteLine'), 'display', { w: WIDE, h: 380, from: 120, to: 60 }), INK));
+    return frame(lang, content.lobby.isSample, coin(926, 318, 210, arrived(featured.room), 0.6) + block(PAD, TOP + 30, fit(plain(content.lobby.fact[lang]), 'display', { w: 600, h: 390, from: 96, to: 48 }), INK));
   },
   'pork-barrel': (lang) => {
     const room = rooms.find((r) => r.id === 'pork-barrel')!;
-    const head = fit(plain(room.title[lang]), 'narrow', 1072, 250, 210, 90);
     const share = arrived(room);
-    const y = 372;
-    const strip = `<rect x="0" y="${y}" width="${W}" height="96" fill="none" stroke="${INK}" stroke-width="2"/><rect x="0" y="${y}" width="${Math.round(W * share)}" height="96" fill="${FOLDER}" stroke="${INK}" stroke-width="2"/>`;
-    const pieces = lang === 'fil' ? `₱${share.toFixed(2)} ang dumating sa bukid` : `₱${share.toFixed(2)} reached the farm`;
-    return frame(lang, room.isSample, block(PAD, TOP + 14, head, 'narrow') + strip + block(Math.round(W * share) + 28, y + 18, fit(pieces, 'narrow', 960, 70, 62, 40), 'narrow'));
+    const said = lang === 'fil' ? `₱${share.toFixed(2)} ang dumating sa bukid` : `₱${share.toFixed(2)} reached the farm`;
+    return frame(lang, room.isSample, block(PAD, TOP + 24, fit(plain(room.title[lang]), 'display', { w: WIDE, h: 180, from: 144, to: 72 }), INK) + bar(PAD, 322, WIDE, 84, share) + block(PAD, 446, fit(said, 'display', { w: WIDE, h: 70, from: 56, to: 36 }), INK));
   },
   panahon: (lang) => yearCard(lang, null),
   orasan: (lang) => {
-    const clocks = published.map((f) => ({ f, c: caseClock(f.charges, f.outcomes, today) })).filter((x) => x.c).sort((a, b) => Number(b.c!.running) - Number(a.c!.running) || b.c!.days - a.c!.days);
+    const clocks = published.map((f) => ({ f, c: caseClock(f.charges, f.outcomes, today)! })).filter((x) => x.c).sort((a, b) => Number(b.c.running) - Number(a.c.running) || b.c.days - a.c.days);
     const { f, c } = clocks[0]!;
     const fil = lang === 'fil';
-    const n = formatNumber(c!.days);
-    const size = Math.min(372, (1072 / width(n, 'narrow')) * 100);
-    const what = c!.running ? (fil ? 'araw na, wala pa ring pinal na desisyon.' : 'days, and still no final decision.') : fil ? 'araw bago natapos ang kaso.' : 'days before the case ended.';
+    const n = formatNumber(c.days);
+    const size = across(n, WIDE, 262);
+    const what = c.running ? (fil ? 'araw na, wala pa ring pinal na desisyon.' : 'days, and still no final decision.') : fil ? 'araw bago natapos ang kaso.' : 'days before the case ended.';
     // The count is dated, because a card can be shared long after it was drawn.
     const when = `${plain(f.case.title[lang])}. ${fil ? 'Bilang noong' : 'Counted on'} ${formatDate(today, lang)}.`;
-    return frame(lang, f.case.isSample, `<text x="${PAD - 8}" y="${Math.round(TOP + 16 + size * 0.72)}" font-size="${Math.round(size)}" fill="${INK}" ${attrs('narrow')}>${n}</text>` + block(PAD, 428, fit(what, 'narrow', 1072, 60, 58, 40), 'narrow') + block(PAD, 496, fit(when, 'text', 1072, 44, 30, 22), 'text'));
+    // The same line as on the page. While the clock runs, it leaves the card.
+    const from = Date.parse(`${Math.floor(Math.min(...clocks.map((x) => yearOf(x.c.startedOn))) / 10) * 10}-01-01`);
+    const at = (d: string) => Math.round(PAD + (WIDE * (Date.parse(d) - from)) / (Date.parse(today) - from));
+    const [a, b] = [at(c.startedOn), c.stoppedOn ? at(c.stoppedOn) : W];
+    const colour = c.running ? ACCENT : INK_2;
+    const track = `<path d="M${a} 505H${b}" stroke="${colour}" stroke-width="12"/><path d="M${a + 2} 488V522${c.stoppedOn ? `M${b - 2} 488V522` : ''}" stroke="${colour}" stroke-width="4"/>`;
+    return frame(lang, f.case.isSample, line(PAD - size * 0.04, TOP + 10 + size * CAPS, n, 'display', size, INK) + block(PAD, 362, fit(what, 'display', { w: WIDE, h: 62, from: 54, to: 36 }), INK) + block(PAD, 430, fit(when, 'text', { w: WIDE, h: 44, from: 29, to: 22 }), INK_2) + track);
   },
   paraan: (lang) => {
-    const used = content.tricks.map((x) => ({ name: plain(x.name[lang]), n: published.filter((f) => f.case.tricks.includes(x.id)).length })).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 4);
-    const most = used[0]!.n;
-    let y = TOP + 18;
-    let body = '';
-    for (const u of used) { const f = fit(u.name, 'narrow', 1072, 190, Math.round(60 + 110 * (u.n / most)), 40); body += block(PAD, y, f, 'narrow'); y += f.size * f.lines.length * 0.98 + 8; if (y > 500) break; }
-    return frame(lang, anySample, body, FOLDER);
+    const fil = lang === 'fil';
+    const head = fit(fil ? 'Paulit-ulit na paraan' : 'The same tricks, again', 'display', { w: WIDE, h: 100, from: 84, to: 56 });
+    const used = tricks.slice(0, 4).map((x, i) => {
+      const y = 236 + i * 76;
+      const said = `${x.cases.length} ${fil ? 'sa' : 'of'} ${published.length}`;
+      return block(PAD, y, fit(plain(x.name[lang]), 'display', { w: 440, h: 56, from: 42, to: 26 }), INK) + bar(530, y + 9, 480, 14, x.cases.length / published.length) + line(W - PAD, y + 27, said, 'text', 30, INK_2, 'end');
+    }).join('');
+    return frame(lang, anySample, block(PAD, TOP + 18, head, INK) + used);
   },
   silid: (lang) => {
-    // A card is read at a glance, so it shows the first folders in the drawer and leaves the rest inside.
-    const step = 72;
-    const tabs = exhibits.slice(0, 6).map((x, i) => {
-      const text = plain(x.name[lang]);
-      const size = Math.round(step * 0.66);
-      const w = (width(text, 'narrow') * size) / 100 + 60;
-      const left = PAD + (i % 3) * 230;
-      const y = TOP + 26 + i * step;
-      return `<path d="M0 ${y + step}H${left}V${y + 14}q0-12 12-12H${left + w - 12}q12 0 12 12V${y + step}H${W}V${H}H0Z" fill="${FOLDER}" stroke="${INK}" stroke-width="3"/><text x="${left + 26}" y="${Math.round(y + step * 0.76)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${esc(text)}</text>`;
+    // A card is read at a glance, so it shows the first rooms and leaves the rest inside.
+    const head = fit(lang === 'fil' ? 'Aling silid ang papasukin mo?' : 'Which room will you enter?', 'display', { w: WIDE, h: 90, from: 70, to: 48 });
+    const some = exhibits.filter((x) => isIcon(x.id)).slice(0, 6).map((x, i) => {
+      const [x0, y0] = [PAD + (i % 3) * 364, 214 + Math.floor(i / 3) * 164];
+      const name = fit(plain(x.name[lang]), 'display', { w: 208, h: 78, from: 29, to: 20 });
+      return box(x0, y0, 344, 144, 28, FILL) + tile(x.id as IconName, x0 + 24, y0 + 38, 68) + block(x0 + 114, y0 + 72 - (foot(0, name)) / 2, name, INK);
     }).join('');
-    return frame(lang, anySample, tabs);
+    return frame(lang, anySample, block(PAD, TOP + 18, head, INK) + some);
   },
   nasaan: (lang) => {
     const fil = lang === 'fil';
     const states = published.flatMap((f) => f.charges.map((c) => chargeState(c, f.outcomes)));
     const done = states.filter((s) => s.final).length;
     const text = fil ? `${done} sa ${states.length} charge ang may pinal na resulta.` : `${done} of ${states.length} charges ${plural(done, 'has', 'have')} a final result.`;
-    const head = fit(fil ? 'Nasaan na sila?' : 'Where are they now?', 'narrow', 1072, 230, 210, 90);
-    return frame(lang, anySample, block(PAD, TOP + 26, head, 'narrow') + `<rect x="${PAD}" y="336" width="1072" height="8" fill="${INK}"/>` + block(PAD, 372, fit(text, 'narrow', 1072, 160, 80, 44), 'narrow'));
+    return frame(lang, anySample, block(PAD, TOP + 34, fit(fil ? 'Nasaan na sila?' : 'Where are they now?', 'display', { w: WIDE, h: 150, from: 124, to: 80 }), INK) + bar(PAD, 316, WIDE, 40, done / states.length) + block(PAD, 402, fit(text, 'display', { w: WIDE, h: 130, from: 56, to: 40 }), INK));
   },
   magkano: (lang) => {
     const fil = lang === 'fil';
     const { p } = prices[0]!;
     // The card asks and never tells, so the guess is still worth making.
-    const head = fit(fil ? 'Magkano dapat?' : 'How much should it cost?', 'narrow', 1072, 200, 190, 90);
-    const y = Math.round(bottom(TOP + 26, head) + 14);
-    const ticks = Array.from({ length: 11 }, (_, i) => `M${PAD + i * 107.2} 520v-26`).join('');
-    return frame(lang, p.isSample, block(PAD, TOP + 26, head, 'narrow') + block(PAD, y, fit(`${plain(p.item[lang])}, ${formatDate(p.date, lang)}`, 'narrow', 1072, 90, 72, 40), 'narrow') + `<path d="M${PAD} 520h1072${ticks}" stroke="${INK}" stroke-width="4" fill="none"/><text x="${PAD}" y="484" font-size="30" fill="${INK}" ${attrs('text')}>${peso(0)}</text><text x="${W - PAD}" y="484" text-anchor="end" font-size="30" fill="${INK}" ${attrs('text')}>${peso(p.scaleMax)}</text>`, FOLDER);
+    const head = fit(fil ? 'Magkano dapat?' : 'How much should it cost?', 'display', { w: WIDE, h: 160, from: 124, to: 72 });
+    const item = fit(`${plain(p.item[lang])}, ${formatDate(p.date, lang)}`, 'text', { w: WIDE, h: 60, from: 40, to: 28 });
+    const slider = `${box(PAD, 418, WIDE, 12, 6, EDGE)}<circle cx="${W / 2}" cy="424" r="30" fill="${WHITE}" stroke="${ACCENT}" stroke-width="17"/>${line(PAD, 500, peso(0), 'text', 29, INK_2)}${line(W - PAD, 500, peso(p.scaleMax), 'text', 29, INK_2, 'end')}`;
+    return frame(lang, p.isSample, block(PAD, TOP + 34, head, INK) + block(PAD, foot(TOP + 34, head) + 44, item, INK_2) + slider);
   },
   'ikaw-ang-engineer': (lang) => {
     const worst = [...story!.pages].sort((a, b) => b.scene.village - a.scene.village)[0]!.scene;
-    const line = `fill="${PAPER}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
-    const none = `fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"`;
-    const art = `<svg y="250" width="${W}" height="${H - 250}" viewBox="180 0 1160 367" preserveAspectRatio="xMidYMax slice"><path d="${RAIN}" ${none} opacity=".35"/><path d="${HOUSES}" ${line}/><path d="${PALM}" ${none}/><path d="${water(worst.river, worst.village, worst.wall, worst.broken)}" fill="${BLUE}" fill-opacity=".86"/><path d="${BANK}" fill="${FOLDER}" stroke="${INK}" stroke-width="3"/><path d="${fallen(worst.wall)}" ${line}/><path d="${planned(story!.planMetres)}" ${none} stroke-dasharray="9 8"/></svg>`;
-    return frame(lang, anySample, art + block(PAD, TOP + 22, fit(plain(story!.title[lang]), 'narrow', 1072, 130, 128, 70), 'narrow') + block(PAD, TOP + 150, fit(plain(exhibits.find((x) => x.id === 'engineer')!.does[lang]), 'narrow', 1072, 60, 52, 34), 'narrow'), PAPER, PAPER);
+    const solid = `fill="${WHITE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"`;
+    const none = `fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"`;
+    const art = `<svg y="250" width="${W}" height="${H - 250}" viewBox="180 0 1160 367" preserveAspectRatio="xMidYMax slice"><path d="${RAIN}" ${none} opacity=".28"/><path d="${HOUSES}" ${solid}/><path d="${PALM}" ${none}/><path d="${water(worst.river, worst.village, worst.wall, worst.broken)}" fill="${ACCENT}" fill-opacity=".88"/><path d="${BANK}" fill="${FILL_2}" stroke="${INK}" stroke-width="2.6"/><path d="${fallen(worst.wall)}" ${solid}/><path d="${planned(story!.planMetres)}" ${none} stroke-dasharray="7 7"/></svg>`;
+    return frame(lang, anySample, art + block(PAD, TOP + 14, fit(plain(story!.title[lang]), 'display', { w: WIDE, h: 100, from: 88, to: 56 }), INK) + block(PAD, TOP + 116, fit(plain(exhibits.find((x) => x.id === 'engineer')!.does[lang]), 'text', { w: WIDE, h: 56, from: 38, to: 28 }), INK_2), { background: FILL, ink: WHITE, mark: WHITE });
   },
   'hindi-naitayo': (lang) => {
     const fil = lang === 'fil';
@@ -196,115 +139,106 @@ const draw: Record<string, (lang: Lang) => string> = {
     const all = floors.map(({ f, amount }) => ({ f, n: unbuilt(amount, u, content.cpi).count })).sort((a, b) => b.n - a.n);
     const { f, n } = all[0]!;
     const what = plain((n === 1 ? u.one : u.many)[lang]);
-    const lead = fit(fil ? `${formatNumber(n)} ${what} ang hindi naitayo` : `${formatNumber(n)} ${what} never built`, 'narrow', 1072, 210, 150, 70);
+    const lead = fit(fil ? `${formatNumber(n)} ${what} ang hindi naitayo` : `${formatNumber(n)} ${what} never built`, 'display', { w: WIDE, h: 150, from: 92, to: 56 });
+    const about = fit(`${plain(f.case.title[lang])}. ${fil ? 'Tantiya ito.' : 'This is an estimate.'}`, 'text', { w: WIDE, h: 44, from: 31, to: 22 });
     const cell = 67;
-    const top = Math.round(bottom(TOP + 26, lead) + 70);
-    const drawn = Array.from({ length: Math.min(n, ACROSS * Math.floor((H - 78 - top) / cell)) }, (_, i) => `<g transform="translate(${PAD + (i % ACROSS) * cell} ${top + Math.floor(i / ACROSS) * cell}) scale(${cell / SQUARE})">${BUILDING[u.id] ?? BUILDING['silid-aralan']}</g>`).join('');
-    const about = fit(`${plain(f.case.title[lang])}. ${fil ? 'Tantiya ito.' : 'This is an estimate.'}`, 'text', 1072, 44, 32, 22);
-    return frame(lang, anySample, block(PAD, TOP + 26, lead, 'narrow', PAPER) + block(PAD, Math.round(bottom(TOP + 26, lead) + 14), about, 'text', PAPER) + `<g fill="none" stroke="${PAPER}" stroke-width="1">${drawn}</g>`, INK, PAPER);
+    const [y, top] = [foot(TOP + 6, lead) + 30, Math.round(foot(TOP + 6, lead) + 78)];
+    const drawn = Array.from({ length: Math.min(n, ACROSS * Math.floor((H - 92 - top) / cell)) }, (_, i) => `<g transform="translate(${PAD + (i % ACROSS) * cell} ${top + Math.floor(i / ACROSS) * cell}) scale(${cell / SQUARE})">${BUILDING[u.id] ?? BUILDING['silid-aralan']}</g>`).join('');
+    return frame(lang, anySample, block(PAD, TOP + 6, lead, WHITE) + block(PAD, y, about, PALE) + `<g fill="none" stroke="${WHITE}" stroke-width=".8">${drawn}</g>`, { background: DEEP, ink: WHITE, mark: WHITE });
   },
   'boses-ng-baha': (lang) => {
     const fil = lang === 'fil';
-    const f = fit(fil ? 'Boses ng Baha' : 'Voices of the Flood', 'narrow', 1072, 210, 230, 90);
-    const depth = [BLUE, '#213b80', '#1a2b5c'];
-    const water = voices.slice(0, 3).map((v, i) => `<g transform="translate(0 ${170 + i * 110}) scale(.75 .8)"><path d="${waterline(v.levels)}" fill="${depth[i]}" fill-opacity=".87"/><rect y="199" width="1600" height="900" fill="${depth[i]}"/></g>`).join('');
+    const depth = ['water-1', 'water-2', 'water-3'].map((n) => token(n));
+    const bands = voices.slice(0, 3).map((v, i) => `<g transform="translate(0 ${206 + i * 108}) scale(.75 .74)"><path d="${waterline(v.levels)}" fill="${depth[i]}"/><rect y="199" width="1600" height="900" fill="${depth[i]}"/></g>`).join('');
     const none = voices.every((v) => v.consent === null);
-    return frame(lang, voices.some((v) => v.isSample), block(PAD, TOP + 14, f, 'narrow') + water + block(PAD, 470, fit(none ? (fil ? 'Tunog lang muna. Wala pang boses.' : 'Only sounds for now. No voices yet.') : fil ? 'Makinig, o basahin.' : 'Listen, or read.', 'narrow', 1072, 60, 56, 36), 'narrow', PAPER), PAPER, PAPER);
+    return frame(lang, voices.some((v) => v.isSample), bands + block(PAD, TOP + 8, fit(fil ? 'Boses ng Baha' : 'Voices of the Flood', 'display', { w: WIDE, h: 120, from: 104, to: 72 }), INK) + block(PAD, 490, fit(none ? (fil ? 'Tunog lang muna. Wala pang boses.' : 'Only sounds for now. No voices yet.') : fil ? 'Makinig, o basahin.' : 'Listen, or read.', 'display', { w: WIDE, h: 50, from: 42, to: 30 }), WHITE), { ink: WHITE, mark: WHITE });
   },
   'bulwagan-ng-tapang': (lang) => {
-    let y = TOP + 10;
-    let body = '';
-    for (const { d } of deeds.slice(0, 4)) { const size = 118; body += `<text x="${PAD - 4}" y="${Math.round(y + size * 0.78)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${d.verb[lang]}</text>`; y += size * 0.95; }
-    const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${howMany(deeds.length, 'person', 'people')} who did not look away.`, 'narrow', 440, 300, 84, 50);
-    return frame(lang, anySample, body + `<rect x="650" y="${TOP + 22}" width="8" height="420" fill="${INK}"/>` + block(700, TOP + 22, people, 'narrow'));
+    const verbs = deeds.slice(0, 4).map(({ d }, i) => line(PAD - 4, TOP + 92 + i * 106, d.verb[lang], 'display', across(d.verb[lang], 540, 98), INK)).join('');
+    const people = fit(lang === 'fil' ? `${deeds.length} tao na hindi pumikit.` : `${howMany(deeds.length, 'person', 'people')} who did not look away.`, 'display', { w: 370, h: 250, from: 60, to: 40 });
+    return frame(lang, anySample, verbs + box(676, TOP + 14, W - PAD - 676, 412, 36, TINT) + tile('tapang', 716, TOP + 54, 76, WHITE) + block(716, TOP + 178, people, INK));
   },
-  // The schedule on the classroom door.
   klase: (lang) => {
-    const rows = lessons.slice(0, 3);
-    const h = Math.floor(450 / rows.length);
-    const body = rows.map((l, i) => {
-      const y = TOP + 16 + i * h;
-      const f = fit(plain(l.title[lang]), 'narrow', 820, h - 24, 92, 40);
-      return `<rect x="${PAD}" y="${y}" width="${W - PAD * 2}" height="${i ? 3 : 10}" fill="${INK}"/><text x="${PAD}" y="${y + 104}" font-size="112" fill="${INK}" ${attrs('narrow')}>${l.minutes}</text><text x="${PAD + 116}" y="${y + 104}" font-size="28" fill="${INK}" ${attrs('text')}>min</text>` + block(310, y + Math.round((h - f.lines.length * f.size) / 2) + 6, f, 'narrow');
+    const rows = lessons.slice(0, 3).map((l, i) => {
+      const y = TOP + 14 + i * 142;
+      const f = fit(plain(l.title[lang]), 'display', { w: 720, h: 92, from: 42, to: 28 });
+      return box(PAD, y, WIDE, 126, 28, FILL) + line(PAD + 32, y + 84, String(l.minutes), 'display', 60, ACCENT) + line(PAD + 44 + width(String(l.minutes), 'display', 60), y + 84, 'min', 'text', 30, INK_2) + block(PAD + 252, y + 63 - foot(0, f) / 2, f, INK);
     }).join('');
-    return frame(lang, anySample, body + `<rect x="270" y="${TOP + 16}" width="3" height="${h * rows.length}" fill="${INK}"/>`);
+    return frame(lang, anySample, rows);
   },
   'palusot-bingo': (lang) => {
-    const says = palusot!.items.slice(0, 8).map((x) => plain(x.says[lang]));
-    const [cw, ch, top] = [300, 160, 234];
-    const cells = says.map((s, i) => {
-      const [x, y] = [(i % 4) * cw, top + Math.floor(i / 4) * ch];
-      const hole = i === 1 || i === 6;
-      return `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="${INK}" stroke-width="3"/>` + block(x + 22, y + 18, fit(s, 'narrow', cw - 44, 84, 38, 26), 'narrow') + `<circle cx="${x + cw - 46}" cy="${y + ch - 42}" r="28" fill="${hole ? FOLDER : 'none'}" stroke="${INK}" stroke-width="3"${hole ? '' : ' stroke-dasharray="7 6"'}/>`;
+    const cells = palusot!.items.slice(0, 8).map((x, i) => {
+      const [x0, y0] = [PAD + (i % 4) * 273, 216 + Math.floor(i / 4) * 160];
+      const heard = i === 1 || i === 6;
+      return box(x0, y0, 253, 144, 26, heard ? ACCENT : WHITE) + block(x0 + 22, y0 + 28, fit(plain(x.says[lang]), 'display', { w: 210, h: 104, from: 29, to: 19 }), heard ? WHITE : INK);
     }).join('');
-    return frame(lang, false, cells + `<rect y="${top + ch * 2}" width="${W}" height="${H}" fill="${INK}"/>` + block(PAD, 40, fit('Palusot Bingo', 'narrow', 1072, 180, 190, 90), 'narrow'), PAPER, PAPER);
+    return frame(lang, false, block(PAD, 74, fit('Palusot Bingo', 'display', { w: WIDE, h: 120, from: 108, to: 80 }), INK) + cells, { background: TINT });
   },
   tanong: (lang) => {
     const fil = lang === 'fil';
-    const ring = [[0, 1], [20, 6], [40, 12]].flatMap(([r, n]) => Array.from({ length: n! }, (_, i) => `<circle cx="${1000 + r! * 1.5 * Math.cos((i * 2 * Math.PI) / n!)}" cy="${196 + r! * 1.5 * Math.sin((i * 2 * Math.PI) / n!)}" r="8" fill="${INK}"/>`)).join('');
-    const wall = `<rect y="${TOP - 20}" width="${W}" height="${H}" fill="${INK}"/><rect x="40" y="${TOP + 18}" width="1120" height="330" fill="${PAPER}"/><ellipse cx="600" cy="${TOP + 348}" rx="400" ry="96" fill="${INK}"/><rect y="${TOP + 348}" width="${W}" height="10" fill="#b8984f"/><rect y="${TOP + 358}" width="${W}" height="${H}" fill="${FOLDER}"/>`;
-    const slip = `<rect x="190" y="${TOP + 306}" width="820" height="120" fill="#fff" stroke="${INK}" stroke-width="3"/>` + block(220, TOP + 330, fit(fil ? 'Magtanong. Rekord lang ang isasagot sa iyo.' : 'Ask. Only the record answers.', 'text', 760, 80, 36, 26), 'text');
-    return frame(lang, anySample, wall + ring + block(76, TOP + 40, fit(fil ? 'Tanong sa Museo' : 'Ask the Museum', 'narrow', 800, 240, 230, 100), 'narrow') + slip, FOLDER);
+    const field = `${box(PAD, 332, WIDE, 132, 32, WHITE, ` stroke="${EDGE}" stroke-width="2"`)}${block(PAD + 40, 384, fit(fil ? 'Magtanong. Rekord lang ang isasagot sa iyo.' : 'Ask. Only the record answers.', 'text', { w: 860, h: 60, from: 38, to: 26 }), INK_2)}<circle cx="${W - PAD - 66}" cy="398" r="42" fill="${ACCENT}"/>${icon('forward', W - PAD - 86, 378, 40, WHITE)}`;
+    return frame(lang, anySample, block(PAD, TOP + 50, fit(fil ? 'Tanong sa Museo' : 'Ask the Museum', 'display', { w: WIDE, h: 140, from: 124, to: 80 }), INK) + field, { background: TINT });
   },
   metodo: (lang) => {
     const fil = lang === 'fil';
-    const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'narrow', 1072, 300, 200, 90);
-    return frame(lang, false, `<text x="${PAD}" y="70" font-size="30" fill="${INK}" ${attrs('text')}>MEMORANDUM</text><rect x="${PAD}" y="92" width="1072" height="5" fill="${INK}"/>` + block(PAD, 122, title, 'narrow') + block(PAD, 122 + title.lines.length * title.size + 26, fit(fil ? 'Paano pinipili ang kaso, kinukuwenta ang halaga, at itinatama ang mali.' : 'How cases are chosen, amounts are calculated, and mistakes are corrected.', 'text', 900, 100, 34, 24), 'text'));
+    const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'display', { w: WIDE, h: 150, from: 118, to: 80 });
+    const text = fit(fil ? 'Paano pinipili ang kaso, kinukuwenta ang halaga, at itinatama ang mali.' : 'How cases are chosen, amounts are calculated, and mistakes are corrected.', 'text', { w: 900, h: 110, from: 38, to: 26 });
+    const memos = (['pagpili', 'halaga', 'pagwawasto', 'sagot', 'datos', 'privacy'] as const).map((n, i) => tile(n, PAD + i * 120, 392, 96)).join('');
+    return frame(lang, false, block(PAD, 90, title, INK) + block(PAD, foot(90, title) + 46, text, INK_2) + memos);
   },
 };
 
 function yearCard(lang: Lang, year: number | null): string {
   const fil = lang === 'fil';
-  const digits = year === null ? ['', '', '', ''] : String(year).split('');
-  const boxes = digits.map((d, i) => `<rect x="${PAD + i * 118}" y="${TOP + 26}" width="118" height="150" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="${PAD + i * 118 + 59}" y="${TOP + 141}" text-anchor="middle" font-size="124" fill="${BLUE}" ${attrs('narrow')}>${d}</text>`).join('');
-  if (year === null) return frame(lang, anySample, boxes + block(PAD, 288, fit(fil ? 'Ilang taon ka noon?' : 'How old were you then?', 'narrow', 1072, 210, 190, 90), 'narrow'), FOLDER);
+  const look = { background: TINT };
+  const field = box(PAD, TOP + 14, 316, 128, 28, WHITE, ` stroke="${EDGE}" stroke-width="2"`) + (year === null ? box(PAD + 156, TOP + 42, 5, 72, 2.5, ACCENT) : line(PAD + 158, TOP + 78 + 80 * CAPS * 0.5, String(year), 'display', 80, INK, 'middle'));
+  if (year === null) return frame(lang, anySample, field + block(PAD, 316, fit(fil ? 'Ilang taon ka noon?' : 'How old were you then?', 'display', { w: WIDE, h: 180, from: 108, to: 72 }), INK), look);
   const l = lifetime(year, lifetimeCases(lang));
   const lead = l.charges === 0 ? (fil ? `Wala pang kaso sa museo mula noong ${year}.` : `The museum has no case yet from ${year} onward.`) : fil ? `${l.finalConvictions} sa ${l.charges} charge ang nauwi sa pinal na hatol na may-sala.` : `${l.finalConvictions} of ${l.charges} charges ended in a final conviction.`;
-  const f = fit(lead, 'narrow', 1072, 200, 104, 56);
+  const f = fit(lead, 'display', { w: WIDE, h: 170, from: 72, to: 48 });
   const note = fil ? `Mula noong ${year}. ${l.cases.length} sa ${published.length} piling kaso sa museo.` : `Since ${year}. ${l.cases.length} of ${published.length} selected cases in the museum.`;
-  return frame(lang, anySample, boxes + block(PAD, 280, f, 'narrow') + block(PAD, bottom(280, f) + 14, fit(note, 'text', 1072, 44, 30, 22), 'text'), FOLDER);
+  return frame(lang, anySample, field + block(PAD, 300, f, INK) + block(PAD, foot(300, f) + 40, fit(note, 'text', { w: WIDE, h: 44, from: 30, to: 22 }), INK_2), look);
 }
 
 function wrappedCard(lang: Lang, year: number): string {
   const w = years.find((y) => y.year === year)!;
   const fil = lang === 'fil';
-  const holes = Array.from({ length: 5 }, (_, i) => `<circle cx="${200 + i * 200}" cy="${TOP + 16}" r="9" fill="${FOLDER}"/>`).join('');
   const n = formatNumber(w.rulings);
-  const size = 430;
-  const x = PAD + (width(n, 'narrow') * size) / 100 + 46;
-  const head = fit(fil ? `desisyon ng hukuman noong ${year}` : `court ruling${w.rulings === 1 ? '' : 's'} in ${year}`, 'narrow', W - x - PAD, 210, 104, 56);
+  const size = across(n, 520, 400);
+  const x = PAD + width(n, 'display', size) + 52;
+  const head = fit(fil ? `desisyon ng hukuman noong ${year}` : `court ruling${w.rulings === 1 ? '' : 's'} in ${year}`, 'display', { w: W - x - PAD, h: 200, from: 72, to: 44 });
   const rest = fil ? `${w.charges} charge ang wala pang pinal na resulta noon.` : `${w.charges} charge${w.charges === 1 ? '' : 's'} had no final result then.`;
   const when = `${published.length} ${fil ? 'piling kaso sa museo.' : 'selected cases in the museum.'} ${fil ? 'Hanggang' : 'Counted up to'} ${formatDate(w.asOf, lang)}.`;
-  const y = bottom(TOP + 74, head) + 20;
-  return frame(lang, anySample, `<rect x="24" y="${TOP}" width="${W - 48}" height="470" fill="${PAPER}" stroke="${INK}" stroke-width="3"/><rect x="24" y="${TOP}" width="${W - 48}" height="32" fill="${INK}"/>${holes}<text x="${PAD - 6}" y="${TOP + 62 + Math.round(size * 0.76)}" font-size="${size}" fill="${INK}" ${attrs('narrow')}>${n}</text>` + block(x, TOP + 74, head, 'narrow') + block(x, y, fit(rest, 'narrow', W - x - PAD, 110, 50, 32), 'narrow') + block(PAD, 492, fit(when, 'text', 1072, 40, 28, 20), 'text'), FOLDER);
+  const y = TOP + 40;
+  return frame(lang, anySample, line(PAD - size * 0.05, y + size * CAPS, n, 'display', size, WHITE) + block(x, y, head, WHITE) + block(x, foot(y, head) + 40, fit(rest, 'text', { w: W - x - PAD, h: 110, from: 36, to: 26 }), PALE) + block(PAD, 500, fit(when, 'text', { w: WIDE, h: 40, from: 28, to: 20 }), PALE), { background: DEEP, ink: WHITE, mark: WHITE });
 }
 
 function trickCard(lang: Lang, id: string): string {
   const x = tricks.find((t) => t.id === id)!;
-  const head = fit(plain(x.name[lang]), 'narrow', 440, 250, 120, 54);
-  const what = fit(plain(x.plain[lang]), 'text', 430, 200, 32, 22);
-  const art = `<g transform="translate(540 112) scale(1.68)" color="${INK}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${attrs('narrow').replace('word-spacing="6"', '')}>${TRICK_ART[id]}</g>`;
-  return frame(lang, anySample, block(PAD, TOP + 30, head, 'narrow') + block(PAD, bottom(TOP + 30, head) + 24, what, 'text') + art, FOLDER);
+  const head = fit(plain(x.name[lang]), 'display', { w: 400, h: 220, from: 76, to: 44 });
+  const what = fit(plain(x.plain[lang]), 'text', { w: 390, h: 200, from: 33, to: 24 });
+  const art = `<g transform="translate(560 132) scale(1.52)" color="${INK}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" font-family="Inter">${withInks(TRICK_ART[id]!, WHITE, ACCENT)}</g>`;
+  return frame(lang, anySample, box(516, TOP, W - PAD - 516, 426, 36, FILL) + art + block(PAD, TOP + 30, head, INK) + block(PAD, foot(TOP + 30, head) + 42, what, INK_2));
 }
 
 function caseCard(lang: Lang, slug: string): string {
   const f = published.find((x) => x.case.slug === slug)!;
-  const head = fit(plain(f.case.title[lang]), 'narrow', 1072, 240, 150, 70);
-  // Every kind of result is listed at one size and in one color.
-  const states = f.charges.map((c) => chargeState(c, f.outcomes));
-  const lines = (Object.keys(STATUS) as (keyof typeof STATUS)[]).map((s) => ({ s, n: states.filter((x) => x.status === s).length, open: states.filter((x) => x.status === s && x.current && !x.final).length })).filter((x) => x.n);
   const fil = lang === 'fil';
-  let y = Math.max(330, TOP + 26 + head.lines.length * head.size + 26);
-  let body = '';
-  const step = Math.min(58, (540 - y) / lines.length);
-  for (const x of lines) {
+  const head = fit(plain(f.case.title[lang]), 'display', { w: WIDE, h: 180, from: 100, to: 60 });
+  const states = f.charges.map((c) => chargeState(c, f.outcomes));
+  const filed = states.filter((v) => v.status !== 'accused').length;
+  const results = LEGAL_STATUSES.map((s) => ({ s, n: states.filter((x) => x.status === s).length, open: states.filter((x) => x.status === s && x.current && !x.final).length })).filter((x) => x.n);
+  const top = foot(TOP + 24, head) + 60;
+  const step = Math.min(66, (H - 96 - top) / results.length);
+  const size = Math.min(38, step * 0.62);
+  // Every kind of result has its own word and icon, at one size and in one colour.
+  const rows = results.map((x, i) => {
     const not = x.open ? (fil ? ` (${x.open} hindi pa pinal)` : ` (${x.open} not final)`) : '';
-    const filed = states.filter((v) => v.status !== 'accused').length;
     const lead = x.s === 'accused' ? (fil ? `${x.n} reklamo` : `${x.n} complaint${x.n === 1 ? '' : 's'}`) : fil ? `${x.n} sa ${filed} charge` : `${x.n} of ${filed} charge${filed === 1 ? '' : 's'}`;
-    body += `<text x="${PAD}" y="${Math.round(y + step * 0.72)}" font-size="${Math.round(step * 0.74)}" fill="${RED}" ${attrs('narrow')}>${lead}: ${esc(STATUS[x.s].word[lang])}${not}</text>`;
-    y += step;
-  }
-  return frame(lang, f.case.isSample, `<rect y="0" width="${W}" height="${Math.max(312, TOP + 26 + head.lines.length * head.size + 10)}" fill="${FOLDER}"/>` + block(PAD, TOP + 22, head, 'narrow') + body);
+    const y = top + i * step;
+    return icon(x.s, PAD, y - size * 0.18, size * 1.12, INK) + line(PAD + size * 1.12 + 22, y + size * CAPS, `${lead}: ${STATUS[x.s].word[lang]}${not}`, 'display', size, INK);
+  }).join('');
+  return frame(lang, f.case.isSample, block(PAD, TOP + 24, head, INK) + rows);
 }
 
 export const cardNames = (): string[] => [

@@ -37,7 +37,7 @@ function play(svg: SVGSVGElement, from: Scene): () => void {
     line.to(now, { river: to.river, duration: 2, ease: EASE.read });
     if (to.broken) {
       line.call(() => { gone = true; steel_.setAttribute('d', ''); wall_.setAttribute('d', cracked(to.wall)); }, undefined, '-=.45');
-      line.to(wall_, { morphSVG: { shape: fallen(to.wall), shapeIndex: [0, 0] }, duration: 0.5, ease: EASE.press });
+      line.to(wall_, { morphSVG: { shape: fallen(to.wall), shapeIndex: [0, 0] }, duration: 0.5, ease: EASE.fall });
       line.to(now, { village: to.village, duration: 1.3 }, '<.2');
     } else if (to.village > 0) line.to(now, { village: to.village, duration: 1.4, ease: EASE.read }, '-=.3');
   }

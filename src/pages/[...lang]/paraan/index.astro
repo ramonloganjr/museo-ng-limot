@@ -1,7 +1,11 @@
 ---
-/** The "by trick" way in. A name is printed larger the more cases use it, so the page shows what keeps coming back. */
+/** The "by trick" way in. The most used trick comes first and largest, so the page shows what keeps coming back. */
 import '../../../styles/tricks.css';
+import Diagram from '../../../components/Diagram.astro';
+import Drawer from '../../../components/Drawer.astro';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
 import T from '../../../components/T.astro';
 import { published, tricks } from '../../../data/site.ts';
 import { href, langPaths, type Lang } from '../../../i18n/text.ts';
@@ -9,31 +13,39 @@ import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
-const most = tricks[0]!.cases.length;
 ---
 <Base lang={lang} path="/paraan/" tab="tricks" card="paraan"
   title={fil ? 'Mga paraan ng pagkuha' : 'How it was taken'}
   description={fil ? `${tricks.length} paraan ng pagkuha ng pera ng bayan, at kung paano makikita ang bawat isa.` : `${tricks.length} ways public money was taken, and how to spot each one.`}>
-  <div class="sheet-head on-folder tricks-head" data-from="tricks">
-    <h1>{fil ? 'Paulit-ulit na paraan' : 'The same tricks, again'}</h1>
-    <p>{fil ? 'Mas malaki ang pangalan kapag mas maraming kaso sa museo ang gumamit nito.' : 'A name is larger when more cases in the museum used it.'}</p>
-  </div>
-  <ul class="index">
+  <PageHead lang={lang} back={null} title={fil ? 'Paulit-ulit na paraan' : 'The same tricks, again'} lede={fil ? 'Nasa unahan ang pinakamadalas makita sa mga kaso ng museo.' : 'The ones seen most often in the museum come first.'}>
+    <p>{fil ? 'Ang palatandaan ay hindi patunay. Dahilan lang ito para magtanong at humingi ng rekord.' : 'A sign is not proof. It is only a reason to ask and to request the record.'}</p>
+  </PageHead>
+  <ol class="tricks">
     {tricks.map((x) => (
-      <li id={x.id} class="trick" data-size={Math.max(1, Math.round((x.cases.length / most) * 4))}>
-        <h2><a href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /></a></h2>
-        <p class="trick__plain"><T text={x.plain} lang={lang} /></p>
-        <div class="trick__signs">
-          <h3>{fil ? 'Paano ito mapapansin' : 'How to notice it'}</h3>
-          <ul>{x.signs.map((s) => <li><T text={s} lang={lang} /></li>)}</ul>
+      <li id={x.id} class="card trick">
+        <Diagram id={x.id} />
+        <div class="trick__what">
+          <h2><a class="open" href={href(`/paraan/${x.id}/`, lang)}><T text={x.name} lang={lang} /><Icon name="next" class="icon--next" /></a></h2>
+          <p><T text={x.plain} lang={lang} /></p>
         </div>
-        <div class="trick__cases">
-          <h3>{fil ? `Nasa ${x.cases.length} sa ${published.length} kaso` : `In ${x.cases.length} of ${published.length} cases`}</h3>
-          <ul>{x.cases.map((f) => <li><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></li>)}</ul>
+        <div class="trick__often">
+          <svg class="often" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" /><rect class="often__n" width={(x.cases.length / published.length) * 100} height="6" /></svg>
+          <p class="small">{fil ? `Nasa ${x.cases.length} sa ${published.length} kaso` : `In ${x.cases.length} of ${published.length} cases`}</p>
         </div>
+        <Drawer lang={lang} label={fil ? 'Mga palatandaan at kaso' : 'The signs and the cases'} about={x.name}>
+          <div class="drawer__in">
+            <div class="trick__list">
+              <h3>{fil ? 'Paano ito mapapansin' : 'How to notice it'}</h3>
+              <ul>{x.signs.map((s) => <li><Icon name="search" class="icon--s" /><T text={s} lang={lang} /></li>)}</ul>
+            </div>
+            <div class="trick__list">
+              <h3>{fil ? 'Mga kasong gumamit nito' : 'Cases that used it'}</h3>
+              <ul>{x.cases.map((f) => <li><a class="go" href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /><Icon name="next" class="icon--next" /></a></li>)}</ul>
+            </div>
+          </div>
+        </Drawer>
       </li>
     ))}
-  </ul>
-  <p class="index__note">{fil ? 'Ang palatandaan ay hindi patunay. Dahilan lang ito para magtanong at humingi ng rekord.' : 'A sign is not proof. It is only a reason to ask and to request the record.'}</p>
+  </ol>
   <FiveMinutes id="philgeps-bukas" lang={lang} />
 </Base>

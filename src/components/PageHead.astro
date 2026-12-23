@@ -1,0 +1,16 @@
+---
+/** The top of a page: the way back, the title, one line about it, and what can be done with the whole page. */
+import type { Text } from '../data/schema.ts';
+import { href, type Lang } from '../i18n/text.ts';
+import { ui } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
+import T from './T.astro';
+interface Props { lang: Lang; title: Text | string; lede?: Text | string; /** Where this page was opened from. Rooms go back to the list of rooms. A page with a tab of its own has nowhere to go back to: null. */ back?: { path: string; name: string } | null }
+const { lang, title, lede, back = { path: '/silid/', name: ui(lang)('allRooms') } } = Astro.props;
+---
+<header class="head">
+  {back && <a class="head__back" href={href(back.path, lang)}><Icon name="back" />{back.name}</a>}
+  <h1><T text={title} lang={lang} /></h1>
+  {lede && <p class="lede"><T text={lede} lang={lang} /></p>}
+  {Astro.slots.has('default') && <div class="head__do"><slot /></div>}
+</header>

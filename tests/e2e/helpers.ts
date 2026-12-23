@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+import sharp from 'sharp';
 
 /** Every address in the build. Shared year pages are one template, so three of them stand for all. */
 export const PAGES = readdirSync('dist', { recursive: true, withFileTypes: true })
@@ -23,4 +24,14 @@ export const test = base.extend<{ strict: void }>({
 export { expect };
 
 export const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+const luminance = (c: number) => [c >> 16, (c >> 8) & 255, c & 255].reduce((sum, v, i) => { const x = v / 255; return sum + [.2126, .7152, .0722][i]! * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, .05);
+/** The contrast of some words, measured on the picture itself, so whatever lies under them counts. The commonest colour is the ground, and the ink is the one furthest from it. */
+export async function contrast(words: Locator) {
+  const { data, info } = await sharp(await words.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const seen = new Map<number, number>();
+  for (let i = 0; i < data.length; i += info.channels) { const c = data.readUIntBE(i, 3); seen.set(c, (seen.get(c) ?? 0) + 1); }
+  const ground = luminance([...seen].sort((a, b) => b[1] - a[1])[0]![0]);
+  return Math.max(...[...seen].filter(([, n]) => n > 4).map(([c]) => luminance(c)).map((l) => Math.max(l, ground) / Math.min(l, ground)));
+}
 export const tier = (page: Page) => page.evaluate(() => document.documentElement.dataset['tier'] ?? 'core');

@@ -22,8 +22,8 @@ This museum is not such a tool. Read the terms again before upgrading.` },
   { name: 'astro', use: 'Small script that starts the Preact island' },
   { name: '@astrojs/preact', use: 'Small script that starts the Preact island' },
   { name: 'pagefind', use: 'Search' },
-  { name: '@fontsource-variable/archivo', use: 'Headline and text font', note: OFL },
-  { name: '@fontsource/courier-prime', use: 'Typewriter font', note: OFL },
+  { name: '@fontsource-variable/inter', use: 'The font on every page and share card', note: OFL },
+  { name: 'lucide', use: 'Every icon. The few it does not have are drawn for this site in src/art/icons.ts', note: 'Changed for this site: only the icons it uses are kept, and each is printed into the page as a drawing.' },
 ];
 const line = '='.repeat(78);
 const parts = SHIPPED.map(({ name, use, note }) => {

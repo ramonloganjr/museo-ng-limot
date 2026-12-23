@@ -1,9 +1,11 @@
 ---
+/** The same thing again in plain words, for a reader new to the subject. */
 import type { Text } from '../../data/schema.ts';
 import type { Lang } from '../../i18n/text.ts';
 import { ui } from '../../i18n/ui.ts';
+import Icon from '../Icon.astro';
 import T from '../T.astro';
 interface Props { text: Text; lang: Lang }
 const { text, lang } = Astro.props;
 ---
-<p class="plain"><strong>{ui(lang)('plainLabel')}</strong>{' '}<T text={text} lang={lang} /></p>
+<div class="remark"><Icon name="plain" /><p><strong>{ui(lang)('plainLabel')}</strong>{' '}<T text={text} lang={lang} /></p></div>

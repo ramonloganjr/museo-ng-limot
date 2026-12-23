@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { token } from '../../src/styles/palette.ts';
 import { expect, PAGES, test } from './helpers.ts';
 
 test('every page has a 1200 by 630 card, labelled when its records are samples', async ({ request }) => {
@@ -17,8 +18,8 @@ test('every page has a 1200 by 630 card, labelled when its records are samples',
     const img = sharp(await res.body());
     const { width, height } = await img.metadata();
     expect([width, height], card).toEqual([1200, 630]);
-    const [r, g, b] = await img.extract({ left: 6, top: 6, width: 1, height: 1 }).removeAlpha().raw().toBuffer();
-    const band = r === 0x17 && g === 0x20 && b === 0x3d;
+    const corner = await img.extract({ left: 6, top: 6, width: 1, height: 1 }).removeAlpha().raw().toBuffer();
+    const band = `#${corner.toString('hex')}` === token('caution-tint');
     // Memos and general excuses hold no records.
     const plain = /\/(metodo|palusot-bingo)\.png$/.test(card);
     expect(band, `${card} sample band`).toBe(!plain);

@@ -55,7 +55,7 @@ const NOTE: Record<Lang, (d: string) => string> = {
   fil: (d) => `Offline na kopya, ${d}. Nasa site ang mga bagong pagwawasto.`,
   en: (d) => `Offline copy, ${d}. The site has any newer corrections.`,
 };
-/** The copy has no search and no other language, and a phone cannot save a room out of it. */
+/** The copy has no search, no other language, and no Lite switch, and a phone cannot save a room out of it. */
 const LEFT_OUT = /^\/(en\/)?(hanap|offline|404)/;
 
 export function packEntries(dist: string, pages: Page[], lang: Lang, date: string): Entry[] {
@@ -81,19 +81,20 @@ export function packEntries(dist: string, pages: Page[], lang: Lang, date: strin
     return html
       .replace(/<script[\s\S]*?<\/script>/g, '')
       .replace(/<link[^>]*\srel="(?:canonical|alternate|manifest|apple-touch-icon|modulepreload|preload)"[^>]*>|<meta[^>]*\s(?:property="og:|name="twitter:)[^>]*>/g, '')
-      .replace(/<div class="save"[\s\S]*?<\/div>/g, '')
+      .replace(/<div class="(?:save|tools)"[\s\S]*?<\/div>/g, '')
+      .replace(/<li><a\s[^>]*href="\/(?:en\/)?hanap\/"[^>]*>[^<]*<\/a><\/li>/g, '')
       .replace(/<section[^>]*\sdata-online[\s\S]*?<\/section>/g, '')
       .replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, url: string, text: string) => {
         const link = to(url);
-        // A link that leads outside the copy keeps its words. A tool or a download that cannot work here is taken out.
-        return link ? all.replace(`href="${url}"`, `href="${link}"`) : /\sdownload|class="(?:top__tool|pull)/.test(all.slice(0, all.indexOf('>'))) ? '' : text;
+        // A link that leads outside the copy keeps its words. A download that cannot work here is taken out.
+        return link ? all.replace(`href="${url}"`, `href="${link}"`) : /\sdownload/.test(all.slice(0, all.indexOf('>'))) ? '' : text;
       })
       .replace(/(<(?:link|img|audio|source)\s[^>]*?(?:href|src)=")(\/[^"]*)"/g, (_, start: string, url: string) => {
         const link = to(url);
         if (!link) throw new Error(`The classroom pack needs ${url}, which is not a file it can hold.`);
         return `${start}${link}"`;
       })
-      .replace('</head>', '<style>.copy{background:#17203d;color:#f7f8f5;padding:.5rem var(--gutter);font-size:.9375rem;max-width:none}.sample+.copy{border-top:1px solid #f7f8f5}@media print{.copy{display:none}}</style></head>')
+      .replace('</head>', '<style>.copy{background:var(--fill);color:var(--ink);padding:.45rem var(--gutter);font:var(--type-small);text-align:center;max-width:none}@media print{.copy{display:none}}</style></head>')
       .replace('<header class="top">', `<p class="copy">${NOTE[lang](date)}</p><header class="top">`);
   };
   const made = mine.map((p) => ({ name: inside.get(p.path)!, body: Buffer.from(relink(p.html, inside.get(p.path)!)) }));

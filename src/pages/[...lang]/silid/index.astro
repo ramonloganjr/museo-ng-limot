@@ -1,28 +1,37 @@
 ---
-/** Every room, as folders standing in one drawer. A withdrawn room is simply not in the drawer. */
-import '../../../styles/drawer.css';
+/** Every room in the museum. A withdrawn room is simply not here. */
+import '../../../styles/rooms.css';
+import { isIcon } from '../../../art/icons.ts';
+import Coin from '../../../components/Coin.astro';
+import Icon from '../../../components/Icon.astro';
 import T from '../../../components/T.astro';
-import { exhibits } from '../../../data/site.ts';
+import { exhibits, featured } from '../../../data/site.ts';
 import { href, langPaths, type Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
 ---
-<Base lang={lang} path="/silid/" tab="room" card="silid" surface="paper"
+<Base lang={lang} path="/silid/" tab="room" card="silid"
   title={fil ? 'Mga silid ng museo' : 'Rooms of the museum'}
   description={fil ? `${exhibits.length} silid. Pumili ng isa, at may magagawa ka sa dulo.` : `${exhibits.length} rooms. Pick one. Most end with something you can do.`}>
-  <div class="cabinet">
-    <h1>{fil ? 'Aling folder ang bubuksan mo?' : 'Which folder will you open?'}</h1>
-    <ul class="folders">
-      {exhibits.map((x) => (
-        <li>
-          <a class="folder" href={href(x.path, lang)}>
-            <span class="folder__tab cut"><T text={x.name} lang={lang} /></span>
-            <span class="folder__does"><T text={x.does} lang={lang} /></span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <header class="head">
+    <h1>{fil ? 'Aling silid ang papasukin mo?' : 'Which room will you enter?'}</h1>
+    <p class="lede">{fil ? `${exhibits.length} silid. Pumili ng isa, at may magagawa ka sa dulo.` : `${exhibits.length} rooms. Pick one. Most end with something you can do.`}</p>
+  </header>
+  <ul class="rooms">
+    {exhibits.map((x) => (
+      <li class:list={[{ 'rooms__lead': x.id === featured?.room.id }]}>
+        <a class="room" href={href(x.path, lang)}>
+          <span class="tile">{isIcon(x.id) && <Icon name={x.id} />}</span>
+          <span class="room__in">
+            <span class="room__name"><T text={x.name} lang={lang} /></span>
+            <span class="room__does"><T text={x.does} lang={lang} /></span>
+          </span>
+          {featured && x.id === featured.room.id && <Coin id="lead" share={featured.share} start={-featured.share / 2} class="room__coin" />}
+          <Icon name="next" class="room__go" />
+        </a>
+      </li>
+    ))}
+  </ul>
 </Base>

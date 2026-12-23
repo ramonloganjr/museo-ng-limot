@@ -27,7 +27,7 @@ const held = pieces.map((p, i) => {
 ---
 <div class="journey" data-journey data-at={r.at.map((n) => n.toFixed(4)).join(' ')} data-balance={['₱1.00', ...steps.map((s) => share(s.left))].join(' ')}>
   <div class="journey__stage" aria-hidden="true">
-    <p class="journey__left"><span class="cut" data-left>{share(steps.at(-1)!.left)}</span> <span class="label">{fil ? 'ang natitira' : 'left'}</span></p>
+    <p class="journey__left"><b class="figure" data-left>{share(steps.at(-1)!.left)}</b> <span>{fil ? 'ang natitira' : 'left'}</span></p>
     <svg viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} focusable="false">
       <defs>
         <g id="jr-coin" set:html={engraving()} />
@@ -54,9 +54,9 @@ const held = pieces.map((p, i) => {
     {steps.map((s) => (
       <li class="step">
         <h3><T text={s.office} lang={lang} /></h3>
-        <p class="step__cut cut">{s.last ? (fil ? `${share(s.share)} ang dumating` : `${share(s.share)} arrived`) : `${fil ? 'Bawas' : 'Taken'}: ${share(s.share)}`}</p>
+        <p class="step__cut figure">{s.last ? (fil ? `${share(s.share)} ang dumating` : `${share(s.share)} arrived`) : `${fil ? 'Bawas' : 'Taken'}: ${share(s.share)}`}</p>
         <p><T text={s.note} lang={lang} /></p>
-        <p class="typed">{formatAmount(s.amount.value, lang)}.{!s.last && <Fragment>{' '}{fil ? 'Natitira' : 'Left'}: {share(s.left)}.</Fragment>}</p>
+        <p class="meta">{formatAmount(s.amount.value, lang)}.{!s.last && <Fragment>{' '}{fil ? 'Natitira' : 'Left'}: {share(s.left)}.</Fragment>}</p>
       </li>
     ))}
   </ol>

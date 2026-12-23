@@ -5,6 +5,8 @@
  */
 import '../../../../styles/wrapped.css';
 import FiveMinutes from '../../../../components/FiveMinutes.astro';
+import Icon from '../../../../components/Icon.astro';
+import PageHead from '../../../../components/PageHead.astro';
 import SaveRoom from '../../../../components/SaveRoom.astro';
 import T from '../../../../components/T.astro';
 import { published, years } from '../../../../data/site.ts';
@@ -62,46 +64,51 @@ const all = leaves.length + 1;
 const id = (i: number) => (i === 0 ? 'takip' : leaves[i - 1]!.id);
 const lead = `${formatNumber(w.rulings)} ${leaves[1]!.head}`;
 ---
-<Base lang={lang} path={path} tab="room" card={`wrapped-${year}`} surface="paper"
+<Base lang={lang} path={path} tab="room" card={`wrapped-${year}`}
   title={`Limot Wrapped ${year}`}
   description={fil ? `${year}: ${lead} ${w.charges} charge ang wala pang pinal na resulta noon. ${until}` : `${year}: ${lead} ${howMany(w.charges, 'charge')} had no final result then. ${until}`}>
-  <div class="year">
-    <ol class="leaves sheet-head" data-from="room" aria-label={fil ? `Mga dahon ng ${year}` : `Leaves of ${year}`}>
-      <li class="leaf leaf--cover" id="takip">
-        <h1><span lang="en">Limot Wrapped</span> <span class="nums">{year}</span></h1>
-        <p class="leaf__day"><span class="leaf__month cut">{lastMonth}</span> <b class="leaf__n cut nums" data-len={String(day).length}>{day}</b></p>
-        <p class="leaf__say">{fil ? (w.partial ? 'Ang taon hanggang ngayon, ayon sa mga rekord ng museo.' : 'Ang buong taon, ayon sa mga rekord ng museo.') : w.partial ? 'The year so far, from the records in the museum.' : 'The whole year, from the records in the museum.'}</p>
-        <nav class="leaf__turn" aria-label={fil ? 'Dahon 1' : 'Leaf 1'}><span class="typed">1 {fil ? 'sa' : 'of'} {all}</span><a class="leaf__next" href={`#${id(1)}`}>{fil ? 'Punitin' : 'Tear off'}</a></nav>
+  <PageHead lang={lang} title={{ fil: `[[en:Limot Wrapped]] ${year}`, en: `Limot Wrapped ${year}` }} lede={fil ? (w.partial ? 'Ang taon hanggang ngayon, ayon sa mga rekord ng museo.' : 'Ang buong taon, ayon sa mga rekord ng museo.') : w.partial ? 'The year so far, from the records in the museum.' : 'The whole year, from the records in the museum.'}>
+    <SaveRoom path={root ? '/silid/limot-wrapped/' : path} lang={lang} />
+  </PageHead>
+  <div class="year bleed">
+    <ol class="leaves" aria-label={fil ? `Mga dahon ng ${year}` : `Leaves of ${year}`}>
+      <li class="leaf leaf--cover on-deep" id="takip">
+        <p class="leaf__strip">{year}</p>
+        <p class="leaf__day"><span class="leaf__month">{lastMonth}</span> <b class="leaf__n figure" data-len={String(day).length}>{day}</b></p>
+        <div class="leaf__say"><p>{fil ? `${all - 1} numero, isa sa bawat dahon.` : `${all - 1} numbers, one on each leaf.`}</p></div>
+        <nav class="leaf__turn" aria-label={fil ? 'Dahon 1' : 'Leaf 1'}><span class="leaf__at">1 {fil ? 'sa' : 'of'} {all}</span><a class="btn leaf__next" href={`#${id(1)}`}>{fil ? 'Punitin' : 'Tear off'}<Icon name="forward" /></a></nav>
       </li>
       {leaves.map((l, i) => (
         <li class="leaf" id={l.id}>
-          <p class="leaf__strip label">{w.partial ? until : year}</p>
-          <h2><b class="leaf__n nums" data-len={formatNumber(l.n).length}>{formatNumber(l.n)}</b> <span>{l.head}</span></h2>
+          <p class="leaf__strip">{w.partial ? until : year}</p>
+          <h2><b class="leaf__n figure" data-len={formatNumber(l.n).length}>{formatNumber(l.n)}</b> <span>{l.head}</span></h2>
           <div class="leaf__say">
             {l.notes.map((x) => <p>{x}</p>)}
             {l.cases.length > 0 && <ul>{l.cases.map((f) => <li><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></li>)}</ul>}
-            {l.more && <p><a href={href(l.more.to, lang)}>{l.more.text}</a></p>}
+            {l.more && <a class="go" href={href(l.more.to, lang)}>{l.more.text}<Icon name="next" class="icon--next" /></a>}
           </div>
           <nav class="leaf__turn" aria-label={fil ? `Dahon ${i + 2}` : `Leaf ${i + 2}`}>
-            <a href={`#${id(i)}`}>{fil ? 'Ibalik' : 'Back'}</a>
-            <span class="typed">{i + 2} {fil ? 'sa' : 'of'} {all}</span>
-            {i + 2 < all ? <a class="leaf__next" href={`#${id(i + 2)}`}>{fil ? 'Punitin' : 'Tear off'}</a> : <a class="leaf__next" href="#ibang-taon">{fil ? 'Tapos' : 'Finish'}</a>}
+            <a class="btn btn--quiet" href={`#${id(i)}`}>{fil ? 'Ibalik' : 'Back'}</a>
+            <span class="leaf__at">{i + 2} {fil ? 'sa' : 'of'} {all}</span>
+            {i + 2 < all ? <a class="btn leaf__next" href={`#${id(i + 2)}`}>{fil ? 'Punitin' : 'Tear off'}<Icon name="forward" /></a> : <a class="btn leaf__next" href="#ibang-taon">{fil ? 'Tapos' : 'Finish'}</a>}
           </nav>
         </li>
       ))}
     </ol>
   </div>
-  <section class="after" id="ibang-taon">
-    <div>
-      <h2>{fil ? 'Kunin ang taon' : 'Take the year with you'}</h2>
+  <section class="part part--split" id="ibang-taon" aria-labelledby="kunin">
+    <h2 id="kunin">{fil ? 'Kunin ang taon' : 'Take the year with you'}</h2>
+    <div class="prose">
       <p>{fil ? 'Isang larawan ito na may petsa. Puwede itong ipadala nang walang link.' : 'This is one picture, with its date on it. It can be sent without a link.'}</p>
-      <p><a class="pull" href={`/cards/${lang}/wrapped-${year}.png`} download={`limot-wrapped-${year}.png`}>{fil ? 'I-download ang larawan' : 'Download the picture'}</a></p>
+      <a class="btn" href={`/cards/${lang}/wrapped-${year}.png`} download={`limot-wrapped-${year}.png`}><Icon name="save" />{fil ? 'I-download ang larawan' : 'Download the picture'}</a>
+      <p class="meta">{fil ? `${published.length} piling dokumentadong kaso lang ang binilang dito. Hindi ito ang lahat ng nangyari sa taon.` : `Only ${published.length} selected documented cases are counted here. This is not everything that happened in the year.`}</p>
     </div>
-    <div>
-      {years.length > 1 && <ul class="stubs">{years.filter((x) => x.year !== year).map((x) => <li><a class="cut nums" href={href(`/silid/limot-wrapped/${x.year}/`, lang)}>{x.year}</a></li>)}</ul>}
-      <p>{fil ? `${published.length} piling dokumentadong kaso lang ang binilang dito. Hindi ito ang lahat ng nangyari sa taon.` : `Only ${published.length} selected documented cases are counted here. This is not everything that happened in the year.`}</p>
-      <SaveRoom path={root ? '/silid/limot-wrapped/' : path} lang={lang} />
-    </div>
+    {years.length > 1 && (
+      <nav class="stubs" aria-label={fil ? 'Ibang taon' : 'Other years'}>
+        <h3>{fil ? 'Ibang taon' : 'Other years'}</h3>
+        <ul>{years.filter((x) => x.year !== year).map((x) => <li><a class="btn btn--quiet nums" href={href(`/silid/limot-wrapped/${x.year}/`, lang)}>{x.year}</a></li>)}</ul>
+      </nav>
+    )}
   </section>
   <FiveMinutes id="ombudsman-info" lang={lang} />
 </Base>

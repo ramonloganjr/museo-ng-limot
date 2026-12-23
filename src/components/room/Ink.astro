@@ -22,5 +22,5 @@ const art = await Astro.slots.render('default');
     <use class="ink__faded" href={`#art-${id}`} />
     <g class="ink__full"><use href={`#art-${id}`} /></g>
   </svg>
-  {note && <figcaption class="label">{ui(lang)('placeholderArt')}</figcaption>}
+  {note && <figcaption class="note">{ui(lang)('placeholderArt')}</figcaption>}
 </figure>

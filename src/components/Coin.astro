@@ -1,12 +1,12 @@
 ---
-/** The paper peso with only part of its ink. `from` and `to` are fractions of the whole. */
+/** The paper peso with only part of its ink. `share` is the part that is left, a fraction of the whole. */
 import { engraving, wedges } from '../art/coin.ts';
-interface Props { id: string; share: number; start: number; class?: string }
+interface Props { id: string; share: number; /** Where the ink begins, in turns from the top. */ start: number; class?: string }
 const { id, share, start, class: className } = Astro.props;
 const [wedge] = wedges([share, 1 - share], start, 217);
 ---
 <svg class={className} viewBox="-104 -104 208 208" aria-hidden="true" focusable="false">
   <defs><g id={`${id}-e`} set:html={engraving()} /><clipPath id={`${id}-w`}><path d={wedge!.d} /></clipPath></defs>
-  <use href={`#${id}-e`} opacity=".24" />
+  <use href={`#${id}-e`} opacity=".22" />
   <g clip-path={`url(#${id}-w)`}><use href={`#${id}-e`} /></g>
 </svg>

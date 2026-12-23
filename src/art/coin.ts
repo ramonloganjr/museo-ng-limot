@@ -1,5 +1,5 @@
 /**
- * The paper peso. A disc of carbon-copied engraving, torn into pieces whose
+ * The paper peso. A disc of engraved lines, torn into pieces whose
  * angles are the amounts themselves. If the data changes, the drawing changes.
  * This is a labelled placeholder: see docs/art-briefs.md, piece 1.
  */

@@ -1,89 +1,53 @@
-/* A government service window: a dark wall, a pane of glass with speaking holes, and a slip that crosses the counter through the slot. */
-.window { background: #17203d; display: grid; }
-@media (prefers-color-scheme: dark) { .window { background: #060a17; } }
-.window__glass { position: relative; background: var(--paper); margin: clamp(.7rem, 2vw, 2.4rem) clamp(.7rem, 2.6vw, 4rem) 0; padding: clamp(1.1rem, 3vw, 3.4rem) clamp(.9rem, 3vw, 4rem) clamp(4.4rem, 9vw, 11rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
-.window__glass h1 { flex: 1 1 3.5em; font-size: clamp(2.6rem, .6rem + 14vw, 6.6rem); line-height: .86; }
-.window__glass p { flex: 1 0 100%; font-weight: 600; }
-.window__glass p { max-width: 19.5em; }
-/* The slot the slip goes through. */
-.window__glass::after { content: ''; position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(74%, 62rem); height: clamp(2.4rem, 5.6vw, 7rem); background: #17203d; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-@media (prefers-color-scheme: dark) { .window__glass::after { background: #060a17; } }
-.window__holes { flex: none; width: 17vw; fill: var(--ink); }
-@media (max-width: 19rem) { .window__holes { display: none; } }
-.window__counter { position: relative; padding: 0 var(--gutter) clamp(1.8rem, 4vw, 4rem); border-top: .5rem solid #b8984f; }
+/** Tanong sa Museo. One question, one printed answer. A refusal has a frame and no paper, so the two are never mistaken for each other. */
+.window { display: grid; gap: var(--s8); }
+.slip label { font: var(--type-sub); letter-spacing: var(--track-sub); }
+.slip textarea { height: calc(2lh + 1.6rem); resize: none; font: var(--type-lede); }
+.slip .btn { justify-self: start; }
 
-.slip { position: relative; z-index: 1; margin: calc(clamp(1.5rem, 3.4vw, 4.4rem) * -1) auto 0; width: min(100%, 74rem); background: #fff; border: 1.5px solid #17203d; padding: clamp(.9rem, 2vw, 2rem) clamp(.9rem, 2.4vw, 2.6rem); display: grid; gap: .5rem 1.2rem; }
-.slip label { font-weight: 700; }
-/* Ruled like the slips at a records counter. */
-.slip textarea { display: block; width: 100%; height: calc(2lh + 3px); padding: 0; border: 0; border-radius: 0; resize: none; color: inherit; background: repeating-linear-gradient(transparent 0 calc(1lh - 2px), #17203d calc(1lh - 2px) 1lh); background-attachment: local; font-family: var(--typed); font-size: clamp(1.25rem, 1rem + 1.2vw, 2.1rem); line-height: 1.7; }
-.slip textarea:focus-visible { outline-offset: 4px; }
-.slip button { justify-self: start; min-height: 3.2rem; padding: .3rem 1.6rem; border: 0; border-radius: 0; background: #17203d; color: #f7f8f5; font-family: var(--narrow); font-stretch: 72%; font-weight: 800; font-size: 1.45rem; word-spacing: .07em; cursor: pointer; }
-.slip button:hover { text-decoration: underline; }
-.slip button:active { translate: 0 2px; }
-.slip p { font-size: .9375rem; }
-
-/* What comes back across the counter. An answer is typed on white. A refusal stays on the counter, with no paper at all. */
-.reply { scroll-margin-top: 1rem; margin: 1.4rem auto 0; width: min(100%, 74rem); display: grid; gap: .8rem; }
-.reply[data-kind='yes'] { background: #fff; border: 1.5px solid #17203d; padding: clamp(1rem, 2.6vw, 2.8rem); }
-.reply[data-kind='no'] { border-block: .35rem solid #17203d; padding: 1.3rem 0; }
-.reply h2 { font-size: clamp(1.9rem, 1.5rem + 1.8vw, 3.6rem); }
+.reply { display: grid; gap: var(--s4); justify-items: start; padding: var(--pad-l); border-radius: var(--r-xl); background: var(--fill); }
+.reply[data-kind='no'] { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .reply h2:focus-visible { outline-offset: 6px; }
-.reply__in { display: grid; gap: 1.6rem; }
-.reply[data-kind='no'] .reply__in { gap: .5rem; }
-.reply[data-kind='no'] .reply__in p { font-size: 1.1875rem; }
-.reply a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+.reply__in { display: grid; gap: var(--s6); width: 100%; }
+.reply[data-kind='no'] .reply__in { gap: var(--s2); justify-items: start; }
+.reply__near a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-lite]) .reply:not([hidden]) { animation: hand-back var(--turn) var(--ease-paper); }
-  @keyframes hand-back { from { translate: 0 -1.6rem; opacity: 0; } }
+  :root:not([data-lite]) .reply:not([hidden]) { animation: hand-back var(--calm) var(--ease); }
+  @keyframes hand-back { from { translate: 0 .75rem; opacity: 0; } }
 }
 
-.tries { margin: clamp(1.8rem, 3.4vw, 3.6rem) auto 0; width: min(100%, 74rem); display: grid; gap: .4rem 4vw; }
-.tries h2 { font-size: 1.5rem; }
-.tries li { max-width: none; border-top: 1px solid var(--rule); }
-.tries a { display: flex; align-items: center; min-height: 3rem; padding: .35rem 0; font-weight: 600; color: var(--ink); }
+.tries { display: grid; gap: var(--s3); }
+.tries h2 { font: var(--type-strong); }
+.tries ul { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tries li { max-width: 100%; }
+.tries .btn { min-height: var(--tap); padding: .5rem 1.05rem; border-radius: 1.375rem; font: var(--type-small); font-weight: 500; text-align: left; text-wrap: pretty; }
 
-.says { display: grid; gap: .9rem; align-content: start; }
-.says h3 { font-size: 1.5rem; }
-.says__line { display: grid; gap: .3rem; justify-items: start; }
-.says__line + .says__line { border-top: 1px solid var(--rule); padding-top: .9rem; }
-.says__lead { font-weight: 700; }
-.says__note { font-size: .9375rem; }
-.says__say { font-size: 1.0625rem; }
-.says__figure { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.8rem); }
-.says__mark { display: grid; gap: .5rem; justify-items: start; padding-top: .5rem; }
-.says__src summary { display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; text-decoration: underline; color: var(--link); }
-.says__src ul { display: grid; gap: .6rem; }
-.says__src + .says__go { margin-top: -1rem; }
-.says__go a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.reply .says__say { font-size: clamp(1.125rem, 1rem + .5vw, 1.6rem); line-height: 1.45; }
+.says { display: grid; gap: var(--s4); align-content: start; }
+.says__line { display: grid; gap: var(--s1); justify-items: start; }
+.says__line + .says__line { border-top: 1px solid var(--hair); padding-top: var(--s4); }
+.says__figure { font-size: min(var(--figure-s), 7.4vw); line-height: 1.15; }
+.says__mark { display: grid; gap: var(--s2); justify-items: start; padding-top: var(--s2); }
+.says__src + .says__go { margin-top: calc(var(--s4) * -1); }
+.reply .says__say { font: var(--type-lede); letter-spacing: -.012em; }
 
-.limits { padding: clamp(2.8rem, 7vw, 7rem) var(--gutter) 0; display: grid; gap: 1.4rem 5vw; }
-.limits > div { display: grid; gap: 1rem; justify-items: start; }
-.limits .drawer { width: 100%; }
-.refusals div { display: grid; gap: .15rem; scroll-margin-top: 1rem; }
-.refusals dt { font-weight: 700; }
-.answers { padding: clamp(3rem, 7vw, 7rem) var(--gutter) 0; display: grid; gap: 1rem; }
-.answers h2 { max-width: 12em; }
-.answers__in { columns: 21rem; column-gap: 3rem; column-rule: 1px solid var(--rule); padding: .6rem 0 2rem; }
-.answers .says { break-inside: avoid; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.prose > .drawer { width: 100%; }
+.refusals > div { display: grid; gap: .15rem; }
+.refusals dt { font-weight: 600; }
+/* Every answer in a drawer, in as many columns as fit. */
+.answers { columns: 19rem; column-gap: var(--s10); padding: 0 var(--pad-s) 1rem; }
+.answers .says { break-inside: avoid; padding-block: var(--s5); border-top: 1px solid var(--hair); }
 
-@media (min-width: 60rem) {
-  .window__glass h1 { font-size: clamp(6rem, 12.2vw, 21rem); }
-  :root:not([data-lite]) .window__glass h1 { white-space: nowrap; }
-  .window__glass { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .window__glass p { grid-column: 1; }
-  .window__holes { width: 12vw; }
+@container page (min-width: 48rem) {
+  .slip { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); }
+  .slip label, .slip .promise { grid-column: 1 / -1; }
+  .slip textarea { height: auto; }
+  .slip .btn { align-self: end; }
+}
+@container page (min-width: 60rem) {
   /* The result stands beside the charge it belongs to. */
-  .reply .says__line:has(.says__mark) { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: 3vw; }
+  .reply .says__line:has(.says__mark) { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: var(--s8); }
   .reply .says__line:has(.says__mark) > * { grid-column: 1; }
   .reply .says__line > .says__mark { grid-column: 2; grid-row: 1 / span 4; padding-top: 0; }
-  .slip { grid-template-columns: minmax(0, 1fr) auto; }
-  .slip label, .slip p { grid-column: 1 / -1; }
-  .slip button { align-self: end; }
-  .tries { grid-template-columns: 3fr 9fr; }
-  .tries ul { columns: 2; column-gap: 3vw; }
-  .tries li { break-inside: avoid; }
-  .limits { grid-template-columns: 6fr 6fr; }
 }
-@media (forced-colors: active) { .slip textarea { border: 2px solid; } .window__holes { fill: CanvasText; } .window__glass, .window__counter, .slip button { border: 2px solid; } .window__glass::after { border: 2px solid; } }
-@media print { .slip, .tries, .window__holes { display: none; } .answers .drawer:not([open]) { display: none; } }
+@media (forced-colors: active) { .reply { border: 2px solid; } }
+/* On paper, only the drawers that the reader opened. With none open, there is nothing to put under the heading. */
+@media print { .slip, .tries, .reply__again, .drawers .drawer:not([open]), #lahat > p { display: none; } #lahat:not(:has(.drawers > [open])) { display: none; } }

@@ -1,32 +1,17 @@
 ---
-/** The method pages are office memoranda. This is the logbook that lists them. */
+/** How the museum works, one memo at a time. */
 import '../../../styles/method.css';
-import { getCollection } from 'astro:content';
-import { formatDate } from '../../../i18n/format.ts';
-import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import MemoList from '../../../components/method/MemoList.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { langPaths, type Lang } from '../../../i18n/text.ts';
 import Base from '../../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const fil = lang === 'fil';
-const memos = (await getCollection('method', (m) => m.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base lang={lang} path="/metodo/" tab="method" card="metodo"
   title={fil ? 'Paano kami nagtatrabaho' : 'How we work'}
   description={fil ? 'Paano pinipili ang kaso, kinukuwenta ang halaga, at itinatama ang mali.' : 'How cases are chosen, amounts are calculated, and mistakes are corrected.'}>
-  <div class="sheet-head on-folder log-head" data-from="method">
-    <h1>{fil ? 'Suriin mo rin kami' : 'Check our work too'}</h1>
-    <p>{fil ? 'Anim na memo kung paano ginagawa ang museo. Kung may mali kami, dito mo makikita kung paano ito itinatama.' : 'Six memos on how the museum is made. If we are wrong, this is where you see how it gets fixed.'}</p>
-  </div>
-  <table class="log">
-    <thead><tr><th scope="col">Memo</th><th scope="col">{fil ? 'Paksa' : 'Subject'}</th><th scope="col">{fil ? 'Petsa' : 'Date'}</th></tr></thead>
-    <tbody>
-      {memos.map((m) => (
-        <tr>
-          <td class="typed">{String(m.data.order).padStart(2, '0')}</td>
-          <th scope="row"><a class="cut" href={href(`/metodo/${m.id.split('/')[1]}/`, lang)}>{m.data.subject}</a><p>{m.data.summary}</p></th>
-          <td class="typed"><time datetime={m.data.updated}>{formatDate(m.data.updated, lang)}</time></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <PageHead lang={lang} back={null} title={fil ? 'Suriin mo rin kami' : 'Check our work too'} lede={fil ? 'Anim na memo kung paano ginagawa ang museo. Kung may mali kami, dito mo makikita kung paano ito itinatama.' : 'Six memos on how the museum is made. If we are wrong, this is where you see how it gets fixed.'} />
+  <MemoList lang={lang} />
 </Base>

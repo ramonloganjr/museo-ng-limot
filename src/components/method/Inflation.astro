@@ -4,6 +4,7 @@ import { adjustForInflation } from '../../data/money.ts';
 import { content } from '../../data/site.ts';
 import { formatDate, formatNumber, peso } from '../../i18n/format.ts';
 import type { Lang } from '../../i18n/text.ts';
+import Drawer from '../Drawer.astro';
 const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 const fil = lang === 'fil';
 const { cpi } = content;
@@ -11,12 +12,11 @@ const from = 2010;
 const adj = adjustForInflation({ kind: 'exact', pesos: 1_000_000 }, String(from), cpi)!;
 const v = (y: number) => cpi.values[String(y)]!.toFixed(1);
 ---
-<div class="formula typed">
+<div class="formula card">
   <p>{fil ? 'halaga' : 'amount'} × CPI {adj.toYear} / CPI {from}</p>
   <p>{peso(1_000_000)} × {v(adj.toYear)} / {v(from)} = <strong>{peso(adj.min)}</strong></p>
 </div>
 <p>{fil ? `Taong ${cpi.baseYear} ang batayan (${cpi.baseYear} = ${cpi.baseValue}). ${adj.toYear} ang pinakahuling buong taon. May index mula ${Math.min(...Object.keys(cpi.values).map(Number))}. Bahagyang binilog ang index sa halimbawa.` : `The base year is ${cpi.baseYear} (${cpi.baseYear} = ${cpi.baseValue}). ${adj.toYear} is the latest full year. The index starts in ${Math.min(...Object.keys(cpi.values).map(Number))}. The index values shown here are slightly rounded.`}</p>
-<details class="drawer">
-  <summary>{fil ? 'Mga talahanayan ng PSA na ginamit' : 'The PSA tables we used'}</summary>
-  <ul class="drawer__in typed">{cpi.tables.map((t) => <li><a href={t.url} rel="noopener noreferrer" lang="en">{t.title}</a>. {fil ? 'Binuksan noong' : 'Opened'} {formatDate(cpi.accessedOn, lang)}. {formatNumber(Object.keys(cpi.values).length)} {fil ? 'taon sa kabuuan.' : 'years in all.'}</li>)}</ul>
-</details>
+<Drawer lang={lang} icon="document" label={fil ? 'Mga talahanayan ng PSA na ginamit' : 'The PSA tables we used'}>
+  <ul class="drawer__in small">{cpi.tables.map((t) => <li><a href={t.url} rel="noopener noreferrer" lang="en">{t.title}</a>. {fil ? 'Binuksan noong' : 'Opened'} {formatDate(cpi.accessedOn, lang)}. {formatNumber(Object.keys(cpi.values).length)} {fil ? 'taon sa kabuuan.' : 'years in all.'}</li>)}</ul>
+</Drawer>

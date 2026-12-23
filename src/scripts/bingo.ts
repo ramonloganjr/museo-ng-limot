@@ -16,7 +16,7 @@ if (form) {
     const copy = (from: Element) => [...from.childNodes].map((n) => n.cloneNode(true));
     spots.forEach((s, i) => {
       const [says, ask] = [deck[i]!.querySelector('dt')!, deck[i]!.querySelector('dd')!];
-      asks[i]!.querySelector('.label')!.replaceChildren(...copy(says));
+      asks[i]!.querySelector('.asks__says')!.replaceChildren(...copy(says));
       asks[i]!.querySelector('strong')!.replaceChildren(...copy(ask));
       const spot = s.querySelector('.spot__says')!;
       spot.replaceChildren(...copy(says));

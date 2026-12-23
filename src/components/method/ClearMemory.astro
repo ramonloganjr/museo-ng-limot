@@ -1,11 +1,12 @@
 ---
+import Icon from '../Icon.astro';
 import type { Lang } from '../../i18n/text.ts';
 const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 const fil = lang === 'fil';
 ---
-<div class="clear" data-clear data-done={fil ? 'Nabura na. Walang natirang tala ng museo sa phone na ito.' : 'Erased. Nothing from the museum is left on this phone.'} data-failed={fil ? 'Hindi nabura lahat. Burahin ang data ng site na ito sa settings ng browser mo.' : 'Not everything was erased. Clear this site\'s data in your browser settings.'}>
+<div class="clear card" data-clear data-done={fil ? 'Nabura na. Walang natirang tala ng museo sa phone na ito.' : 'Erased. Nothing from the museum is left on this phone.'} data-failed={fil ? 'Hindi nabura lahat. Burahin ang data ng site na ito sa settings ng browser mo.' : 'Not everything was erased. Clear this site\'s data in your browser settings.'}>
   <p data-clear-fallback>{fil ? 'Kailangan ng JavaScript ang button na ito. Puwede mo ring burahin ang data ng site sa settings ng browser mo.' : 'This button needs JavaScript. You can also clear this site\'s data in your browser settings.'}</p>
-  <button class="plainbtn" type="button" hidden>{fil ? 'Burahin ang lahat sa phone na ito' : 'Erase everything on this phone'}</button>
+  <button class="btn btn--quiet" type="button" hidden><Icon name="erase" />{fil ? 'Burahin ang lahat sa phone na ito' : 'Erase everything on this phone'}</button>
   <p role="status"></p>
 </div>
 <script>import '../../scripts/clear.ts';</script>

@@ -2,6 +2,7 @@
 import { content } from '../../data/site.ts';
 import { formatDate } from '../../i18n/format.ts';
 import { href, type Lang } from '../../i18n/text.ts';
+import Icon from '../Icon.astro';
 import T from '../T.astro';
 const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 const fil = lang === 'fil';
@@ -10,13 +11,14 @@ const list = [...content.corrections].sort((a, b) => b.date.localeCompare(a.date
 {list.length === 0 ? <p><strong>{fil ? 'Wala pang pagwawasto.' : 'No corrections yet.'}</strong></p> : (
   <ol class="fixes">
     {list.map((x) => (
-      <li>
-        <p class="typed"><time datetime={x.date}>{formatDate(x.date, lang)}</time>. <a href={href(x.path, lang)}>{fil ? 'Buksan ang tala' : 'Open the record'}<span class="hidden">: {x.record}</span></a></p>
+      <li class="card">
+        <p class="meta"><time datetime={x.date}>{formatDate(x.date, lang)}</time></p>
         <dl>
           <div><dt>{fil ? 'Luma' : 'Old'}</dt><dd><del><T text={x.oldText} lang={lang} /></del></dd></div>
           <div><dt>{fil ? 'Bago' : 'New'}</dt><dd><ins><T text={x.newText} lang={lang} /></ins></dd></div>
           <div><dt>{fil ? 'Dahilan' : 'Reason'}</dt><dd><T text={x.reason} lang={lang} /></dd></div>
         </dl>
+        <a class="go" href={href(x.path, lang)}>{fil ? 'Buksan ang tala' : 'Open the record'}<span class="hidden">: {x.record}</span><Icon name="next" class="icon--next" /></a>
       </li>
     ))}
   </ol>

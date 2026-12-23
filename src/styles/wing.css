@@ -1,37 +1,25 @@
-/* A blueprint of a building that grows floor by floor. Dashed lines, because nothing here was built. */
-.wing__ink { position: absolute; }
-.wing { padding: clamp(1.6rem, 4vw, 4rem) var(--gutter) clamp(3rem, 7vw, 7rem); }
-.wing__head { display: grid; gap: 1rem; }
-.wing__head h1 { max-width: 6em; font-size: clamp(3rem, 1.4rem + 9.4vw, 12rem); line-height: .92; }
-.wing__head > p { font-size: 1.1875rem; font-weight: 600; max-width: 20.7em; }
-.wing__pick { display: none; margin-top: 1rem; }
-.wing__pick fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.wing__pick legend { padding: 0 0 .5rem; font-weight: 600; }
-.wing__pick label { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: 3.4rem; padding: .3rem 1.1rem .3rem .7rem; border: 1.5px dashed #f7f8f5; font-weight: 600; cursor: pointer; }
-.wing__pick label:hover { text-decoration: underline; }
-.wing__pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.wing__pick svg { flex: none; width: 2.2rem; height: 2.2rem; }
-.wing__pick label:has(:checked) { background: #f7f8f5; color: #17203d; border-style: solid; }
-.wing__pick label:has(:focus-visible) { outline: 3px solid #9db4ff; outline-offset: 3px; }
-.wing__cost { display: grid; gap: .6rem; }
-.wing__cost ul { margin-top: .3rem; }
+/** Ang Hindi Naitayo. A blueprint, floor by floor. The buildings are dashed, because none of them was built. */
+.wing { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+.wing__ink { position: absolute; color: #ffffff; }
+.wing__pick { display: none; }
+.wing__pick fieldset { border: 0; padding: 0; }
+.wing__pick legend { padding: 0 0 var(--s3); }
+.wing__pick label { min-height: 3.25rem; padding-left: .7rem; font: var(--type-strong); }
+.wing__pick svg { flex: none; width: 2rem; height: 2rem; }
+.wing__cost { display: grid; gap: var(--s3); }
+.wing__cost ul { margin-top: var(--s2); }
 
-.stack { margin-top: clamp(2.4rem, 5vw, 5rem); border-bottom: .5rem solid #f7f8f5; }
-.level { max-width: none; border-top: 1.5px solid #f7f8f5; padding: 1.1rem 0 1.8rem; display: grid; gap: 1rem; }
-.level__say { display: grid; gap: .3rem; align-content: start; }
-.level__say h2 { font: 700 1.125rem/1.3 var(--text); font-stretch: 100%; word-spacing: 0; }
-.level__say h2 a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.level__say summary { display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; text-decoration: underline; color: var(--link); }
-.level__made { display: grid; gap: .5rem; }
-.level__n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; font-size: 1.125rem; font-weight: 600; }
-.level__n b { font-size: clamp(3.4rem, 2.6rem + 4vw, 7rem); line-height: .9; }
+.stack { display: grid; }
+.level { max-width: none; display: grid; gap: var(--s4); padding-block: clamp(1.75rem, 1.2rem + 2vw, 3rem); border-top: 1px solid var(--hair); }
+.level:last-child { padding-bottom: 0; }
+.level__say { display: grid; gap: var(--s1); align-content: start; }
+.level__say h2 { font: var(--type-sub); letter-spacing: var(--track-sub); }
+.level__say h2 a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); }
+.level__made { display: grid; gap: var(--s3); }
+.level__n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; font: var(--type-sub); }
+.level__n b { font-size: var(--figure-l); line-height: 1; }
 .level__draw { width: 100%; height: auto; }
-.level__sum { display: grid; }
-.level__sum span { overflow-wrap: anywhere; }
-
-.wing__how { padding-top: clamp(2.6rem, 6vw, 6rem); display: grid; gap: 1.2rem 5vw; }
-.wing__how div { display: grid; gap: .9rem; justify-items: start; }
-.wing__how a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.level__sum { display: grid; gap: .15rem; max-width: none; }
 
 /* The choice of building is plain CSS. A browser that cannot do it shows all of them, one after another. */
 @supports selector(:has(a)) {
@@ -41,15 +29,8 @@
   .wing:has([value='u2']:checked) [data-unit]:not([data-unit='u2']),
   .wing:has([value='u3']:checked) [data-unit]:not([data-unit='u3']) { display: none; }
 }
-@media (min-width: 60rem) {
-  .wing__head { grid-template-columns: 7fr 5fr; column-gap: 5vw; align-items: end; }
-  .wing__head h1 { grid-column: 1 / -1; }
-  .wing__pick { grid-column: 1; }
-  .wing__head > p { grid-column: 1; }
-  .wing__cost { grid-column: 2; grid-row: 2 / 4; }
-  .level { grid-template-columns: 4fr 8fr; column-gap: 5vw; }
-  .wing__how { grid-template-columns: 5fr 7fr; }
-  .wing__how h2 { font-size: clamp(2.2rem, 3.4vw, 4rem); }
+@container page (min-width: 60rem) {
+  .level { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 5vw, 5rem); }
 }
 /* Drafted from left to right as the floor comes up the screen. Pure CSS, and only the drawing: every number is already there. */
 @media (prefers-reduced-motion: no-preference) {
@@ -58,6 +39,6 @@
   }
 }
 @keyframes draft { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@media print { .wing__pick { display: none; } .level__draw { animation: none !important; } }
-/* The drawing is pale ink. On a light high-contrast theme it brings its own dark sheet. */
-@media (forced-colors: active) { .level__draw { forced-color-adjust: none; background: #17203d; } }
+/* The drawing is pale ink. In print and on a light high-contrast theme it brings its own dark sheet. */
+@media print { .wing__pick { display: none; } .level__draw { background: var(--water-4); print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media (forced-colors: active) { .wing__ink { forced-color-adjust: none; } .level__draw { forced-color-adjust: none; background: var(--water-4); } }

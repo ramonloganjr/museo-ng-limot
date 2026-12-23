@@ -4,6 +4,8 @@ import { engraving } from '../../../art/coin.ts';
 import { SCRIBBLE, SEEDLING, vacantLot } from '../../../art/drawings.ts';
 import Docket from '../../../components/Docket.astro';
 import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
 import Ink from '../../../components/room/Ink.astro';
 import Journey from '../../../components/room/Journey.astro';
 import Plain from '../../../components/room/Plain.astro';
@@ -63,17 +65,14 @@ const official = file.people[0]!;
 const price = file.prices.find((p) => p.id === resibo.priceId)!;
 ---
 <Base lang={lang} path="/silid/pork-barrel/" title={room.title[lang]} description={room.lead[lang]} tab="room" card="pork-barrel" isSample={room.isSample}>
-  <header class="room-head on-folder sheet-head" data-from="room">
-    <h1><T text={room.title} lang={lang} /></h1>
-    <div class="room-head__foot">
-      <p><T text={room.lead} lang={lang} /></p>
-      <div><Verified date={room.lastVerified} lang={lang} /><SaveRoom path="/silid/pork-barrel/" lang={lang} /></div>
-    </div>
-  </header>
+  <PageHead lang={lang} title={room.title} lede={room.lead}>
+    <SaveRoom path="/silid/pork-barrel/" lang={lang} />
+    <Verified date={room.lastVerified} lang={lang} />
+  </PageHead>
 
   <section class="scene s-piso" aria-labelledby="piso">
-    <Strip from={0} to={1} text={fil ? 'buo pa' : 'still whole'} />
-    <div class="s-piso__in">
+    <Strip from={0} to={1} text={fil ? 'buo pa' : 'still whole'} lang={lang} />
+    <div class="scene__two">
       <Ink id="piso" viewBox={[-101, -101, 202, 202]} rows={12} lang={lang}><Fragment set:html={engraving()} /></Ink>
       <div class="scene__say">
         <h2 id="piso"><T text={piso.title} lang={lang} /></h2>
@@ -85,32 +84,34 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
   </section>
 
   <section class="scene s-pirma" aria-labelledby="pirma">
-    <div class="scene__say">
-      <h2 id="pirma"><T text={pirma.title} lang={lang} /></h2>
-      {pirma.body.map((p) => <p><T text={p} lang={lang} /></p>)}
-      <ul class="notes">{pirma.details.slice(1).map((d) => <li><T text={d} lang={lang} /></li>)}</ul>
-      <Plain text={pirma.plain} lang={lang} />
-      <Sources claims={claims('pirma')} lang={lang} context={pirma.title[lang]} />
-    </div>
-    <div class="letters" data-letter>
-      <div class="letter">
-        <p>{fil ? 'Halimbawang liham. 1 sa 7.' : 'Sample letter. 1 of 7.'}</p>
-        <dl>
-          <dt>{fil ? 'Mula:' : 'From:'}</dt><dd><T text={official.role} lang={lang} /></dd>
-          <dt>{fil ? 'Para sa:' : 'To:'}</dt><dd lang="fil">Kawanihan ng Halimbawang Pananim</dd>
-          <dt>{fil ? 'Tungkol sa:' : 'About:'}</dt><dd>{fil ? 'Pondo para sa binhi' : 'Funds for seeds'}</dd>
-        </dl>
-        <p><mark><T text={pirma.details[0]!} lang={lang} /></mark></p>
-        <div class="letter__sign">
-          <svg viewBox="0 0 210 66" aria-hidden="true" focusable="false"><path data-sign d={SCRIBBLE} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <p>{fil ? 'Gawa-gawang pirma. Walang totoong taong gumagamit nito.' : 'Made-up signature. It belongs to no real person.'}</p>
+    <div class="scene__two">
+      <div class="scene__say">
+        <h2 id="pirma"><T text={pirma.title} lang={lang} /></h2>
+        {pirma.body.map((p) => <p><T text={p} lang={lang} /></p>)}
+        <ul class="notes">{pirma.details.slice(1).map((d) => <li><Icon name="next" /><T text={d} lang={lang} /></li>)}</ul>
+        <Plain text={pirma.plain} lang={lang} />
+        <Sources claims={claims('pirma')} lang={lang} context={pirma.title[lang]} />
+      </div>
+      <div class="card letters">
+        <div class="letter">
+          <p class="note">{fil ? 'Halimbawang liham. 1 sa 7.' : 'Sample letter. 1 of 7.'}</p>
+          <dl>
+            <div><dt>{fil ? 'Mula' : 'From'}</dt><dd><T text={official.role} lang={lang} /></dd></div>
+            <div><dt>{fil ? 'Para sa' : 'To'}</dt><dd lang="fil">Kawanihan ng Halimbawang Pananim</dd></div>
+            <div><dt>{fil ? 'Tungkol sa' : 'About'}</dt><dd>{fil ? 'Pondo para sa binhi' : 'Funds for seeds'}</dd></div>
+          </dl>
+          <p class="letter__line"><mark><T text={pirma.details[0]!} lang={lang} /></mark></p>
+          <div class="letter__sign">
+            <svg viewBox="0 0 210 66" aria-hidden="true" focusable="false"><path data-sign d={SCRIBBLE} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <p class="note">{fil ? 'Gawa-gawang pirma. Walang totoong taong gumagamit nito.' : 'Made-up signature. It belongs to no real person.'}</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="scene s-ruta" aria-labelledby="ruta">
-    <div class="s-ruta__say">
+    <div class="scene__say">
       <h2 id="ruta"><T text={ruta.title} lang={lang} /></h2>
       {ruta.body.map((p) => <p><T text={p} lang={lang} /></p>)}
       <Plain text={ruta.plain} lang={lang} />
@@ -120,17 +121,17 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
   </section>
 
   <section class="scene s-ngo" aria-labelledby="ngo">
-    <Strip from={span('ngo')[0]} to={span('ngo')[1]} text={fil ? 'ang pirasong naiwan sa foundation' : 'the piece the foundation kept'} loss />
-    <div class="s-ngo__in">
+    <Strip from={span('ngo')[0]} to={span('ngo')[1]} text={fil ? 'ang pirasong naiwan sa foundation' : 'the piece the foundation kept'} lang={lang} loss />
+    <div class="scene__two">
       <div class="scene__say">
         <h2 id="ngo"><T text={ngo.title} lang={lang} /></h2>
         {ngo.body.map((p) => <p><T text={p} lang={lang} /></p>)}
         <Plain text={ngo.plain} lang={lang} />
         <Sources claims={claims('ngo')} lang={lang} context={ngo.title[lang]} />
       </div>
-      <div class="flags">
-        <p class="flags__head">{fil ? 'Mga palatandaang puwede mong hanapin' : 'Signs you can look for'}</p>
-        <ul>{ngo.details.map((d) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2z" fill="none" stroke="var(--ink)" stroke-width="1.5" /><path data-tick d="M5 13l5 6L24 1" fill="none" stroke="currentColor" stroke-width="3" /></svg><T text={d} lang={lang} /></li>)}</ul>
+      <div class="card flags">
+        <h3>{fil ? 'Mga palatandaang puwede mong hanapin' : 'Signs you can look for'}</h3>
+        <ul>{ngo.details.map((d) => <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" /><path data-tick class="flags__tick" d="M7 12.500l3.300 3.300L17 8.800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><T text={d} lang={lang} /></li>)}</ul>
       </div>
     </div>
     <Ink id="lote" viewBox={[0, 0, 1200, 322]} rows={8} lang={lang} class="lot">
@@ -141,15 +142,21 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
   </section>
 
   <section class="scene s-resibo" aria-labelledby="resibo">
-    <Strip from={span('supplier')[0]} to={span('supplier')[1]} text={fil ? 'ang patong sa presyo' : 'the overprice'} loss />
-    <div class="s-resibo__in">
-      <div class="slot"><div class="receipt" data-receipt>
-        <table class="receipt__price">
+    <Strip from={span('supplier')[0]} to={span('supplier')[1]} text={fil ? 'ang patong sa presyo' : 'the overprice'} lang={lang} loss />
+    <div class="scene__two">
+      <div class="scene__say">
+        <h2 id="resibo"><T text={resibo.title} lang={lang} /></h2>
+        {resibo.body.map((p) => <p><T text={p} lang={lang} /></p>)}
+        <Plain text={resibo.plain} lang={lang} />
+        <Sources claims={claims('resibo')} lang={lang} context={resibo.title[lang]} />
+      </div>
+      <div class="card slot"><div class="slip" data-receipt>
+        <table class="slip__price">
           <caption>{fil ? 'Halimbawang resibo' : 'Sample receipt'}: <T text={price.item} lang={lang} /></caption>
           <tbody>
             <tr><th scope="row">{fil ? 'Siningil' : 'Billed'}</th><td>{peso(price.paid)}</td></tr>
             <tr><th scope="row">{fil ? 'Presyo sa bayan' : 'Price in town'}</th><td>{peso(price.fair)}</td></tr>
-            <tr class="over"><th scope="row">{fil ? 'Patong' : 'Overprice'}</th><td>{peso(price.paid - price.fair)}</td></tr>
+            <tr class="slip__over"><th scope="row">{fil ? 'Patong' : 'Overprice'}</th><td>{peso(price.paid - price.fair)}</td></tr>
           </tbody>
         </table>
         <table>
@@ -159,25 +166,19 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
           <tfoot><tr><th scope="row"><T text={amount(room.journey.totalAmountId).label} lang={lang} /></th><td>{peso(total)}</td></tr></tfoot>
         </table>
       </div></div>
-      <div class="scene__say">
-        <h2 id="resibo"><T text={resibo.title} lang={lang} /></h2>
-        {resibo.body.map((p) => <p><T text={p} lang={lang} /></p>)}
-        <Plain text={resibo.plain} lang={lang} />
-        <Sources claims={claims('resibo')} lang={lang} context={resibo.title[lang]} />
-      </div>
     </div>
   </section>
 
   <section class="scene s-bukid" aria-labelledby="bukid">
-    <Strip from={0} to={end} text={fil ? 'ang natira' : 'what was left'} />
-    <div class="s-bukid__in">
-      <h2 id="bukid" data-words><T text={bukid.title} lang={lang} /></h2>
+    <Strip from={0} to={end} text={fil ? 'ang natira' : 'what was left'} lang={lang} />
+    <h2 id="bukid" data-words><T text={bukid.title} lang={lang} /></h2>
+    <div class="scene__two">
       <Ink id="bukid" viewBox={[0, 0, COLS * cell, rows * cell]} rows={6} lang={lang} class="ink--fact" note={false}>
         <pattern id="punla" width={cell} height={cell} patternUnits="userSpaceOnUse"><path d={SEEDLING} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /></pattern>
         <path d={block(whole)} fill="url(#punla)" opacity=".34" /><path d={block(part)} fill="url(#punla)" />
       </Ink>
       <div class="scene__say">
-        <p>{fil ? `Bawat punla ay isang magsasaka. ${formatNumber(part)} sa ${formatNumber(whole)} ang may tinta.` : `Each seedling is one farmer. ${formatNumber(part)} of ${formatNumber(whole)} have ink.`}<span class="hidden"> (<T text={unit} lang={lang} />)</span></p>
+        <p class="strong">{fil ? `Bawat punla ay isang magsasaka. ${formatNumber(part)} sa ${formatNumber(whole)} ang may tinta.` : `Each seedling is one farmer. ${formatNumber(part)} of ${formatNumber(whole)} have ink.`}<span class="hidden"> (<T text={unit} lang={lang} />)</span></p>
         {bukid.body.map((p) => <p><T text={p} lang={lang} /></p>)}
         <Plain text={bukid.plain} lang={lang} />
         <Sources claims={claims('bukid')} lang={lang} context={bukid.title[lang]} />
@@ -186,15 +187,15 @@ const price = file.prices.find((p) => p.id === resibo.priceId)!;
   </section>
 
   <section class="scene s-hukuman" aria-labelledby="hukuman" data-docket>
-    <h2 id="hukuman"><T text={hukuman.title} lang={lang} /></h2>
     <div class="scene__say">
+      <h2 id="hukuman"><T text={hukuman.title} lang={lang} /></h2>
       {hukuman.body.map((p) => <p><T text={p} lang={lang} /></p>)}
-      <ul class="tally">{tally.map((x) => <li>{fil ? `${x.n} sa ${states.length} charge: ${x.fil}` : `${x.n} of ${states.length} charges: ${x.en}`}</li>)}</ul>
-      <Plain text={hukuman.plain} lang={lang} />
     </div>
+    <ul class="tally">{tally.map((x) => <li><b class="figure">{x.n}</b> <span>{fil ? `sa ${states.length} charge: ${x.fil}` : `of ${states.length} charges: ${x.en}`}</span></li>)}</ul>
     <Docket file={file} lang={lang} />
-    <p class="scene__next"><a href={href(`/kaso/${file.case.slug}/`, lang)}>{fil ? 'Buksan ang buong folder ng kasong ito' : 'Open the full folder for this case'}</a></p>
+    <Plain text={hukuman.plain} lang={lang} />
     <Sources claims={claims('hukuman')} lang={lang} context={hukuman.title[lang]} />
+    <p><a class="go" href={href(`/kaso/${file.case.slug}/`, lang)}>{fil ? 'Buksan ang buong tala ng kasong ito' : 'Open the full record of this case'}<Icon name="next" class="icon--next" /></a></p>
   </section>
 
   <FiveMinutes id="ombudsman-info" lang={lang} />

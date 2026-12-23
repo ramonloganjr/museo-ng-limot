@@ -1,0 +1,13 @@
+---
+/** One trick, drawn. The words are always beside it, so a screen reader skips the drawing. */
+import { TRICK_ART, TRICK_BOX } from '../art/tricks.ts';
+interface Props { id: string }
+const art = TRICK_ART[Astro.props.id];
+if (!art) throw new Error(`The trick "${Astro.props.id}" has no diagram`);
+---
+<svg class="diagram" viewBox={TRICK_BOX.join(' ')} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" set:html={art} />
+<style is:global>
+  .diagram { width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+  /* Dark ink on pale paper. In a high-contrast theme it keeps its own colours, or the ink would turn as pale as the paper. */
+  @media (forced-colors: active) { .diagram { --raised: #ffffff; --link: #1f4ac7; forced-color-adjust: none; color: #1d1d1f; background: #f5f5f7; } }
+</style>

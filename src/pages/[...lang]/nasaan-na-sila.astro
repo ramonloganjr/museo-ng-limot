@@ -4,17 +4,17 @@
  * without a script. A person's full tally stays in view whatever is filtered, so a filter never becomes a label.
  */
 import '../../styles/register.css';
+import Docket from '../../components/Docket.astro';
 import FiveMinutes from '../../components/FiveMinutes.astro';
 import Icon from '../../components/Icon.astro';
-import Refs from '../../components/Refs.astro';
-import Stamp from '../../components/Stamp.astro';
+import PageHead from '../../components/PageHead.astro';
 import T from '../../components/T.astro';
 import Verified from '../../components/Verified.astro';
 import { chargeState, LEGAL_STATUSES } from '../../data/legal.ts';
 import { published } from '../../data/site.ts';
-import { formatDate, howMany, plural } from '../../i18n/format.ts';
+import { howMany, plural } from '../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../i18n/text.ts';
-import { STATUS, tally } from '../../i18n/ui.ts';
+import { STATUS } from '../../i18n/ui.ts';
 import Base from '../../layouts/Base.astro';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -28,7 +28,7 @@ const all = people.flatMap((x) => x.charges);
 const count = (test: (x: (typeof all)[number]) => boolean) => all.filter(test).length;
 const ENDS = ['final', 'open'] as const;
 const endName = { final: fil ? 'Pinal na' : 'Final', open: fil ? 'Puwede pang magbago' : 'Can still change' };
-const share = (n: number) => (fil ? `${n} sa ${all.length}` : `${n} of ${all.length}`);
+const of = fil ? ` sa ${all.length}` : ` of ${all.length}`;
 // Pairs of answers that match nothing today. The page says so instead of showing a blank list.
 const empty = [
   ...LEGAL_STATUSES.flatMap((s) => ENDS.filter((e) => !count((x) => x.state.status === s && x.end === e)).map((e) => `${s}-${e}`)),
@@ -37,59 +37,41 @@ const empty = [
 ].join(' ');
 const settled = count((x) => x.end === 'final');
 ---
-<Base lang={lang} path="/nasaan-na-sila/" tab="room" card="nasaan" surface="paper"
+<Base lang={lang} path="/nasaan-na-sila/" tab="room" card="nasaan"
   title={fil ? 'Nasaan Na Sila?' : 'Where Are They Now?'}
   description={fil ? `${people.length} tao, ${all.length} charge. ${settled} sa ${all.length} ang may pinal na resulta.` : `${howMany(people.length, 'person', 'people')}, ${howMany(all.length, 'charge')}. ${settled} of ${all.length} ${plural(settled, 'has', 'have')} a final result.`}>
+  <PageHead lang={lang} title={fil ? 'Nasaan na sila?' : 'Where are they now?'} lede={fil ? `${settled} sa ${all.length} charge ang may pinal na resulta.` : `${settled} of ${all.length} charges ${plural(settled, 'has', 'have')} a final result.`}>
+    <p>{fil ? `${people.length} tao ang nasa ${cases.length} kaso rito. Walang iisang tatak ang isang tao, dahil puwede siyang mahatulan sa isang charge at mapawalang-sala sa iba.` : `${howMany(people.length, 'person', 'people')} ${plural(people.length, 'appears', 'appear')} in the ${howMany(cases.length, 'case')} here. Nobody gets one overall label, because a person can be convicted on one charge and acquitted on another.`}</p>
+  </PageHead>
   <div class="reg">
-    <header class="reg__head">
-      <h1>{fil ? 'Nasaan na sila?' : 'Where are they now?'}</h1>
-      <p class="reg__lead">{fil ? `${settled} sa ${all.length} charge ang may pinal na resulta.` : `${settled} of ${all.length} charges ${plural(settled, 'has', 'have')} a final result.`}</p>
-      <p>{fil ? `${people.length} tao ang nasa ${cases.length} kaso rito. Walang iisang tatak ang isang tao, dahil puwede siyang mahatulan sa isang charge at mapawalang-sala sa iba.` : `${howMany(people.length, 'person', 'people')} ${plural(people.length, 'appears', 'appear')} in the ${howMany(cases.length, 'case')} here. Nobody gets one overall label, because a person can be convicted on one charge and acquitted on another.`}</p>
-    </header>
-
     <form class="thumbs" aria-label={fil ? 'Salain ang listahan' : 'Filter the list'}>
       <fieldset>
         <legend>{fil ? 'Ano ang nangyari sa charge?' : 'What happened to the charge?'}</legend>
-        <label class="thumb"><input type="radio" name="r" value="any" checked /><span>{fil ? 'Lahat' : 'All'}</span><span class="typed">{all.length}</span></label>
-        {LEGAL_STATUSES.map((s) => <label class="thumb"><input type="radio" name="r" value={s} /><Icon name={s} /><span>{STATUS[s].word[lang]}</span><span class="typed">{share(count((x) => x.state.status === s))}</span></label>)}
+        <div class="pick">
+          <label class="thumb"><input type="radio" name="r" value="any" checked /><span>{fil ? 'Lahat' : 'All'}</span><span class="thumb__n">{all.length}</span></label>
+          {LEGAL_STATUSES.map((s) => <label class="thumb"><input type="radio" name="r" value={s} /><Icon name={s} class="icon--s" /><span>{STATUS[s].word[lang]}</span><span class="thumb__n">{count((x) => x.state.status === s)}<span class="thumb__of">{of}</span></span></label>)}
+        </div>
       </fieldset>
       <fieldset>
         <legend>{fil ? 'Tapos na ba?' : 'Is it over?'}</legend>
-        <label class="thumb"><input type="radio" name="e" value="any" checked /><span>{fil ? 'Lahat' : 'All'}</span><span class="typed">{all.length}</span></label>
-        {ENDS.map((e) => <label class="thumb"><input type="radio" name="e" value={e} /><Icon name={e === 'final' ? 'final' : 'pending'} /><span>{endName[e]}</span><span class="typed">{share(count((x) => x.end === e))}</span></label>)}
+        <div class="pick">
+          <label class="thumb"><input type="radio" name="e" value="any" checked /><span>{fil ? 'Lahat' : 'All'}</span><span class="thumb__n">{all.length}</span></label>
+          {ENDS.map((e) => <label class="thumb"><input type="radio" name="e" value={e} /><Icon name={e === 'final' ? 'final' : 'pending'} class="icon--s" /><span>{endName[e]}</span><span class="thumb__n">{count((x) => x.end === e)}<span class="thumb__of">{of}</span></span></label>)}
+        </div>
       </fieldset>
     </form>
-
     <div class="reg__list">
-      {cases.map(({ f, people }) => (
+      {cases.map(({ f }) => (
         <section class="rcase" aria-labelledby={`k-${f.case.id}`}>
           <div class="rcase__head">
-            <h2 id={`k-${f.case.id}`}><a href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /></a></h2>
+            <h2 id={`k-${f.case.id}`}><a class="open" href={href(`/kaso/${f.case.slug}/`, lang)}><T text={f.case.title} lang={lang} /><Icon name="next" class="icon--next" /></a></h2>
             <Verified date={f.case.lastVerified} lang={lang} />
           </div>
-          {people.map(({ p, charges }) => (
-            <article class="who">
-              <h3>{p.name}</h3>
-              <p><T text={p.role} lang={lang} />, {formatDate(p.roleDates.from, lang)} {fil ? 'hanggang' : 'to'} {p.roleDates.to ? formatDate(p.roleDates.to, lang) : fil ? 'ngayon' : 'present'}</p>
-              <p class="who__tally">{tally(charges.map((x) => x.state.status), lang)}</p>
-              <ul class="slips">
-                {charges.map(({ c, state, end }) => (
-                  <li class="slip" data-r={state.status} data-e={end}>
-                    <Stamp state={state} lang={lang} />
-                    <p class="slip__offense"><T text={c.offense} lang={lang} /></p>
-                    <p class="typed">{c.docket}. {c.stage === 'filed' ? (fil ? 'Isinampa' : 'Filed') : fil ? 'Inireklamo' : 'Complaint made'}: {formatDate(c.filingDate, lang)}.{state.current && ` ${fil ? 'Desisyon' : 'Ruling'}: ${formatDate(state.current.date, lang)}.`}</p>
-                    {state.earlier.map((o) => <p class="typed">{fil ? 'Naunang desisyon' : 'Earlier ruling'}: {STATUS[o.result].word[lang]}, {formatDate(o.date, lang)}.</p>)}
-                    <details class="slip__src"><summary>{fil ? 'Pinagmulan' : 'Source'}<span class="hidden">: {p.name}, {c.docket}</span></summary><Refs refs={[...c.sourceRefs, ...(state.current?.sourceRefs ?? [])]} lang={lang} /></details>
-                  </li>
-                ))}
-              </ul>
-              {p.reply && <p class="who__reply"><strong>{fil ? 'Ang sagot' : 'The reply'} ({formatDate(p.reply.date, lang)}):</strong> <T text={p.reply.text} lang={lang} /></p>}
-            </article>
-          ))}
+          <Docket file={f} lang={lang} counted />
         </section>
       ))}
       <p class="reg__none" data-none={empty}>{fil ? 'Walang charge sa museo na tugma sa dalawang pinili mo.' : 'No charge in the museum matches both choices.'}</p>
-      <p class="reg__end">{fil ? 'Dulo ng listahan. Piling dokumentadong kaso lang ang nasa museo.' : 'End of the list. The museum covers selected documented cases only.'} <a href={href('/metodo/sagot/', lang)}>{fil ? 'Kung ikaw ang nasa listahan, puwede kang sumagot.' : 'If you are on this list, you can reply.'}</a></p>
+      <p class="reg__end meta">{fil ? 'Dulo ng listahan. Piling dokumentadong kaso lang ang nasa museo.' : 'End of the list. The museum covers selected documented cases only.'} <a href={href('/metodo/sagot/', lang)}>{fil ? 'Kung ikaw ang nasa listahan, puwede kang sumagot.' : 'If you are on this list, you can reply.'}</a></p>
     </div>
   </div>
   <FiveMinutes id="ombudsman-info" lang={lang} />
