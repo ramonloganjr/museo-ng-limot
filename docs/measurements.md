@@ -23,51 +23,51 @@ Written by `npm run budgets` on 2026-12-23. Chromium at 360 by 740, 4 times slow
 | Ikaw ang Engineer, GSAP bundle, loaded after the text | 42.7 KB | 60.0 KB | pass |
 | Enhanced tier extra (shader) | 18.1 KB | 75.0 KB | pass |
 | LCP / at 1.6 Mbps, 150 ms | 1064 ms | 2500 ms | pass |
-| LCP /silid/pork-barrel/ at 1.6 Mbps, 150 ms | 1192 ms | 2500 ms | pass |
-| LCP /panahon/ at 1.6 Mbps, 150 ms | 1032 ms | 2500 ms | pass |
-| LCP /orasan/ at 1.6 Mbps, 150 ms | 1096 ms | 2500 ms | pass |
-| LCP /kaso/binhing-hindi-dumating/ at 1.6 Mbps, 150 ms | 1160 ms | 2500 ms | pass |
-| LCP /paraan/ at 1.6 Mbps, 150 ms | 1012 ms | 2500 ms | pass |
-| LCP /metodo/ at 1.6 Mbps, 150 ms | 988 ms | 2500 ms | pass |
-| LCP /hanap/ at 1.6 Mbps, 150 ms | 1056 ms | 2500 ms | pass |
-| LCP /silid/ at 1.6 Mbps, 150 ms | 984 ms | 2500 ms | pass |
-| LCP /nasaan-na-sila/ at 1.6 Mbps, 150 ms | 1200 ms | 2500 ms | pass |
-| LCP /paraan/ghost-project/ at 1.6 Mbps, 150 ms | 976 ms | 2500 ms | pass |
-| LCP /silid/magkano-dapat/ at 1.6 Mbps, 150 ms | 980 ms | 2500 ms | pass |
-| LCP /silid/hindi-naitayo/ at 1.6 Mbps, 150 ms | 1064 ms | 2500 ms | pass |
+| LCP /silid/pork-barrel/ at 1.6 Mbps, 150 ms | 1148 ms | 2500 ms | pass |
+| LCP /panahon/ at 1.6 Mbps, 150 ms | 1040 ms | 2500 ms | pass |
+| LCP /orasan/ at 1.6 Mbps, 150 ms | 1020 ms | 2500 ms | pass |
+| LCP /kaso/binhing-hindi-dumating/ at 1.6 Mbps, 150 ms | 1296 ms | 2500 ms | pass |
+| LCP /paraan/ at 1.6 Mbps, 150 ms | 1004 ms | 2500 ms | pass |
+| LCP /metodo/ at 1.6 Mbps, 150 ms | 976 ms | 2500 ms | pass |
+| LCP /hanap/ at 1.6 Mbps, 150 ms | 1032 ms | 2500 ms | pass |
+| LCP /silid/ at 1.6 Mbps, 150 ms | 924 ms | 2500 ms | pass |
+| LCP /nasaan-na-sila/ at 1.6 Mbps, 150 ms | 1172 ms | 2500 ms | pass |
+| LCP /paraan/ghost-project/ at 1.6 Mbps, 150 ms | 984 ms | 2500 ms | pass |
+| LCP /silid/magkano-dapat/ at 1.6 Mbps, 150 ms | 964 ms | 2500 ms | pass |
+| LCP /silid/hindi-naitayo/ at 1.6 Mbps, 150 ms | 1060 ms | 2500 ms | pass |
 | LCP /silid/ikaw-ang-engineer/ at 1.6 Mbps, 150 ms | 976 ms | 2500 ms | pass |
-| LCP /silid/limot-wrapped/ at 1.6 Mbps, 150 ms | 1076 ms | 2500 ms | pass |
-| LCP /silid/palusot-bingo/ at 1.6 Mbps, 150 ms | 976 ms | 2500 ms | pass |
-| LCP /silid/boses-ng-baha/ at 1.6 Mbps, 150 ms | 1024 ms | 2500 ms | pass |
-| LCP /silid/bulwagan-ng-tapang/ at 1.6 Mbps, 150 ms | 1044 ms | 2500 ms | pass |
-| LCP /klase/ at 1.6 Mbps, 150 ms | 1064 ms | 2500 ms | pass |
-| LCP /tanong/ at 1.6 Mbps, 150 ms | 984 ms | 2500 ms | pass |
-| LCP /bayan/ at 1.6 Mbps, 150 ms | 1208 ms | 2500 ms | pass |
-| LCP /bayan/cebu/ at 1.6 Mbps, 150 ms | 1088 ms | 2500 ms | pass |
-| LCP / at 400 Kbps, 400 ms | 1976 ms | 4000 ms | pass |
-| LCP /silid/pork-barrel/ at 400 Kbps, 400 ms | 2000 ms | 4000 ms | pass |
-| LCP /panahon/ at 400 Kbps, 400 ms | 1848 ms | 4000 ms | pass |
-| LCP /orasan/ at 400 Kbps, 400 ms | 2040 ms | 4000 ms | pass |
-| LCP /kaso/binhing-hindi-dumating/ at 400 Kbps, 400 ms | 2020 ms | 4000 ms | pass |
-| LCP /paraan/ at 400 Kbps, 400 ms | 1956 ms | 4000 ms | pass |
-| LCP /metodo/ at 400 Kbps, 400 ms | 1796 ms | 4000 ms | pass |
-| LCP /hanap/ at 400 Kbps, 400 ms | 1912 ms | 4000 ms | pass |
-| LCP /silid/ at 400 Kbps, 400 ms | 1908 ms | 4000 ms | pass |
-| LCP /nasaan-na-sila/ at 400 Kbps, 400 ms | 2120 ms | 4000 ms | pass |
-| LCP /paraan/ghost-project/ at 400 Kbps, 400 ms | 1996 ms | 4000 ms | pass |
-| LCP /silid/magkano-dapat/ at 400 Kbps, 400 ms | 1960 ms | 4000 ms | pass |
-| LCP /silid/hindi-naitayo/ at 400 Kbps, 400 ms | 2008 ms | 4000 ms | pass |
-| LCP /silid/ikaw-ang-engineer/ at 400 Kbps, 400 ms | 1784 ms | 4000 ms | pass |
-| LCP /silid/limot-wrapped/ at 400 Kbps, 400 ms | 2076 ms | 4000 ms | pass |
-| LCP /silid/palusot-bingo/ at 400 Kbps, 400 ms | 1960 ms | 4000 ms | pass |
-| LCP /silid/boses-ng-baha/ at 400 Kbps, 400 ms | 1896 ms | 4000 ms | pass |
-| LCP /silid/bulwagan-ng-tapang/ at 400 Kbps, 400 ms | 2016 ms | 4000 ms | pass |
-| LCP /klase/ at 400 Kbps, 400 ms | 1928 ms | 4000 ms | pass |
-| LCP /tanong/ at 400 Kbps, 400 ms | 1848 ms | 4000 ms | pass |
-| LCP /bayan/ at 400 Kbps, 400 ms | 2188 ms | 4000 ms | pass |
-| LCP /bayan/cebu/ at 400 Kbps, 400 ms | 1928 ms | 4000 ms | pass |
+| LCP /silid/limot-wrapped/ at 1.6 Mbps, 150 ms | 1092 ms | 2500 ms | pass |
+| LCP /silid/palusot-bingo/ at 1.6 Mbps, 150 ms | 964 ms | 2500 ms | pass |
+| LCP /silid/boses-ng-baha/ at 1.6 Mbps, 150 ms | 1028 ms | 2500 ms | pass |
+| LCP /silid/bulwagan-ng-tapang/ at 1.6 Mbps, 150 ms | 1048 ms | 2500 ms | pass |
+| LCP /klase/ at 1.6 Mbps, 150 ms | 1096 ms | 2500 ms | pass |
+| LCP /tanong/ at 1.6 Mbps, 150 ms | 988 ms | 2500 ms | pass |
+| LCP /bayan/ at 1.6 Mbps, 150 ms | 1216 ms | 2500 ms | pass |
+| LCP /bayan/cebu/ at 1.6 Mbps, 150 ms | 1092 ms | 2500 ms | pass |
+| LCP / at 400 Kbps, 400 ms | 1968 ms | 4000 ms | pass |
+| LCP /silid/pork-barrel/ at 400 Kbps, 400 ms | 2028 ms | 4000 ms | pass |
+| LCP /panahon/ at 400 Kbps, 400 ms | 1832 ms | 4000 ms | pass |
+| LCP /orasan/ at 400 Kbps, 400 ms | 2016 ms | 4000 ms | pass |
+| LCP /kaso/binhing-hindi-dumating/ at 400 Kbps, 400 ms | 2044 ms | 4000 ms | pass |
+| LCP /paraan/ at 400 Kbps, 400 ms | 1936 ms | 4000 ms | pass |
+| LCP /metodo/ at 400 Kbps, 400 ms | 1812 ms | 4000 ms | pass |
+| LCP /hanap/ at 400 Kbps, 400 ms | 1896 ms | 4000 ms | pass |
+| LCP /silid/ at 400 Kbps, 400 ms | 1940 ms | 4000 ms | pass |
+| LCP /nasaan-na-sila/ at 400 Kbps, 400 ms | 2148 ms | 4000 ms | pass |
+| LCP /paraan/ghost-project/ at 400 Kbps, 400 ms | 1984 ms | 4000 ms | pass |
+| LCP /silid/magkano-dapat/ at 400 Kbps, 400 ms | 1836 ms | 4000 ms | pass |
+| LCP /silid/hindi-naitayo/ at 400 Kbps, 400 ms | 2028 ms | 4000 ms | pass |
+| LCP /silid/ikaw-ang-engineer/ at 400 Kbps, 400 ms | 1992 ms | 4000 ms | pass |
+| LCP /silid/limot-wrapped/ at 400 Kbps, 400 ms | 2036 ms | 4000 ms | pass |
+| LCP /silid/palusot-bingo/ at 400 Kbps, 400 ms | 1828 ms | 4000 ms | pass |
+| LCP /silid/boses-ng-baha/ at 400 Kbps, 400 ms | 2012 ms | 4000 ms | pass |
+| LCP /silid/bulwagan-ng-tapang/ at 400 Kbps, 400 ms | 1860 ms | 4000 ms | pass |
+| LCP /klase/ at 400 Kbps, 400 ms | 1952 ms | 4000 ms | pass |
+| LCP /tanong/ at 400 Kbps, 400 ms | 1828 ms | 4000 ms | pass |
+| LCP /bayan/ at 400 Kbps, 400 ms | 2156 ms | 4000 ms | pass |
+| LCP /bayan/cebu/ at 400 Kbps, 400 ms | 1924 ms | 4000 ms | pass |
 | CLS, worst page (/silid/hindi-naitayo/), read to the end | 0.001 | 0.050 | pass |
-| Slowest tap in the lab (/silid/magkano-dapat/), a stand-in for INP | 88 ms | 200 ms | pass |
+| Slowest tap in the lab (/silid/magkano-dapat/), a stand-in for INP | 96 ms | 200 ms | pass |
 
 - Heaviest page outside the rooms: /panahon/ 75.4 KB.
 - Pork Barrel Room before any motion code: 79.1 KB.

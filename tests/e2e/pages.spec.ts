@@ -88,24 +88,31 @@ for (const path of PAGES) {
       }
       return bad;
     }, large);
-    /** On an ordinary Linux screen every letter is rounded to whole pixels, so a word comes out up to 2% longer. Space between the letters does the same here. */
-    const longer = (more: number) => page.evaluate((more) => {
-      const all = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim()));
-      for (const e of all) e.style.letterSpacing = '';
-      if (!more) return;
-      const now = all.map((e) => parseFloat(getComputedStyle(e).letterSpacing) || 0);
-      // An average letter is a little over half as wide as the text is tall.
-      all.forEach((e, i) => { e.style.letterSpacing = `calc(${now[i]}px + ${more * .55}em)`; });
-    }, more);
+    /**
+     * Words that stay whole only because this computer sets them a little shorter than another one does. GitHub's Linux sets a letter up to
+     * half a pixel wider than Windows, so small words grow the most. Elsewhere, space between the letters stands in for that: what passes
+     * here passes there. Everywhere, a word needs 2% more than that. An average letter is a little over half as wide as the text is tall.
+     */
+    const tight = async (large = false) => {
+      const space = (extra: number | null) => page.evaluate((extra) => {
+        const all = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim()));
+        for (const e of all) e.style.letterSpacing = '';
+        if (extra === null) return;
+        const now = all.map((e) => parseFloat(getComputedStyle(e).letterSpacing) || 0);
+        all.forEach((e, i) => { e.style.letterSpacing = `calc(${now[i]! + extra}px + .011em)`; });
+      }, extra);
+      await space(process.platform === 'linux' ? 0 : .5);
+      const broken = (await lost(large)).filter((what) => what.endsWith('is broken'));
+      await space(null);
+      return broken;
+    };
     // 280 and 344 are the outer screens of folding phones. 320 is a 1280px window at 400% zoom.
     const widths = info.project.name === 'phone' ? [280, 320, 344, 360, 412, 600] : [768, 820, 1024, 1180, 1440, 2560, 3840];
     for (const width of widths) {
       await page.setViewportSize({ width, height: width === 320 ? 256 : 800 });
       expect(await sideways(page), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
       expect(await lost(), `lost words at ${width}px`).toEqual([]);
-      await longer(.02);
-      expect((await lost()).filter((what) => what.endsWith('is broken')), `words without room to spare at ${width}px`).toEqual([]);
-      await longer(0);
+      expect(await tight(), `words without room to spare at ${width}px`).toEqual([]);
     }
     await page.setViewportSize(info.project.use.viewport!);
     // Everything that folds out is open from here on, because what is inside it has to work too.
@@ -113,6 +120,7 @@ for (const path of PAGES) {
     const narrow = info.project.name === 'phone' ? 280 : 768;
     await page.setViewportSize({ width: narrow, height: 800 });
     expect(await lost(), `lost words at ${narrow}px with everything open`).toEqual([]);
+    expect(await tight(), `words without room to spare at ${narrow}px with everything open`).toEqual([]);
     // Text at twice the size. Then the same before Inter lands, when a font the phone already has stands in for it.
     const style = (css: Record<string, string>) => page.locator('html').evaluate((e, css) => Object.entries(css).forEach(([k, v]) => e.style.setProperty(k, v)), css);
     await style({ 'font-size': '200%' });
@@ -123,6 +131,7 @@ for (const path of PAGES) {
         await page.setViewportSize({ width, height: 800 });
         expect(await sideways(page), `sideways scroll at ${width}px with 200% text ${state}`).toBeLessThanOrEqual(0);
         expect(await lost(true), `lost words at ${width}px with 200% text ${state}`).toEqual([]);
+        if (state === 'in Inter') expect(await tight(true), `words without room to spare at ${width}px with 200% text`).toEqual([]);
       }
     }
     await page.setViewportSize(info.project.use.viewport!);

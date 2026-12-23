@@ -45,7 +45,7 @@ One family, **Inter**, in weights 400 to 700. Use a token, not a size of your ow
 - A number or word that is itself the picture, such as the clock or a calendar leaf, is fitted to its own box instead. So are the tab labels and the bingo squares.
 - A word longer than its column breaks, and an amount never does. Give a long amount a limit in `cqi`, so it shrinks to fit.
 - **A heading never breaks a word.** When a reader on a phone enlarges the text, the four headline sizes stop growing where the longest word still fits: at 17.5, 14.8, 11.2, and 10.6 percent of the screen's width. Inside a card, set the limit in `cqi`. A test checks every heading, fold-out label, legal status, and audit opinion at 200%.
-- **Leave a word 5% of room.** The same text is not equally long everywhere: Linux rounds each letter to whole pixels. At normal size, a test sets every word 2% longer and expects it to stay whole.
+- **Leave a small word 10% of room.** The same text is not equally long everywhere: Linux, as GitHub runs it, sets a letter up to about half a pixel wider than Windows. A test makes every letter that much wider, adds 2%, and expects each word to stay whole. With text at 200%, it expects the same of every headline.
 - The font file holds only the characters in `scripts/glyphs.ts`. A new character needs `npm run fonts`, and the build stops if one is missing.
 - Lite Mode downloads no font and uses the phone's own.
 

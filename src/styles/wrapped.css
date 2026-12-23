@@ -9,7 +9,7 @@
 .leaf h2 span { max-width: 15em; }
 .leaf__month { font: var(--type-head); letter-spacing: var(--track-head); }
 /* A leaf is narrower than the page, so its words are fitted to the leaf. */
-.leaf h2, .leaf__month { font-size: min(var(--size-head), 15cqi); }
+.leaf h2, .leaf__month { font-size: min(var(--size-head), 14.3cqi); }
 .leaf__n { display: block; line-height: .92; letter-spacing: -.05em; color: var(--link); margin-left: -.035em; }
 .leaf--cover .leaf__n { color: var(--ink); }
 /* As large as the leaf allows, by how many characters it has, and never taller than the screen can show. */

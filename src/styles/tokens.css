@@ -79,7 +79,7 @@
     --font-display: Inter, 'Museo Arial Display', 'Museo Roboto Display', system-ui, sans-serif;
     /* When a reader on a phone enlarges the text, a headline stops growing where its longest word still fits on a line. At the usual size these limits are out of reach. */
     --size-hero: min(clamp(2.5rem, 1.45rem + 4.65vw, 5.25rem), 17.5vw);
-    --size-title: min(clamp(2.125rem, 1.55rem + 2.55vw, 3.5rem), 14.8vw);
+    --size-title: min(clamp(2.125rem, 1.55rem + 2.55vw, 3.5rem), 14.2vw);
     --size-head: min(clamp(1.625rem, 1.4rem + 1vw, 2.25rem), 11.2vw);
     --size-sub: min(clamp(1.25rem, 1.18rem + .3vw, 1.4375rem), 10.6vw);
     --type-hero: 700 var(--size-hero)/1.04 var(--font-display);

@@ -23,7 +23,6 @@
 .kinds > div:first-child { padding-top: 0; }
 .kinds > div:last-child { padding-bottom: 0; }
 .kinds dt { font: var(--type-strong); }
-.tally th, .files th { overflow-wrap: anywhere; }
 .prints { display: grid; gap: var(--s2); list-style: none; padding: 0; }
 .prints li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; max-width: none; }
 .prints a { display: inline-flex; align-items: center; min-height: var(--tap); }
@@ -37,8 +36,8 @@
 .files td { white-space: nowrap; }
 .files tbody > tr > * { vertical-align: middle; }
 .files th:last-child, .files td:last-child { text-align: right; padding-right: 0; }
-/* In very large text the bars give their room to the words and numbers they repeat. */
-@container page (max-width: 18rem) { .tally tr > :last-child, .files a .icon { display: none; } .files tr > * { padding-right: .4rem; } }
+/* In very large text the bars give their room to the words and numbers they repeat. Only here may a word break: elsewhere a column is never narrower than its words. */
+@container page (max-width: 18rem) { .tally th, .files th { overflow-wrap: anywhere; } .tally tr > :last-child, .files a .icon { display: none; } .files tr > * { padding-right: .4rem; } }
 @container page (max-width: 14rem) {
   .files tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: .5rem; border-bottom: 1px solid var(--hair); }
   .files tr > * { padding-block: 0; border: 0; }
