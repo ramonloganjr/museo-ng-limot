@@ -1,6 +1,6 @@
 /** npm run secrets. Stops a password, key, or private file from entering the repository. */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 
 export const RULES: [string, RegExp][] = [
   ['private key', /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/],
@@ -15,7 +15,9 @@ const NEVER = /(^|\/)(\.env(\..*)?|id_(rsa|ed25519|ecdsa)|.*\.(pem|p12|pfx|key))
 export const scan = (text: string): string[] => RULES.filter(([, r]) => r.test(text)).map(([name]) => name);
 
 if (process.argv[1]?.endsWith('secrets.ts')) {
-  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { encoding: 'utf8' }).split('\0')
+    // Git still lists a file that was deleted but not committed.
+    .filter((f) => f && existsSync(f));
   const found: string[] = [];
   for (const f of files) {
     if (NEVER.test(f)) { found.push(`${f}: this kind of file must never be committed`); continue; }
