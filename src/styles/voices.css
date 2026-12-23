@@ -2,7 +2,7 @@
 .tide { --rise: clamp(5rem, 11vw, 11rem); --above: var(--canvas); }
 .tide > .column { margin-bottom: var(--s6); }
 @media screen {
-  .band, .tide__floor { --fill: rgb(255 255 255 / .13); --fill-2: rgb(255 255 255 / .16); --hair: rgb(255 255 255 / .26); --ink-2: #dbe3fb; --link: #ffffff; }
+  .band, .tide__floor { --fill: rgb(255 255 255 / .13); --fill-2: rgb(255 255 255 / .16); --hair: rgb(255 255 255 / .26); --ink-2: #e6edfd; --link: #ffffff; }
   .band { --canvas: var(--water-1); }
   .band[data-depth='1'] { --canvas: var(--water-2); --above: var(--water-1); }
   .band[data-depth='2'] { --canvas: var(--water-3); --above: var(--water-2); }
@@ -27,7 +27,8 @@
 .band__words ol { display: grid; }
 .band__words li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0 .75rem; align-items: baseline; --out: min(.75rem, var(--gutter)); margin-inline: calc(var(--out) * -1); padding: .7rem var(--out); border-radius: var(--r-s); max-width: none; transition: background-color var(--calm) linear; }
 .band__words time { font: var(--type-small); color: var(--ink-2); }
-.band__words li[data-now] { background: var(--fill); font-weight: 600; }
+/* The line being spoken lies in deeper water, so its words get clearer and not paler. */
+.band__words li[data-now] { background: rgb(4 18 56 / .35); font-weight: 600; }
 .tide__floor { padding-block: clamp(3rem, 6vw, 6rem); }
 .tide__floor .column { display: grid; gap: var(--s6); justify-items: start; }
 .tide__floor ol { counter-reset: s; display: grid; gap: var(--s4) clamp(2.5rem, 6vw, 6rem); }

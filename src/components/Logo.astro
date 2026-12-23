@@ -1,0 +1,13 @@
+---
+/**
+ * The official logo, straight from branding/. The files are never edited or redrawn here.
+ * There is one for light grounds and one for dark grounds, and the scheme shows the right one. The light one is always downloaded,
+ * because paper is always light. The others wait until they are shown.
+ */
+import night from '../../branding/museo-logo_dark-background.svg?url';
+import leaf from '../../branding/museo-logo_icon.svg?url';
+import day from '../../branding/museo-logo_light-background.svg?url';
+interface Props { /** Adds the icon, for a place that can become too narrow for the name. */ narrow?: boolean }
+const name = 'Museo ng Limot';
+---
+<img class="logo logo--day" src={day} alt={name} width="2017" height="340" /><img class="logo logo--night" src={night} alt={name} width="2017" height="340" loading="lazy" />{Astro.props.narrow && <img class="logo logo--leaf" src={leaf} alt={name} width="340" height="340" loading="lazy" />}

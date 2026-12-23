@@ -18,7 +18,7 @@
   html { font-size: clamp(100%, .5rem + .56vw, 190%); -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--pin) + 1rem) 0 calc(var(--tabbar) + 1rem); }
   @media (min-width: 56.25rem) { html { scroll-padding-bottom: 1.5rem; } }
   /* A word longer than its column breaks before it pushes the page sideways. `anywhere` also lets a button or a note shrink that far. */
-  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--canvas); color: var(--ink); font: var(--type-body); letter-spacing: var(--track-body); overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--wash) 0 0 / 100% 22rem no-repeat var(--canvas); color: var(--ink); font: var(--type-body); letter-spacing: var(--track-body); overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
   /* In a table it would squeeze a column to one letter per line. */
   table { overflow-wrap: break-word; }

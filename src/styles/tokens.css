@@ -16,39 +16,61 @@
 @font-face { font-family: 'Museo Roboto Display'; src: local('Roboto Bold'), local('Roboto'); font-weight: 400 700; size-adjust: 102%; ascent-override: 95%; descent-override: 23.6%; line-gap-override: 0%; }
 
 @layer tokens {
-  :root {
-    color-scheme: light dark;
+  /**
+   * Light and dark, in one switch. A colour lists its light value and its dark value on one line, and the switch keeps one of them:
+   * an empty value prints nothing, and `initial` makes var() use what stands after the comma. Every browser with variables can do this.
+   * The device decides until the visitor chooses. Paper is always light.
+   */
+  :root { color-scheme: light dark; --day: initial; --night: ; }
+  @media screen and (prefers-color-scheme: dark) { :root { --day: ; --night: initial; } }
+  :root[data-theme='light'], .paper { color-scheme: light; --day: initial; --night: ; }
+  @media screen { :root[data-theme='dark'] { color-scheme: dark; --day: ; --night: initial; } }
+  @media print { :root:root { color-scheme: light; } }
+  /* In high-contrast mode the system paints every colour, so its own scheme decides again. */
+  @media (forced-colors: active) { :root[data-theme] { color-scheme: light dark; --day: initial; --night: ; } }
+  @media (forced-colors: active) and (prefers-color-scheme: dark) { :root[data-theme] { --day: ; --night: initial; } }
 
-    /* Neutral. Depth comes from these fills, not from shadows. */
-    --canvas: #ffffff;
-    --fill: #f5f5f7;
-    --fill-2: #e8e8ed;
-    --raised: #ffffff;
-    --ink: #1d1d1f;
-    --ink-2: #56565c;
-    --edge: #7c7c84;
-    --hair: rgb(0 0 0 / .12);
+  /* `.paper` is a white sheet lying on the page, such as a quiz. It takes the light values in both schemes. */
+  :root, .paper {
+    /* Surfaces. A cool canvas, and white cards lying on it. In the dark the order is the same: what is nearer is lighter. */
+    --canvas: var(--day, #f4f7fb) var(--night, #0b1018);
+    --fill: var(--day, #ffffff) var(--night, #151c27);
+    --fill-2: var(--day, #e0e8f2) var(--night, #232d3b);
+    --raised: var(--day, #ffffff) var(--night, #1e2734);
+    --ink: var(--day, #0f1d2e) var(--night, #ebf1f8);
+    --ink-2: var(--day, #475769) var(--night, #a9b6c6);
+    --edge: var(--day, #6c7b8b) var(--night, #7d8c9e);
+    --hair: var(--day, rgb(15 29 46 / .12)) var(--night, rgb(222 234 250 / .14));
 
-    /* Primary: the blue ink of an engraved banknote. One accent, for actions and for what the records show. */
-    --accent: #1f4ac7;
-    --accent-2: #183ca6;
+    /* Primary. One blue, for actions and for what the records show. */
+    --accent: var(--day, #0064e0) var(--night, #1469eb);
+    --accent-2: var(--day, #0053bd) var(--night, #0f5bd0);
     --on-accent: #ffffff;
-    --link: #1f4ac7;
-    --tint: #e9eefc;
+    --link: var(--day, #0057c7) var(--night, #6db1ff);
+    --tint: var(--day, #e4efff) var(--night, #11294c);
 
-    /* Semantic. Never used for a legal status: those are told apart by word, icon, and shape. */
-    --caution: #6b4500;
-    --caution-tint: #fff3d6;
-    --alert: #b3261e;
+    /* Semantic. Never used for a legal status: those are told apart by word, icon, and shape. Red has one job each time: "this is not real", or "this did not work". */
+    --warn: #c9182b;
+    --caution: var(--day, #704600) var(--night, #ffcf70);
+    --caution-tint: var(--day, #fff0cf) var(--night, #35280d);
+    --alert: var(--day, #b8172a) var(--night, #ff9a9f);
 
+    /* Depth. Light falls on white cards. In the dark a shadow cannot be seen, so a thin edge does its work. */
+    --lift: var(--day, 0 1px 2px rgb(13 44 92 / .06), 0 .5rem 1.5rem -.75rem rgb(13 44 92 / .16)) var(--night, inset 0 0 0 1px rgb(222 234 250 / .07));
+    --lift-2: var(--day, 0 1px 3px rgb(13 44 92 / .08), 0 1rem 2.25rem -.75rem rgb(13 44 92 / .28)) var(--night, inset 0 0 0 1px rgb(222 234 250 / .2));
+    /* Clear enough to see the page move under it, and solid enough to read over the darkest water and the whitest paper. */
+    --glass: var(--day, rgb(244 247 251 / .88)) var(--night, rgb(11 16 24 / .86));
+    /* A breath of blue at the top of every page. */
+    --wash: linear-gradient(var(--tint), transparent);
+  }
+
+  :root {
     /* Flood water, from the surface down to the floor. The same in both colour schemes, always under white text. */
-    --water-1: #2a50bd;
-    --water-2: #213f98;
-    --water-3: #1a3078;
-    --water-4: #14245c;
-    --water-5: #0e1a45;
-
-    --glass: rgb(255 255 255 / .78);
+    --water-1: #0a63d1;
+    --water-2: #0852b1;
+    --water-3: #0a408e;
+    --water-4: #0b2f6b;
+    --water-5: #0a2048;
 
     /* Type. One family. Inter's own optical sizes do what a separate headline font would. */
     --font: Inter, 'Museo Arial', 'Museo Roboto', system-ui, sans-serif;
@@ -111,43 +133,23 @@
     --bar: 3.25rem;
     --tabbar: calc(3.5rem + env(safe-area-inset-bottom));
     /* What the top bar covers once the page has moved. That is its height, or nothing where enlarged letters give it two lines: it then scrolls away. */
-    --pin: clamp(0rem, max(100vw - 24.5rem, 16.5px - 1rem) * 999, var(--bar));
+    --pin: clamp(0rem, max(100vw - 27.5rem, 16.5px - 1rem) * 999, var(--bar));
   }
   @media (min-width: 56.25rem) { :root { --pin: clamp(0rem, (100vw - 55.2rem) * 999, var(--bar)); } }
-  /* Paper is white in every theme. */
-  @media screen and (prefers-color-scheme: dark) {
-    :root {
-      --canvas: #000000;
-      --fill: #1c1c1e;
-      --fill-2: #2c2c2e;
-      --raised: #2c2c2e;
-      --ink: #f5f5f7;
-      --ink-2: #b0b0b8;
-      --edge: #8e8e93;
-      --hair: rgb(255 255 255 / .17);
-      --accent: #3f66e6;
-      --accent-2: #3558d2;
-      --link: #9ab2ff;
-      --tint: #1a2547;
-      --caution: #ffd27a;
-      --caution-tint: #33270a;
-      --alert: #ff9a90;
-      --glass: rgb(22 22 24 / .78);
-    }
-  }
   /* A sheet of deep blue: a blueprint, or flood water. Dark in both colour schemes, so it always takes the light inks. On paper it is white like the rest. */
   @media screen {
     .on-deep {
-      --canvas: #14245c;
-      --fill: #1e3073;
-      --fill-2: #2a3d86;
-      --raised: #1e3073;
+      --canvas: #0b2d66;
+      --fill: #143b7d;
+      --fill-2: #1c4891;
+      --raised: #143b7d;
       --ink: #ffffff;
-      --ink-2: #c5d0f5;
-      --edge: #93a5e0;
+      --ink-2: #c9dcfa;
+      --edge: #94b5ea;
       --hair: rgb(255 255 255 / .24);
-      --link: #b9c8ff;
-      --tint: #2a3d86;
+      --link: #b8d6ff;
+      --tint: #1c4891;
+      --lift: none;
       background: var(--canvas);
       color: var(--ink);
     }
@@ -156,8 +158,8 @@
   /* Lite Mode downloads no font. The phone's own system font sets every page. */
   :root[data-lite] { --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-display: var(--font); --track-hero: -.022em; --track-title: -.02em; --track-head: -.015em; --track-sub: -.01em; --track-body: 0em; }
   @media (prefers-contrast: more) {
-    :root { --ink-2: var(--ink); --hair: var(--edge); --edge: var(--ink); --glass: var(--canvas); }
+    :root, .paper { --ink-2: var(--ink); --hair: var(--edge); --edge: var(--ink); --glass: var(--canvas); --lift: 0 0 0 1px var(--edge); --lift-2: var(--lift); --wash: none; }
   }
   @media (prefers-reduced-transparency: reduce) { :root { --glass: var(--canvas); } }
-  :root:is([data-lite], [data-solid]) { --glass: var(--canvas); }
+  :root:is([data-lite], [data-solid]) { --glass: var(--canvas); --wash: none; }
 }

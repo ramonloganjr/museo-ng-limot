@@ -9,5 +9,5 @@ if (!art) throw new Error(`The trick "${Astro.props.id}" has no diagram`);
 <style is:global>
   .diagram { width: 100%; height: auto; overflow: visible; font-family: var(--font); }
   /* Dark ink on pale paper. In a high-contrast theme it keeps its own colours, or the ink would turn as pale as the paper. */
-  @media (forced-colors: active) { .diagram { --raised: #ffffff; --link: #1f4ac7; forced-color-adjust: none; color: #1d1d1f; background: #f5f5f7; } }
+  @media (forced-colors: active) { .diagram { --raised: #ffffff; --link: #0057c7; forced-color-adjust: none; color: #0f1d2e; background: #f4f7fb; } }
 </style>

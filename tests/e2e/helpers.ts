@@ -25,6 +25,9 @@ export { expect };
 
 export const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+/** A colour from tokens.css, in the words a browser uses for it. */
+export const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+
 const luminance = (c: number) => [c >> 16, (c >> 8) & 255, c & 255].reduce((sum, v, i) => { const x = v / 255; return sum + [.2126, .7152, .0722][i]! * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, .05);
 /** The contrast of some words, measured on the picture itself, so whatever lies under them counts. The commonest colour is the ground, and the ink is the one furthest from it. */
 export async function contrast(words: Locator) {

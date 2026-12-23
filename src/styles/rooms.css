@@ -1,20 +1,21 @@
 /* A list on a phone, where names are read down one edge. Cards on a wide screen. Same markup, same order. */
 .rooms { display: grid; }
 .rooms > li { max-width: none; }
-.room { position: relative; display: flex; align-items: center; gap: 1rem; height: 100%; padding: .9rem 0; color: var(--ink); text-decoration: none; transition: background-color var(--fast) linear, scale var(--calm) var(--ease); }
+.room { position: relative; display: flex; align-items: center; gap: 1rem; height: 100%; padding: .9rem 0; color: var(--ink); text-decoration: none; transition: box-shadow var(--calm) var(--ease), translate var(--calm) var(--ease), scale var(--calm) var(--ease); }
 .rooms > li + li .room::before { content: ''; position: absolute; top: 0; inset-inline: 3.75rem 0; border-top: 1px solid var(--hair); }
 .room__in { flex: 1; display: grid; gap: .15rem; }
 .room__name { font: var(--type-strong); letter-spacing: -.01em; }
 .room__does { font: var(--type-small); color: var(--ink-2); }
-.room__go { width: 1.125rem; height: 1.125rem; color: var(--edge); }
+.room__go { width: 1.125rem; height: 1.125rem; color: var(--edge); transition: color var(--fast) linear, translate var(--fast) var(--ease); }
 .room__coin { display: none; color: var(--link); }
 .room:hover .room__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @container page (max-width: 15.5rem) { .rooms > li + li .room::before { inset-inline: 0; } }
 @container page (min-width: 44rem) {
   .rooms { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--s4); }
   .rooms > li + li .room::before { content: none; }
-  .room { flex-direction: column; align-items: start; gap: var(--s8); min-height: 13rem; padding: 1.5rem; border-radius: var(--r-l); background: var(--fill); overflow: clip; }
-  .room:hover { background: var(--fill-2); }
+  .room { flex-direction: column; align-items: start; gap: var(--s8); min-height: 13rem; padding: 1.5rem; border-radius: var(--r-l); background: var(--fill); box-shadow: var(--lift); overflow: clip; }
+  .room:hover { box-shadow: var(--lift-2); translate: 0 -2px; }
+  .room:hover .room__go { color: var(--link); translate: .15rem 0; }
   .room:hover .room__name { text-decoration: none; }
   .room:active { scale: .985; }
   .room__in { flex: none; margin-top: auto; gap: .35rem; }
@@ -24,8 +25,7 @@
 /* The room the lobby leads into, with the peso it follows. */
 @container page (min-width: 60rem) {
   .rooms__lead { grid-column: span 2; }
-  .rooms__lead .room { background: var(--tint); }
-  .rooms__lead .room:hover { background: color-mix(in srgb, var(--tint), var(--accent) 8%); }
+  .rooms__lead .room { background: linear-gradient(115deg, var(--fill), var(--tint) 70%); }
   .rooms__lead .tile { background: var(--raised); }
   .rooms__lead .room__name { font: var(--type-head); letter-spacing: var(--track-head); }
   .rooms__lead .room__in { max-width: 58%; }

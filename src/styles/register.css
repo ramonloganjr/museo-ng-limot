@@ -13,7 +13,7 @@
 .rcase__head { display: grid; gap: var(--s1); }
 /* The first choice already says how many there are in all. */
 @container page (max-width: 59.99rem) { .thumb__of { display: none; } }
-.reg__none { display: none; padding: var(--s6); border-radius: var(--r-l); background: var(--fill); font: var(--type-sub); max-width: none; }
+.reg__none { display: none; padding: var(--s6); border-radius: var(--r-l); background: var(--fill); box-shadow: var(--lift); font: var(--type-sub); max-width: none; }
 
 @supports selector(:has(a)) {
   .thumbs { display: grid; gap: var(--s6); align-content: start; }

@@ -45,7 +45,7 @@ test('a value printed next to its label can be found', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('.find [role=status]')).toContainText('pahina ang may "Disyembre"');
   // On a memo the date is an element of its own, right after the words before it.
-  await expect(page.locator('.hits')).toContainText('ng Limot. Disyembre 22, 2026');
+  await expect(page.locator('.hits')).toContainText(/ng Limot\. Disyembre \d+, 2026/);
 });
 test('a slow first search says it is working, and never mixes with the next one', async ({ page }) => {
   // The library is late, so both questions wait for it together.

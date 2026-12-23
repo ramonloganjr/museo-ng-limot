@@ -49,7 +49,7 @@
 .journey { display: grid; gap: var(--s8); }
 .journey__stage { position: relative; }
 .journey__stage svg { width: 100%; max-width: 34rem; margin-inline: auto; color: var(--link); }
-.journey__left { position: absolute; z-index: 1; right: 0; bottom: 0; display: grid; padding: .75rem 1.1rem .8rem; border-radius: var(--r-l); background: var(--fill); font: var(--type-small); color: var(--ink-2); }
+.journey__left { position: absolute; z-index: 1; right: 0; bottom: 0; display: grid; padding: .75rem 1.1rem .8rem; border-radius: var(--r-l); background: var(--fill); box-shadow: var(--lift); font: var(--type-small); color: var(--ink-2); }
 .journey__left b { font-size: var(--figure-m); line-height: 1.05; color: var(--link); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .journey__trail { fill: none; stroke: var(--edge); stroke-width: 1.4; stroke-dasharray: .5 5; stroke-linecap: round; }
 .journey__route { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
@@ -83,7 +83,7 @@
 .flags li { display: flex; gap: .75rem; max-width: none; }
 .flags svg { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); }
 .flags__tick { stroke: var(--on-accent); }
-.lot { overflow: clip; border-radius: var(--r-xl); background: var(--fill); padding-top: clamp(1.5rem, 3vw, 3rem); }
+.lot { overflow: clip; border-radius: var(--r-xl); background: var(--fill); box-shadow: var(--lift); padding-top: clamp(1.5rem, 3vw, 3rem); }
 .lot svg { width: 100%; min-width: 46rem; margin-left: 50%; translate: -50%; }
 .lot figcaption { margin: 0; padding: var(--s4) var(--pad) var(--s5); }
 

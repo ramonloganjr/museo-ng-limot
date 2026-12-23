@@ -1,8 +1,10 @@
-/** Runs on every page: dates, the Lite switch, and offline support. */
+/** Runs on every page: dates, appearance, the Lite switch, and offline support. */
 import { refreshDates } from './dates.ts';
 import { offline } from './offline.ts';
+import { appearance } from './theme.ts';
 
 refreshDates();
+appearance();
 offline();
 const root = document.documentElement;
 const lite = document.getElementById('lite') as HTMLButtonElement | null;

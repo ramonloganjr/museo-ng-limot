@@ -6,8 +6,8 @@
 import {
   Archive, ArrowRight, ArrowUpFromLine, ArrowUpRight, AudioLines, Award, BookOpen, CalendarDays, CalendarFold, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, ClipboardCheck, Clock, Coins,
   Calculator, Database, Download, DraftingCompass, Eraser, FileText, FileX, FolderX, ListChecks, GraduationCap, Grid3x3, HardHat, Hourglass, Info, Landmark, Lightbulb, Link2, Lock, Mail, MessageCircleQuestionMark,
-  MessageSquareReply, PencilLine,
-  MessageSquareText, Play, Printer, ReceiptText, RotateCcw, Scale, Search, Share2, ShieldCheck, Shuffle, TriangleAlert, UsersRound, VenetianMask, WifiOff,
+  MessageSquareReply, Moon, PencilLine,
+  MessageSquareText, Play, Printer, ReceiptText, RotateCcw, Scale, Search, Share2, ShieldCheck, Shuffle, Sun, SunMoon, TriangleAlert, UsersRound, VenetianMask, WifiOff,
   type IconNode,
 } from 'lucide';
 
@@ -22,6 +22,8 @@ export const ICONS = {
   // Legal statuses. Five different outlines, always beside the word.
   accused: MessageSquareText, charged: FileText, convicted: Scale, acquitted: CircleCheck, dismissed: FileX,
   final: Lock, appeal: ArrowUpFromLine, pending: Hourglass,
+  // Appearance.
+  auto: SunMoon, light: Sun, dark: Moon,
   // Actions and signs.
   open: ChevronDown, back: ChevronLeft, next: ChevronRight, forward: ArrowRight, out: ArrowUpRight, save: Download, print: Printer, share: Share2, again: RotateCcw, play: Play, shuffle: Shuffle, erase: Eraser,
   document: FileText, book: BookOpen, archive: Archive, link: Link2, mail: Mail, plain: Lightbulb, info: Info, warning: TriangleAlert, offline: WifiOff, missing: FolderX, right: Check, private: ShieldCheck,

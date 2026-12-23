@@ -3,19 +3,31 @@
   .skip { position: absolute; left: var(--gutter); top: 0; z-index: 30; padding: .8rem 1.25rem; border-radius: var(--r-pill); background: var(--ink); color: var(--canvas); font-weight: 600; text-decoration: none; transform: translateY(-140%); }
   .skip:focus { transform: translateY(.5rem); border-radius: var(--r-pill); }
 
-  .sample { background: var(--caution-tint); color: var(--caution); padding: .45rem var(--gutter); font: var(--type-small); }
-  .sample p { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 .4rem; max-width: none; text-align: center; }
-  .sample b { font-weight: 700; letter-spacing: .01em; }
+  /* A warning, in the one red that is used for nothing else on the page. The clear border is there for high-contrast mode, which removes the red. */
+  .sample { padding: var(--s2) var(--gutter) 0; }
+  .sample p { display: flex; justify-content: center; align-items: center; gap: .625rem; max-width: var(--wide); margin-inline: auto; padding: .625rem min(1rem, 4vw); border: 1px solid transparent; border-radius: var(--r-m); background: var(--warn); color: #ffffff; font: var(--type-small); font-weight: 500; }
+  .sample b { font-weight: 700; letter-spacing: .02em; }
+  .sample .icon { width: 1.25rem; height: 1.25rem; }
 
   /* Pinned, unless --pin is 0. A bar that has scrolled away comes back when the keyboard reaches it. */
   .top { position: sticky; top: calc((var(--pin) - var(--bar)) * 9); z-index: 20; }
   .top:focus-within { top: 0; }
   /* The glass is a layer of its own. On the bar itself it would trap the phone's tab bar inside the header. */
   .top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid var(--hair); }
+  /* At the very top the bar has no ground of its own. It gets one as the page begins to pass under it. */
+  @supports (animation-timeline: scroll()) {
+    .top::before { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 3.5rem; }
+    @keyframes settle { from { background: transparent; border-color: transparent; } }
+  }
   .top__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; min-height: var(--bar); width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
-  .wordmark { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); margin-right: auto; color: var(--ink); font: 650 1.0625rem/1.2 var(--font); letter-spacing: -.02em; text-decoration: none; }
-  .wordmark svg { width: 1.375rem; height: 1.375rem; color: var(--link); }
-  .tools { display: flex; align-items: center; }
+  .wordmark { display: inline-flex; align-items: center; min-width: 44px; min-height: var(--tap); margin-right: auto; border-radius: var(--r-s); }
+  /* The logo files are used as they were supplied. The scheme picks the one that was made for it. */
+  .logo { flex: none; width: auto; height: 1.625rem; color: var(--ink); font: var(--type-strong); }
+  .logo--day { display: var(--day, block) var(--night, none); }
+  .logo--night { display: var(--day, none) var(--night, block); }
+  .logo--leaf { display: none; height: 2rem; }
+  /* Always at the right edge, on a line of its own too, because the appearance sheet hangs from there. Above the tabs, because on a short screen the sheet lies over them. */
+  .tools { position: relative; z-index: 21; display: flex; align-items: center; margin-left: auto; }
   .tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: max(44px, min(var(--tap), 12.3vw)); min-height: var(--tap); padding-inline: min(.5rem, 2.2vw); white-space: nowrap; border-radius: var(--r-pill); color: var(--ink); font: var(--type-small); font-weight: 500; text-decoration: none; transition: background-color var(--fast) linear; }
   .tool:hover { background: var(--fill-2); }
   /* The page you are on has a line as well as a colour, for people who cannot tell the two colours apart. */
@@ -23,7 +35,28 @@
   .tool[aria-current] { color: var(--link); }
   /* The switch keeps its place until its script lands. Otherwise the links beside it jump on every page. */
   .tool[data-wait] { visibility: hidden; }
-  @media (scripting: none) { .tool[data-wait] { display: none; } }
+  @media (scripting: none) { .tool[data-wait], .look { display: none; } }
+  /* Appearance: a button that shows the present choice, and a small sheet with all three. */
+  .look > .tool > .icon { display: none; }
+  :root:not([data-theme]) .look .icon--auto, :root[data-theme='light'] .look .icon--light, :root[data-theme='dark'] .look .icon--dark { display: block; }
+  .look__sheet { container-type: inline-size; position: absolute; top: calc(100% + .25rem); right: 0; z-index: 1; width: min(17rem, 100vw - 2 * var(--gutter)); padding: .5rem; border: 0; border-radius: var(--r-l); background: var(--raised); box-shadow: 0 0 0 1px var(--hair), 0 1.25rem 3rem -1rem rgb(6 20 45 / .5); }
+  .look__sheet legend { float: left; width: 100%; padding: .5rem .75rem .375rem; font: var(--type-note); font-weight: 600; color: var(--ink-2); }
+  .look__sheet label { clear: both; position: relative; display: flex; align-items: center; gap: .75rem; min-height: var(--tap); padding: .5rem .75rem; border-radius: var(--r-m); font: var(--type-small); font-weight: 500; cursor: pointer; transition: background-color var(--fast) linear; }
+  .look__sheet label:hover { background: var(--fill-2); }
+  .look__sheet input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .look__sheet label > .icon { display: block; color: var(--ink-2); }
+  .look__sheet small { display: block; font: var(--type-note); color: var(--ink-2); }
+  .look__sheet .look__tick { margin-left: auto; color: var(--link); visibility: hidden; }
+  .look__sheet label:has(:checked) { background: var(--tint); }
+  .look__sheet label:has(:checked) > .icon { color: var(--link); }
+  .look__sheet :checked ~ .look__tick { visibility: visible; }
+  .look__sheet label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: -3px; }
+  /* On the smallest phones with the largest text, the words need the room of the pictures. */
+  @container (max-width: 9rem) { .look__sheet label > .icon:not(.look__tick) { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-lite]) .look__sheet { animation: look-in var(--fast) var(--ease); transform-origin: 100% 0; }
+    @keyframes look-in { from { opacity: 0; scale: .96; translate: 0 -.25rem; } }
+  }
   .switch { flex: none; width: 2.125rem; height: 1.3125rem; padding: .125rem; border-radius: var(--r-pill); background: var(--edge); transition: background-color var(--fast) linear; }
   .switch::before { content: ''; display: block; width: 1.0625rem; height: 1.0625rem; border-radius: 50%; background: #ffffff; transition: translate var(--calm) var(--ease); }
   [aria-pressed='true'] > .switch { background: var(--accent); }
@@ -32,6 +65,8 @@
   /* Five places. Under the thumb on a phone, in the bar on a wide screen. */
   .tab { position: relative; display: flex; align-items: center; justify-content: center; color: var(--ink-2); text-decoration: none; transition: color var(--fast) linear, background-color var(--fast) linear; }
   .tab[aria-current] { color: var(--link); font-weight: 600; }
+  /* The picture of the place you are in is filled in, softly. */
+  .tab[aria-current] .icon { fill: color-mix(in srgb, currentColor 20%, transparent); }
   @media (max-width: 56.24rem) {
     .tabs { position: fixed; inset: auto 0 0; z-index: 20; container-type: inline-size; padding-bottom: env(safe-area-inset-bottom); }
     .tabs::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-top: 1px solid var(--hair); }
@@ -49,14 +84,15 @@
     .tab { min-height: var(--tap); padding-inline: .9rem; border-radius: var(--r-pill); font: var(--type-small); font-weight: 500; }
     .tab:hover { color: var(--ink); background: var(--fill-2); }
     .tab[aria-current]:hover { color: var(--link); }
-    .tab[aria-current]::after { inset-inline: .9rem; }
+    /* The line lies on the lower edge of the bar, where the page begins. */
+    .tab[aria-current]::after { inset-inline: .9rem; bottom: calc((var(--tap) - var(--bar)) / 2 - 1px); border-top-width: 3px; border-radius: 3px 3px 0 0; }
     .tab .icon { display: none; }
     .top__in { display: grid; grid-template-columns: 1fr auto 1fr; }
     .top__in > .wordmark { justify-self: start; margin: 0; }
-    .top__in > .tools { justify-self: end; margin-right: -.5rem; }
+    .top__in > .tools { justify-self: end; margin: 0 -.5rem 0 0; }
     /* Letters this large do not fit beside five tabs, so the tabs get a line of their own. */
     .top { container-type: inline-size; }
-    @container (max-width: 54rem) { .top__in { grid-template-columns: 1fr auto; } .top__in > .tabs { grid-area: 2 / 1 / auto / -1; margin-left: -.9rem; } .tabs ul { flex-wrap: wrap; } }
+    @container (max-width: 54rem) { .top__in { grid-template-columns: 1fr auto; } .top__in > .tabs { grid-area: 2 / 1 / auto / -1; margin-left: -.9rem; } .tabs ul { flex-wrap: wrap; } .tab[aria-current]::after { bottom: .3rem; border-top-width: 2px; } }
   }
   /* A short screen, such as a phone on its side or a page at 400% zoom, needs every line for reading. Nothing stays pinned there. */
   @media (max-height: 26rem) {
@@ -65,17 +101,18 @@
     html { scroll-padding: 1rem 0; }
   }
   @media (max-height: 26rem) and (max-width: 56.24rem) {
-    .tabs { position: relative; inset: auto; flex-basis: 100%; }
+    /* The tabs come second, so the logo and the tools share one line above them. */
+    .tabs { position: relative; inset: auto; flex-basis: 100%; order: 1; }
+    .tabs::before { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
     body { padding-bottom: 0; }
   }
   .short { display: none; }
-  @media (max-width: 26rem) {
+  @media (max-width: 28rem) {
     .short { display: inline; }
     .long { display: none; }
-    .wordmark { gap: .4rem; font-size: 1rem; }
     .tool { padding-inline: .35rem; }
-  }
-  @media (max-width: 22.4rem) {
+    .logo { height: 1.375rem; }
+    .logo--leaf { height: 1.875rem; }
     /* No room for a switch, so the word itself becomes one. */
     .switch { display: none; }
     #lite { position: relative; z-index: 0; min-width: 0; padding-inline: .7rem; background: none; }
@@ -83,16 +120,14 @@
     #lite[aria-pressed='true'] { color: var(--on-accent); }
     #lite[aria-pressed='true']::before { background: var(--accent); }
   }
-  @media (max-width: 20.9rem) { .wordmark svg { display: none; } }
-  @media (max-width: 19rem) {
-    .top__in { column-gap: .125rem; }
-    .wordmark { font-size: .9rem; }
-    #lite { padding-inline: .625rem; }
-  }
+  /* Below this the letters of the logo would be too small to read, so the icon stands alone. */
+  @media (max-width: 21.9rem) { .wordmark .logo--day, .wordmark .logo--night { display: none; } .wordmark .logo--leaf { display: block; } }
+  @media (max-width: 19rem) { .top__in { column-gap: .125rem; } #lite { padding-inline: .625rem; } }
 
-  .foot { margin-top: var(--section); background: var(--fill); padding: var(--s12) var(--gutter) calc(var(--s10) + env(safe-area-inset-bottom)); }
+  .foot { margin-top: var(--section); background: var(--fill); border-top: 1px solid var(--hair); padding: var(--s12) var(--gutter) calc(var(--s10) + env(safe-area-inset-bottom)); }
   .foot__in { max-width: var(--wide); margin-inline: auto; display: grid; gap: var(--s8); }
-  .foot__about { display: grid; gap: var(--s2); align-content: start; }
+  .foot__about { display: grid; gap: var(--s2); align-content: start; justify-items: start; }
+  .foot__about .logo { height: 1.875rem; max-width: 100%; margin-bottom: var(--s3); object-fit: contain; object-position: 0 50%; }
   .foot ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 0 var(--s6); }
   .foot li a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; }
   .foot li a:hover { text-decoration: underline; }
@@ -100,6 +135,7 @@
 
   /* The message line floats over the page, above the tabs. Empty, it is not there at all. */
   .notice { position: sticky; bottom: calc(var(--tabbar) + .75rem); z-index: 15; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; width: fit-content; max-width: min(100% - 2 * var(--gutter), 40rem); margin: 0 auto .75rem; padding: .6rem .6rem .6rem 1.25rem; border-radius: var(--r-l); background: var(--ink); color: var(--canvas); font: var(--type-small); }
+  .notice:not(:empty) { box-shadow: 0 1rem 2.5rem -1rem rgb(6 20 45 / .55); }
   .notice:empty { padding: 0; margin-bottom: 0; }
   .notice p { padding-block: .5rem; padding-right: .65rem; }
   .notice button { min-height: var(--tap); padding: 0 1.1rem; border-radius: var(--r-pill); background: var(--canvas); color: var(--ink); font-weight: 600; }
@@ -114,11 +150,17 @@
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
 :root[data-lite] *, :root[data-lite] ::before, :root[data-lite] ::after { transition-duration: 0s !important; }
+/* While the scheme changes, everything changes at once. A button that fades on its own would lag behind the page. */
+:root[data-switching] *, :root[data-switching] ::before, :root[data-switching] ::after { transition: none !important; }
 :root:is([data-lite], [data-solid]) :is(.top, .tabs)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :is(.top, .tabs)::before { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (forced-colors: active) {
   .btn, .card, .group, .drawer, .stamp, .field, .pick label, .switch, .remark, .panel, .notice:not(:empty), .tile { border: 1px solid ButtonText; }
+  /* A list inside a card already has the card's frame, and a small drawer is only a line of text. */
+  .card .group, .drawer--small { border: 0; }
   .pick label:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  /* The system has already chosen every colour, so there is nothing left to choose here. */
+  .look { display: none; }
   .switch::before { background: ButtonText; }
   .tab[aria-current] { color: Highlight; }
 }

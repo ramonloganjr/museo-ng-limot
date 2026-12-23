@@ -1,7 +1,7 @@
 /** Limot Wrapped. A tear-off calendar, one number per leaf. Without room to swipe, on a short or zoomed screen or on paper, the leaves simply stack. */
 .year { padding-inline: var(--gutter); }
 .leaves { display: grid; gap: var(--s3); }
-.leaf { container-type: inline-size; position: relative; max-width: none; width: 100%; display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--s5); padding: 0 var(--pad-l) clamp(1rem, .8rem + .8vw, 1.75rem); border-radius: var(--r-xl); background: var(--fill); overflow: clip; }
+.leaf { container-type: inline-size; position: relative; max-width: none; width: 100%; display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--s5); padding: 0 var(--pad-l) clamp(1rem, .8rem + .8vw, 1.75rem); border-radius: var(--r-xl); background: var(--fill); box-shadow: var(--lift); overflow: clip; }
 .leaf--cover { background: var(--canvas); }
 /* The strip along the top of a calendar leaf, with the date the count runs to. */
 .leaf__strip { display: flex; align-items: center; min-height: 3rem; margin-inline: calc(var(--pad-l) * -1); padding: .75rem var(--pad-l); max-width: none; border-bottom: 1px solid var(--hair); font: var(--type-small); font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }

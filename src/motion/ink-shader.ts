@@ -121,6 +121,8 @@ export function shaderFor(jobs: InkJob[], awake: () => void): { stop: () => void
       for (const j of waiting) near.observe(j.figure);
     } else if (live?.job.id === data.id) live[data.type]();
   };
+  // The worker was given its ink in the old colour. The mask takes over, because it always has the colour of the page.
+  addEventListener('museo:theme', () => live?.end());
   send({ type: 'wake', force: document.documentElement.hasAttribute('data-force-shader') });
   return { stop: giveUp };
 }

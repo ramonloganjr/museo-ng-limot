@@ -2,11 +2,11 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s5); padding-inline: var(--gutter); text-align: center; overflow: clip; }
 .hero h1 { font: var(--type-hero); letter-spacing: var(--track-hero); max-width: 11.5em; }
 .hero .lede { max-width: 27em; }
-.hero__source { width: min(100%, 38rem); background: none; text-align: left; }
+.hero__source { width: min(100%, 38rem); background: none; box-shadow: none; text-align: left; }
 .hero__source > summary { width: fit-content; margin-inline: auto; gap: .5rem; color: var(--link); min-height: var(--tap); }
 .hero__source > summary:hover { background: none; text-decoration: underline; }
 .hero__source > summary > .drawer__sign { color: currentColor; }
-.hero__source[open] { background: var(--fill); }
+.hero__source[open] { background: var(--fill); box-shadow: var(--lift); }
 /* The coin fades towards the edge of the page: it is being forgotten. */
 .hero__coin { width: min(118vw, 46rem); max-width: none; aspect-ratio: 1; margin: var(--s4) 0 max(-52vw, -20rem); color: var(--link); -webkit-mask-image: linear-gradient(#000 28%, transparent 56%); mask-image: linear-gradient(#000 28%, transparent 56%); }
 
@@ -17,7 +17,7 @@
 .way__boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 5.5rem)); gap: .625rem; width: 100%; }
 .way__boxes i { aspect-ratio: 5 / 6; border-radius: var(--r-m); background: var(--raised); border: 1px solid var(--edge); }
 .way--trick { padding-bottom: .5rem; }
-.way--trick .group { background: none; margin-inline: calc(var(--pad) * -1); --inset: var(--pad); }
+.way--trick .group { margin-inline: calc(var(--pad) * -1); --inset: var(--pad); }
 .way--trick .row { padding-inline: var(--pad); }
 .way__rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: .25rem 1rem; }
 .way__rooms a { display: flex; align-items: center; gap: .875rem; min-height: 3.5rem; color: var(--ink); text-decoration: none; border-radius: var(--r-m); }

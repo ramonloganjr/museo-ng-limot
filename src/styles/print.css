@@ -4,9 +4,12 @@
  */
 @media print {
   /* Ten points for a reader who never changed the size of their text, and larger for one who did. */
-  :root { font-size: 83.33%; --fill: #ffffff; --fill-2: #ffffff; --tint: #ffffff; --hair: #999999; --section: 2.5rem; --gutter: 0rem; }
+  :root { font-size: 83.33%; --fill: #ffffff; --fill-2: #ffffff; --tint: #ffffff; --hair: #999999; --section: 2.5rem; --gutter: 0rem; --lift: none; --lift-2: none; --wash: none; }
   /* A sheet can be printed while a drawing is still moving. It always gets the finished one. */
   *, ::before, ::after { animation: none !important; transition: none !important; }
+  /* Browsers leave out coloured grounds on paper, and white words with them. The warning is printed in black, inside a frame. */
+  .sample { padding: 0 0 .75rem; }
+  .sample p { border: 2px solid var(--ink); background: none; color: var(--ink); }
   .skip, .tabs, .tools, .notice, .save, .btn, .head__back, .foot ul, .way__boxes, .receipt__guess, .receipt summary { display: none; }
   /* An arrow says "tap here", and a tall line is there for a thumb. */
   .drawer__sign, .icon--next, .row > .icon:last-child, .room__go, .choice > .icon { display: none; }
@@ -36,7 +39,7 @@
   .charge, .person__who, dl > div, .source, .refs > li, .stamp, .step, .slot, .foot, .remark, .row, .lane, .deed, .way, .five, .receipt, .letter, .level, .leaf__scene, tr, figure { break-inside: avoid; }
 
   /* The address is the useful part of a link that leaves the museum. */
-  .five .btn { display: block; border: 0; background: none; color: var(--link); text-align: left; }
+  .five .btn { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--link); text-align: left; }
   .five .btn .icon { display: none; }
   .five .btn::after, .source a[href^='http']::after { content: ': ' attr(href); font-weight: 400; }
 }

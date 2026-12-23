@@ -4,10 +4,11 @@ import '../styles/base.css';
 import '../styles/parts.css';
 import '../styles/frame.css';
 import '../styles/print.css';
-import { mark } from '../art/icon.ts';
 import type { IconName } from '../art/icons.ts';
 import inter from '../assets/fonts/inter.woff2?url';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Look from '../components/Look.astro';
 import { anySample, contentDate, release } from '../data/site.ts';
 import { formatDate } from '../i18n/format.ts';
 import { href, plain, type Lang } from '../i18n/text.ts';
@@ -53,9 +54,9 @@ const more = [
 const cardUrl = abs(`/cards/${lang}/${card}.png`);
 // The card is labelled by what the card shows, which on a page without records is the lobby's peso.
 const cardAlt = `${(card === 'metodo' ? isSample : anySample) ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
-// Runs before first paint, so Lite Mode never starts a font download it does not need, a phone with little memory never has to blur anything,
-// and a browser that cannot keep pages, as inside some chat apps, leaves no empty place for the save button.
-const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=localStorage.getItem('museo:lite')}catch(e){}var c=n.connection;if(n.deviceMemory<3)r.setAttribute('data-solid','');if(!n.serviceWorker||!window.caches)r.setAttribute('data-nosave','');if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){r.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${inter}';d.head.appendChild(p)}})(document)`;
+// Runs before first paint, so a chosen light or dark scheme is there from the start and never flashes, Lite Mode never starts a font download it does not need,
+// a phone with little memory never has to blur anything, and a browser that cannot keep pages, as inside some chat apps, leaves no empty place for the save button.
+const boot = `(function(d){var l=null,t=null,r=d.documentElement,n=navigator,q=function(s){return d.querySelectorAll('meta[name='+s+']')};try{l=localStorage.getItem('museo:lite');t=localStorage.getItem('museo:theme')}catch(e){}if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);q('color-scheme')[0].content=t;var m=q('theme-color'),k=t==='dark'?1:0;m[k].media='all';m[1-k].media='not all'}var c=n.connection;if(n.deviceMemory<3)r.setAttribute('data-solid','');if(!n.serviceWorker||!window.caches)r.setAttribute('data-nosave','');if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){r.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${inter}';d.head.appendChild(p)}})(document)`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -64,9 +65,10 @@ const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=loca
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{full}</title>
     <meta name="description" content={plain(description)} />
-    <script is:inline set:html={boot} />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content={token('canvas')} media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content={token('canvas', '(prefers-color-scheme: dark)')} media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={token('canvas', 'dark')} media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={boot} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!lost && <Fragment>
       <link rel="canonical" href={abs(href(path, lang))} />
@@ -92,10 +94,10 @@ const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=loca
   </head>
   <body>
     <a class="skip" href="#laman">{t('skip')}</a>
-    {isSample && <aside class="sample" aria-label={t('sampleShort')}><p><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</p></aside>}
+    {isSample && <aside class="sample" aria-label={t('sampleShort')}><p><Icon name="warning" /><span><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</span></p></aside>}
     <header class="top">
       <div class="top__in">
-        <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}><svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true" set:html={mark} />{t('siteName')}</a>
+        <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}><Logo narrow /></a>
         <nav class="tabs" aria-label={t('navLabel')}>
           <ul>
             {tabs.map((x) => <li><a class="tab" href={href(x.path, lang)} aria-current={x.id !== tab ? undefined : x.path === path ? 'page' : 'true'}><Icon name={x.id} />{x.name}</a></li>)}
@@ -104,6 +106,7 @@ const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=loca
         <div class="tools">
           <a class="tool" href={href('/hanap/', lang)} aria-current={path === '/hanap/' ? 'page' : undefined}><Icon name="search" /><span class="hidden">{t('search')}</span></a>
           <a class="tool" href={href(lost ? '/' : path, other)} lang={other} hreflang={other}><span class="long">{t('otherLang')}</span><span class="short">{other === 'en' ? 'EN' : 'FIL'}<span class="hidden"> {t('otherLang')}</span></span></a>
+          <Look lang={lang} />
           <button class="tool" type="button" id="lite" aria-pressed="false" aria-describedby="lite-hint" data-wait>{t('lite')}<span class="switch"></span></button>
           <span class="hidden" id="lite-hint">{t('liteHint')}</span>
         </div>
@@ -113,6 +116,7 @@ const boot = `(function(d){var l=null,r=d.documentElement,n=navigator;try{l=loca
     <footer class="foot">
       <div class="foot__in">
         <div class="foot__about">
+          <Logo />
           <p><strong>{t('siteLine')}.</strong></p>
           <p class="meta">{t('scope')}</p>
         </div>

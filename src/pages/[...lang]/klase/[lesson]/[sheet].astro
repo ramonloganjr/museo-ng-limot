@@ -19,7 +19,7 @@ const letter = (i: number) => 'ABCD'[i]!;
   description={fil ? `${l.quiz.length} tanong at isang bukás na tanong, sa isang papel.` : `${l.quiz.length} questions and one open question, on one sheet.`}>
   <div class="desk bleed">
     <p class="desk__tools"><a class="head__back" href={href(`/klase/${l.id}/`, lang)}><Icon name="back" />{fil ? 'Bumalik sa aralin' : 'Back to the lesson'}</a> <button class="btn" type="button" data-print hidden><Icon name="print" />{fil ? 'I-print' : 'Print'}</button></p>
-    <article class:list={['quiz', { 'quiz--key': key }]}>
+    <article class:list={['quiz', 'paper', { 'quiz--key': key }]}>
       <h1>{key && (fil ? 'Susi: ' : 'Answer key: ')}<T text={l.title} lang={lang} /></h1>
       {!key && <p class="quiz__who"><span>{fil ? 'Pangalan' : 'Name'}</span><span>{fil ? 'Pangkat' : 'Section'}</span><span>{fil ? 'Petsa' : 'Date'}</span></p>}
       {key ? null : <p>{fil ? 'Bilugan ang titik ng pinakatamang sagot.' : 'Circle the letter of the best answer.'}</p>}

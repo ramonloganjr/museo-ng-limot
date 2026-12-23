@@ -6,12 +6,12 @@
   .icon--s { width: 1.125rem; height: 1.125rem; }
 
   /* Buttons. One prominent button per view, quiet ones beside it. */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; max-width: 100%; padding: .6rem min(1.375rem, 6vw); border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font: var(--type-strong); letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--fast) linear, scale var(--fast) var(--ease); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; max-width: 100%; padding: .6rem min(1.375rem, 6vw); border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font: var(--type-strong); letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 2px rgb(6 40 96 / .2); transition: background-color var(--fast) linear, box-shadow var(--fast) linear, scale var(--fast) var(--ease); }
   .btn:hover { background: var(--accent-2); }
   .btn:active { scale: .97; }
   .btn .icon { width: 1.25rem; height: 1.25rem; }
   .btn > .icon:last-child:not(:first-child) { margin-right: -.25rem; }
-  .btn--quiet { background: var(--fill-2); color: var(--ink); }
+  .btn--quiet { background: var(--fill-2); color: var(--ink); box-shadow: none; }
   .btn--quiet:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 9%); }
   .on-deep .btn:not(.btn--quiet) { background: var(--ink); color: var(--canvas); }
   .on-deep .btn:not(.btn--quiet):hover { background: color-mix(in srgb, var(--ink), var(--canvas) 11%); }
@@ -29,8 +29,10 @@
   :is(.go, .open):hover .icon--next { translate: .15rem 0; }
 
   /* Cards and grouped lists. */
-  .card { background: var(--fill); border-radius: var(--r-l); padding: var(--pad); max-width: none; }
-  .group { background: var(--fill); border-radius: var(--r-l); overflow: clip; }
+  .card { background: var(--fill); border-radius: var(--r-l); padding: var(--pad); max-width: none; box-shadow: var(--lift); }
+  .group { background: var(--fill); border-radius: var(--r-l); overflow: clip; box-shadow: var(--lift); }
+  /* A list inside a card shares the card's surface. A second frame would only be noise. */
+  .card .group { background: none; box-shadow: none; }
   .group > li { max-width: none; position: relative; }
   .group > li + li::before { content: ''; position: absolute; top: 0; inset-inline: var(--inset, var(--pad-s)) 0; border-top: 1px solid var(--hair); }
   .row { display: flex; align-items: center; gap: .875rem; min-height: 3.25rem; padding: .75rem var(--pad-s); color: var(--ink); text-decoration: none; transition: background-color var(--fast) linear; }
@@ -43,7 +45,7 @@
   .tile { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r-s); background: var(--tint); color: var(--link); }
 
   /* A disclosure. The same row everywhere: words left, chevron right. */
-  .drawer { background: var(--fill); border-radius: var(--r-m); max-width: none; }
+  .drawer { background: var(--fill); border-radius: var(--r-m); max-width: none; box-shadow: var(--lift); }
   /* The radius is set again here: a summary cannot inherit it, because the browser puts a slot of its own in between. */
   .drawer > summary { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .6rem var(--pad-s); border-radius: var(--r-m); font: var(--type-strong); letter-spacing: -.01em; transition: background-color var(--fast) linear; }
   .drawer > summary:hover { background: var(--fill-2); }
@@ -52,11 +54,11 @@
   .drawer > summary > .drawer__sign { margin-left: auto; transition: rotate var(--calm) var(--ease); }
   .drawer[open] > summary > .drawer__sign { rotate: 180deg; }
   .drawer__in { padding: .35rem var(--pad-s) 1.25rem; display: grid; gap: var(--s6); }
-  .card .drawer, .group .drawer { background: var(--fill-2); }
+  .card .drawer, .group .drawer { background: var(--fill-2); box-shadow: none; }
   .card .drawer > summary:hover, .group .drawer > summary:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 6%); }
   .drawers { display: grid; gap: var(--s2); }
   /* The same disclosure on a line of text: no box until it opens. */
-  .drawer.drawer--small { background: none; width: 100%; }
+  .drawer.drawer--small { background: none; box-shadow: none; width: 100%; }
   .drawer.drawer--small > summary { width: fit-content; min-height: var(--tap); padding: 0; border-radius: .25rem; gap: .4rem; color: var(--link); font: var(--type-small); font-weight: 500; }
   .drawer.drawer--small > summary:hover { background: none; text-decoration: underline; }
   .drawer.drawer--small > summary > .drawer__sign { width: 1rem; height: 1rem; color: currentColor; }
@@ -100,6 +102,7 @@
 
   .field { display: block; width: 100%; min-height: 3rem; padding: .7rem 1rem; border: 1px solid var(--edge); border-radius: var(--r-s); background: var(--raised); color: var(--ink); font: var(--type-body); transition: border-color var(--fast) linear, box-shadow var(--fast) linear; }
   .field::placeholder { color: var(--ink-2); opacity: 1; }
+  .field:hover { border-color: var(--link); }
   .field:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; border-radius: var(--r-s); }
   .field[aria-invalid='true'] { border-color: var(--alert); box-shadow: inset 0 0 0 1px var(--alert); }
   /* A promise about the visitor's data, always with the same shield. */
@@ -133,13 +136,14 @@
   /* Paragraphs one after another, with their links. */
   .prose { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
   /* A sum written out in words. */
-  .sum { padding: 1rem var(--pad-s); border-radius: var(--r-m); background: var(--fill); font: var(--type-strong); max-width: none; }
+  .sum { padding: 1rem var(--pad-s); border-radius: var(--r-m); background: var(--fill); box-shadow: var(--lift); font: var(--type-strong); max-width: none; }
 
   /* A tinted panel: the one place on a page where the visitor is asked to do something. */
   .panel { display: grid; gap: var(--s3); align-content: start; padding: var(--pad-l); border-radius: var(--r-xl); background: var(--tint); }
 
   /* A panel of its own colour. It reaches both edges of a phone and is a rounded sheet on a wide screen. */
   .plate { margin-inline: calc(var(--gutter) * -1); padding: clamp(1.75rem, 1.2rem + 2.6vw, 4rem) var(--gutter); }
+  .plate.on-deep { background: linear-gradient(165deg, var(--fill), var(--canvas) 26rem) var(--canvas); }
   @container page (min-width: 48rem) { .plate { margin-inline: 0; padding-inline: clamp(1.75rem, 1rem + 2.6vw, 4rem); border-radius: var(--r-xl); } }
 
   .verified strong { color: var(--caution); }

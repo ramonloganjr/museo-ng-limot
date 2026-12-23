@@ -1,6 +1,7 @@
 /** The Phase 2 rooms. What matters most: each one works, and says the same thing, with no script at all. */
 import type { Page } from '@playwright/test';
-import { expect, test, tier } from './helpers.ts';
+import { token } from '../../src/styles/palette.ts';
+import { expect, rgb, test, tier } from './helpers.ts';
 
 const LEDGER = '/nasaan-na-sila/';
 const RECEIPTS = '/silid/magkano-dapat/';
@@ -261,9 +262,9 @@ test('drawings stay visible in high-contrast themes, light and dark', async ({ p
     await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' });
     await page.goto(TRICK);
     // Dark ink on pale paper: the ink may not turn into the paper's colour.
-    expect(await page.locator('.diagram').evaluate((e) => getComputedStyle(e).color), colorScheme).toBe('rgb(29, 29, 31)');
+    expect(await page.locator('.diagram').evaluate((e) => getComputedStyle(e).color), colorScheme).toBe(rgb(token('ink')));
     await page.goto(WING);
     // Pale ink: the sheet behind it stays dark.
-    expect(await page.locator('.level__draw').first().evaluate((e) => getComputedStyle(e).backgroundColor), colorScheme).toBe('rgb(20, 36, 92)');
+    expect(await page.locator('.level__draw').first().evaluate((e) => getComputedStyle(e).backgroundColor), colorScheme).toBe(rgb(token('water-4')));
   }
 });

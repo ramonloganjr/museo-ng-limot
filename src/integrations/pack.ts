@@ -55,7 +55,24 @@ const NOTE: Record<Lang, (d: string) => string> = {
   fil: (d) => `Offline na kopya, ${d}. Nasa site ang mga bagong pagwawasto.`,
   en: (d) => `Offline copy, ${d}. The site has any newer corrections.`,
 };
-/** The copy has no search, no other language, and no Lite switch, and a phone cannot save a room out of it. */
+/** Takes out every element that starts like this, with everything inside it. */
+export function without(html: string, opening: RegExp): string {
+  for (let m = opening.exec(html); m; m = opening.exec(html)) {
+    const tag = /^<(\w+)/.exec(m[0])![1]!;
+    const tags = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+    tags.lastIndex = m.index;
+    let depth = 0;
+    do {
+      const next = tags.exec(html);
+      if (!next) throw new Error(`The classroom pack found a <${tag}> that never closes: ${m[0]}`);
+      depth += next[1] ? -1 : 1;
+    } while (depth);
+    html = html.slice(0, m.index) + html.slice(tags.lastIndex);
+  }
+  return html;
+}
+
+/** The copy has no search, no other language, and no switches, and a phone cannot save a room out of it. Light or dark follows the device. */
 const LEFT_OUT = /^\/(en\/)?(hanap|offline|404)/;
 
 export function packEntries(dist: string, pages: Page[], lang: Lang, date: string): Entry[] {
@@ -78,12 +95,9 @@ export function packEntries(dist: string, pages: Page[], lang: Lang, date: strin
       const found = place(path);
       return found && `${posix.relative(from, found)}${anchor ? `#${anchor}` : ''}`;
     };
-    return html
-      .replace(/<script[\s\S]*?<\/script>/g, '')
+    return without(without(html.replace(/<script[\s\S]*?<\/script>/g, ''), /<div class="(?:save|tools)"/), /<section[^>]*\sdata-online/)
       .replace(/<link[^>]*\srel="(?:canonical|alternate|manifest|apple-touch-icon|modulepreload|preload)"[^>]*>|<meta[^>]*\s(?:property="og:|name="twitter:)[^>]*>/g, '')
-      .replace(/<div class="(?:save|tools)"[\s\S]*?<\/div>/g, '')
       .replace(/<li><a\s[^>]*href="\/(?:en\/)?hanap\/"[^>]*>[^<]*<\/a><\/li>/g, '')
-      .replace(/<section[^>]*\sdata-online[\s\S]*?<\/section>/g, '')
       .replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, url: string, text: string) => {
         const link = to(url);
         // A link that leads outside the copy keeps its words. A download that cannot work here is taken out.
@@ -94,7 +108,7 @@ export function packEntries(dist: string, pages: Page[], lang: Lang, date: strin
         if (!link) throw new Error(`The classroom pack needs ${url}, which is not a file it can hold.`);
         return `${start}${link}"`;
       })
-      .replace('</head>', '<style>.copy{background:var(--fill);color:var(--ink);padding:.45rem var(--gutter);font:var(--type-small);text-align:center;max-width:none}@media print{.copy{display:none}}</style></head>')
+      .replace('</head>', '<style>.copy{color:var(--ink-2);padding:.75rem var(--gutter) .25rem;font:var(--type-small);text-align:center;max-width:none}@media print{.copy{display:none}}</style></head>')
       .replace('<header class="top">', `<p class="copy">${NOTE[lang](date)}</p><header class="top">`);
   };
   const made = mine.map((p) => ({ name: inside.get(p.path)!, body: Buffer.from(relink(p.html, inside.get(p.path)!)) }));

@@ -1,0 +1,16 @@
+---
+/** Appearance: the device's own setting, light, or dark. Three radio buttons, so arrow keys and screen readers already know them. */
+import type { Lang } from '../i18n/text.ts';
+import { ui } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+const looks = [{ id: 'auto', name: t('lookAuto'), more: t('lookAutoMore') }, { id: 'light', name: t('lookLight') }, { id: 'dark', name: t('lookDark') }] as const;
+---
+<div class="look">
+  <button class="tool" type="button" aria-expanded="false" aria-controls="look" data-wait>{looks.map((x) => <Icon name={x.id} class={`icon--${x.id}`} />)}<span class="hidden">{t('look')}</span></button>
+  <fieldset class="look__sheet" id="look" hidden>
+    <legend>{t('look')}</legend>
+    {looks.map((x) => <label><input type="radio" name="look" value={x.id} autocomplete="off" /><Icon name={x.id} /><span>{x.name}{'more' in x && <small>{x.more}</small>}</span><Icon name="right" class="look__tick" /></label>)}
+  </fieldset>
+</div>

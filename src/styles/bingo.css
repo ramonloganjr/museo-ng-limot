@@ -4,7 +4,7 @@
 .bingo__card ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; margin-inline: calc(.25rem - var(--gutter)); }
 .spot { max-width: none; container-type: inline-size; }
 .spot:nth-child(n + 10) { display: none; }
-.spot label { position: relative; display: grid; grid-template-rows: 1fr auto; gap: .5rem; height: 100%; min-height: max(8.25rem, 33vw); padding: .6rem min(.5rem, 2.2vw) .5rem; border-radius: var(--r-m); background: var(--fill); cursor: pointer; transition: background-color var(--fast) linear, scale var(--fast) var(--ease); }
+.spot label { position: relative; display: grid; grid-template-rows: 1fr auto; gap: .5rem; height: 100%; min-height: max(8.25rem, 33vw); padding: .6rem min(.5rem, 2.2vw) .5rem; border-radius: var(--r-m); background: var(--fill); box-shadow: var(--lift); cursor: pointer; transition: background-color var(--fast) linear, scale var(--fast) var(--ease); }
 .spot label:hover { background: var(--fill-2); }
 .spot label:active { scale: .97; }
 .spot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }

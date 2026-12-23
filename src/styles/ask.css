@@ -4,7 +4,7 @@
 .slip textarea { height: calc(2lh + 1.6rem); resize: none; font: var(--type-lede); }
 .slip .btn { justify-self: start; }
 
-.reply { display: grid; gap: var(--s4); justify-items: start; padding: var(--pad-l); border-radius: var(--r-xl); background: var(--fill); }
+.reply { display: grid; gap: var(--s4); justify-items: start; padding: var(--pad-l); border-radius: var(--r-xl); background: var(--fill); box-shadow: var(--lift); }
 .reply[data-kind='no'] { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .reply h2:focus-visible { outline-offset: 6px; }
 .reply__in { display: grid; gap: var(--s6); width: 100%; }

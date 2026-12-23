@@ -2,7 +2,7 @@
 .book { display: grid; gap: var(--s8); }
 .leaf { display: grid; gap: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); }
 .leaf:focus { outline: none; }
-.leaf__scene { container-type: inline-size; overflow: clip; border-radius: var(--r-xl); background: var(--fill); }
+.leaf__scene { container-type: inline-size; overflow: clip; border-radius: var(--r-xl); background: var(--fill); box-shadow: var(--lift); }
 .leaf__scene figcaption { max-width: none; padding: .85rem var(--pad) 1rem; border-top: 1px solid var(--hair); }
 
 /* Never so tall for its width that the numbers on the ruler fall outside the picture. */
