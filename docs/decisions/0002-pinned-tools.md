@@ -7,6 +7,7 @@ Every version in `package.json` is exact, and install scripts are off (`.npmrc`)
 | Choice | Why |
 |---|---|
 | **Playwright stays at 1.63.0** | It matches the browsers already installed. A new version needs new browsers and may change measurements. Upgrade on purpose: change the version, run `npx playwright install`, then run all tests and budgets |
+| **GitHub's own tools are pinned to a commit, never to a tag** | A tag can be moved to other code. Until 2026-12-23 the two CodeQL lines held the number of the tag itself, which looks the same but is not a commit. Look up the commit behind a version with `gh api repos/github/codeql-action/commits/v4.39.7 --jq .sha` |
 | **TypeScript 6.0** | The version Astro's checker supported on this date |
 | **CSS `position: sticky`, not ScrollTrigger pinning** | The route scene works without a script, and GSAP cannot take over scrolling |
 | **Animated text is never hidden first** | If GSAP is blocked or slow, every word is already there. A test blocks and delays it |
