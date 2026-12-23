@@ -1,6 +1,6 @@
 # Threat model
 
-One page, plus the rooms added in Phase 3. Reviewed 2026-12-22 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks run on every change, except CodeQL, which waits until the repository is public.
+One page, plus the rooms added in Phase 3 and the town audits. Reviewed 2026-12-23 against the code in this repository. **Built** means it is in this repository. **Owner** means only a person with the accounts can do it, and it is **not done yet**. The GitHub checks run on every change, except CodeQL, which waits until the repository is public.
 
 **What we protect:** the truth of each record, named people, visitors' privacy, the maintainers, and the site staying up.
 **What helps us:** the site is only files. There is no server code, database, login, or upload form, so there is little to break into. The accounts that can change those files are the real target.
@@ -18,9 +18,19 @@ One page, plus the rooms added in Phase 3. Reviewed 2026-12-22 against the code 
 
 - The birth year stays on the phone. It appears in a link only if the visitor presses Share, and the page says so.
 - Choices in Ikaw ang Engineer are written only after the # in the address, which browsers do not send. They stay in the browser's own history. A price guess, the holes in a bingo card, and a question to Tanong are never written anywhere.
-- No cookies, accounts, analytics, or outside requests. Lite Mode, ink, and saved pages are kept on the device, with one button to erase them.
+- No cookies, accounts, analytics, or outside requests. Lite Mode, the light or dark look, ink, and saved pages are kept on the device, with one button to erase them.
+- The town finder downloads one list and searches it on the phone, so nobody else learns which town was typed. The host can see which province page was opened.
 - The host still sees IP addresses, as every host does. Keep its logs and analytics off or short.
 - A shared phone can show saved pages. The privacy page has the erase button for this reason.
+
+## Real records from an open dataset
+
+| Threat | Built | Owner |
+|---|---|---|
+| **The open table is wrong, or somebody changes it** | It is never trusted alone. A second program reads COA's reports, and an opinion goes in only when both agree. Nothing is fetched by the site or a visitor. The file needs two approvals of its exact text | Each reviewer compares 20 random rows with the PDFs |
+| **A linked PDF is swapped later** | The hash of each report is on the data page, so anyone can compare. The next import names a report that has changed | Ask COA for its own copies. They could not be compared, because COA's site refuses automated visits |
+| **An opinion is shared as proof that a mayor stole** | Every page says it is about the books, not a person. No names, ranking, or map. Tanong declines to say how one town did | Answer a misuse in public, with a link to the page |
+| **Real and invented records are mixed up** | Two different labels. The build stops if one page carries both | Replace the samples before launch |
 
 ## People who speak or act
 

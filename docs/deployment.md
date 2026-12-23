@@ -69,7 +69,8 @@ npm run archive -- drill
 ```
 
 4. In the Cloudflare dashboard, turn **off** everything that rewrites pages: Email Address Obfuscation, which is **on by default** and would change the right-of-reply address, plus Rocket Loader, Web Analytics, and Zaraz.
-5. Deploy: `npx wrangler deploy`
+5. Optional: add Cloudflare's ready-made rule [Use Gzip compression for CSV files](https://developers.cloudflare.com/rules/compression-rules/examples/gzip-for-csv/). By default a CSV is sent as it is, so the table of town audits costs a phone about 2 MB instead of 0.1 MB.
+6. Deploy: `npx wrangler deploy`
 
 Use an API token limited to this one Worker, or sign in by hand. Two maintainers should be present.
 
@@ -123,6 +124,7 @@ Get-FileHash -Algorithm SHA256 .\museo-VERSION.tgz
 | 2026-12-22 | Package unpacked into a new folder on the same computer, served by the project's own test server, every file compared | 465 files matched, with the security headers, in 5.6 s |
 | 2026-12-22, Phase 3 | The same drill, now with recordings and the classroom packs | 656 files matched, with the security headers, in 17.2 s |
 | 2026-12-23, redesign | The same drill | 658 files matched, with the security headers, in 8.1 s |
+| 2026-12-23, blue look and town audits | The same drill | 1,016 files matched, with the security headers, in 20.8 s |
 
 This proves the package is complete. **It does not prove that a real second host works.** Repeat it with one before launch, then every six months.
 

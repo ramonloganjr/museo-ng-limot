@@ -36,7 +36,7 @@ No response time is promised yet. Please give the maintainers a fair chance to f
 
 ## Safe testing
 
-Test on your own computer with `npm run build:preview` and `npm run serve`. Everything there is fictional sample data. Do not flood, scan, or try to break into a live site, and do not test on other people's accounts or devices.
+Test on your own computer with `npm run build:preview` and `npm run serve`. The cases there are fictional, and the town audits are public records. Do not flood, scan, or try to break into a live site, and do not test on other people's accounts or devices.
 
 ## Supported version
 

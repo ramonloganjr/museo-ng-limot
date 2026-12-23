@@ -1,6 +1,6 @@
 # The design system
 
-How the museum looks and behaves, and where to change it. [Decision 0005](../decisions/0005-one-quiet-system.md) explains why it is built this way.
+How the museum looks and behaves, and where to change it. [Decision 0005](../decisions/0005-one-quiet-system.md) explains why it is built this way, and [decision 0006](../decisions/0006-blue-two-themes-real-records.md) explains the blue, the two schemes, and the logo.
 
 ## Five rules
 
@@ -14,16 +14,17 @@ How the museum looks and behaves, and where to change it. [Decision 0005](../dec
 
 | File | What it holds |
 |---|---|
-| `src/styles/tokens.css` | Every value: type, colour, space, corners, motion, and the dark theme |
+| `src/styles/tokens.css` | Every value: type, space, corners, motion, and each colour in light and dark |
 | `src/styles/base.css` | Plain HTML: headings, links, focus rings, and the page column |
 | `src/styles/parts.css` | Shared parts: buttons, cards, rows, fold-outs, statuses, forms, tables |
-| `src/styles/frame.css` | The top bar, the tabs, the footer, and the sample label |
+| `src/styles/frame.css` | The top bar, the tabs, the footer, the appearance sheet, and the two labels |
 | `src/styles/print.css` | How any page looks on paper |
 | `src/styles/<page>.css` | Only what one room needs, such as the river or the bingo card |
 | `src/art/icons.ts` | Every icon, named by what it means |
-| `src/components/` | Page head, icon, coin, legal status, sources, and the five-minute action |
+| `src/components/` | Logo, appearance, page head, icon, coin, legal status, sources, and the five-minute action |
+| `branding/` | The official logo files. The site uses them as they are |
 
-Share cards and the app icon read their colours from `tokens.css` too, so one edit changes everything.
+Share cards read their colours from `tokens.css` too, so one edit changes everything.
 
 ## Type
 
@@ -50,27 +51,65 @@ One family, **Inter**, in weights 400 to 700. Use a token, not a size of your ow
 
 | Token | Light | Dark | Use it for |
 |---|---|---|---|
-| `--canvas` | `#ffffff` | `#000000` | The page |
-| `--fill`, `--fill-2` | `#f5f5f7`, `#e8e8ed` | `#1c1c1e`, `#2c2c2e` | Cards, and the quiet button |
-| `--ink`, `--ink-2` | `#1d1d1f`, `#56565c` | `#f5f5f7`, `#b0b0b8` | Text, and quieter text |
-| `--edge` | `#7c7c84` | `#8e8e93` | The outline of a field |
-| `--accent` | `#1f4ac7` | `#3f66e6` | The main button, under white text |
-| `--link` | `#1f4ac7` | `#9ab2ff` | Links, and what the records show |
-| `--tint` | `#e9eefc` | `#1a2547` | The one place where the visitor is asked to act |
-| `--caution`, `--alert` | `#6b4500`, `#b3261e` | `#ffd27a`, `#ff9a90` | The sample label, and mistakes in a form |
+| `--canvas` | `#f4f7fb` | `#0b1018` | The page |
+| `--fill` | `#ffffff` | `#151c27` | Cards |
+| `--fill-2` | `#e0e8f2` | `#232d3b` | The quiet button, and a box inside a card |
+| `--raised` | `#ffffff` | `#1e2734` | What lies on top of everything, such as the appearance sheet |
+| `--ink`, `--ink-2` | `#0f1d2e`, `#475769` | `#ebf1f8`, `#a9b6c6` | Text, and quieter text |
+| `--edge` | `#6c7b8b` | `#7d8c9e` | The outline of a field |
+| `--accent` | `#0064e0` | `#1469eb` | The main button, under white text |
+| `--link` | `#0057c7` | `#6db1ff` | Links, and what the records show |
+| `--tint` | `#e4efff` | `#11294c` | The one place where the visitor is asked to act |
+| `--warn` | `#c9182b` | `#c9182b` | The sample label, under white text. Nothing else |
+| `--caution`, `--alert` | `#704600`, `#b8172a` | `#ffcf70`, `#ff9a9f` | A note that needs care, and a mistake in a form |
 
-Text needs a contrast of at least 4.5 to 1, and outlines need 3 to 1. A unit test checks every pair in each theme, and the browser tests check the finished pages.
+Text needs a contrast of at least 4.5 to 1, and outlines need 3 to 1. A unit test checks every pair in each scheme, and the browser tests check the finished pages.
+
+In light mode `--fill` and `--raised` are both white, so a `--raised` box inside a card cannot be seen. Use `--fill-2` there.
 
 **In drawings,** blue is the money that is still there, or what should be. Black is the piece that was taken, or what was paid. Grey is already gone.
 
 **Legal statuses have no colour.** Each has its own word, icon, and frame, all at the same size.
+
+**Audit opinions** are small tiles with a letter: U, Q, A, D, or a dash. The letter carries the meaning, and the shade only helps the eye.
+
+## Light and dark
+
+The visitor chooses **System** (Auto in Filipino), **Light**, or **Dark** in the top bar.
+
+| To do this | Do it like this |
+|---|---|
+| Add a colour | Write both values on one line in `tokens.css`: `--name: var(--day, #light) var(--night, #dark);` |
+| Use a colour | Use the token. Never write a colour in a page, and never ask `prefers-color-scheme` outside `tokens.css` |
+| Keep a sheet white in both schemes, such as a quiz | Add the class `paper` |
+| Draw outside the stylesheet, such as in WebGL | Read the token, and read it again on the `museo:theme` event |
+
+- With no choice, the page follows the device, even while it is open. Nothing is stored then.
+- A choice is kept on the phone and applied before the first paint. It also works when the browser refuses to store anything, for that page.
+- Paper is always light. In high contrast mode the system picks the colours.
+- A browser test compares every element of every page: light must look the same whether the device or the visitor chose it, and so must dark.
+
+## The logo
+
+`<Logo />` shows the right file from `branding/` for the ground it stands on. Do not redraw, recolour, stretch, or crop it. Where the name does not fit, `<Logo narrow />` shows the icon alone.
+
+## The two labels
+
+| Label | When |
+|---|---|
+| **SAMPLE DATA**, white on red | Any page or share card with invented records. The words may not change |
+| **TOTOONG REKORD**, white card | Real records, while other pages still hold samples. It goes away with the last sample |
+
+The build stops if a page carries both.
 
 ## Space, corners, and depth
 
 - Space goes in steps of 4 pixels, from `--s1` to `--s16`. `--section` separates sections, `--gutter` is the edge of the page, and `--pad-s` to `--pad-l` are the insides of boxes.
 - **Space beside words follows the screen, not the reader's text size.** `--gutter` and the `--pad` tokens do this. A side margin in plain `rem` doubles with 200% text and takes the room the words need.
 - Corners go from `--r-s` for a small tile to `--r-xl` for a panel. Buttons are pills.
-- Depth comes from flat greys. There are no soft shadows. Only the top bar and the phone's tab bar are see-through.
+- Cards lie on the page with `--lift`, and what floats above them has `--lift-2`. In light mode these are soft shadows. In dark mode they are thin edges, because a shadow cannot be seen there.
+- Gradients are few and quiet: `--wash` at the top of a page, the deep blue sheets, the featured room, and the card that leads to the real records. Do not add one to a button or behind small text.
+- Only the top bar and the phone's tab bar are see-through.
 
 ## Icons
 
@@ -98,6 +137,7 @@ All of them come from [Lucide](https://lucide.dev), with one stroke weight at ev
 | `.panel`, `.plate` | Where the visitor is asked to act, and a coloured sheet |
 | `.part`, `.part--split` | A section, and one with its heading at the side |
 | `.remark`, `.promise` | A note set apart, and a promise about privacy |
+| `<Look>`, `<Logo>` | The appearance setting, and the logo |
 
 A typical page:
 

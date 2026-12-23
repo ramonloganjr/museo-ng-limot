@@ -81,7 +81,7 @@ npx playwright install chromium firefox webkit
 ## How a record gets published
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"lineColor": "#7d7d85", "edgeLabelBackground": "#f5f5f7", "textColor": "#1d1d1f", "nodeTextColor": "#1d1d1f"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#6c7b8b", "edgeLabelBackground": "#f4f7fb", "textColor": "#0f1d2e", "nodeTextColor": "#0f1d2e"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
 flowchart TD
   A["<b>1. Open the source</b><br/>and read it yourself"]
   B["<b>2. Write the record</b><br/>in Filipino and English"]
@@ -96,8 +96,8 @@ flowchart TD
   C -.->|"problem found"| B
   F -.->|"no, or the text changed"| B
 
-  classDef step fill:#e9eefc,stroke:#1f4ac7,color:#1d1d1f
-  classDef gate fill:#1f4ac7,stroke:#1f4ac7,color:#ffffff
+  classDef step fill:#e4efff,stroke:#0064e0,color:#0f1d2e
+  classDef gate fill:#0064e0,stroke:#0064e0,color:#ffffff
   class A,B,D,G step
   class C,F gate
 ```

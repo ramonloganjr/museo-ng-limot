@@ -5,7 +5,7 @@ Seven drawings are waiting for a Filipino illustrator. Until then the site shows
 ## For every piece
 
 - One ink, drawn by hand, with nothing behind it. Deliver the lines in plain black. No grey, no gradient, no shading by computer.
-- The site colours the line itself: banknote blue `#1F4AC7` on white, pale blue `#9AB2FF` on black at night, and white on deep blue in the flood and blueprint rooms. The drawing has to work in all three.
+- The site colours the line itself: blue `#0057C7` on a pale page, light blue `#6DB1FF` on a dark one, and white on deep blue in the flood and blueprint rooms. The drawing has to work in all three.
 - It must still read at 20% strength, because that is how the part that was taken is shown.
 - The rest of the site is quiet and flat, so the drawing is the one rich thing on the page. Put the detail in the line, not around it.
 - No real person, not even a hint. No real place, logo, party colour, or official seal.

@@ -122,6 +122,34 @@ It can repeat only sentences that are already in the museum. You do not write an
 - When someone finds a question it answers badly, add that question first, then fix the words.
 - `notes` repeat sentences from the memos. They must match the memo word for word, or the build stops.
 
+- Questions about COA's opinions get the meaning of a word, or the way to the finder. The window never says how one town did.
+
+## Town audits
+
+`content/reference/audits.json` holds what COA said about the books of each province, city, and town. **These records are real.** Never edit the file by hand.
+
+When COA publishes a new report and BetterGov.PH has added it:
+
+1. Fetch and compare. It needs the internet for a minute or two, and it writes the file only if everything fits:
+
+```powershell
+npm run data:audits
+```
+
+2. Read what it prints. It lists every row of an old year that **changed** since the last time, names any report that is now another file, and counts the rows it held back. Look at the PDF for each changed row.
+3. If it stops at a town it does not know, open the page it names. Add the spelling to `scripts/audits-places.ts` with the page number, and run it again.
+4. Print 20 random rows, open their pages, and compare them by eye:
+
+```powershell
+npm run data:audits -- --sample 20
+```
+
+5. Get two approvals for `audits`. Each reviewer checks their own 20 rows.
+
+- Where the two readings differ, the page shows "Hindi nagtugma" and the page number. That is right, so do not fill it in.
+- If somebody shows you a wrong opinion, set `"status": "draft"` in the file, build, and deploy. The exhibit, its cards, and its links all go. Then find out why.
+- The words on the page never call an opinion a pass, a fail, or a sign of corruption. Keep it that way.
+
 ## Change the shared files
 
 | File | What to remember |
@@ -152,7 +180,7 @@ npm run review:hash -- case:binhi
 
 The approval belongs to one exact version. **If anyone changes one letter afterwards, both approvals are void.** To object, use `"decision": "request-changes"`.
 
-Approval is also needed for `lobby`, `tricks`, `unit-costs`, `story:engineer`, `palusot`, `tanong`, each voice, each lesson, `channels`, `corrections`, `museum`, `cpi`, and each memo, because a wrong link or address there can also hurt someone.
+Approval is also needed for `lobby`, `tricks`, `unit-costs`, `story:engineer`, `palusot`, `tanong`, each voice, each lesson, `channels`, `corrections`, `museum`, `cpi`, `audits`, and each memo, because a wrong link or address there can also hurt someone.
 
 > The build counts names in a file. It cannot tell who typed them. The proof that two different people approved comes from GitHub: two approving reviews on a protected branch, with signed commits.
 
@@ -196,5 +224,6 @@ This project has had **no legal review**. Ask a Philippine lawyer, at least, abo
 - **Recordings:** the consent form, withdrawal, voices as personal data, and stories told by people in evacuation centres
 - **Palusot Bingo:** whether using it during a live hearing can be read as pointing at the person speaking
 - **Ask the Museum:** who answers for what it repeats, and how long an old answer lives in a screenshot
+- **Town audits:** showing COA's opinion on each named town, calling it a real record beside sample cases, and reusing a table that is not official. An auditor should also read our short meanings of each opinion
 - **Pending cases:** what may be said while a court is still deciding
 - **The organisation:** who is legally the publisher, and insurance
