@@ -57,5 +57,8 @@
     "licenses": "tsx scripts/licenses.ts",
     "fonts": "tsx scripts/build-fonts.ts",
     "data:cpi": "tsx scripts/fetch-cpi.ts"
+  },
+  "overrides": {
+    "domutils": "4.1.2"
   }
 }
