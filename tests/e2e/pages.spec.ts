@@ -88,12 +88,24 @@ for (const path of PAGES) {
       }
       return bad;
     }, large);
+    /** On an ordinary Linux screen every letter is rounded to whole pixels, so a word comes out up to 2% longer. Space between the letters does the same here. */
+    const longer = (more: number) => page.evaluate((more) => {
+      const all = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim()));
+      for (const e of all) e.style.letterSpacing = '';
+      if (!more) return;
+      const now = all.map((e) => parseFloat(getComputedStyle(e).letterSpacing) || 0);
+      // An average letter is a little over half as wide as the text is tall.
+      all.forEach((e, i) => { e.style.letterSpacing = `calc(${now[i]}px + ${more * .55}em)`; });
+    }, more);
     // 280 and 344 are the outer screens of folding phones. 320 is a 1280px window at 400% zoom.
     const widths = info.project.name === 'phone' ? [280, 320, 344, 360, 412, 600] : [768, 820, 1024, 1180, 1440, 2560, 3840];
     for (const width of widths) {
       await page.setViewportSize({ width, height: width === 320 ? 256 : 800 });
       expect(await sideways(page), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
       expect(await lost(), `lost words at ${width}px`).toEqual([]);
+      await longer(.02);
+      expect((await lost()).filter((what) => what.endsWith('is broken')), `words without room to spare at ${width}px`).toEqual([]);
+      await longer(0);
     }
     await page.setViewportSize(info.project.use.viewport!);
     // Everything that folds out is open from here on, because what is inside it has to work too.
