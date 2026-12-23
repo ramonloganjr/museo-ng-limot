@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, howMany, monthName, plural } from '../../src/i18n/format.ts';
+import { fileSize, formatDate, howMany, monthName, plural } from '../../src/i18n/format.ts';
 import { pieces } from '../../src/i18n/text.ts';
 
 describe('counts in English', () => {
@@ -7,6 +7,12 @@ describe('counts in English', () => {
     expect([0, 1, 2, 1234].map((n) => howMany(n, 'case'))).toEqual(['0 cases', '1 case', '2 cases', '1,234 cases']);
     expect(howMany(1, 'person', 'people')).toBe('1 person');
     expect(plural(1, 'is', 'are')).toBe('is');
+  });
+});
+describe('the size of a download', () => {
+  it('never says less than the file weighs, and changes to MB before four digits', () => {
+    expect([1, 1024, 1025, 999 * 1024].map(fileSize)).toEqual(['1 KB', '1 KB', '2 KB', '999 KB']);
+    expect([999 * 1024 + 1, 1048576, 1048577, 1571000].map(fileSize)).toEqual(['1.0 MB', '1.0 MB', '1.1 MB', '1.5 MB']);
   });
 });
 describe('dates', () => {

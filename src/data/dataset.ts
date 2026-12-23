@@ -1,7 +1,8 @@
 /** The public dataset: flat tables, one data dictionary, one version number. */
+import { placeName, readMarks } from './audits.ts';
 import { chargeState } from './legal.ts';
 import type { Content } from './load.ts';
-import type { SourceRef } from './schema.ts';
+import type { SourceRef, Text } from './schema.ts';
 import { plain } from '../i18n/text.ts';
 
 type Cell = string | number | boolean | null;
@@ -138,6 +139,29 @@ export function dataset(content: Content): Table[] {
   ];
 }
 
+/** The audit opinions. They are real, so they never share a file name or a version with the samples. */
+const opinions = ({ audits: a }: Content): Table => {
+  const years = a.files.map((f) => f.year);
+  const report = new Map(a.files.map((f) => [f.year, f.url]));
+  const region = new Map(a.regions.map((r) => [r.id, r.name]));
+  return table('audit_opinions', 'One row per place per year: what COA said about its books.', a.areas.flatMap((area) => area.places.flatMap((p) => readMarks(p.marks, years).map((y) => ({ area, p, y })))), [
+    { name: 'psgc_code', type: 'text', about: 'Philippine Standard Geographic Code of the place', get: ({ p }) => p.code },
+    { name: 'place', type: 'text', about: 'Name of the province, city, or town', get: ({ p }) => placeName(p) },
+    { name: 'kind', type: 'text', about: 'province, city, or town', get: ({ p }) => p.kind },
+    { name: 'listed_under', type: 'text', about: 'Province it is listed with on the site. A city may be independent of that province', get: ({ area }) => area.name },
+    { name: 'region', type: 'text', about: 'Region of that province', get: ({ area }) => region.get(area.region)! },
+    { name: 'year', type: 'number', about: 'Year the report covers', get: ({ y }) => y.year },
+    { name: 'opinion', type: 'text', about: 'unmodified, qualified, adverse, disclaimer, or none when the report says there is no opinion. held: the two readings did not match, so look at the page. missing: no opinion was found for the place', get: ({ y }) => y.state },
+    { name: 'page', type: 'number', about: 'Page of the PDF. Empty when no opinion was found', get: ({ y }) => y.page },
+    { name: 'report', type: 'text', about: 'The copy of the COA report that was read', get: ({ y }) => report.get(y.year)! },
+  ]);
+};
+export function auditFile(content: Content): { file: string; label: Text; body: string; rows: number } | null {
+  if (content.audits.status !== 'published') return null;
+  const t = opinions(content);
+  return { file: `museo-ng-limot-audit-opinions-${content.audits.accessedOn}.csv`, label: { fil: 'Mga opinyon ng COA', en: 'COA audit opinions' }, body: toCsv(t), rows: t.rows.length };
+}
+
 /** Spreadsheets run a cell that starts with one of these as a formula. A leading apostrophe turns it back into text. */
 const FORMULA = /^[=+\-@\t\r]/;
 export function csvCell(v: Cell): string {
@@ -154,7 +178,7 @@ export function dataFiles(content: Content, builtOn: string): { file: string; la
   const sample = tables.some((t) => t.rows.some((r) => r['is_sample'] === true));
   const { version, changes, license } = content.museum.dataset;
   const name = (part: string, ext: string) => `museo-ng-limot-${sample ? 'SAMPLE-' : ''}${version}-${part}.${ext}`;
-  const dictionary = { columns: ['table', 'column', 'type', 'about'].map((n) => ({ name: n, type: 'text', about: '' })), rows: tables.flatMap((t) => t.columns.map((c) => ({ table: t.name, column: c.name, type: c.type, about: c.about }))) };
+  const dictionary = { columns: ['table', 'column', 'type', 'about'].map((n) => ({ name: n, type: 'text', about: '' })), rows: [...tables, ...(content.audits.status === 'published' ? [opinions(content)] : [])].flatMap((t) => t.columns.map((c) => ({ table: t.name, column: c.name, type: c.type, about: c.about }))) };
   const label: Record<string, { fil: string; en: string }> = {
     cases: { fil: 'Mga kaso', en: 'Cases' }, people: { fil: 'Mga tao', en: 'People' }, charges: { fil: 'Mga charge', en: 'Charges' }, outcomes: { fil: 'Mga desisyon', en: 'Rulings' },
     amounts: { fil: 'Mga halaga', en: 'Amounts' }, claims: { fil: 'Mga pahayag', en: 'Statements' }, prices: { fil: 'Mga presyo', en: 'Prices' }, unit_costs: { fil: 'Gastos sa pagtatayo', en: 'Building costs' }, deeds: { fil: 'Mga ginawa nila', en: 'Deeds' }, sources: { fil: 'Mga pinagmulan', en: 'Sources' },

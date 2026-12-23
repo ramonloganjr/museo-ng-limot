@@ -10,9 +10,9 @@ import { serve } from './serve.ts';
 
 const KB = 1024;
 const PHONE = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/'];
-/** Rooms with a script of their own, and the tier each one ends on. */
-const ROOMS = { 'Pork Barrel': ['/silid/pork-barrel/', 'enhanced'], 'Magkano Dapat': ['/silid/magkano-dapat/', 'full'], 'Ikaw ang Engineer': ['/silid/ikaw-ang-engineer/', 'full'], 'Hindi Naitayo': ['/silid/hindi-naitayo/', undefined], 'Limot Wrapped': ['/silid/limot-wrapped/', undefined], 'Palusot Bingo': ['/silid/palusot-bingo/', undefined], 'Boses ng Baha, without audio': ['/silid/boses-ng-baha/', undefined], 'Bulwagan ng Tapang': ['/silid/bulwagan-ng-tapang/', undefined], 'Klase': ['/klase/', undefined], 'Tanong sa Museo': ['/tanong/', undefined] } as const;
+const PAGES = ['/', '/silid/pork-barrel/', '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/metodo/', '/hanap/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/', '/bayan/', '/bayan/cebu/'];
+/** Rooms with a script of their own, the tier each one ends on, and the box that loads something more when it is touched. */
+const ROOMS = { 'Pork Barrel': ['/silid/pork-barrel/', 'enhanced'], 'Magkano Dapat': ['/silid/magkano-dapat/', 'full'], 'Ikaw ang Engineer': ['/silid/ikaw-ang-engineer/', 'full'], 'Hindi Naitayo': ['/silid/hindi-naitayo/', undefined], 'Limot Wrapped': ['/silid/limot-wrapped/', undefined], 'Palusot Bingo': ['/silid/palusot-bingo/', undefined], 'Boses ng Baha, without audio': ['/silid/boses-ng-baha/', undefined], 'Bulwagan ng Tapang': ['/silid/bulwagan-ng-tapang/', undefined], 'Klase': ['/klase/', undefined], 'Tanong sa Museo': ['/tanong/', undefined], 'Town audits, with the list of towns': ['/bayan/', undefined, '[data-places] input'] } as const;
 const NETWORKS = [
   { name: '1.6 Mbps, 150 ms', down: 1.6e6, latency: 150, lcp: 2500 },
   { name: '400 Kbps, 400 ms', down: 4e5, latency: 400, lcp: 4000 },
@@ -46,7 +46,7 @@ const STRONG_PHONE = `
     o.disconnect();
   }).observe(document, { childList: true });
 `;
-async function weigh(browser: Browser, path: string, scroll = false, workers = false, best?: string) {
+async function weigh(browser: Browser, path: string, scroll = false, workers = false, best?: string, touch?: string) {
   const site = await serve('dist');
   const sent: { path: string; bytes: number }[] = [];
   site.server.on('request', (req, res: ServerResponse) => res.on('finish', () => {
@@ -59,6 +59,7 @@ async function weigh(browser: Browser, path: string, scroll = false, workers = f
   await page.goto(site.url + path, { waitUntil: 'networkidle' });
   if (scroll && (await page.evaluate(() => navigator.hardwareConcurrency)) !== 8) throw new Error('The page was not shown a strong phone.');
   if (workers) await page.waitForTimeout(2500);
+  if (touch) { await page.locator(touch).tap(); await page.waitForLoadState('networkidle'); }
   if (scroll) {
     // Bytes are weighed here, not pictures. A computer without a graphics chip may download the effect and then rightly not use it.
     const arrived = async () => (best === 'enhanced' ? sent.some((s) => /\/ink-worker[.-]/.test(s.path)) : (await page.evaluate(() => document.documentElement.dataset['tier'])) === best);
@@ -111,10 +112,11 @@ async function visit(browser: Browser, url: string, path: string, n: (typeof NET
   await context.close();
   return { lcp: first.lcp, cls, moved };
 }
-/** Each tap waits for the one before it, as a person would. Lite is last: it stays on, and it would quiet the pages after it. */
+/** Each tap waits for the one before it, as a person would. "Type" presses keys, one by one. Lite is last: it stays on, and it would quiet the pages after it. */
 const TAPS: [string, string[]][] = [
   ['/silid/magkano-dapat/', ['.receipt input', '.receipt summary']], ['/silid/ikaw-ang-engineer/', ['#sobre .choice']], ['/nasaan-na-sila/', ['.thumb >> nth=4']],
   ['/silid/hindi-naitayo/', ['.wing__pick label >> nth=1']], ['/silid/palusot-bingo/', ['.spot label', '[data-new]']], ['/tanong/', ['[data-ask] >> nth=1', '[data-ask] >> nth=7']],
+  ['/bayan/', ['[data-places] input', 'type san']], ['/bayan/cebu/', ['.town-row summary', '.look button', '#look label >> nth=2']],
   ['/panahon/', ['.life__form button']], ['/silid/pork-barrel/', ['details.drawer summary', '#lite']],
 ];
 async function interact(browser: Browser, url: string) {
@@ -126,7 +128,7 @@ async function interact(browser: Browser, url: string) {
   for (const [path, taps] of TAPS) {
     await page.goto(url + path, { waitUntil: 'networkidle' });
     if (path === '/panahon/') await page.locator('.years').fill('1998');
-    for (const t of taps) { await page.locator(t).first().tap(); await page.waitForTimeout(700); }
+    for (const t of taps) { await (t.startsWith('type ') ? page.keyboard.type(t.slice(5), { delay: 250 }) : page.locator(t).first().tap()); await page.waitForTimeout(700); }
     const { inp } = await read(page);
     if (inp > worst.ms) worst = { ms: inp, path };
   }
@@ -136,7 +138,7 @@ async function interact(browser: Browser, url: string) {
 
 const browser = await chromium.launch();
 const weights = await each(PAGES, async (p) => ({ p, ...(await weigh(browser, p)) }));
-const rooms = await each(Object.entries(ROOMS), async ([name, [path, best]]) => ({ name, ...(await weigh(browser, path, true, false, best)) }));
+const rooms = await each(Object.entries(ROOMS), async ([name, [path, best, touch]]) => ({ name, ...(await weigh(browser, path, true, false, best, touch)) }));
 const [visitWithWorker, roomWithWorker] = (await each(['/', '/silid/pork-barrel/'], (p) => weigh(browser, p, false, true))) as [Weight, Weight];
 const lobby = weights[0]!;
 const room = rooms[0]!;

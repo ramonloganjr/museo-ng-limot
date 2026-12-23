@@ -13,6 +13,11 @@ for (const path of PAGES) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('main')).toHaveCount(1);
     if (LABELLED.test(path) && !NO_RECORDS.test(path)) await expect(page.getByText('SAMPLE DATA.').first()).toBeVisible();
+    // Real records say that they are real, in the same place, and never carry both labels.
+    if (/\/bayan\//.test(path)) {
+      await expect(page.locator('.real')).toContainText(en ? 'REAL RECORDS.' : 'TOTOONG REKORD.');
+      await expect(page.getByText('SAMPLE DATA')).toHaveCount(0);
+    }
     // Headings may not skip a level.
     const levels = await page.locator('h1,h2,h3,h4').evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
     levels.forEach((l, i) => i && expect(l - levels[i - 1]!, `heading ${i + 1} of ${path}`).toBeLessThanOrEqual(1));
@@ -26,9 +31,11 @@ for (const path of PAGES) {
         if (!e) return [0, document.documentElement.clientWidth];
         const known = edges.get(e);
         if (known) return known;
-        const { overflowX, position } = getComputedStyle(e);
+        const { clipPath, overflowX, position } = getComputedStyle(e);
         let edge = /auto|scroll/.test(overflowX) ? [-Infinity, Infinity] as [number, number] : seen(position === 'fixed' ? null : e.parentElement);
         if (/clip|hidden/.test(overflowX)) { const r = e.getBoundingClientRect(); edge = [Math.max(edge[0], r.left), Math.min(edge[1], r.right)]; }
+        // Words for a screen reader alone. They are hidden from the eye on purpose.
+        if (clipPath === 'inset(50%)') edge = [-Infinity, Infinity];
         edges.set(e, edge);
         return edge;
       };

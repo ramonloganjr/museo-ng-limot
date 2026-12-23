@@ -1,0 +1,110 @@
+/** The audit of every town. Blue means the books are right, paler blue means right except for a part, and black means they are not or nobody can say. */
+/* Where letters are very large, the nine tiles shrink together. They stay on one line, because the line is the years. */
+.marks { display: inline-flex; gap: .125rem; min-width: 0; max-width: 100%; }
+.marks i { flex: 0 1 1.25rem; min-width: 0; aspect-ratio: 1; display: grid; place-items: center; border-radius: .3125rem; font: 700 .6875rem/1 var(--font); font-style: normal; }
+.marks .unmodified { background: var(--accent); color: var(--on-accent); }
+.marks .qualified { background: var(--tint); color: var(--link); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--link) 38%, transparent); }
+.marks .adverse { background: var(--ink); color: var(--canvas); }
+.marks .disclaimer { box-shadow: inset 0 0 0 2px var(--ink); }
+.marks .none { box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink-2); }
+.marks .held { background: var(--fill-2); color: var(--ink-2); }
+.marks .missing { border: 1px dashed var(--edge); }
+
+.finder { display: grid; margin-bottom: calc(var(--s8) - var(--section) + 1rem); }
+.finder form { display: grid; gap: var(--s3); }
+@media (scripting: none) { .finder { display: none; } }
+.finder__hits { width: 100%; max-width: 46rem; }
+/* The tiles stand under the name on a phone, and beside it where there is room for both. */
+.finder__hits .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem .875rem; }
+.finder__hits .marks { grid-area: 2 / 1; }
+.finder__hits .row > .icon:last-child { grid-area: 1 / 2 / span 2; }
+@container page (min-width: 36rem) {
+  .finder__hits .row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .finder__hits .marks { grid-area: 1 / 2; }
+  .finder__hits .row > .icon:last-child { grid-area: 1 / 3; }
+}
+.finder form > .btn { justify-self: start; }
+
+.means { display: grid; }
+.means > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 var(--s5); align-items: baseline; padding-block: var(--s3); }
+.means > div + div { border-top: 1px solid var(--hair); }
+.means dt { display: flex; align-items: center; gap: .625rem; font: var(--type-strong); }
+.means .marks { flex: none; width: 1.25rem; }
+.means dd { color: var(--ink-2); }
+@container page (max-width: 30rem) { .means > div { grid-template-columns: minmax(0, 1fr); gap: var(--s1); } }
+
+.shares { display: grid; gap: var(--s3); }
+.shares__key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font: var(--type-small); max-width: none; }
+.shares__key span { display: inline-flex; align-items: center; gap: .5rem; }
+.shares__key i { width: .75rem; height: .75rem; border-radius: .25rem; background: var(--share); }
+.shares .unmodified { --share: var(--link); }
+.shares .qualified { --share: color-mix(in srgb, var(--link) 35%, var(--fill)); }
+.shares .rest { --share: var(--ink); }
+.shares rect { fill: var(--share); }
+.shares .gap { fill: var(--canvas); }
+.shares svg { border-radius: 5px; overflow: hidden; }
+.shares .table > * > tr > * { padding-block: .5rem; vertical-align: middle; border-bottom: 0; }
+.shares tbody th { width: 3.75rem; font-weight: 500; }
+.shares tbody td:last-child { width: 3.25rem; padding-right: 0; text-align: right; font-weight: 600; }
+.counts th, .counts td { padding-right: .5rem; text-align: right; }
+.counts tr > :first-child { text-align: left; }
+.counts tr > :last-child { padding-right: 0; }
+.counts .marks { width: 1.25rem; }
+.counts thead .marks { display: none; }
+/* Six columns do not fit beside full words on a phone, so the letters explained above stand in for them. */
+@container page (max-width: 40rem) { .counts thead .marks { display: inline-flex; } .counts__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+/* With very large letters the columns do not fit at all. Each year becomes a small list, and every number says what it counts. */
+@container page (max-width: 19rem) {
+  .counts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .counts tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .25rem .75rem; padding-block: .75rem; border-bottom: 1px solid var(--hair); }
+  .counts tr > :is(th, td) { display: flex; justify-content: space-between; gap: .5rem; padding: 0; border: 0; }
+  .counts tr > :first-child { grid-column: 1 / -1; }
+  .counts td::before { content: attr(data-of); color: var(--ink-2); }
+}
+
+.regions h3 { margin-bottom: var(--s3); }
+
+.origin { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.origin > .card { display: grid; gap: var(--s3); align-content: start; justify-items: start; }
+.origin__kind { display: flex; align-items: center; gap: .5rem; font: var(--type-small); font-weight: 600; color: var(--link); }
+.origin__kind .icon { width: 1.25rem; height: 1.25rem; }
+.origin .drawer { width: 100%; }
+.origin__files { gap: 0; }
+.origin__files a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: 3.25rem; font-weight: 600; }
+.origin dl { display: grid; gap: .25rem; font: var(--type-small); }
+.origin dl > div { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+.origin dt { color: var(--ink-2); }
+
+.towns__key { display: grid; gap: var(--s1); }
+/* A province can have 54 rows. The words in a row are styled and painted only when it comes near the screen, so a cheap phone answers a tap sooner. */
+.town-row > summary > span { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem 1.25rem; align-items: center; padding-block: .25rem; content-visibility: auto; contain-intrinsic-height: auto 4.59rem; }
+.town-row__last { font: var(--type-small); color: var(--ink-2); }
+.town-row .marks { margin-top: .25rem; }
+/* The place in the address stays marked, so a visitor sees which one was asked for. */
+.town-row:target { box-shadow: 0 0 0 2px var(--link); }
+.years tbody th { width: 4rem; font-weight: 600; }
+.years tr > * { padding-block: 0; height: var(--tap); vertical-align: middle; }
+.years td:last-child { text-align: right; padding-right: 0; }
+.years a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@container page (max-width: 17rem) {
+  .years tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr); padding-block: .5rem; border-bottom: 1px solid var(--hair); }
+  .years tr > * { height: auto; border: 0; }
+  .years td:last-child { grid-column: 2; text-align: left; }
+}
+@container page (min-width: 44rem) {
+  .town-row > summary > span { grid-template-columns: minmax(0, 1fr) 12rem auto; contain-intrinsic-height: auto 1.43rem; }
+  .town-row .marks { margin-top: 0; }
+  .years { max-width: 36rem; }
+}
+.near { display: flex; flex-wrap: wrap; gap: var(--s2); }
+@media (forced-colors: active) { .marks i { border: 1px solid; } .shares__key i { forced-color-adjust: none; } }
+@media print {
+  .marks i { border: 1px solid var(--edge); background: none !important; color: var(--ink) !important; }
+  .shares__key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .finder, .near { display: none; }
+  .means, .towns, .origin { display: block; }
+  /* Nobody taps on paper, so the rows close up, and a town stays on one sheet. */
+  .years tr > * { height: auto; padding-block: .2rem; }
+  .years a, .origin__files a { min-height: 0; }
+  .town-row { break-inside: avoid; margin-bottom: 1rem; }
+}

@@ -1,11 +1,11 @@
 {
   "replyEmail": null,
   "dataset": {
-    "version": "0.3.1",
+    "version": "0.4.0",
     "license": "MIT",
     "changes": {
-      "fil": "MIT na ang lisensiya. Walang nagbago sa mga tala, at kathang-isip pa rin ang lahat.",
-      "en": "The licence is now MIT. No record changed, and every record is still fictional."
+      "fil": "Inilalarawan na rin ng diksiyonaryo ang file ng mga opinyon ng COA. Walang nagbago sa mga kaso, at kathang-isip pa rin ang lahat ng ito.",
+      "en": "The data dictionary now describes the file of COA opinions too. No case changed, and every one is still fictional."
     }
   }
 }

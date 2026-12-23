@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Page } from '@playwright/test';
+import { fileSize } from '../../src/i18n/format.ts';
 import { packEntries, START } from '../../src/integrations/pack.ts';
 import { contrast, expect, PAGES, sideways, test } from './helpers.ts';
 
@@ -169,9 +170,8 @@ test.describe('Classroom Mode', () => {
     test.skip(info.project.name !== 'desktop', 'the pack is the same file');
     await page.goto('/klase/');
     const link = page.locator('a[href$=".zip"]').first();
-    const said = Number(/([\d,]+)\s*KB/.exec((await link.locator('xpath=ancestor-or-self::*[contains(., "KB")][1]').textContent())!)![1]!.replaceAll(',', ''));
     const zip = await (await request.get((await link.getAttribute('href'))!)).body();
-    expect(Math.ceil(zip.length / 1024)).toBe(said);
+    await expect(link).toContainText(`(${fileSize(zip.length)})`);
     expect(zip.subarray(0, 2).toString()).toBe('PK');
     const dir = mkdtempSync(join(tmpdir(), 'museo-klase-'));
     const pages = readdirSync('dist', { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith('.html')).map((e) => { const file = join(e.parentPath, e.name); return { path: `/${relative('dist', file).replaceAll('\\', '/').replace(/index\.html$/, '')}`, html: readFileSync(file, 'utf8') }; });

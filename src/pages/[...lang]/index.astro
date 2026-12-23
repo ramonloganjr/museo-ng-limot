@@ -1,6 +1,7 @@
 ---
 import '../../styles/lobby.css';
 import { isIcon } from '../../art/icons.ts';
+import TownCard from '../../components/bayan/TownCard.astro';
 import Coin from '../../components/Coin.astro';
 import Drawer from '../../components/Drawer.astro';
 import Icon from '../../components/Icon.astro';
@@ -56,4 +57,6 @@ const limits = ui(lang)('scope');
     </ul>
     <p class="meta">{fil ? `${published.length} kaso ang nasa museo ngayon. Piling dokumentadong kaso lang ito, hindi bilang ng lahat ng korapsyon.` : `The museum holds ${howMany(published.length, 'case')} today. These are selected documented cases, not a count of all corruption.`} <a href={href('/metodo/pagpili/', lang)}>{fil ? 'Paano pinipili ang kaso' : 'How cases are chosen'}</a></p>
   </section>
+
+  <TownCard lang={lang} />
 </Base>

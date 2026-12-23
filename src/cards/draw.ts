@@ -20,7 +20,7 @@ import { lifetime, FIRST_YEAR } from '../data/lifetime.ts';
 import { caseClock, chargeState, LEGAL_STATUSES } from '../data/legal.ts';
 import { unbuilt } from '../data/wing.ts';
 import type { Room } from '../data/schema.ts';
-import { anySample, ask, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
+import { anySample, ask, audits, caseById, content, deeds, exhibits, featured, floors, lessons, lifetimeCases, palusot, prices, published, rooms, story, today, tricks, voices, yearOf, years } from '../data/site.ts';
 import { formatDate, formatNumber, howMany, peso, plural } from '../i18n/format.ts';
 import { LANGS, plain, type Lang } from '../i18n/text.ts';
 import { STATUS, ui } from '../i18n/ui.ts';
@@ -186,6 +186,15 @@ const draw: Record<string, (lang: Lang) => string> = {
     const field = `${box(PAD, 332, WIDE, 132, 32, WHITE, ` stroke="${EDGE}" stroke-width="2"`)}${block(PAD + 40, 384, fit(fil ? 'Magtanong. Rekord lang ang isasagot sa iyo.' : 'Ask. Only the record answers.', 'text', { w: 860, h: 60, from: 38, to: 26 }), INK_2)}<circle cx="${W - PAD - 66}" cy="398" r="42" fill="${ACCENT}"/>${icon('forward', W - PAD - 86, 378, 40, WHITE)}`;
     return frame(lang, anySample, block(PAD, TOP + 50, fit(fil ? 'Tanong sa Museo' : 'Ask the Museum', 'display', { w: WIDE, h: 140, from: 124, to: 80 }), INK) + field, { background: TINT });
   },
+  // Real records, so there is no band. The tiles spell no town's result: a card about every place may not point at one.
+  bayan: (lang) => {
+    const fil = lang === 'fil';
+    const head = fit(fil ? 'Kumusta ang audit ng bayan mo?' : 'How did your town\'s audit go?', 'display', { w: WIDE, h: 110, from: 96, to: 60 });
+    const text = fit(fil ? `Hanapin ang sinabi ng COA sa mga libro ng ${formatNumber(audits!.count)} lalawigan, lungsod, at bayan.` : `Look up what COA said about the books of ${formatNumber(audits!.count)} provinces, cities, and towns.`, 'text', { w: 980, h: 100, from: 36, to: 26 });
+    const step = WIDE / audits!.years.length;
+    const boxes = audits!.years.map((y, i) => `${box(PAD + i * step + 1, 350, step - 18, 104, 24, WHITE, ` stroke="${EDGE}" stroke-width="2"`)}${line(PAD + i * step + step / 2 - 8, 418, '?', 'display', 46, ACCENT, 'middle')}${line(PAD + i * step + step / 2 - 8, 490, String(y), 'text', 25, INK_2, 'middle')}`).join('');
+    return frame(lang, false, block(PAD, 88, head, INK) + block(PAD, foot(88, head) + 40, text, INK_2) + boxes, { background: TINT });
+  },
   metodo: (lang) => {
     const fil = lang === 'fil';
     const title = fit(fil ? 'Suriin mo rin kami' : 'Check our work too', 'display', { w: WIDE, h: 150, from: 118, to: 80 });
@@ -249,7 +258,7 @@ function caseCard(lang: Lang, slug: string): string {
 }
 
 export const cardNames = (): string[] => [
-  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'klase' && !lessons.length) && !(n === 'tanong' && !ask) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length)),
+  ...Object.keys(draw).filter((n) => !(n === 'pork-barrel' && !rooms.some((r) => r.id === n)) && !(n === 'magkano' && !prices.length) && !(n === 'hindi-naitayo' && !floors.length) && !(n === 'ikaw-ang-engineer' && !story) && !(n === 'palusot-bingo' && !palusot) && !(n === 'klase' && !lessons.length) && !(n === 'tanong' && !ask) && !(n === 'boses-ng-baha' && !voices.length) && !(n === 'bulwagan-ng-tapang' && !deeds.length) && !(n === 'bayan' && !audits)),
   ...years.map((y) => `wrapped-${y.year}`),
   ...tricks.map((x) => `paraan-${x.id}`),
   ...published.map((f) => `kaso-${f.case.slug}`),

@@ -56,6 +56,7 @@
     "sample:sounds": "tsx scripts/sample-sounds.ts",
     "licenses": "tsx scripts/licenses.ts",
     "fonts": "tsx scripts/build-fonts.ts",
+    "data:audits": "tsx scripts/fetch-audits.ts",
     "data:cpi": "tsx scripts/fetch-cpi.ts"
   },
   "overrides": {

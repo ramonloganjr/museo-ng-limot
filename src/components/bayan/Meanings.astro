@@ -1,0 +1,14 @@
+---
+/** Every tile, its word, and what it means. */
+import { AUDIT_OPINIONS, type AuditState } from '../../data/audits.ts';
+import { MEANS } from '../../data/audit-standard.ts';
+import { OPINION } from '../../i18n/audits.ts';
+import type { Lang } from '../../i18n/text.ts';
+import T from '../T.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const all: AuditState[] = [...(Object.keys(AUDIT_OPINIONS) as AuditState[]), 'held', 'missing'];
+---
+<dl class="means">
+  {all.map((s) => <div><dt><span class="marks" aria-hidden="true"><i class={s}>{OPINION[s].mark}</i></span><T text={OPINION[s].word} lang={lang} /></dt><dd><T text={MEANS[s]} lang={lang} /></dd></div>)}
+</dl>

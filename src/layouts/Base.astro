@@ -26,9 +26,11 @@ interface Props {
   card?: string;
   /** Pages with no records, such as the search page, carry no sample label of their own. */
   isSample?: boolean;
+  /** Real records, in a museum whose other pages still warn that theirs are not. They say so in the same place. */
+  real?: boolean;
   index?: boolean;
 }
-const { lang, path, title, description, tab, card = 'lobby', isSample = anySample, index = true } = Astro.props;
+const { lang, path, title, description, tab, card = 'lobby', real = false, isSample = anySample && !real, index = true } = Astro.props;
 const t = ui(lang);
 const fil = lang === 'fil';
 const other: Lang = fil ? 'en' : 'fil';
@@ -53,7 +55,7 @@ const more = [
 ];
 const cardUrl = abs(`/cards/${lang}/${card}.png`);
 // The card is labelled by what the card shows, which on a page without records is the lobby's peso.
-const cardAlt = `${(card === 'metodo' ? isSample : anySample) ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
+const cardAlt = `${(card === 'metodo' || real ? isSample : anySample) ? `${t('sampleShort')}. ` : ''}${plain(title)}`;
 // Runs before first paint, so a chosen light or dark scheme is there from the start and never flashes, Lite Mode never starts a font download it does not need,
 // a phone with little memory never has to blur anything, and a browser that cannot keep pages, as inside some chat apps, leaves no empty place for the save button.
 const boot = `(function(d){var l=null,t=null,r=d.documentElement,n=navigator,q=function(s){return d.querySelectorAll('meta[name='+s+']')};try{l=localStorage.getItem('museo:lite');t=localStorage.getItem('museo:theme')}catch(e){}if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);q('color-scheme')[0].content=t;var m=q('theme-color'),k=t==='dark'?1:0;m[k].media='all';m[1-k].media='not all'}var c=n.connection;if(n.deviceMemory<3)r.setAttribute('data-solid','');if(!n.serviceWorker||!window.caches)r.setAttribute('data-nosave','');if(l==='1'||(l===null&&((c&&c.saveData)||matchMedia('(prefers-reduced-data: reduce)').matches))){r.setAttribute('data-lite','')}else{var p=d.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href='${inter}';d.head.appendChild(p)}})(document)`;
@@ -95,6 +97,7 @@ const boot = `(function(d){var l=null,t=null,r=d.documentElement,n=navigator,q=f
   <body>
     <a class="skip" href="#laman">{t('skip')}</a>
     {isSample && <aside class="sample" aria-label={t('sampleShort')}><p><Icon name="warning" /><span><b lang="en">{t('sampleShort')}.</b> {t('sampleLong')}</span></p></aside>}
+    {real && anySample && <aside class="real" aria-label={t('realShort')}><p><Icon name="record" /><span><b>{t('realShort')}.</b> {t('realLong')}</span></p></aside>}
     <header class="top">
       <div class="top__in">
         <a class="wordmark" href={href('/', lang)} lang="fil" aria-current={path === '/' ? 'page' : undefined}><Logo narrow /></a>

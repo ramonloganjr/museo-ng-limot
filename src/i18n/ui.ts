@@ -8,6 +8,8 @@ const dict = {
   skip: { fil: 'Lumaktaw sa nilalaman', en: 'Skip to content' },
   sampleShort: { fil: 'SAMPLE DATA', en: 'SAMPLE DATA' },
   sampleLong: { fil: 'Kathang-isip ang lahat dito.', en: 'Everything here is fictional.' },
+  realShort: { fil: 'TOTOONG REKORD', en: 'REAL RECORDS' },
+  realLong: { fil: 'Galing sa mga ulat ng COA ang lahat dito.', en: 'Everything here comes from COA reports.' },
   otherLang: { fil: 'English', en: 'Filipino' },
   lite: { fil: 'Lite', en: 'Lite' },
   liteHint: { fil: 'Tipid sa data: walang galaw, walang dagdag na larawan', en: 'Saves data: no motion, no extra images' },

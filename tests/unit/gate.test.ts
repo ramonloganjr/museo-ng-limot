@@ -61,7 +61,7 @@ describe('release gate', () => {
   });
   it('needs approval for everything a visitor relies on, not only the cases', () => {
     const waiting = blocking(fixture(1).load(), 'production', URL).map((i) => i.record);
-    for (const key of ['tricks', 'channels', 'corrections', 'museum', 'cpi', 'memo:pagpili', 'memo:sagot', 'memo:privacy', 'unit-costs', 'story:engineer', 'voice:ulan-sa-yero', 'palusot', 'lesson:ang-sobre', 'tanong']) expect(waiting).toContain(key);
+    for (const key of ['tricks', 'channels', 'corrections', 'museum', 'cpi', 'audits', 'memo:pagpili', 'memo:sagot', 'memo:privacy', 'unit-costs', 'story:engineer', 'voice:ulan-sa-yero', 'palusot', 'lesson:ang-sobre', 'tanong']) expect(waiting).toContain(key);
   });
   it('lets a reviewer withdraw an approval', () => {
     const c = fixture().load();
@@ -125,6 +125,8 @@ describe('integrity, in every build', () => {
     ['future-date', (c: Content) => { first(c).charges[0]!.filingDate = '2201-10-09'; }],
     ['future-date', (c: Content) => { first(c).outcomes[0]!.finalOn = '2222-01-01'; }],
     ['future-date', (c: Content) => { first(c).sources[0]!.date = '2201'; }],
+    ['future-date', (c: Content) => { c.audits.accessedOn = '2226-12-23'; }],
+    ['future-date', (c: Content) => { c.audits.files.at(-1)!.year = 2225; }],
     ['same-day-ruling', (c: Content) => { const f = c.files.find((x) => x.case.id === 'tulay')!; const o = f.outcomes[0]!; f.outcomes.push({ ...o, id: 'o-tulay-ulit', result: 'acquitted' }); }],
   ])('catches %s', (code, change) => expect(integrity(sample(change))).toContain(code));
   it('accepts a voice only with a consent that still stands', () => {

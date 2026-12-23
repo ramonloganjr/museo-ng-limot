@@ -1,0 +1,48 @@
+---
+/** Who made what. The official record and the open dataset made from it are never shown as one thing. */
+import { STANDARD } from '../../data/audit-standard.ts';
+import { auditFile } from '../../data/dataset.ts';
+import { content, type audits as published } from '../../data/site.ts';
+import { fileSize, formatDate, formatNumber } from '../../i18n/format.ts';
+import type { Lang } from '../../i18n/text.ts';
+import Drawer from '../Drawer.astro';
+import Icon from '../Icon.astro';
+interface Props { lang: Lang; audits: NonNullable<typeof published> }
+const { lang, audits } = Astro.props;
+const fil = lang === 'fil';
+const { record, dataset, files } = audits;
+const [kept, printed] = [files.reduce((n, f) => n + f.kept, 0), files.reduce((n, f) => n + f.printed, 0)];
+const table = auditFile(content);
+---
+<div class="origin">
+  <section class="card">
+    <p class="origin__kind"><Icon name="document" />{fil ? 'Opisyal na rekord' : 'Official record'}</p>
+    <h3>{record.publisher}</h3>
+    <p><cite lang="en">{record.series}</cite>, {audits.first} {fil ? 'hanggang' : 'to'} {audits.last}.</p>
+    <p class="meta">{fil ? 'COA ang sumulat ng mga ulat. Galing dito ang bawat opinyon at pahina.' : 'COA wrote the reports. Every opinion and page number comes from them.'}</p>
+    <Drawer lang={lang} label={fil ? `Ang ${files.length} ulat` : `The ${files.length} reports`}>
+      <ul class="drawer__in origin__files">{files.map((f) => <li><a href={f.url} rel="noopener noreferrer">{f.year}</a> <span class="meta">PDF, {fileSize(f.bytes)}, {formatNumber(f.pages)} {fil ? 'pahina' : 'pages'}</span></li>)}</ul>
+    </Drawer>
+    <a class="go" href={record.url} rel="noopener noreferrer">{fil ? 'Pahina ng COA para sa mga ulat' : 'COA\'s own page for these reports'}<Icon name="out" /></a>
+  </section>
+  <section class="card">
+    <p class="origin__kind"><Icon name="datos" />{fil ? 'Talahanayan, hindi opisyal' : 'Open dataset, not official'}</p>
+    <h3>{dataset.publisher}</h3>
+    <p><cite lang="en">{dataset.title.replace(/\s*[—–]\s*/g, (d) => (d.trim() === '—' ? ': ' : '-'))}</cite></p>
+    <p class="meta">{fil ? 'Binabasa ng BetterGov.PH ang mga ulat ng COA at ginagawang talahanayan. Hindi ito bahagi ng COA.' : 'BetterGov.PH reads COA\'s reports and turns them into a table. It is not part of COA.'}</p>
+    <dl>
+      <div><dt>{fil ? 'Huling binago' : 'Last updated'}</dt><dd>{formatDate(dataset.updatedOn, lang)}</dd></div>
+      <div><dt>{fil ? 'Kinuha namin' : 'We copied it'}</dt><dd>{formatDate(audits.accessedOn, lang)}</dd></div>
+      <div><dt>{fil ? 'Lisensiya' : 'Licence'}</dt><dd><a href={dataset.licenseUrl} rel="noopener noreferrer" lang="en">{dataset.license}</a></dd></div>
+    </dl>
+    <a class="go" href={dataset.url} rel="noopener noreferrer">{fil ? 'Ang dataset sa BetterGov.PH' : 'The dataset on BetterGov.PH'}<Icon name="out" /></a>
+  </section>
+  <section class="card">
+    <p class="origin__kind"><Icon name="pagwawasto" />{fil ? 'Paano namin sinuri' : 'How we checked it'}</p>
+    <h3>{fil ? 'Dalawang pagbasa' : 'Two readings'}</h3>
+    <p>{fil ? `Binasa rin ng sarili naming programa ang mga ulat. Inilalagay lang ang opinyon kapag nagtugma ang lugar, pahina, at salita: ${formatNumber(kept)} sa ${formatNumber(printed)} hilera, o ${Math.floor((kept / printed) * 100)}%.` : `Our own program read the reports too. An opinion goes in only when the place, the page, and the word match: ${formatNumber(kept)} of ${formatNumber(printed)} rows, or ${Math.floor((kept / printed) * 100)}%.`}</p>
+    <p class="meta">{fil ? 'Kopya ng BetterGov.PH ang mga PDF na naka-link dito. Hindi namin ito naikumpara sa mga file ng COA, dahil tinatanggihan ng site ng COA ang awtomatikong pagbisita.' : 'The PDFs linked here are BetterGov.PH\'s copies. We could not compare them with COA\'s own files, because COA\'s site refuses automated visits.'}</p>
+    <p class="meta">{fil ? 'Ang kahulugan ng mga salita ay galing sa' : 'The meanings of the words come from'} <a href={STANDARD.url} rel="noopener noreferrer" lang="en">{STANDARD.title}</a>, {fil ? 'talata' : 'paragraphs'} {STANDARD.paragraphs}. {STANDARD.publisher}. {fil ? 'Binuksan noong' : 'Opened'} {formatDate(STANDARD.openedOn, lang)}.</p>
+    {table && <a class="go" href={`/datos/${table.file}`} download>{fil ? 'Kunin ang nasuring talahanayan' : 'Get the checked table'} (CSV, {fileSize(Buffer.byteLength(table.body))})<Icon name="save" /></a>}
+  </section>
+</div>

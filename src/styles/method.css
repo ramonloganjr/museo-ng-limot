@@ -24,6 +24,11 @@
 .kinds > div:last-child { padding-bottom: 0; }
 .kinds dt { font: var(--type-strong); }
 .tally th, .files th { overflow-wrap: anywhere; }
+.prints { display: grid; gap: var(--s2); list-style: none; padding: 0; }
+.prints li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; max-width: none; }
+.prints a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.prints code { overflow-wrap: anywhere; }
+@media print { .prints { gap: .2rem; } .prints a { min-height: 0; } }
 .tally tbody th { font-weight: 500; }
 .tally td:last-child { width: 60%; vertical-align: middle; padding-right: 0; }
 .tally__bar { width: 100%; height: .5rem; fill: var(--link); }

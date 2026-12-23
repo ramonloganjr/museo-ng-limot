@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AUDIT_MARK, placeId } from './audits.ts';
 import { AMOUNT_TYPES } from './terms.ts';
 
 /** Every published sentence exists in both languages. `[[en:...]]` marks a language switch. */
@@ -382,7 +383,7 @@ export const Lesson = z
   });
 export type Lesson = z.infer<typeof Lesson>;
 
-export const DECLINES = ['private', 'tip', 'script', 'ranking', 'accuse', 'opinion', 'advice', 'person', 'which-person', 'not-linked', 'not-covered', 'empty'] as const;
+export const DECLINES = ['private', 'tip', 'script', 'ranking', 'accuse', 'opinion', 'advice', 'person', 'which-person', 'not-linked', 'audits', 'not-covered', 'empty'] as const;
 export type Decline = (typeof DECLINES)[number];
 /** "Tanong sa Museo". Sentences it may repeat from pages without records, and the test it must pass before it exists. */
 export const Tanong = z.strictObject({
@@ -450,3 +451,53 @@ export const Cpi = z.strictObject({
   values: z.record(z.string().regex(/^\d{4}$/), z.number().positive()),
 });
 export type Cpi = z.infer<typeof Cpi>;
+
+/**
+ * "Audit ng Bayan". What the Commission on Audit (COA) said about each local government's books, year by year.
+ * An opinion is here only when two separate readings of the same page agree. See scripts/fetch-audits.ts.
+ */
+const Sha = z.string().regex(/^[a-f0-9]{64}$/);
+export const Audits = z
+  .strictObject({
+    /** Set to draft to take the whole exhibit down. */
+    status: z.enum(['draft', 'published']),
+    /** Who made the record. */
+    record: z.strictObject({ publisher: z.string().min(1), series: z.string().min(1), url: z.url({ protocol: /^https$/ }) }),
+    /** Who turned it into a table. Kept apart from the record, because an open dataset is not an official one. */
+    dataset: z.strictObject({ publisher: z.string().min(1), title: z.string().min(1), url: z.url({ protocol: /^https$/ }), updatedOn: Day, license: z.string().min(1), licenseUrl: z.url({ protocol: /^https$/ }), tableUrl: z.url({ protocol: /^https$/ }), sha256: Sha }),
+    accessedOn: Day,
+    /** One report per year. `printed` rows were read from it, and `kept` is how many the two readings agree on. */
+    files: z.array(z.strictObject({ year: z.number().int(), url: z.url({ protocol: /^https$/ }), sha256: Sha, bytes: z.number().int().positive(), pages: z.number().int().positive(), printed: z.number().int().positive(), kept: z.number().int().positive() })).min(1),
+    regions: z.array(z.strictObject({ id: z.string().min(1), name: z.string().min(1) })).min(1),
+    areas: z.array(z.strictObject({
+      id: Id,
+      name: z.string().min(1),
+      region: z.string().min(1),
+      places: z.array(z.strictObject({ code: z.string().regex(/^\d{10}$/), kind: z.enum(['province', 'city', 'town']), name: z.string().min(1), marks: z.string() })).min(1),
+    })).min(1),
+  })
+  .superRefine((a, ctx) => {
+    const say = (message: string) => ctx.addIssue({ code: 'custom', message });
+    a.files.forEach((f, i) => { if (i && f.year !== a.files[i - 1]!.year + 1) say(`${f.year}: the reports must be in order, with no year left out`); });
+    const kept = a.files.map(() => 0);
+    const codes = new Set<string>();
+    if (new Set(a.areas.map((x) => x.id)).size !== a.areas.length) say('two areas share one id');
+    for (const area of a.areas) {
+      if (area.places.some((p, i) => i > 0 && p.kind === 'province')) say(`${area.id}: the province must come first, and only once`);
+      if (!a.regions.some((r) => r.id === area.region)) say(`${area.id}: region "${area.region}" is not in the list`);
+      if (new Set(area.places.map(placeId)).size !== area.places.length) say(`${area.id}: two places share one address`);
+      for (const p of area.places) {
+        if (codes.has(p.code)) say(`${p.name}: code ${p.code} is used twice`);
+        codes.add(p.code);
+        const marks = p.marks.split(' ');
+        if (marks.length !== a.files.length) say(`${p.name}: has ${marks.length} marks for ${a.files.length} years`);
+        marks.forEach((m, i) => {
+          if (!AUDIT_MARK.test(m)) return say(`${p.name}: "${m}" is not a mark`);
+          if (m !== '-' && Number(m.slice(1)) > (a.files[i]?.pages ?? 0)) say(`${p.name}: ${m} is past the last page of the ${a.files[i]?.year} report`);
+          if (m !== '-' && m[0] !== 'x') kept[i]! += 1;
+        });
+      }
+    }
+    a.files.forEach((f, i) => { if (f.kept !== kept[i]) say(`${f.year}: says ${f.kept} opinions are kept, but holds ${kept[i]}`); });
+  });
+export type Audits = z.infer<typeof Audits>;

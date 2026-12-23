@@ -2,6 +2,7 @@
 /** Every room in the museum. A withdrawn room is simply not here. */
 import '../../../styles/rooms.css';
 import { isIcon } from '../../../art/icons.ts';
+import TownCard from '../../../components/bayan/TownCard.astro';
 import Coin from '../../../components/Coin.astro';
 import Icon from '../../../components/Icon.astro';
 import T from '../../../components/T.astro';
@@ -34,4 +35,6 @@ const fil = lang === 'fil';
       </li>
     ))}
   </ul>
+
+  <TownCard lang={lang} />
 </Base>

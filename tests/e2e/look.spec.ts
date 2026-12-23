@@ -61,7 +61,7 @@ for (const [chosen, device] of [['dark', 'light'], ['light', 'dark']] as const) 
   await page.addInitScript({ content: `localStorage.setItem('museo:theme', '${chosen}'); window.shown = []; (function look() { if (document.body) { var s = getComputedStyle(document.body); shown.push(s.backgroundColor + ' under ' + s.color + ', ' + getComputedStyle(document.documentElement).colorScheme); } requestAnimationFrame(look); })();` });
   // The scripts come late. The first frames may not wait for them, and may not show the other scheme meanwhile.
   await page.route(/\/_astro\/[^/]*\.js$/, async (r) => { await new Promise((go) => setTimeout(go, 500)); await r.continue(); });
-  for (const path of ['/', '/silid/pork-barrel/', '/en/metodo/privacy/']) {
+  for (const path of ['/', '/bayan/', '/silid/pork-barrel/', '/en/metodo/privacy/']) {
     await page.goto(path);
     await expect(page.locator('#lite')).toBeVisible();
     const frames = await page.evaluate(() => (window as unknown as { shown: string[] }).shown);

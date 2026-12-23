@@ -1,7 +1,7 @@
 ---
 /** One printed answer. The window copies it whole, so what is shown is always what was checked. */
 import type { Card } from '../../ask/cards.ts';
-import type { Lang } from '../../i18n/text.ts';
+import { plain, type Lang } from '../../i18n/text.ts';
 import Drawer from '../Drawer.astro';
 import Icon from '../Icon.astro';
 import Refs from '../Refs.astro';
@@ -11,15 +11,16 @@ interface Props { card: Card; lang: Lang }
 const { card, lang } = Astro.props;
 const fil = lang === 'fil';
 const e = card.entry;
+const heading = card.about ?? e.title;
 const keys = (x: typeof e) => ({ 'data-kind': x.kind, 'data-case': x.case, 'data-title': x.title, 'data-path': x.path, 'data-topic': x.topic.join(' '), 'data-words': x.words.join(' '), 'data-phrases': x.phrases.join('|') });
 const told = new Set<string>();
 const first = (id: string) => !told.has(id) && Boolean(told.add(id));
 ---
 <article class="says" data-card={e.id} {...keys(e)}>
-  {card.about !== '' && <h3>{card.about ?? e.title}</h3>}
+  {heading && <h3>{heading}</h3>}
   {card.lines.map((l) => (
     <div class="says__line" data-part={l.part?.id} {...(l.part && first(l.part.id) ? keys(l.part) : {})}>
-      {l.lead && <p class="says__lead strong"><T text={l.lead} lang={lang} /></p>}
+      {l.lead && plain(l.lead) !== heading && <p class="says__lead strong"><T text={l.lead} lang={lang} /></p>}
       {l.note && <p class="says__note meta"><T text={l.note} lang={lang} /></p>}
       {l.figure && <p class="says__figure figure">{l.figure}</p>}
       {l.say && <p class="says__say"><T text={l.say} lang={lang} /></p>}

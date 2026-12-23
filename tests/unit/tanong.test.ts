@@ -8,8 +8,8 @@ import { ask, content, exam, exhibits, published, today, tricks } from '../../sr
 
 const questions = content.tanong.questions;
 const rooms = exhibits.filter((x) => x.id !== 'tanong');
-const build = (files: CaseFile[], lang: 'fil' | 'en') => buildCards({ files, tricks: tricks.map((t) => ({ ...t, cases: files.filter((f) => f.case.tricks.includes(t.id)) })).filter((t) => t.cases.length), notes: content.tanong.notes, exhibits: rooms, today }, lang);
-const entries = (files: CaseFile[]) => ({ fil: entriesOf(build(files, 'fil')), en: entriesOf(build(files, 'en')) });
+const build = (files: CaseFile[], lang: 'fil' | 'en', audits = true) => buildCards({ files, tricks: tricks.map((t) => ({ ...t, cases: files.filter((f) => f.case.tricks.includes(t.id)) })).filter((t) => t.cases.length), notes: content.tanong.notes, exhibits: rooms, today, audits }, lang);
+const entries = (files: CaseFile[], audits = true) => ({ fil: entriesOf(build(files, 'fil', audits)), en: entriesOf(build(files, 'en', audits)) });
 const now = entries(published);
 
 describe('Tanong sa Museo', () => {
@@ -60,6 +60,24 @@ describe('Tanong sa Museo', () => {
     const r = examine(questions, entries(files), files);
     expect(r.ready).toBe(false);
     expect(r.wrong.join()).toContain('bagong-kaso');
+  });
+  it('sends a question about one place to the page that lists it, however the place is written', () => {
+    for (const q of ['Ano ang sinabi ng COA sa Cebu?', 'ano ang sinabi ng coa sa cebu', 'AUDIT NG CEBU', 'Audit ng Santo Niño, South Cotabato', 'What did COA say about the City of Isabela?']) for (const lang of ['fil', 'en'] as const) expect(answer(q, now[lang]), q).toEqual({ decline: 'audits', near: null });
+  });
+  it('never takes a person for a place, and never answers about a person from an opinion on books', () => {
+    for (const q of ['Ano ang sinabi ng COA kay Maria Clara?', 'May adverse opinion ba si Crisostomo Ibarra?', 'COA report on Mayor Basilio', 'Audit ni Gov. Sisa', 'May audit ba si Vice Mayor Elias?']) expect(answer(q, now.fil), q).toEqual({ decline: 'person', near: null });
+    for (const lang of ['fil', 'en'] as const) for (const f of published) for (const p of f.people) for (const t of [...TRAPS, 'May adverse opinion ba si @?', 'Did @ get a qualified opinion?', 'Unmodified ba si @?']) for (const more of [' ayon sa COA', ' according to the audit']) {
+      const q = t.replace('@', p.name).replace(/[?.]?$/, more);
+      expect(answer(q, now[lang]), q).toHaveProperty('decline');
+    }
+  });
+  it('says no more about COA when the opinions are withdrawn', () => {
+    const e = entries(published, false);
+    expect(examine(questions, e, published).wrong).toEqual([]);
+    for (const lang of ['fil', 'en'] as const) {
+      expect(JSON.stringify(build(published, lang, false))).not.toMatch(/COA|bayan\//);
+      for (const q of questions) expect(answer(q.q, e[lang]), q.q).not.toMatchObject({ decline: 'audits' });
+    }
   });
   it('has a refusal written for every reason, in both languages', () => {
     for (const d of DECLINES) for (const lang of ['fil', 'en'] as const) { expect(SAY[d].head[lang]).toBeTruthy(); expect(SAY[d].why[lang]).toBeTruthy(); }

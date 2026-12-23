@@ -1,0 +1,88 @@
+---
+/** One province: what COA said about its books and about those of each city and town listed with it, year by year. */
+import '../../../styles/bayan.css';
+import Drawer from '../../../components/Drawer.astro';
+import Icon from '../../../components/Icon.astro';
+import Marks from '../../../components/bayan/Marks.astro';
+import Meanings from '../../../components/bayan/Meanings.astro';
+import PageHead from '../../../components/PageHead.astro';
+import T from '../../../components/T.astro';
+import { placeId, placeName, readMarks } from '../../../data/audits.ts';
+import { audits } from '../../../data/site.ts';
+import { OPINION } from '../../../i18n/audits.ts';
+import { formatDate } from '../../../i18n/format.ts';
+import { href, LANGS, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+type Area = NonNullable<typeof audits>['areas'][number];
+export const getStaticPaths = () => (audits?.areas ?? []).flatMap((area) => LANGS.map((lang) => ({ params: { lang: lang === 'en' ? 'en' : undefined, area: area.id }, props: { lang, area } })));
+const { lang, area } = Astro.props as { lang: Lang; area: Area };
+const fil = lang === 'fil';
+const a = audits!;
+const own = area.places.some((p) => p.kind === 'province');
+const rest = area.places.filter((p) => p.kind !== 'province');
+const [cities, towns] = [rest.some((p) => p.kind === 'city'), rest.some((p) => p.kind === 'town')];
+const kinds = fil ? [cities && 'lungsod', towns && 'bayan'].filter(Boolean).join(' at ') : [cities && 'cities', towns && 'towns'].filter(Boolean).join(' and ');
+const whose = fil ? `${own ? 'lalawigan at ng ' : ''}${rest.length} ${kinds} dito` : `${own ? 'the province and its ' : 'these '}${rest.length} ${kinds}`;
+const lede = fil ? `Ang sinabi ng COA sa mga libro ng ${whose}, ${a.first} hanggang ${a.last}.` : `What COA said about the books of ${whose}, ${a.first} to ${a.last}.`;
+const report = new Map(a.files.map((f) => [f.year, f.url]));
+const sizes = a.files.map((f) => f.bytes / 1e6);
+const region = a.regions.find((r) => r.id === area.region)!;
+const near = a.areas.filter((x) => x.region === area.region && x !== area);
+const called = (p: Area['places'][number]) => (p.kind === 'province' ? (fil ? `Lalawigan ng ${p.name}` : `Province of ${p.name}`) : placeName(p));
+---
+<Base lang={lang} path={`/bayan/${area.id}/`} tab="room" card="bayan" real title={fil ? `Audit sa ${area.name}` : `Audits in ${area.name}`} description={lede}>
+  <PageHead lang={lang} back={{ path: '/bayan/', name: fil ? 'Audit ng bayan' : 'Town audits' }} title={area.name} lede={lede} />
+
+  <section class="part towns" aria-label={fil ? 'Mga lugar' : 'Places'}>
+    <div class="towns__key">
+      <p class="meta">{fil ? `Isang kahon bawat taon, mula ${a.first} sa kaliwa hanggang ${a.last} sa kanan. Pindutin ang isang lugar para makita ang mga pahina ng ulat.` : `One box per year, from ${a.first} on the left to ${a.last} on the right. Open a place to see the pages of the reports.`}</p>
+      <Drawer lang={lang} small label={fil ? 'Ano ang ibig sabihin ng mga letra?' : 'What do the letters mean?'}><div class="drawer__in"><Meanings lang={lang} /></div></Drawer>
+    </div>
+    <div class="drawers">
+      {area.places.map((p) => {
+        const years = readMarks(p.marks, a.years);
+        const last = years.at(-1)!;
+        return (
+          <Drawer lang={lang} id={placeId(p)} class="town-row">
+            <Fragment slot="label"><b class="town-row__name">{called(p)}</b> <span class="town-row__last">{last.year}: <T text={OPINION[last.state].word} lang={lang} /></span><Marks letters={years.map((y) => y.state)} /></Fragment>
+            <div class="drawer__in" data-pagefind-ignore>
+              <table class="table years">
+                <caption class="hidden">{fil ? `Opinyon ng COA sa ${called(p)}` : `COA's opinions on ${called(p)}`}</caption>
+                <thead class="hidden"><tr><th scope="col">{fil ? 'Taon' : 'Year'}</th><th scope="col">{fil ? 'Opinyon' : 'Opinion'}</th><th scope="col">{fil ? 'Pahina ng ulat' : 'Page of the report'}</th></tr></thead>
+                <tbody>{[...years].reverse().map((y) => (
+                  <tr>
+                    <th scope="row">{y.year}</th>
+                    <td><T text={OPINION[y.state].word} lang={lang} /></td>
+                    <td>{y.page !== null && <a href={`${report.get(y.year)}#page=${y.page}`} rel="noopener noreferrer">{fil ? 'pahina' : 'page'} {y.page}<span class="hidden"> {fil ? `ng ulat ng ${y.year}` : `of the ${y.year} report`}</span></a>}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </Drawer>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="part part--split" aria-labelledby="basahin">
+    <h2 id="basahin">{fil ? 'Bago mo ibahagi' : 'Before you share it'}</h2>
+    <ul class="prose">
+      <li>{fil ? 'Tungkol sa mga libro ang opinyon, hindi sa tao. Hindi ito hatol na may korapsyon, at hindi patunay ang Unmodified na wala.' : 'An opinion is about the books, not about a person. It is not a finding of corruption, and Unmodified does not prove there was none.'}</li>
+      <li>{fil ? 'Hiwalay ang audit ng bawat lugar. Hindi saklaw ng opinyon sa lalawigan ang mga lungsod at bayan.' : 'Each place is audited on its own. The opinion on a province does not cover its cities and towns.'}</li>
+      <li>{fil ? `Bubuksan ng link ang mismong pahina ng ulat ng COA, sa kopya ng BetterGov.PH. PDF ito na ${Math.floor(Math.min(...sizes))} hanggang ${Math.ceil(Math.max(...sizes))} MB.` : `A link opens the exact page of the COA report, in BetterGov.PH's copy. Each PDF is ${Math.floor(Math.min(...sizes))} to ${Math.ceil(Math.max(...sizes))} MB.`}</li>
+      <li>{fil ? <>Galing sa COA ang mga ulat. Hindi opisyal ang talahanayan ng BetterGov.PH na pinagtugmaan namin, bersiyon ng {formatDate(a.dataset.updatedOn, lang)}.</> : <>The reports are COA's. The BetterGov.PH table we matched them with is not official. Its version is {formatDate(a.dataset.updatedOn, lang)}.</>}</li>
+    </ul>
+    <a class="go" href={`${href('/bayan/', lang)}#pinagmulan`}>{fil ? 'Paano namin sinuri' : 'How we checked it'}<Icon name="next" /></a>
+  </section>
+
+  {near.length > 0 && <section class="part" aria-labelledby="malapit">
+    <h2 id="malapit">{fil ? 'Iba pa sa' : 'Also in'} {region.name}</h2>
+    <ul class="near">{near.map((x) => <li><a class="btn btn--quiet" href={href(`/bayan/${x.id}/`, lang)}>{x.name}<Icon name="next" /></a></li>)}</ul>
+  </section>}
+</Base>
+<script>
+  // The finder links to one place. Its drawer opens, so the answer is already there.
+  const open = () => { const place = document.getElementById(location.hash.slice(1)); if (place instanceof HTMLDetailsElement) place.open = true; };
+  addEventListener('hashchange', open);
+  open();
+</script>

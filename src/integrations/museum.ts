@@ -8,7 +8,9 @@ export function museum(): AstroIntegration {
   return {
     name: 'museum',
     hooks: {
-      'astro:config:setup': ({ command, logger }) => {
+      'astro:config:setup': ({ command, logger, injectRoute }) => {
+        // Files under /_astro/ may be kept by a phone for good, because their names change with their contents. The finder's list is one of them.
+        injectRoute({ pattern: '/_astro/[list].json', entrypoint: './src/data/places.json.ts', prerender: true });
         if (command !== 'build') return;
         const release = releaseMode();
         const issues = blocking(loadContent(), release, process.env['SITE_URL']);

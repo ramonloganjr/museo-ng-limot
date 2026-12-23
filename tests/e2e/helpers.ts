@@ -3,11 +3,13 @@ import { join, relative } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import sharp from 'sharp';
 
-/** Every address in the build. Shared year pages are one template, so three of them stand for all. */
+/** Provinces with many places, long names, empty years, or no province row stand for the other 80. The years are one template too. */
+const STAND_INS = ['/panahon/1950/', '/panahon/1998/', '/en/panahon/2026/', '/bayan/lanao-del-sur/', '/en/bayan/maguindanao-del-sur/', '/bayan/special-geographic-area/', '/en/bayan/metro-manila/'];
+/** Every address in the build, with a few pages for each template that is printed many times. */
 export const PAGES = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile() && e.name.endsWith('.html'))
   .map((e) => `/${relative('dist', join(e.parentPath, e.name)).replaceAll('\\', '/').replace(/index\.html$/, '')}`)
-  .filter((p) => !/\/panahon\/\d{4}\//.test(p) || ['/panahon/1950/', '/panahon/1998/', '/en/panahon/2026/'].includes(p))
+  .filter((p) => !/\/(panahon\/\d{4}|bayan\/[^/]+)\//.test(p) || STAND_INS.includes(p))
   .sort();
 export const ROOM = '/silid/pork-barrel/';
 

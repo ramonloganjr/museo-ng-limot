@@ -38,7 +38,7 @@ const room = (id: string) => exhibits.find((x) => x.id === id)!;
     <h2 id="dalhin">{fil ? 'Dalhin sa klase' : 'Bring it to class'}</h2>
     <div class="prose">
       <p>{fil ? `Nasa isang file ang lahat ng aralin at ang buong museo sa Filipino. Para ito sa laptop at projector. I-extract ang file, saka pindutin ang "BUKSAN-ITO".` : `One file holds every lesson and the whole museum in English. It is for a laptop and projector. Extract the file, then click "OPEN-THIS".`}</p>
-      <a class="btn" href={`/klase/museo-klase-${lang}.zip`} download><Icon name="save" />{fil ? `I-download (%PACK_KB% KB)` : `Download (%PACK_KB% KB)`}</a>
+      <a class="btn" href={`/klase/museo-klase-${lang}.zip`} download><Icon name="save" />{fil ? `I-download (%PACK_SIZE%)` : `Download (%PACK_SIZE%)`}</a>
       <p class="meta">{fil ? `Nilalaman hanggang ${formatDate(contentDate, lang)}. Hindi kusang nagbabago ang kopya. Kapag may itinama ang museo, mag-download ulit.` : `Content up to ${formatDate(contentDate, lang)}. The copy does not update itself. When the museum corrects something, download it again.`}</p>
       <p>{fil ? 'Sa phone, mas madaling i-save ang mismong silid. Nasa itaas ng bawat silid ang button.' : 'On a phone, it is easier to save the room itself. The button is at the top of each room.'}</p>
       <div class="remark"><Icon name="info" /><p><strong>{fil ? 'Hindi pa ito naitutugma sa opisyal na kurikulum.' : 'These lessons are not yet matched to the official curriculum.'}</strong> {fil ? 'Kailangan pa ng gurong magsusuri nito.' : 'A teacher still has to do that.'}</p></div>

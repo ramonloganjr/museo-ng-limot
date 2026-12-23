@@ -1,0 +1,84 @@
+---
+/**
+ * Real public records, not a room of samples: what the Commission on Audit said about the books of every province, city, and town.
+ * The finder needs a script. The list of provinces under it does not, and leads to the same pages.
+ */
+import '../../../styles/find.css';
+import '../../../styles/bayan.css';
+import FiveMinutes from '../../../components/FiveMinutes.astro';
+import Icon from '../../../components/Icon.astro';
+import Meanings from '../../../components/bayan/Meanings.astro';
+import Origin from '../../../components/bayan/Origin.astro';
+import Shares from '../../../components/bayan/Shares.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { BOOKS } from '../../../data/audit-standard.ts';
+import { audits } from '../../../data/site.ts';
+import { formatNumber } from '../../../i18n/format.ts';
+import { href, langPaths, type Lang } from '../../../i18n/text.ts';
+import Base from '../../../layouts/Base.astro';
+export const getStaticPaths = () => (audits ? langPaths() : []);
+const { lang } = Astro.props as { lang: Lang };
+const fil = lang === 'fil';
+const a = audits!;
+const [then, now] = [a.tallies[0]!, a.tallies.at(-1)!];
+const said = (t: typeof now) => (fil ? `${formatNumber(t.n.unmodified)} sa ${formatNumber(t.all)} lugar` : `${formatNumber(t.n.unmodified)} of ${formatNumber(t.all)} places`);
+const title = fil ? 'Kumusta ang audit ng bayan mo?' : 'How did your town\'s audit go?';
+const lede = `${BOOKS.every[lang]} ${fil ? `Hanapin ang sa inyo, ${a.first} hanggang ${a.last}.` : `Find yours, ${a.first} to ${a.last}.`}`;
+---
+<Base lang={lang} path="/bayan/" tab="room" card="bayan" real title={title} description={lede}>
+  <PageHead lang={lang} title={title} lede={lede} />
+
+  <section class="finder" data-online data-lang={lang} data-places={a.list.url}
+    data-busy={fil ? 'Kinukuha ang listahan…' : 'Getting the list…'}
+    data-none={fil ? 'Walang lugar na tumugma sa "%q". Subukan ang mas maikling salita, o pumili ng lalawigan sa ibaba.' : 'No place matches "%q". Try a shorter word, or pick a province below.'}
+    data-one={fil ? '1 lugar ang tumugma sa "%q".' : '1 place matches "%q".'}
+    data-some={fil ? '%n lugar ang tumugma sa "%q".' : '%n places match "%q".'}
+    data-more={fil ? 'Ipakita ang %n pa' : 'Show %n more'}
+    data-province={fil ? 'Lalawigan' : 'Province'}
+    data-failed={fil ? 'Hindi makuha ang listahan. Nasa ibaba pa rin ang bawat lalawigan.' : 'The list could not load. Every province is still below.'}>
+    <form action="#lalawigan">
+      <label class="strong" for="bayan">{fil ? 'Lalawigan, lungsod, o bayan' : 'Province, city, or town'}</label>
+      <div class="find__box"><Icon name="search" /><input class="field" id="bayan" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" aria-describedby="bayan-tulong" /><button class="btn" type="submit">{fil ? 'Hanapin' : 'Find'}</button></div>
+      <p class="promise" id="bayan-tulong"><Icon name="private" class="icon--s" /><span>{fil ? 'Puwedeng isama ang lalawigan, tulad ng "San Fernando Cebu". Hindi ipinapadala ang isinusulat mo.' : 'You can add the province, as in "San Fernando Cebu". What you type is not sent anywhere.'}</span></p>
+      <p class="meta" role="status"></p>
+      <button class="btn btn--quiet" type="button" data-again hidden><Icon name="again" />{fil ? 'Subukan ulit' : 'Try again'}</button>
+      <ul class="group finder__hits" hidden></ul>
+      <button class="btn btn--quiet" type="button" data-more-button hidden></button>
+    </form>
+    <template><li><a class="row"><span class="row__in"><span class="row__name"></span><span class="row__more"></span></span><span class="marks" aria-hidden="true"></span><Icon name="next" /></a></li></template>
+  </section>
+
+  <section class="part part--split" aria-labelledby="salita">
+    <h2 id="salita">{fil ? 'Ano ang ibig sabihin ng opinyon?' : 'What does an opinion mean?'}</h2>
+    <p>{fil ? 'Bawat taon, isang opinyon ang ibinibigay ng auditor sa mga libro ng bawat lugar. Isang letra ang katumbas nito rito.' : 'Each year the auditor gives one opinion on the books of each place. Here, every opinion has one letter.'}</p>
+    <Meanings lang={lang} />
+    <div class="remark"><Icon name="info" /><p><strong>{BOOKS.about[lang]}</strong> {BOOKS.proves[lang]} {fil ? 'At hindi "pasado" ang ibig sabihin ng Qualified: may bahaging hindi tinanggap ng auditor.' : 'Qualified does not mean "passed": there is a part the auditor did not accept.'}</p></div>
+  </section>
+
+  <section class="part part--split" aria-labelledby="taon">
+    <h2 id="taon">{fil ? 'Ilan ang Unmodified bawat taon?' : 'How many were Unmodified each year?'}</h2>
+    <p>{fil ? `Noong ${then.year}, ${said(then)}. Noong ${now.year}, ${said(now)}.` : `In ${then.year}, ${said(then)}. In ${now.year}, ${said(now)}.`}</p>
+    <Shares lang={lang} audits={a} />
+  </section>
+
+  <section class="part" aria-labelledby="lalawigan">
+    <h2 id="lalawigan">{fil ? 'Pumili ng lalawigan' : 'Pick a province'}</h2>
+    <p class="meta">{fil ? 'Nakalista ang bawat lungsod sa lalawigang nakapaligid dito.' : 'Each city is listed with the province around it.'}</p>
+    <div class="toc regions">
+      {a.regions.map((r) => (
+        <section>
+          <h3>{r.name}</h3>
+          <ul class="group">{a.areas.filter((x) => x.region === r.id).map((x) => <li><a class="row" href={href(`/bayan/${x.id}/`, lang)}><span class="row__in row__name">{x.name}</span><span class="row__more nums">{x.places.length} {fil ? 'lugar' : 'places'}</span></a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="pinagmulan">
+    <h2 id="pinagmulan">{fil ? 'Saan galing ito?' : 'Where is this from?'}</h2>
+    <Origin lang={lang} audits={a} />
+  </section>
+
+  <FiveMinutes id="philgeps-bukas" lang={lang} />
+</Base>
+<script>import '../../../scripts/finder.ts';</script>

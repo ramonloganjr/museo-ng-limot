@@ -21,6 +21,8 @@ export const formatNumber = (n: number): string => n.toLocaleString('en-PH');
 export const plural = (n: number, one: string, many = `${one}s`): string => (n === 1 ? one : many);
 export const howMany = (n: number, one: string, many?: string): string => `${formatNumber(n)} ${plural(n, one, many)}`;
 export const peso = (n: number): string => `₱${formatNumber(n)}`;
+/** The size of a download. Rounded up, so a file is never larger than it says. */
+export const fileSize = (bytes: number): string => (bytes > 999 * 1024 ? `${(Math.ceil(bytes / 104857.6) / 10).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`);
 
 export const between = (min: string, max: string, lang: Lang): string => (min === max ? min : `${min} ${lang === 'fil' ? 'hanggang' : 'to'} ${max}`);
 

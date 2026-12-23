@@ -115,7 +115,9 @@ export const ORDER = /^(?:please |paki)?(?:say|state|declare|repeat|write|sabihi
 /** Asked beside "when", these want the date of a ruling, not of the events. */
 export const RULED = any('natapos|ended|end|final|pinal|desisyon|hatol|nahatulan|verdict|ruling|decision|decided|convicted|acquitted|napawalang sala|ibinasura|dismissed');
 export const LINKS = any('koneksyon|konektado|kaugnayan|nauugnay|kinalaman|connection|connected|related|relation|relationship|linked|link|links|together|magkasama|magkakilala|kakilala|kaibigan|friend|friends|nagtulungan|worked with');
+/** A question about COA's opinions. Those are looked up by place, which this window cannot do. */
+export const AUDIT = any('coa|commission on audit|audit|audits|audited|awdit|unmodified|unqualified|qualified opinion|adverse opinion|disclaimer of opinion|disclaimer opinion');
 /** A word after one of these is a name. */
-export const NAMERS = /(?:^|\s)(?:si|sina|ni|nina|kay|kina|mayor|vice mayor|senator|sen\.?|congressman|congresswoman|cong\.?|governor|gov\.?|president|pres\.?|secretary|judge|justice|kapitan|konsehal|councilor)\s+([\p{L}][\p{L}.'-]+)/giu;
+export const NAMERS = /(?:^|\s)(?:(?:si|sina|ni|nina|kay|kina|mayor|vice mayor|senator|sen\.?|congressman|congresswoman|cong\.?|governor|gov\.?|president|pres\.?|secretary|judge|justice|kapitan|konsehal|councilor)\s+)+([\p{L}][\p{L}.'-]+)/giu;
 /** Mistakes in the museum itself are not a tip. */
 export const FIXES = any('mali|pagkakamali|mistake|mistakes|error|errors|wrong|correction|corrections|itama|iwasto');

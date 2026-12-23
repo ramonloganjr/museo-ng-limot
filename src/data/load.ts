@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import { recordHash, sha256 } from './hash.ts';
-import { CaseFile, Channel, Correction, Cpi, Lesson, Lobby, Museum, Palusot, Review, Room, Story, Tanong, Trick, UnitCosts, Voice } from './schema.ts';
+import { Audits, CaseFile, Channel, Correction, Cpi, Lesson, Lobby, Museum, Palusot, Review, Room, Story, Tanong, Trick, UnitCosts, Voice } from './schema.ts';
 
 export type Unit = { key: string; file: string; isSample: boolean; status: 'draft' | 'published'; hash: string };
 
@@ -22,6 +22,7 @@ export type Content = {
   corrections: Correction[];
   reviews: Review[];
   cpi: Cpi;
+  audits: Audits;
   museum: Museum;
   /** Everything that needs two approvals before it can be released. */
   units: Unit[];
@@ -74,6 +75,7 @@ export function loadContent(root = contentRoot()): Content {
   const corrections = read(z.array(Correction), join(root, 'corrections.json'));
   const museum = read(Museum, join(root, 'museum.json'));
   const cpi = read(Cpi, join(root, 'reference', 'cpi.json'));
+  const audits = read(Audits, join(root, 'reference', 'audits.json'));
   const real = { isSample: false, status: 'published' } as const;
   return {
     files: cases.map((c) => c.data),
@@ -91,6 +93,7 @@ export function loadContent(root = contentRoot()): Content {
     reviews: readFolder(z.array(Review), join(root, 'reviews')).flatMap((r) => r.data),
     museum,
     cpi,
+    audits,
     units: [
       ...cases.map((c) => unit(`case:${c.data.case.id}`, c.file, c.data, c.data.case)),
       ...rooms.map((r) => unit(`room:${r.data.id}`, r.file, r.data, r.data)),
@@ -108,6 +111,7 @@ export function loadContent(root = contentRoot()): Content {
       unit('corrections', join(root, 'corrections.json'), corrections, { ...real, isSample: corrections.some((c) => c.isSample) }),
       unit('museum', join(root, 'museum.json'), museum, real),
       unit('cpi', join(root, 'reference', 'cpi.json'), cpi, real),
+      unit('audits', join(root, 'reference', 'audits.json'), audits, { ...real, status: audits.status }),
       ...memos().map(([name, text]) => unit(`memo:${name}`, join(METHOD, '{fil,en}', `${name}.mdx`), text, real)),
     ],
   };

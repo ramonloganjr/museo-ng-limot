@@ -14,7 +14,7 @@ import SaveRoom from '../../components/SaveRoom.astro';
 import T from '../../components/T.astro';
 import { SAY } from '../../ask/say.ts';
 import { DECLINES } from '../../data/schema.ts';
-import { ask } from '../../data/site.ts';
+import { ask, audits } from '../../data/site.ts';
 import { formatNumber } from '../../i18n/format.ts';
 import { href, langPaths, type Lang } from '../../i18n/text.ts';
 import Base from '../../layouts/Base.astro';
@@ -26,7 +26,8 @@ const groups = [...new Set(cards.map((c) => c.group))].map((name, i) => ({ name,
 const drawerOf = (id: string) => groups.find((g) => g.cards.some((c) => c.entry.id === id || c.lines.some((l) => l.part?.id === id)))?.id;
 // An example leads to its drawer, or to the refusal it gets. With the script, it goes through the window like any other question.
 const tries = ask!.questions.filter((q) => q.show === lang).flatMap((q) => { const to = 'decline' in q ? `hindi-${q.decline}` : drawerOf(q.from[0]!); return to ? [{ q: q.q, to }] : []; });
-const refusals = DECLINES.filter((d) => d !== 'empty');
+const declines = DECLINES.filter((d) => d !== 'audits' || audits);
+const refusals = declines.filter((d) => d !== 'empty');
 const link = (path: string) => (path.startsWith('#') ? path : href(path, lang));
 ---
 <Base lang={lang} path="/tanong/" tab="room" card="tanong"
@@ -71,7 +72,7 @@ const link = (path: string) => (path.startsWith('#') ? path : href(path, lang));
     <p>{fil ? 'Kung walang lumabas na sagot sa itaas, buksan ang mga drawer na ito. Ito rin ang mga sagot na lalabas doon.' : 'If no answer came out above, open these drawers. They hold the same answers.'}</p>
     <div class="drawers">{groups.map((g) => <Drawer lang={lang} id={g.id} label={`${g.name} (${g.cards.length})`}><div class="answers">{g.cards.map((c) => <AskCard card={c} lang={lang} />)}</div></Drawer>)}</div>
   </section>
-  <template id="hindi">{DECLINES.map((d) => <div data-decline={d}><h3><T text={SAY[d].head} lang={lang} /></h3><p><T text={SAY[d].why} lang={lang} /></p>{SAY[d].go && <a class="go" href={link(SAY[d].go.path)}><T text={SAY[d].go.text} lang={lang} /><Icon name="next" class="icon--next" /></a>}</div>)}</template>
+  <template id="hindi">{declines.map((d) => <div data-decline={d}><h3><T text={SAY[d].head} lang={lang} /></h3><p><T text={SAY[d].why} lang={lang} /></p>{SAY[d].go && <a class="go" href={link(SAY[d].go.path)}><T text={SAY[d].go.text} lang={lang} /><Icon name="next" class="icon--next" /></a>}</div>)}</template>
   <FiveMinutes id="ombudsman-info" lang={lang} />
 </Base>
 <script>import '../../scripts/ask.ts';</script>

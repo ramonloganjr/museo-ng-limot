@@ -15,7 +15,7 @@ const stop = (page: Page) => page.evaluate(() => {
   return { covered: (r.height < innerHeight / 2 ? [r.top + 2, middle, r.bottom - 2] : [middle]).some(under), id: all.indexOf(e), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, shown: r.bottom > 0 && r.top < innerHeight && r.width > 0, name: `${e.tagName} ${e.textContent?.trim().slice(0, 24)}` };
 });
 
-for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/metodo/privacy/', '/hanap/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/']) {
+for (const path of ['/', ROOM, '/panahon/', '/orasan/', '/kaso/binhing-hindi-dumating/', '/paraan/', '/silid/', '/nasaan-na-sila/', '/paraan/ghost-project/', '/silid/magkano-dapat/', '/silid/hindi-naitayo/', '/silid/ikaw-ang-engineer/', '/metodo/privacy/', '/hanap/', '/silid/limot-wrapped/', '/silid/palusot-bingo/', '/silid/boses-ng-baha/', '/silid/bulwagan-ng-tapang/', '/klase/', '/tanong/', '/bayan/', '/bayan/special-geographic-area/']) {
   test(`${path} can be walked with Tab alone, in order, with a visible mark`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');

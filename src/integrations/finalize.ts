@@ -15,7 +15,7 @@ import { GLYPHS } from '../../scripts/glyphs.ts';
 import { releaseMode } from '../data/gate.ts';
 import { loadContent } from '../data/load.ts';
 import { ask, exam } from '../data/site.ts';
-import { formatDate } from '../i18n/format.ts';
+import { fileSize, formatDate } from '../i18n/format.ts';
 import { plain, type Lang } from '../i18n/text.ts';
 import { STATUS } from '../i18n/ui.ts';
 import { packEntries, zip } from './pack.ts';
@@ -75,7 +75,7 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
     const date = page.html.match(/name="museo:content-date" content="([\d-]+)"/)![1]!;
     const pack = zip(packEntries(dist, pages, lang, formatDate(date, lang)), date);
     writeFileSync(join(dist, 'klase', `museo-klase-${lang}.zip`), pack);
-    page.html = page.html.replaceAll('%PACK_KB%', String(Math.ceil(pack.length / 1024)));
+    page.html = page.html.replaceAll('%PACK_SIZE%', fileSize(pack.length));
     writeFileSync(page.file, page.html);
   }
 
@@ -100,6 +100,7 @@ export async function finalize(url: URL, logger: AstroIntegrationLogger): Promis
     if (odd.length) problems.push(`${p.path}: prints ${odd.map((c) => `"${c}"`).join(', ')}, which the fonts do not have. Add it to scripts/glyphs.ts and run npm run fonts`);
 
     const labelled = p.html.includes('class="sample"');
+    if (labelled && p.html.includes('class="real"')) problems.push(`${p.path}: says its records are both real and samples`);
     if (release === 'production' && /SAMPLE DATA/.test(p.html)) problems.push(`${p.path}: a production page mentions SAMPLE DATA`);
     if (sample && !labelled && /\/kaso\/|class="docket"|class="life/.test(p.html.replace(/<footer[\s\S]*/, '').replace(/<nav[\s\S]*?<\/nav>/, '')) && !p.path.endsWith('/hanap/')) problems.push(`${p.path}: shows sample records without the SAMPLE DATA label`);
     if (release === 'preview' && !p.html.includes('noindex')) problems.push(`${p.path}: a preview page can be indexed`);

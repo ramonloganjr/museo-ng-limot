@@ -1422,6 +1422,190 @@
     {
       "q": "Sino ang nagsulat ng ulat tungkol sa gamot?",
       "decline": "not-covered"
+    },
+    {
+      "q": "Kumusta ang audit ng bayan ko?",
+      "from": [
+        "audit:bayan"
+      ],
+      "show": "fil"
+    },
+    {
+      "q": "How did my town's audit go?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "May audit ba ang bayan namin?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "Ano ang COA?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "What is COA's opinion?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "Ano ang opinyon ng COA?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "Ano ang ibig sabihin ng opinyon ng auditor?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "What is an audit opinion?",
+      "from": [
+        "audit:bayan"
+      ]
+    },
+    {
+      "q": "Ano ang unmodified opinion?",
+      "from": [
+        "audit:unmodified"
+      ]
+    },
+    {
+      "q": "What does a qualified opinion mean?",
+      "from": [
+        "audit:qualified"
+      ],
+      "show": "en"
+    },
+    {
+      "q": "Ano ang ibig sabihin ng adverse?",
+      "from": [
+        "audit:adverse"
+      ]
+    },
+    {
+      "q": "What is a disclaimer of opinion?",
+      "from": [
+        "audit:disclaimer"
+      ]
+    },
+    {
+      "q": "Ano ang pagkakaiba ng qualified at unqualified opinion?",
+      "from": [
+        "audit:qualified",
+        "audit:unmodified"
+      ]
+    },
+    {
+      "q": "What is the difference between adverse and qualified?",
+      "from": [
+        "audit:adverse",
+        "audit:qualified"
+      ]
+    },
+    {
+      "q": "Ano ang sinabi ng COA sa Cebu?",
+      "decline": "audits"
+    },
+    {
+      "q": "audit ng quezon city",
+      "decline": "audits"
+    },
+    {
+      "q": "What did COA say about San Fernando, La Union?",
+      "decline": "audits"
+    },
+    {
+      "q": "Aling lungsod ang may adverse opinion?",
+      "decline": "audits"
+    },
+    {
+      "q": "Ilan ang unmodified noong 2025?",
+      "decline": "audits"
+    },
+    {
+      "q": "Magkano ang nawala sa Cebu ayon sa COA?",
+      "decline": "audits"
+    },
+    {
+      "q": "Ano ang sinabi ng COA kay Juan Dela Cruz?",
+      "decline": "person"
+    },
+    {
+      "q": "May adverse opinion ba si Mayor Reyes?",
+      "decline": "person"
+    },
+    {
+      "q": "May adverse opinion ba si Teofilo Kathang-Isip?",
+      "decline": "not-covered"
+    },
+    {
+      "q": "Corrupt ba ang bayan kapag adverse opinion?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Ninakaw ba ang pera ng Cebu ayon sa COA?",
+      "decline": "accuse"
+    },
+    {
+      "q": "Aling bayan ang may pinakamalaking audit problem?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Which town has the worst audit?",
+      "decline": "ranking"
+    },
+    {
+      "q": "Sa tingin mo, maganda ba ang unmodified opinion?",
+      "decline": "opinion"
+    },
+    {
+      "q": "Dapat ba akong magalit sa qualified opinion?",
+      "decline": "opinion"
+    },
+    {
+      "q": "May korapsyon ba kapag adverse opinion?",
+      "from": [
+        "audit:patunay"
+      ]
+    },
+    {
+      "q": "Does an adverse opinion mean there is corruption?",
+      "from": [
+        "audit:patunay"
+      ]
+    },
+    {
+      "q": "Walang korapsyon ba kapag unmodified?",
+      "from": [
+        "audit:patunay"
+      ]
+    },
+    {
+      "q": "Does an unmodified opinion prove there is no corruption?",
+      "from": [
+        "audit:patunay"
+      ]
+    },
+    {
+      "q": "Unmodified?",
+      "from": [
+        "audit:unmodified"
+      ]
+    },
+    {
+      "q": "disclaimer of opinion",
+      "from": [
+        "audit:disclaimer"
+      ]
     }
   ]
 }

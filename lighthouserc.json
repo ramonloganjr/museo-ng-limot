@@ -17,7 +17,9 @@
         "http://127.0.0.1:4331/silid/boses-ng-baha/",
         "http://127.0.0.1:4331/silid/bulwagan-ng-tapang/",
         "http://127.0.0.1:4331/klase/",
-        "http://127.0.0.1:4331/tanong/"
+        "http://127.0.0.1:4331/tanong/",
+        "http://127.0.0.1:4331/bayan/",
+        "http://127.0.0.1:4331/bayan/cebu/"
       ],
       "numberOfRuns": 3,
       "settings": {

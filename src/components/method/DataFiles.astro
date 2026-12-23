@@ -1,21 +1,42 @@
 ---
-import { gzipSync } from 'node:zlib';
-import { dataFiles } from '../../data/dataset.ts';
-import { anySample, content, today } from '../../data/site.ts';
-import { formatDate } from '../../i18n/format.ts';
-import type { Lang } from '../../i18n/text.ts';
+import { auditFile, dataFiles } from '../../data/dataset.ts';
+import { anySample, audits, content, today } from '../../data/site.ts';
+import { fileSize, formatDate, formatNumber } from '../../i18n/format.ts';
+import { href, type Lang } from '../../i18n/text.ts';
+import Drawer from '../Drawer.astro';
 import Icon from '../Icon.astro';
 import T from '../T.astro';
 const lang: Lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fil';
 const fil = lang === 'fil';
 const files = dataFiles(content, today);
-const kb = (s: string) => `${Math.max(1, Math.round(gzipSync(s).length / 1024))} KB`;
+/** The size as it lands on the phone. Hosts do not always compress a CSV on its way. */
+const size = (s: string) => fileSize(Buffer.byteLength(s));
 const { version, changes, license } = content.museum.dataset;
+const real = auditFile(content);
+const head = [fil ? 'Laman' : 'Contents', fil ? 'Uri' : 'Type', fil ? 'Laki' : 'Size'];
 ---
+<h2 id="kaso">{fil ? 'Mga kaso sa museo' : 'Cases in the museum'}</h2>
+{anySample && <p><strong>{fil ? 'Nakasulat ang SAMPLE sa pangalan ng bawat file sa hanay na ito, dahil kathang-isip pa ang mga kaso.' : 'Every file name in this set says SAMPLE, because the cases are still fictional.'}</strong></p>}
+<p>{fil ? 'Magkakapareho ang ID sa mga file na ito, kaya puwede silang pagdugtungin.' : 'The IDs match across these files, so you can join them.'}</p>
 <p class="meta">{fil ? 'Bersiyon' : 'Version'} {version}, {formatDate(today, lang)}. <T text={changes} lang={lang} /></p>
-{anySample && <p><strong>{fil ? 'Nakasulat ang SAMPLE sa pangalan ng bawat file, dahil kathang-isip pa ang laman.' : 'Every file name says SAMPLE, because the contents are still fictional.'}</strong></p>}
 <p>{license ? `${fil ? 'Lisensiya' : 'Licence'}: ${license}.` : fil ? 'Wala pang napiling lisensiya ang datos na ito.' : 'No licence has been chosen for this data yet.'}</p>
 <table class="table files">
-  <thead><tr><th scope="col">{fil ? 'Laman' : 'Contents'}</th><th scope="col">{fil ? 'Uri' : 'Type'}</th><th scope="col">{fil ? 'Laki' : 'Size'}</th></tr></thead>
-  <tbody>{files.map((f) => <tr><th scope="row"><a href={`/datos/${f.file}`} download><Icon name="save" class="icon--s" />{f.label[lang]}</a></th><td>{f.file.split('.').at(-1)!.toUpperCase()}</td><td>{kb(f.body)}</td></tr>)}</tbody>
+  <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>{files.map((f) => <tr><th scope="row"><a href={`/datos/${f.file}`} download><Icon name="save" class="icon--s" />{f.label[lang]}</a></th><td>{f.file.split('.').at(-1)!.toUpperCase()}</td><td>{size(f.body)}</td></tr>)}</tbody>
 </table>
+{real && audits && <Fragment>
+  <h2 id="audit">{fil ? 'Mga opinyon ng COA' : 'COA audit opinions'}</h2>
+  <p>{fil ? `Totoong rekord ang file na ito: ang opinyon ng COA sa mga libro ng ${formatNumber(audits.count)} lalawigan, lungsod, at bayan, ${audits.first} hanggang ${audits.last}. May pahina ng ulat ang bawat hilera.` : `This file holds real records: COA's opinions on the books of ${formatNumber(audits.count)} provinces, cities, and towns, ${audits.first} to ${audits.last}. Every row has its page in the report.`} <a href={`${href('/bayan/', lang)}#pinagmulan`}>{fil ? 'Saan ito galing at paano sinuri' : 'Where it is from and how it was checked'}</a></p>
+  <p>{fil ? 'Tungkol lang sa mga libro ang opinyon. Hindi nito sinasabing may korapsyon, o na wala.' : 'An opinion is only about the books. It does not say that there was corruption, or that there was none.'}</p>
+  <table class="table files">
+    <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody><tr><th scope="row"><a href={`/datos/${real.file}`} download><Icon name="save" class="icon--s" />{real.label[lang]}</a></th><td>CSV</td><td>{size(real.body)}</td></tr></tbody>
+  </table>
+  <p class="meta">{fil ? 'Lisensiya ng pinagkunang talahanayan' : 'Licence of the table it is based on'}: <a href={audits.dataset.licenseUrl} rel="noopener noreferrer" lang="en">{audits.dataset.license}</a>.</p>
+  <Drawer lang={lang} label={fil ? `SHA-256 ng ${audits.files.length} ulat na binasa` : `SHA-256 of the ${audits.files.length} reports we read`}>
+    <div class="drawer__in">
+      <p>{fil ? 'Tatak ito ng bawat PDF. Kapag iba na ang lumabas sa kopya mo, hindi na iyon ang file na binasa namin.' : 'This is the fingerprint of each PDF. If your copy gives another one, it is not the file we read.'}</p>
+      <ul class="prints">{audits.files.map((f) => <li><a href={f.url} rel="noopener noreferrer">{f.year}</a> <code>{f.sha256}</code></li>)}</ul>
+    </div>
+  </Drawer>
+</Fragment>}

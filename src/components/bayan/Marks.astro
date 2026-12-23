@@ -1,0 +1,8 @@
+---
+/** One small tile per year, oldest first. It repeats what the words beside it say, so a screen reader and the search index skip it. */
+import type { AuditState } from '../../data/audits.ts';
+import { OPINION } from '../../i18n/audits.ts';
+interface Props { letters: AuditState[] }
+const { letters } = Astro.props;
+---
+<span class="marks" aria-hidden="true" data-pagefind-ignore>{letters.map((s) => <i class={s}>{OPINION[s].mark}</i>)}</span>

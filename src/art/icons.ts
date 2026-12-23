@@ -5,7 +5,7 @@
  */
 import {
   Archive, ArrowRight, ArrowUpFromLine, ArrowUpRight, AudioLines, Award, BookOpen, CalendarDays, CalendarFold, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, ClipboardCheck, Clock, Coins,
-  Calculator, Database, Download, DraftingCompass, Eraser, FileText, FileX, FolderX, ListChecks, GraduationCap, Grid3x3, HardHat, Hourglass, Info, Landmark, Lightbulb, Link2, Lock, Mail, MessageCircleQuestionMark,
+  Calculator, Database, Download, DraftingCompass, Eraser, FileCheck, FileText, FileX, FolderX, ListChecks, GraduationCap, Grid3x3, HardHat, Hourglass, Info, Landmark, Lightbulb, Link2, Lock, Mail, MapPinned, MessageCircleQuestionMark,
   MessageSquareReply, Moon, PencilLine,
   MessageSquareText, Play, Printer, ReceiptText, RotateCcw, Scale, Search, Share2, ShieldCheck, Shuffle, Sun, SunMoon, TriangleAlert, UsersRound, VenetianMask, WifiOff,
   type IconNode,
@@ -16,7 +16,7 @@ export const ICONS = {
   room: Landmark, life: CalendarDays, clock: Clock, tricks: VenetianMask, method: ClipboardCheck, search: Search,
   // Rooms, by the id each one has in src/data/site.ts.
   'pork-barrel': Coins, 'hindi-naitayo': DraftingCompass, magkano: ReceiptText, engineer: HardHat, nasaan: UsersRound, panahon: CalendarDays, orasan: Clock,
-  boses: AudioLines, tapang: Award, wrapped: CalendarFold, bingo: Grid3x3, klase: GraduationCap, tanong: MessageCircleQuestionMark,
+  boses: AudioLines, tapang: Award, wrapped: CalendarFold, bingo: Grid3x3, klase: GraduationCap, tanong: MessageCircleQuestionMark, bayan: MapPinned,
   // Method memos, by the name each one has in its address.
   pagpili: ListChecks, halaga: Calculator, pagwawasto: PencilLine, sagot: MessageSquareReply, datos: Database, privacy: ShieldCheck,
   // Legal statuses. Five different outlines, always beside the word.
@@ -26,7 +26,7 @@ export const ICONS = {
   auto: SunMoon, light: Sun, dark: Moon,
   // Actions and signs.
   open: ChevronDown, back: ChevronLeft, next: ChevronRight, forward: ArrowRight, out: ArrowUpRight, save: Download, print: Printer, share: Share2, again: RotateCcw, play: Play, shuffle: Shuffle, erase: Eraser,
-  document: FileText, book: BookOpen, archive: Archive, link: Link2, mail: Mail, plain: Lightbulb, info: Info, warning: TriangleAlert, offline: WifiOff, missing: FolderX, right: Check, private: ShieldCheck,
+  document: FileText, record: FileCheck, book: BookOpen, archive: Archive, link: Link2, mail: Mail, plain: Lightbulb, info: Info, warning: TriangleAlert, offline: WifiOff, missing: FolderX, right: Check, private: ShieldCheck,
 } satisfies Record<string, IconNode>;
 export type IconName = keyof typeof ICONS;
 export const isIcon = (name: string): name is IconName => name in ICONS;

@@ -9,10 +9,10 @@ test.use({ serviceWorkers: 'allow' });
 let dir = '';
 let site: { url: string; close?: () => Promise<void> };
 test.beforeEach(({ baseURL }) => { site = { url: baseURL! }; });
-/** Its own copy of the site, for a test that publishes a correction. Copying is slow, so the other tests read the shared one. */
+/** Its own copy of the site, for a test that publishes a correction. Copying is slow, so the other tests read the shared one, and pages that no correction here touches stay behind. */
 const ownCopy = async () => {
   dir = mkdtempSync(join(tmpdir(), 'museo-offline-'));
-  cpSync('dist', dir, { recursive: true, filter: (f) => !/[\\/](cards|pagefind)[\\/]/.test(f) });
+  cpSync('dist', dir, { recursive: true, filter: (f) => !/[\\/](cards|pagefind|bayan|panahon|datos)([\\/]|$)/.test(f) });
   site = await serve(dir);
 };
 test.afterEach(async () => { await site.close?.(); if (dir) rmSync(dir, { recursive: true, force: true }); dir = ''; });
@@ -97,6 +97,22 @@ test('Tanong sa Museo answers with no signal at all', async ({ page, context }) 
   await page.locator('#tanong').fill('Ano ang ghost project?');
   await page.keyboard.press('Enter');
   await expect(page.locator('#sagot h2')).toHaveText('Ghost project');
+});
+
+test('the town finder works with no signal once it was used, and leads to the pages that were opened', async ({ page, context }) => {
+  await page.goto(`${site.url}/bayan/siquijor/`);
+  await ready(page);
+  await page.goto(`${site.url}/bayan/`);
+  await page.locator('#bayan').fill('Larena');
+  await expect(page.locator('.finder__hits a')).toHaveCount(1);
+  await ready(page);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#bayan').fill('lazi');
+  await page.locator('.finder__hits a').click();
+  await expect(page.locator('#lazi')).toHaveAttribute('open', '');
+  await page.goto(`${site.url}/bayan/abra/`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wala pa sa phone mo ang pahinang ito');
 });
 
 test('a page opened before works offline, and a new one says it is missing', async ({ page, context }) => {

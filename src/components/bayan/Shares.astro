@@ -1,0 +1,44 @@
+---
+/** How the opinions split, year by year. The table is the chart: one thin bar per year, with its figure beside it. */
+import { AUDIT_OPINIONS, type AuditOpinion } from '../../data/audits.ts';
+import type { audits as published } from '../../data/site.ts';
+import { OPINION } from '../../i18n/audits.ts';
+import { formatNumber } from '../../i18n/format.ts';
+import type { Lang } from '../../i18n/text.ts';
+import Drawer from '../Drawer.astro';
+import T from '../T.astro';
+interface Props { lang: Lang; audits: NonNullable<typeof published> }
+const { lang, audits } = Astro.props;
+const fil = lang === 'fil';
+const kinds = Object.keys(AUDIT_OPINIONS) as AuditOpinion[];
+const pc = (n: number, all: number) => `${((n / all) * 100).toFixed(3)}%`;
+---
+<div class="shares">
+  <p class="shares__key" aria-hidden="true"><span><i class="unmodified"></i>Unmodified</span><span><i class="qualified"></i>Qualified</span><span><i class="rest"></i>{fil ? 'Iba pa' : 'All others'}</span></p>
+  <table class="table">
+    <caption class="hidden">{fil ? 'Bahagi ng mga lugar na Unmodified ang opinyon, bawat taon' : 'Share of places with an Unmodified opinion, by year'}</caption>
+    <thead class="hidden"><tr><th scope="col">{fil ? 'Taon' : 'Year'}</th><td></td><th scope="col">Unmodified</th></tr></thead>
+    <tbody>{audits.tallies.map(({ year, all, n }) => (
+      <tr>
+        <th scope="row">{year}</th>
+        <td aria-hidden="true"><svg width="100%" height="10">
+          <rect class="unmodified" width={pc(n.unmodified, all)} height="10" />
+          <rect class="qualified" x={pc(n.unmodified, all)} width={pc(n.qualified, all)} height="10" />
+          <rect class="rest" x={pc(n.unmodified + n.qualified, all)} width={pc(all - n.unmodified - n.qualified, all)} height="10" />
+          <rect class="gap" x={pc(n.unmodified, all)} width="2" height="10" /><rect class="gap" x={pc(n.unmodified + n.qualified, all)} width="2" height="10" />
+        </svg></td>
+        <td>{Math.round((n.unmodified / all) * 100)}%</td>
+      </tr>
+    ))}</tbody>
+  </table>
+</div>
+<Drawer lang={lang} label={fil ? 'Lahat ng bilang' : 'All the numbers'}>
+  <div class="drawer__in">
+    <table class="table counts">
+      <caption class="hidden">{fil ? 'Bilang ng lugar sa bawat opinyon, bawat taon' : 'Number of places with each opinion, by year'}</caption>
+      <thead><tr><th scope="col">{fil ? 'Taon' : 'Year'}</th>{kinds.map((k) => <th scope="col"><span class="counts__word"><T text={OPINION[k].word} lang={lang} /></span><span class="marks" aria-hidden="true"><i class={k}>{OPINION[k].mark}</i></span></th>)}<th scope="col">{fil ? 'Lahat' : 'All'}</th></tr></thead>
+      <tbody>{audits.tallies.map(({ year, all, n }) => <tr><th scope="row">{year}</th>{kinds.map((k) => <td data-of={OPINION[k].mark}>{formatNumber(n[k])}</td>)}<td data-of={fil ? 'Lahat' : 'All'}>{formatNumber(all)}</td></tr>)}</tbody>
+    </table>
+    <p class="note">{fil ? 'Mga opinyong nagtugma sa dalawang pagbasa lang ang binilang. Mas kaunti ang lugar sa ulat ng 2019.' : 'Only opinions that both readings agree on are counted. The 2019 report covers fewer places.'}</p>
+  </div>
+</Drawer>

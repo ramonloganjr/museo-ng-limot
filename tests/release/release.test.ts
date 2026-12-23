@@ -66,6 +66,8 @@ describe.concurrent('astro build in production', () => {
     expect(readFileSync(join(r.dir, 'robots.txt'), 'utf8')).toContain('Sitemap: https://museo.ph/sitemap.xml');
     expect(readFileSync(join(r.dir, '_headers'), 'utf8')).not.toContain('X-Robots-Tag');
     expect(readdirSync(join(r.dir, 'datos')).some((n) => n.includes('SAMPLE'))).toBe(false);
+    // With no samples left in the museum, real records need no label to set them apart.
+    expect(readFileSync(join(r.dir, 'bayan/index.html'), 'utf8')).not.toMatch(/class="(real|sample)"/);
   });
   it('takes down any room an editor withdraws, and no link is left pointing at it', async () => {
     const f = releasableFixture(2);
@@ -73,19 +75,22 @@ describe.concurrent('astro build in production', () => {
     edit(f.dir, 'story/engineer.json', (o) => { o.status = 'draft'; });
     edit(f.dir, 'palusot.json', (o) => { o.status = 'draft'; });
     edit(f.dir, 'tanong.json', (o) => { o.status = 'draft'; });
+    edit(f.dir, 'reference/audits.json', (o) => { o.status = 'draft'; });
     for (const v of readdirSync(join(f.dir, 'voices')).filter((n) => n.endsWith('.json'))) edit(f.dir, `voices/${v}`, (o) => { o.status = 'draft'; });
     const r = await build({ SITE_URL: 'https://museo.ph', MUSEO_CONTENT_DIR: f.dir });
     f.cleanup();
     expect(r.log).toContain('Complete!');
     expect(r.code).toBe(0);
-    for (const gone of ['ikaw-ang-engineer', 'hindi-naitayo', 'palusot-bingo', 'boses-ng-baha', 'tanong']) {
+    for (const gone of ['ikaw-ang-engineer', 'hindi-naitayo', 'palusot-bingo', 'boses-ng-baha', 'tanong', 'bayan']) {
       // No page and no share card. The template's own script and stylesheet are named after it, and they stay.
       expect(files(r.dir).filter((n) => n.includes(gone) && !n.startsWith('_astro/')), gone).toEqual([]);
       // No link, search entry, or saved list. The method memo may still explain how the room counts.
-      const address = new RegExp(gone === 'tanong' ? '"[^"]*/tanong(/|\\.png)' : `(silid|cards/\\w+)/${gone}`);
+      const address = new RegExp(['tanong', 'bayan'].includes(gone) ? `"[^"]*/${gone}(/|\\.png)` : `(silid|cards/\\w+)/${gone}`);
       expect(files(r.dir).filter((n) => /\.(html|xml|json|csv|js)$/.test(n) && address.test(readFileSync(join(r.dir, n), 'utf8'))), gone).toEqual([]);
     }
     expect(existsSync(join(r.dir, 'silid/magkano-dapat/index.html'))).toBe(true);
+    // The audit opinions take their finder's list and their table with them.
+    expect(files(r.dir).filter((n) => /bayan-\w+\.json$|audit-opinions/.test(n))).toEqual([]);
     // A withdrawn story takes its recording with it.
     expect(files(r.dir).filter((n) => n.endsWith('.mp3'))).toEqual([]);
   });

@@ -184,6 +184,10 @@ export function checkContent(content: Content): Issue[] {
   if (!content.files.some((f) => f.case.status === 'published' && f.charges.some((c) => c.stage === 'filed')))
     add('integrity', 'empty', 'cases', 'No published case has a charge in court, so there is nothing to show');
 
+  past('audits', 'The day the reports were read', content.audits.accessedOn);
+  past('audits', 'The day the open dataset was updated', content.audits.dataset.updatedOn);
+  for (const f of content.audits.files) past('audits', 'The year of a report', String(f.year));
+
   // 6. Release rules.
   for (const u of content.units) {
     if (u.status !== 'published') continue;

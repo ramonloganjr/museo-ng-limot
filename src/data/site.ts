@@ -2,10 +2,13 @@
 import { statSync } from 'node:fs';
 import { buildCards, entriesOf } from '../ask/cards.ts';
 import { examine } from '../ask/test.ts';
+import { tally } from './audits.ts';
 import { releaseMode } from './gate.ts';
+import { sha256 } from './hash.ts';
 import { chargeState, manilaToday } from './legal.ts';
 import { FIRST_YEAR, type LifetimeCase } from './lifetime.ts';
 import { loadContent } from './load.ts';
+import { packPlaces } from './places.ts';
 import type { CaseFile, Source, Text } from './schema.ts';
 import { wingAmount } from './wing.ts';
 import { wrappedYears } from './wrapped.ts';
@@ -20,7 +23,7 @@ export const published = content.files.filter((f) => f.case.status === 'publishe
 export const rooms = content.rooms.filter((r) => r.status === 'published');
 export const anySample = content.units.some((u) => u.isSample && u.status === 'published');
 /** The date shown when a page is read offline: the newest check among published records. */
-export const contentDate = [...published.map((f) => f.case.lastVerified), ...rooms.map((r) => r.lastVerified), ...(content.unitCosts.status === 'published' ? [content.unitCosts.lastVerified] : [])].sort().at(-1) ?? today;
+export const contentDate = [...published.map((f) => f.case.lastVerified), ...rooms.map((r) => r.lastVerified), ...(content.unitCosts.status === 'published' ? [content.unitCosts.lastVerified] : []), ...(content.audits.status === 'published' ? [content.audits.accessedOn] : [])].sort().at(-1) ?? today;
 
 export const caseById = (id: string): CaseFile => {
   const f = content.files.find((x) => x.case.id === id);
@@ -55,6 +58,20 @@ export const deeds = published.flatMap((f) => f.deeds.map((d) => ({ d, f }))).so
 export const voices = content.voices.filter((v) => v.status === 'published').map((v) => { const name = `${v.id}-${v.sha256.slice(0, 10)}.mp3`; return { ...v, name, url: `/boses/${name}`, kb: Math.ceil(statSync(v.file).size / 1024) }; });
 export const palusot = content.palusot.status === 'published' ? content.palusot : null;
 
+/**
+ * What auditors said about every town's books. These records are real while the rooms may still hold samples,
+ * so they are never listed as a room. Null once an editor takes them down.
+ */
+export const audits = (() => {
+  const a = content.audits;
+  if (a.status !== 'published') return null;
+  const all = a.files.map((f) => f.year);
+  const tallies = all.map((year, at) => { const n = tally(a.areas, at); return { year, n, all: Object.values(n).reduce((x, y) => x + y, 0) }; });
+  // The finder's list travels like any other asset: its name changes with its contents, so a phone may keep it.
+  const body = JSON.stringify(packPlaces(a.areas));
+  return { ...a, years: all, first: all[0]!, last: all.at(-1)!, count: a.areas.reduce((n, x) => n + x.places.length, 0), tallies, list: { name: `bayan-${sha256(body).slice(0, 10)}`, url: `/_astro/bayan-${sha256(body).slice(0, 10)}.json`, body } };
+})();
+
 /** Every room in the museum, with what a visitor does there. A withdrawn room is left out of every list at once. */
 export type Exhibit = { id: string; path: string; name: Text; does: Text; /** What the index says is inside. */ tag: Text };
 const T = (fil: string, en: string): Text => ({ fil, en });
@@ -78,7 +95,7 @@ export const exhibits: Exhibit[] = [
 export const lessons = content.lessons.filter((l) => l.status === 'published' && exhibits.some((x) => x.id === l.exhibitId)).sort((a, b) => a.order - b.order);
 if (lessons.length) exhibits.push({ id: 'klase', path: '/klase/', name: T('Klase sa museo', 'The museum in class'), does: T('Kunin ang aralin, pagsusulit, at susi.', 'Take a lesson, its quiz, and the answer key.'), tag: T(`${lessons.length} aralin`, `${lessons.length} lesson${lessons.length === 1 ? '' : 's'}`) });
 /** Tanong sa Museo opens only after it passes its test in this build. Until then no page, card, or link to it exists. */
-const cards = (lang: Lang) => buildCards({ files: published, tricks, notes: content.tanong.notes, exhibits, today }, lang);
+const cards = (lang: Lang) => buildCards({ files: published, tricks, notes: content.tanong.notes, exhibits, today, audits: audits !== null }, lang);
 const answers = { fil: cards('fil'), en: cards('en') };
 export const exam = examine(content.tanong.questions, { fil: entriesOf(answers.fil), en: entriesOf(answers.en) }, published);
 export const ask = content.tanong.status === 'published' && exam.ready ? { cards: answers, questions: content.tanong.questions, tested: exam.tested } : null;

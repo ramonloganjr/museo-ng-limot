@@ -1,0 +1,45 @@
+---
+/** The way into the real records from pages that hold samples. It says plainly that these are real. */
+import { anySample, audits } from '../../data/site.ts';
+import { formatNumber } from '../../i18n/format.ts';
+import { href, type Lang } from '../../i18n/text.ts';
+import { ui } from '../../i18n/ui.ts';
+import Icon from '../Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fil = lang === 'fil';
+---
+{audits && <section class="town" aria-labelledby="bayan-mo">
+  <div class="town__in">
+    <div class="town__say">
+      {anySample && <p class="town__real"><Icon name="record" />{ui(lang)('realShort')}</p>}
+      <h2 id="bayan-mo">{fil ? 'Kumusta ang audit ng bayan mo?' : 'How did your town\'s audit go?'}</h2>
+      <p>{fil ? `Hanapin ang sinabi ng COA sa mga libro ng ${formatNumber(audits.count)} lalawigan, lungsod, at bayan.` : `Look up what COA said about the books of ${formatNumber(audits.count)} provinces, cities, and towns.`}</p>
+      <a class="btn" href={href('/bayan/', lang)}>{fil ? 'Hanapin ang bayan mo' : 'Find your town'}<Icon name="forward" /></a>
+    </div>
+    <div class="town__years" aria-hidden="true" data-pagefind-ignore>{audits.years.map((y) => <span><i>?</i><b>{String(y).slice(0, 2)}</b>{String(y).slice(2)}</span>)}</div>
+  </div>
+</section>}
+<style is:global>
+  .town { container-type: inline-size; padding: min(clamp(1.5rem, 1rem + 2.4vw, 3.5rem), 6.7vw); border-radius: var(--r-xl); background: linear-gradient(115deg, var(--fill) 20%, var(--tint)); box-shadow: var(--lift); }
+  .town__in { display: grid; gap: var(--s6); }
+  .town__say { display: grid; gap: var(--s4); justify-items: start; }
+  .town__say > p:not(.town__real) { color: var(--ink-2); max-width: 30em; }
+  .town__real { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem .3rem .6rem; border-radius: var(--r-pill); background: var(--tint); color: var(--link); font: var(--type-note); font-weight: 700; letter-spacing: .02em; }
+  .town__real .icon { width: 1.0625rem; height: 1.0625rem; }
+  /* One box for each year that can be looked up. */
+  .town__years { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .375rem; font: var(--type-note); font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: center; }
+  .town__years span { overflow: hidden; }
+  .town__years i { display: grid; place-items: center; aspect-ratio: 5 / 6; margin-bottom: .3rem; border-radius: min(var(--r-m), 22%); background: var(--raised); border: 1px solid var(--edge); color: var(--link); font: 700 clamp(1rem, 3.6cqi, 1.75rem)/1 var(--font-display); }
+  .town__years b { font-weight: inherit; }
+  @container (max-width: 26rem) { .town__years b { display: none; } }
+  /* Nine boxes have no room for letters this large, and they only decorate. */
+  @container (max-width: 12.5rem) { .town__years { display: none; } }
+  @container (min-width: 46rem) {
+    .town__in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: var(--s8); }
+    .town__years { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1rem; max-width: 19rem; justify-self: end; width: 100%; font: var(--type-small); }
+    .town__years i { aspect-ratio: 1; border-radius: var(--r-m); }
+  }
+  @media (forced-colors: active) { .town { border: 1px solid; } }
+  @media print { .town__years { display: none; } .town { padding: 0; } }
+</style>

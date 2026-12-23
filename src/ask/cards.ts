@@ -2,9 +2,11 @@
  * Every card Tanong sa Museo can show, in one language. Each line is printed, word for word, on the page the card cites.
  * The build looks every one of them up again on the finished pages and stops if a single line is missing.
  */
+import { BOOKS, MEANS } from '../data/audit-standard.ts';
 import { caseClock, chargeState, LEGAL_STATUSES, type ChargeState } from '../data/legal.ts';
 import type { CaseFile, SourceRef, Tanong, Text, Trick } from '../data/schema.ts';
 import { between, formatAmount, formatDate, howMany, peso, plural } from '../i18n/format.ts';
+import { OPINION } from '../i18n/audits.ts';
 import { href, plain, type Lang } from '../i18n/text.ts';
 import { AMOUNT, STATUS } from '../i18n/ui.ts';
 import type { Entry, Kind } from './engine.ts';
@@ -16,10 +18,12 @@ export type Card = { entry: Entry; group: string; /** What this card of a case h
 type Data = {
   files: CaseFile[]; tricks: (Trick & { cases: CaseFile[] })[]; notes: Tanong['notes'];
   exhibits: { id: string; path: string; name: Text; does: Text }[]; today: string;
+  /** Whether COA's opinions are published. */
+  audits: boolean;
 };
 const both = (...t: (Text | string | null | undefined)[]): string => t.map((x) => (!x ? '' : typeof x === 'string' ? x : `${plain(x.fil)} ${plain(x.en)}`)).join(' ');
 
-export function buildCards({ files, tricks, notes, exhibits, today }: Data, lang: Lang): Card[] {
+export function buildCards({ files, tricks, notes, exhibits, today, audits }: Data, lang: Lang): Card[] {
   const fil = lang === 'fil';
   /** Kept with its language marks, so a screen reader changes voice where the page does. */
   const say = (t: Text) => t[lang];
@@ -101,6 +105,21 @@ export function buildCards({ files, tricks, notes, exhibits, today }: Data, lang
   for (const s of L) {
     const f = files.find((x) => x.charges.some((c) => chargeState(c, x.outcomes).status === s));
     if (f) cards.push({ entry: { id: `term:${s}`, kind: 'term', title: STATUS[s].word[lang], path: `${href(`/kaso/${f.case.slug}/`, lang)}#bawat-tao`, topic: [], words: [], phrases: TERM[s] }, group: fil ? 'Mga salita sa hukuman' : 'Words used in court', refs: [], lines: [{ lead: STATUS[s].word[lang], say: STATUS[s].term[lang] }] });
+  }
+  // These say what an opinion is. The opinions themselves are on their own pages, so a question about one place is sent there.
+  if (audits) {
+    const group = fil ? 'Mga opinyon ng COA' : 'COA\'s opinions';
+    const talk = 'audit auditor coa opinyon opinion opinions unmodified unqualified qualified adverse disclaimer libro books ulat report';
+    cards.push({
+      entry: { id: 'audit:bayan', kind: 'note', title: fil ? 'Ang audit ng bayan mo' : 'Your town\'s audit', path: href('/bayan/', lang), topic: [], words: roots(both(BOOKS.every), 'audit auditor opinyon opinion opinions ulat report kumusta kamusta go bayan town munisipyo municipality lungsod city lalawigan probinsya province'), phrases: ['coa', 'commission on audit', 'audit ng bayan', 'audit ba ang bayan', 'audit ng lungsod', 'audit ba ang lungsod', 'audit ng lalawigan', 'audit ng probinsya', 'audit ng munisipyo', 'town s audit', 'city s audit', 'province s audit', 'audit of my', 'audit opinion', 'audit opinions', 'opinyon ng coa', 'opinyon ng auditor', 'opinyon sa audit', 'opinyon sa mga libro', 'coa opinion', 'coa opinions', 'coa s opinion', 'coa s opinions', 'auditor s opinion', 'opinion of coa', 'opinion of the auditor'] },
+      group, refs: [], lines: [{ say: say(BOOKS.every) }, { say: say(BOOKS.about) }],
+    });
+    cards.push({
+      entry: { id: 'audit:patunay', kind: 'note', title: fil ? 'Kung patunay ng korapsyon ang opinyon' : 'Whether an opinion proves corruption', path: `${href('/bayan/', lang)}#salita`, topic: [], words: roots(both(BOOKS.about, BOOKS.proves), talk, 'korapsyon corruption anomalya anomaly irregularity irregularities patunay prove proves proof hatol finding tao person ibig sabihin mean means'), phrases: [] },
+      group, refs: [], lines: [{ say: say(BOOKS.about) }, { say: say(BOOKS.proves) }],
+    });
+    const CALLS = { unmodified: ['unmodified', 'unmodified opinion', 'unqualified', 'unqualified opinion'], qualified: ['qualified', 'qualified opinion'], adverse: ['adverse', 'adverse opinion'], disclaimer: ['disclaimer', 'disclaimer of opinion', 'disclaimer opinion'] } as const;
+    for (const [s, phrases] of Object.entries(CALLS) as [keyof typeof CALLS, readonly string[]][]) cards.push({ entry: { id: `audit:${s}`, kind: 'term', title: name(OPINION[s].word), path: `${href('/bayan/', lang)}#salita`, topic: [], words: roots(talk), phrases: [...phrases] }, group, refs: [], lines: [{ lead: say(OPINION[s].word), say: say(MEANS[s]) }] });
   }
   const CALLED: Record<string, string[]> = { bingo: ['bingo'], klase: ['aralin', 'lesson', 'lessons', 'quiz', 'pagsusulit', 'lesson plan'], tapang: ['courage'], wrapped: ['wrapped'], orasan: ['justice clock'], boses: ['recording', 'recordings', 'rekording', 'audio'], engineer: ['engineer'], pork: ['pork barrel'] };
   for (const x of exhibits) cards.push({ entry: { id: `room:${x.id}`, kind: 'room', title: name(x.name), path: href(x.path, lang), topic: [], words: roots(both(x.name, x.does, 'laro maglaro game play makinig listen')), phrases: [...new Set([flat(plain(x.name.fil)), flat(plain(x.name.en)), ...(CALLED[x.id] ?? [])])] }, group: fil ? 'Mga silid' : 'Rooms', refs: [], printed: href('/silid/', lang), lines: [{ say: say(x.does) }] });
