@@ -1,5 +1,7 @@
 # Phase 1 plan
 
+> **The look was replaced on 2026-12-23.** Where this plan describes layouts, type, or colours, read the [design system](design/system.md) instead. The reasons are in [decision 0005](decisions/0005-one-quiet-system.md).
+
 **Goal.** In 60 seconds a first-time visitor learns one true thing they can repeat. In 5 minutes they can recognise one trick.
 
 ## Site map

@@ -22,6 +22,7 @@ Found a security problem? Follow the [security policy](SECURITY.md) and keep it 
 | **A developer** | Fix a bug, improve speed on cheap phones, or add a test |
 | **A Filipino or Taglish editor** | Make sentences sound natural when read aloud |
 | **An accessibility tester** | Try the site with a screen reader, a keyboard, large text, or high contrast |
+| **A designer** | Read the [design system](docs/design/system.md), then improve a page with the parts it already has |
 | **An illustrator** | Replace a placeholder drawing. See the [art briefs](docs/art-briefs.md) and ask first |
 | **A teacher** | Try a lesson, and say what did not work in class |
 | **Anyone** | Find a question that Tanong sa Museo answers badly, and open an issue with it |
@@ -71,6 +72,7 @@ npx playwright install chromium firefox webkit
 - **Both languages.** Every sentence for visitors exists in Filipino and in English.
 - **It works without a script.** Add the script on top of a complete page.
 - **No inline styles or scripts.** The security policy blocks them, and the build fails.
+- **Use the parts that exist.** Colours, sizes, spacing, and icons come from the [design system](docs/design/system.md). Add a new one there, not on a page.
 - **No new package without an issue.** Versions are exact, and install scripts are off.
 - **Legal statuses stay distinct.** They differ in words and icon, never in colour alone. An acquittal is as large as a charge.
 - **Nothing is tracked.** No cookies, no analytics, and no request to another company.
@@ -79,7 +81,7 @@ npx playwright install chromium firefox webkit
 ## How a record gets published
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"lineColor": "#7d8590", "edgeLabelBackground": "#f7f8f5", "textColor": "#17203d", "nodeTextColor": "#17203d"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#7d7d85", "edgeLabelBackground": "#f5f5f7", "textColor": "#1d1d1f", "nodeTextColor": "#1d1d1f"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
 flowchart TD
   A["<b>1. Open the source</b><br/>and read it yourself"]
   B["<b>2. Write the record</b><br/>in Filipino and English"]
@@ -94,8 +96,8 @@ flowchart TD
   C -.->|"problem found"| B
   F -.->|"no, or the text changed"| B
 
-  classDef step fill:#e6c987,stroke:#17203d,color:#17203d
-  classDef gate fill:#17203d,stroke:#e6c987,color:#f7f8f5
+  classDef step fill:#e9eefc,stroke:#1f4ac7,color:#1d1d1f
+  classDef gate fill:#1f4ac7,stroke:#1f4ac7,color:#ffffff
   class A,B,D,G step
   class C,F gate
 ```

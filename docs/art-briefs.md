@@ -1,11 +1,13 @@
 # Briefs for the illustrator
 
-Eight drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
+Seven drawings are waiting for a Filipino illustrator. Until then the site shows simple drawings made by code, and says so under each one in the room: *"Pansamantalang guhit. Hinihintay ang ilustrador."*
 
 ## For every piece
 
-- One ink, drawn by hand: carbon-paper blue `#2B4BA0` on paper `#F7F8F5`. No grey, no gradient, no shading by computer.
-- It must still read when printed at 24% strength, because the ink fades and returns.
+- One ink, drawn by hand, with nothing behind it. Deliver the lines in plain black. No grey, no gradient, no shading by computer.
+- The site colours the line itself: banknote blue `#1F4AC7` on white, pale blue `#9AB2FF` on black at night, and white on deep blue in the flood and blueprint rooms. The drawing has to work in all three.
+- It must still read at 20% strength, because that is how the part that was taken is shown.
+- The rest of the site is quiet and flat, so the drawing is the one rich thing on the page. Put the detail in the line, not around it.
 - No real person, not even a hint. No real place, logo, party colour, or official seal.
 - No generated images, and no tracing of someone else's photo or drawing.
 - Deliver as SVG with clean paths, under 40 KB each, plus a scan of the original. Credit and fee are agreed in writing, and the credit appears on the page.
@@ -22,23 +24,13 @@ The coin is also a chart. It is cut into wedges whose sizes come from the record
 
 **Where:** the fake NGO scene. **Now:** `vacantLot()` in `src/art/drawings.ts`
 
-The registered address of the foundation: grass, four stakes, a sagging string, and the dashed outline of a building that was never built. Quiet, not spooky. Very wide, 1200 by 322, and it runs off both edges of the page.
+The registered address of the foundation: grass, four stakes, a sagging string, and the dashed outline of a building that was never built. Quiet, not spooky. Very wide, 1200 by 322, and it runs from one edge of its panel to the other. A phone shows only the middle half.
 
 ## 3. The seedling
 
 **Where:** the farm scene. **Now:** `SEEDLING` in `src/art/drawings.ts`
 
 One rice seedling, seen from the side. It repeats in a grid where each plant is a share of the money, so it must read at 12 pixels wide. This one is a chart, so it carries no placeholder note.
-
-## Also needed: real paper
-
-The site has no paper texture today, and a fake one was not added. Please scan these at 600 dpi, flat, with even light and nothing written on them:
-
-1. Blank legal-size bond paper, new and old
-2. A used sheet of blue carbon paper
-3. Stamp-pad ink: a full print, a dry print, and a double print
-4. A manila folder, inside and out, with its tab
-5. Blank thermal receipt paper, fresh and faded
 
 ## 4. The river, the wall, and the village
 
@@ -62,10 +54,4 @@ Four small things: an empty chair, a signed page, a sealed box, and a time card.
 
 **Where:** Boses ng Baha. **Now:** `src/art/waterline.ts`
 
-The surface of each band of water is the loudness of its recording, so the line itself stays in code. What is needed is the texture under it: mud, rain on the surface, and the stain a flood leaves on a wall. The title is read through the first band, so that texture must stay light.
-
-## 8. The service window
-
-**Where:** Tanong sa Museo, and its share card. **Now:** CSS, with the holes drawn in code
-
-The glass, the speaking holes, the slot, and the wooden counter of a records office. A Filipino who has queued for a document should know it at once. No seal, no portrait on the wall, and no real office.
+The surface of each band of water is the loudness of its recording, so the line itself stays in code. What is needed is the texture under it: mud, rain on the surface, and the stain a flood leaves on a wall. White words are read on top of it, so it must stay dark and quiet.

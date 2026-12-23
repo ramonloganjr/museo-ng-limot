@@ -122,6 +122,7 @@ Get-FileHash -Algorithm SHA256 .\museo-VERSION.tgz
 |---|---|---|
 | 2026-12-22 | Package unpacked into a new folder on the same computer, served by the project's own test server, every file compared | 465 files matched, with the security headers, in 5.6 s |
 | 2026-12-22, Phase 3 | The same drill, now with recordings and the classroom packs | 656 files matched, with the security headers, in 17.2 s |
+| 2026-12-23, redesign | The same drill | 658 files matched, with the security headers, in 8.1 s |
 
 This proves the package is complete. **It does not prove that a real second host works.** Repeat it with one before launch, then every six months.
 

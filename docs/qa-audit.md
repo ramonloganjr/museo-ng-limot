@@ -1,5 +1,7 @@
 # Quality audit
 
+> **This audit is from before the redesign of 2026-12-23.** The fixes and their tests are still in place. What was checked after the redesign is in the [design review](review/README.md).
+
 Done on 2026-12-22 and 23, against the preview build with sample data. It covered the code, all 255 pages, offline use, search, privacy, the release gate, and the GitHub checks.
 
 **Result: 25 problems found, all 25 fixed.** No security hole was found in the site itself. Two of the problems could have left a visitor with a broken page, and one drew the Justice Clock wrongly.

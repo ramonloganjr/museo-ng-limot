@@ -1,5 +1,7 @@
 # Phase 3 plan
 
+> **The look was replaced on 2026-12-23.** Where this plan describes layouts, type, or colours, read the [design system](design/system.md) instead. The reasons are in [decision 0005](decisions/0005-one-quiet-system.md).
+
 **Goal.** People carry the museum out of the building: into a hearing, a classroom, a group chat, and an ordinary question.
 
 ## Site map (new pages)

@@ -1,5 +1,7 @@
 # Phase 2 plan
 
+> **The look was replaced on 2026-12-23.** Where this plan describes layouts, type, or colours, read the [design system](design/system.md) instead. The reasons are in [decision 0005](decisions/0005-one-quiet-system.md).
+
 **Goal.** A visitor who finishes one room can recognise one trick in their own town, and knows one official place to ask.
 
 ## Site map (new pages)

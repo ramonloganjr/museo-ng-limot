@@ -117,7 +117,7 @@ It can repeat only sentences that are already in the museum. You do not write an
 | `decline` | Use this in place of `from` when it must refuse, with the reason |
 | `show` | `fil` or `en`: print it on that page as an example |
 
-- **Each published case needs at least 3 questions.** With fewer, the window does not open, and the build log says why.
+- **Each published case needs at least 3 questions.** With fewer, the page is not made, and the build log says why.
 - After you withdraw a case, its questions may stay. They then check that nothing is answered from it.
 - When someone finds a question it answers badly, add that question first, then fix the words.
 - `notes` repeat sentences from the memos. They must match the memo word for word, or the build stops.

@@ -1,6 +1,6 @@
 # Three design directions
 
-Each board shows the lobby (top) and one room (bottom) at 1440px and 360px. Rebuild them with `npx tsx scripts/sketch-directions.ts`.
+Each board shows the lobby (top) and one room (bottom) at 1440px and 360px. They are kept as a record of how the first design was chosen. The design in use today is in [system.md](system.md), and [decision 0005](../decisions/0005-one-quiet-system.md) says why it changed.
 
 ## A. Aparador (the filing drawer)
 ![Direction A](directions/a.png)

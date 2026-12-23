@@ -4,12 +4,12 @@
 
 *An initiative of **Ramon Logan Jr.***
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-17203D)](LICENSE)
-![Status: preview](https://img.shields.io/badge/Status-Preview_with_sample_data-2B4BA0)
-![Languages: Filipino and English](https://img.shields.io/badge/Languages-Filipino_%7C_English-2B4BA0)
-![Accessibility target: WCAG 2.2 AA](https://img.shields.io/badge/Target-WCAG_2.2_AA-2B4BA0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1D1D1F)](LICENSE)
+![Status: preview](https://img.shields.io/badge/Status-Preview_with_sample_data-1F4AC7)
+![Languages: Filipino and English](https://img.shields.io/badge/Languages-Filipino_%7C_English-1F4AC7)
+![Accessibility target: WCAG 2.2 AA](https://img.shields.io/badge/Target-WCAG_2.2_AA-1F4AC7)
 
-![The museum lobby. A headline says that out of every peso, only 11 centavos reached the fields, beside a large coin with 11 percent of its ink left.](docs/images/lobby.png)
+![The museum lobby. A headline says that out of every peso, only 11 centavos reached the fields. Below it is a large coin with 11 percent of its ink left.](docs/images/lobby.png)
 
 > [!IMPORTANT]
 > **This is a preview.** Every person, place, case, and amount in it is fictional and labelled SAMPLE DATA. The site has not been published, and a Philippine lawyer has not reviewed it yet.
@@ -34,7 +34,7 @@ This project does not accept tips or accusations. Each room links to an official
 
 ## What is inside
 
-![Four rooms on a phone: a price to guess, a wall-sized verb about an auditor, a title standing in flood water, and a service window for questions.](docs/images/rooms.png)
+![Four rooms on a phone: a price to guess, the story of an auditor who kept asking, a title standing in flood water, and a box for questions.](docs/images/rooms.png)
 
 | Room | What a visitor does there | Path |
 |---|---|---|
@@ -61,11 +61,12 @@ The English version is at the same address under `/en/`.
 
 | Area | Tools |
 |---|---|
-| **Site** | ![Astro](https://img.shields.io/badge/Astro_7-BC52EE?logo=astro&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript_6-3178C6?logo=typescript&logoColor=white) ![MDX](https://img.shields.io/badge/MDX-1B1F24?logo=mdx&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-663399?logo=css&logoColor=white) |
+| **Site** | ![Astro](https://img.shields.io/badge/Astro_7-BC52EE?logo=astro&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript_6-3178C6?logo=typescript&logoColor=white) ![MDX](https://img.shields.io/badge/MDX-1D1D1F?logo=mdx&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-663399?logo=css&logoColor=white) |
 | **Interaction** | ![Preact](https://img.shields.io/badge/Preact_11-673AB8?logo=preact&logoColor=white) ![GSAP](https://img.shields.io/badge/GSAP_3-0B7A2B?logo=gsap&logoColor=white) ![WebGL with OGL](https://img.shields.io/badge/WebGL_with_OGL-990000?logo=webgl&logoColor=white) ![Service worker](https://img.shields.io/badge/Offline_pages-5A0FC8?logo=pwa&logoColor=white) |
-| **Data and search** | ![Zod](https://img.shields.io/badge/Zod_4-3068B7?logo=zod&logoColor=white) ![JSON](https://img.shields.io/badge/JSON_records-1B1F24?logo=json&logoColor=white) ![Pagefind](https://img.shields.io/badge/Pagefind-17203D?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48Y2lyY2xlIGN4PScxMCcgY3k9JzEwJyByPSc3Jy8%2BPHBhdGggZD0nTTE1IDE1bDcgNycvPjwvc3ZnPg%3D%3D) |
-| **Images** | ![SVG](https://img.shields.io/badge/SVG-8A5200?logo=svg&logoColor=white) ![sharp](https://img.shields.io/badge/sharp-3F7A00?logo=sharp&logoColor=white) ![resvg](https://img.shields.io/badge/resvg-17203D?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48cmVjdCB4PScyJyB5PSc0JyB3aWR0aD0nMjAnIGhlaWdodD0nMTYnLz48cGF0aCBkPSdNMyAxOGw2LTcgNSA1IDMtMyA0IDQnLz48L3N2Zz4%3D) |
-| **Testing** | ![Vitest](https://img.shields.io/badge/Vitest_5-4B7A10?logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-17203D?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48cmVjdCB4PScyJyB5PSczJyB3aWR0aD0nMjAnIGhlaWdodD0nMTgnLz48cGF0aCBkPSdNMiA4aDIwTTEwIDExdjdsNi0zLjUwMHonLz48L3N2Zz4%3D) ![axe-core](https://img.shields.io/badge/axe--core-17203D?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48Y2lyY2xlIGN4PScxMicgY3k9JzQnIHI9JzInLz48cGF0aCBkPSdNMyA5aDE4TTEyIDl2Nk0xMiAxNWwtNCA3TTEyIDE1bDQgNycvPjwvc3ZnPg%3D%3D) ![Lighthouse](https://img.shields.io/badge/Lighthouse-C5221F?logo=lighthouse&logoColor=white) |
+| **Design** | ![Inter](https://img.shields.io/badge/Inter-1D1D1F) ![Lucide](https://img.shields.io/badge/Lucide_icons-C53030?logo=lucide&logoColor=white) |
+| **Data and search** | ![Zod](https://img.shields.io/badge/Zod_4-3068B7?logo=zod&logoColor=white) ![JSON](https://img.shields.io/badge/JSON_records-1D1D1F?logo=json&logoColor=white) ![Pagefind](https://img.shields.io/badge/Pagefind-1D1D1F?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48Y2lyY2xlIGN4PScxMCcgY3k9JzEwJyByPSc3Jy8%2BPHBhdGggZD0nTTE1IDE1bDcgNycvPjwvc3ZnPg%3D%3D) |
+| **Images** | ![SVG](https://img.shields.io/badge/SVG-8A5200?logo=svg&logoColor=white) ![sharp](https://img.shields.io/badge/sharp-3F7A00?logo=sharp&logoColor=white) ![resvg](https://img.shields.io/badge/resvg-1D1D1F?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48cmVjdCB4PScyJyB5PSc0JyB3aWR0aD0nMjAnIGhlaWdodD0nMTYnLz48cGF0aCBkPSdNMyAxOGw2LTcgNSA1IDMtMyA0IDQnLz48L3N2Zz4%3D) |
+| **Testing** | ![Vitest](https://img.shields.io/badge/Vitest_5-4B7A10?logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-1D1D1F?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48cmVjdCB4PScyJyB5PSczJyB3aWR0aD0nMjAnIGhlaWdodD0nMTgnLz48cGF0aCBkPSdNMiA4aDIwTTEwIDExdjdsNi0zLjUwMHonLz48L3N2Zz4%3D) ![axe-core](https://img.shields.io/badge/axe--core-1D1D1F?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPSczJz48Y2lyY2xlIGN4PScxMicgY3k9JzQnIHI9JzInLz48cGF0aCBkPSdNMyA5aDE4TTEyIDl2Nk0xMiAxNWwtNCA3TTEyIDE1bDQgNycvPjwvc3ZnPg%3D%3D) ![Lighthouse](https://img.shields.io/badge/Lighthouse-C5221F?logo=lighthouse&logoColor=white) |
 | **Tooling** | ![Node.js](https://img.shields.io/badge/Node.js_24-3C7A34?logo=nodedotjs&logoColor=white) ![npm](https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white) ![Dependabot](https://img.shields.io/badge/Dependabot-025E8C?logo=dependabot&logoColor=white) |
 | **Hosting (planned)** | ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers_static_assets-B34700?logo=cloudflareworkers&logoColor=white) |
 
@@ -76,7 +77,7 @@ Every package is pinned to an exact version. The reasons are in the [decision re
 The site is a folder of finished files. There is no server code, database, login, or upload form. Records pass through a series of checks, and a failed check stops the build.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"lineColor": "#7d8590", "edgeLabelBackground": "#f7f8f5", "textColor": "#17203d", "nodeTextColor": "#17203d"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#7d7d85", "edgeLabelBackground": "#f5f5f7", "textColor": "#1d1d1f", "nodeTextColor": "#1d1d1f"}, "flowchart": {"wrappingWidth": 420, "rankSpacing": 32, "nodeSpacing": 60}}}%%
 flowchart TD
   R["<b>1. Records</b><br/>Rulings, audits, and their sources"]
   V["<b>2. Check the facts</b><br/>Valid, sourced, and consistent"]
@@ -95,9 +96,9 @@ flowchart TD
   G -.->|"fails"| X
   C -.->|"fails"| X
 
-  classDef step fill:#e6c987,stroke:#17203d,color:#17203d
-  classDef gate fill:#17203d,stroke:#e6c987,color:#f7f8f5
-  classDef stop fill:#f7f8f5,stroke:#17203d,color:#17203d,stroke-width:3px
+  classDef step fill:#e9eefc,stroke:#1f4ac7,color:#1d1d1f
+  classDef gate fill:#1f4ac7,stroke:#1f4ac7,color:#ffffff
+  classDef stop fill:#ffffff,stroke:#1d1d1f,color:#1d1d1f,stroke-width:3px
   class R,P,S step
   class V,G,C gate
   class X stop
@@ -117,7 +118,7 @@ Everyone gets the complete text first. Movement is added only when the device ca
 |---|---|---|
 | **Core** | Everyone, including Lite Mode, reduced motion, and no JavaScript | All text, sources, and still drawings |
 | **Full** | Phones and computers that can run it | Animated scenes, loaded after the text |
-| **Enhanced** | Strong devices only | A paper and ink effect, dropped if it slows down |
+| **Enhanced** | Strong devices only | An ink effect on the coin, dropped if it slows down |
 
 ### Project structure
 
@@ -186,17 +187,17 @@ The browser tests need their browsers once: `npx playwright install chromium fir
 
 ## Quality
 
-Lab measurements from 2026-12-22, on a computer slowed down to act like a cheap phone. The full list is in [docs/measurements.md](docs/measurements.md).
+Lab measurements from 2026-12-23, on a computer slowed down to act like a cheap phone. The full list is in [docs/measurements.md](docs/measurements.md).
 
 | What | Measured | Limit |
 |---|---|---|
-| First visit to the lobby | 59 KB | 100 KB |
+| First visit to the lobby | 50 KB | 100 KB |
 | JavaScript on first load, heaviest page | 21 KB | 35 KB |
-| Main content visible at 400 Kbps, slowest page | 2.2 s | 4.0 s |
-| Layout shift, worst page | 0.014 | 0.050 |
+| Main content visible at 400 Kbps, slowest page | 2.1 s | 4.0 s |
+| Layout shift, worst page | 0.001 | 0.050 |
 | Lighthouse accessibility, 14 pages | 100 | 100 |
 
-The automatic checks also cover the keyboard, 200% text, high contrast, reduced motion, no JavaScript, and widths from 280 pixels. **Not tested yet:** a real iPhone, a person using a screen reader, and real visitors. The [quality audit](docs/qa-audit.md) lists what was found and fixed.
+The automatic checks also cover the keyboard, 200% text, high contrast, reduced motion, no JavaScript, and widths from 280 pixels. **Not tested yet:** a real iPhone, a person using a screen reader, and real visitors. The [quality audit](docs/qa-audit.md) and the [design review](docs/review/README.md) list what was found and fixed.
 
 ## Security
 
@@ -224,7 +225,7 @@ Developers, Filipino editors, illustrators, teachers, and accessibility testers 
 |---|---|
 | **Editors** | [Editor guide](docs/editor-guide.md): add, review, correct, and publish a record |
 | **Maintainers** | [Deployment guide](docs/deployment.md), [threat model](docs/threat-model.md), [decision records](docs/decisions/) |
-| **Designers** | [Design review with screenshots](docs/review/README.md), [design directions](docs/design/directions.md), [art briefs](docs/art-briefs.md) |
+| **Designers** | [Design system](docs/design/system.md), [design review with screenshots](docs/review/README.md), [art briefs](docs/art-briefs.md), and the [first directions](docs/design/directions.md) |
 | **Anyone curious** | Plans for [Phase 1](docs/plan.md), [Phase 2](docs/plan-phase-2.md), and [Phase 3](docs/plan-phase-3.md) |
 
 ## License
