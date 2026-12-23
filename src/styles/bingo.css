@@ -56,7 +56,7 @@
 @container page (min-width: 48rem) {
   .bingo__card ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-inline: 0; }
   .spot:nth-child(n) { display: block; }
-  .spot label { min-height: 9.5rem; padding: .9rem .9rem .8rem; }
+  .spot label { min-height: 9.5rem; padding: .9rem min(.9rem, 8.5cqi) .8rem; }
   .bingo:has([value="0"]:checked):has([value="1"]:checked):has([value="2"]:checked):has([value="3"]:checked) .bingo__line,
   .bingo:has([value="4"]:checked):has([value="5"]:checked):has([value="6"]:checked):has([value="7"]:checked) .bingo__line,
   .bingo:has([value="8"]:checked):has([value="9"]:checked):has([value="10"]:checked):has([value="11"]:checked) .bingo__line,

@@ -13,7 +13,8 @@ const { icon, title, lines } = Astro.props;
 </section>
 <style is:global>
   .empty { display: grid; justify-items: start; gap: var(--s4); max-width: 42rem; padding-block: clamp(1rem, 6svh, 5rem); }
-  .empty .tile { width: 3.5rem; height: 3.5rem; border-radius: var(--r-m); margin-bottom: var(--s2); }
+  /* It stands in the wash at the top of the page, where a tint on the same tint cannot be seen. */
+  .empty .tile { width: 3.5rem; height: 3.5rem; border-radius: var(--r-m); margin-bottom: var(--s2); background: var(--raised); }
   .empty .tile .icon { width: 1.75rem; height: 1.75rem; }
   .empty h2 { margin-block: var(--s6) var(--s3); }
   .empty [data-kept], .empty .group { width: 100%; }

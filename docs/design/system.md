@@ -44,6 +44,7 @@ One family, **Inter**, in weights 400 to 700. Use a token, not a size of your ow
 - Sizes are in `rem`, so they follow the reader's own text setting. Lines stay near 62 characters.
 - A number or word that is itself the picture, such as the clock or a calendar leaf, is fitted to its own box instead. So are the tab labels and the bingo squares.
 - A word longer than its column breaks, and an amount never does. Give a long amount a limit in `cqi`, so it shrinks to fit.
+- **A heading never breaks a word.** When a reader on a phone enlarges the text, the four headline sizes stop growing where the longest word still fits: at 17.5, 14.8, 11.2, and 10.6 percent of the screen's width. Inside a card, set the limit in `cqi`. A test checks every heading, fold-out label, legal status, and audit opinion at 200%.
 - The font file holds only the characters in `scripts/glyphs.ts`. A new character needs `npm run fonts`, and the build stops if one is missing.
 - Lite Mode downloads no font and uses the phone's own.
 
@@ -105,11 +106,12 @@ The build stops if a page carries both.
 ## Space, corners, and depth
 
 - Space goes in steps of 4 pixels, from `--s1` to `--s16`. `--section` separates sections, `--gutter` is the edge of the page, and `--pad-s` to `--pad-l` are the insides of boxes.
-- **Space beside words follows the screen, not the reader's text size.** `--gutter` and the `--pad` tokens do this. A side margin in plain `rem` doubles with 200% text and takes the room the words need.
+- **Space beside words follows the screen, not the reader's text size.** `--gutter` and the `--pad` tokens do this. A side margin in plain `rem` doubles with 200% text and takes the room the words need. The same goes for an indent, a number badge, and the icon of a list item, so each has a limit in `vw`.
 - Corners go from `--r-s` for a small tile to `--r-xl` for a panel. Buttons are pills.
 - Cards lie on the page with `--lift`, and what floats above them has `--lift-2`. In light mode these are soft shadows. In dark mode they are thin edges, because a shadow cannot be seen there.
 - Gradients are few and quiet: `--wash` at the top of a page, the deep blue sheets, the featured room, and the card that leads to the real records. Do not add one to a button or behind small text.
-- Only the top bar and the phone's tab bar are see-through.
+- Only the top bar and the phone's tab bar are see-through. At the very top of a page the top bar has no ground at all, and it takes one as the page passes under it. On a page too short to scroll it never needs one. Where a browser cannot do that, the bar and the label above it have the same ground from the start. The blur is one token, `--frost`, and it is `none` wherever the glass is solid: in Lite Mode, with more contrast, and with less transparency.
+- A tile that stands in the wash is `--raised`. A tint on the same tint cannot be seen.
 
 ## Icons
 
@@ -129,7 +131,7 @@ All of them come from [Lucide](https://lucide.dev), with one stroke weight at ev
 | Class | What it is |
 |---|---|
 | `.btn`, `.btn--quiet` | The main button, one per view, and the quiet ones |
-| `.go`, `.open` | A link on its own line, and a heading that opens a page |
+| `.go`, `.open` | A link on its own line, and a heading that opens a page. End each with one icon, right after the last word. The styles keep the two together |
 | `.card`, `.group`, `.row` | A box, a list in a box, and one line of it |
 | `<Drawer>`, `.source` | A fold-out, and the source inside one. The component adds the arrow and the words for screen readers |
 | `.stamp`, `.finality` | A legal status, and whether it can still change |

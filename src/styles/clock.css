@@ -29,7 +29,7 @@
 .punch div { display: flex; align-items: baseline; gap: .5rem; }
 .punch dt { flex: none; padding: .1rem .4rem; border-radius: .375rem; background: var(--fill-2); font: 600 .75rem/1.3 var(--font); letter-spacing: .02em; }
 .lane__state { grid-column: 1 / -1; display: grid; gap: var(--s1); }
-@container page (max-width: 15.5rem) { .lane { grid-template-columns: minmax(0, 1fr); } .lane__days { text-align: left; } }
+@container page (max-width: 18rem) { .lane { grid-template-columns: minmax(0, 1fr); } .lane__days { text-align: left; } }
 @container page (min-width: 60rem) {
   .punch { grid-column: 1; align-self: start; padding-top: .15rem; }
   .lane { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5rem); }

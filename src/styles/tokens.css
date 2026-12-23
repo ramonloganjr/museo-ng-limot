@@ -60,6 +60,8 @@
     --lift-2: var(--day, 0 1px 3px rgb(13 44 92 / .08), 0 1rem 2.25rem -.75rem rgb(13 44 92 / .28)) var(--night, inset 0 0 0 1px rgb(222 234 250 / .2));
     /* Clear enough to see the page move under it, and solid enough to read over the darkest water and the whitest paper. */
     --glass: var(--day, rgb(244 247 251 / .88)) var(--night, rgb(11 16 24 / .86));
+    /* What the glass does to the page behind it. Solid glass does nothing. */
+    --frost: saturate(1.8) blur(20px);
     /* A breath of blue at the top of every page. */
     --wash: linear-gradient(var(--tint), transparent);
   }
@@ -75,10 +77,15 @@
     /* Type. One family. Inter's own optical sizes do what a separate headline font would. */
     --font: Inter, 'Museo Arial', 'Museo Roboto', system-ui, sans-serif;
     --font-display: Inter, 'Museo Arial Display', 'Museo Roboto Display', system-ui, sans-serif;
-    --type-hero: 700 clamp(2.5rem, 1.45rem + 4.65vw, 5.25rem)/1.04 var(--font-display);
-    --type-title: 700 clamp(2.125rem, 1.55rem + 2.55vw, 3.5rem)/1.07 var(--font-display);
-    --type-head: 700 clamp(1.625rem, 1.4rem + 1vw, 2.25rem)/1.15 var(--font-display);
-    --type-sub: 600 clamp(1.25rem, 1.18rem + .3vw, 1.4375rem)/1.26 var(--font);
+    /* When a reader on a phone enlarges the text, a headline stops growing where its longest word still fits on a line. At the usual size these limits are out of reach. */
+    --size-hero: min(clamp(2.5rem, 1.45rem + 4.65vw, 5.25rem), 17.5vw);
+    --size-title: min(clamp(2.125rem, 1.55rem + 2.55vw, 3.5rem), 14.8vw);
+    --size-head: min(clamp(1.625rem, 1.4rem + 1vw, 2.25rem), 11.2vw);
+    --size-sub: min(clamp(1.25rem, 1.18rem + .3vw, 1.4375rem), 10.6vw);
+    --type-hero: 700 var(--size-hero)/1.04 var(--font-display);
+    --type-title: 700 var(--size-title)/1.07 var(--font-display);
+    --type-head: 700 var(--size-head)/1.15 var(--font-display);
+    --type-sub: 600 var(--size-sub)/1.26 var(--font);
     --type-lede: 400 clamp(1.1875rem, 1.12rem + .3vw, 1.375rem)/1.42 var(--font);
     --type-strong: 600 1.0625rem/1.35 var(--font);
     --type-body: 400 1.0625rem/1.5 var(--font);
@@ -158,8 +165,8 @@
   /* Lite Mode downloads no font. The phone's own system font sets every page. */
   :root[data-lite] { --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-display: var(--font); --track-hero: -.022em; --track-title: -.02em; --track-head: -.015em; --track-sub: -.01em; --track-body: 0em; }
   @media (prefers-contrast: more) {
-    :root, .paper { --ink-2: var(--ink); --hair: var(--edge); --edge: var(--ink); --glass: var(--canvas); --lift: 0 0 0 1px var(--edge); --lift-2: var(--lift); --wash: none; }
+    :root, .paper { --ink-2: var(--ink); --hair: var(--edge); --edge: var(--ink); --glass: var(--canvas); --frost: none; --lift: 0 0 0 1px var(--edge); --lift-2: var(--lift); --wash: none; }
   }
-  @media (prefers-reduced-transparency: reduce) { :root { --glass: var(--canvas); } }
-  :root:is([data-lite], [data-solid]) { --glass: var(--canvas); --wash: none; }
+  @media (prefers-reduced-transparency: reduce) { :root { --glass: var(--canvas); --frost: none; } }
+  :root:is([data-lite], [data-solid]) { --glass: var(--canvas); --frost: none; --wash: none; }
 }

@@ -31,9 +31,9 @@
 .life__book th, .life__book td { text-align: left; vertical-align: top; line-height: 1.4; padding: .5rem 0; }
 .life__book tr { border-bottom: 1px solid var(--hair); }
 .life__book thead th { vertical-align: bottom; font: var(--type-note); font-weight: 600; color: var(--ink-2); overflow-wrap: anywhere; }
-.life__book tbody th { width: min(4rem, 19vw); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.life__book tbody th { width: min(4rem, 17vw); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* The blank column is the invitation, so it is coloured from top to bottom, whether or not there is an age in it. */
-.life__book .age, .life__book thead th:nth-child(2) { width: min(4.5rem, 24vw); padding-inline: min(.5rem, 2.2vw); background: var(--tint); text-align: center; }
+.life__book .age, .life__book thead th:nth-child(2) { width: min(4.5rem, 20vw); padding-inline: min(.5rem, 2.2vw); background: var(--tint); text-align: center; }
 .life__book thead th:nth-child(2) { color: var(--link); border-radius: var(--r-s) var(--r-s) 0 0; }
 .life__book tbody tr:last-child .age { border-radius: 0 0 var(--r-s) var(--r-s); }
 .life__book .age { color: var(--link); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }

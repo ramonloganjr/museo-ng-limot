@@ -7,13 +7,13 @@
 :root[data-lite] #ulit { display: none; }
 /* The numbers are the ones in the drawing. */
 .play__steps { counter-reset: s; display: grid; gap: var(--s5); align-content: center; }
-.play__steps li { counter-increment: s; position: relative; padding-left: 2.75rem; font: var(--type-sub); letter-spacing: var(--track-sub); }
-.play__steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--ink); color: var(--canvas); font: 700 .9375rem/1 var(--font); }
+.play__steps li { counter-increment: s; position: relative; padding-left: min(2.75rem, 17vw); font: var(--type-sub); letter-spacing: var(--track-sub); }
+.play__steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-content: center; width: min(1.75rem, 12.5vw); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--canvas); font: 700 .9375rem/1 var(--font); }
 
 .signs { display: grid; gap: var(--s3); }
 .sign { display: grid; gap: var(--s3) clamp(2rem, 5vw, 5rem); }
-.sign__see { display: flex; gap: .6rem; color: var(--ink-2); }
-.sign__see .icon { margin-top: .2rem; }
+.sign__see { display: flex; gap: min(.6rem, 3.4vw); color: var(--ink-2); }
+.sign__see .icon { align-self: start; width: min(1.375rem, 7.8vw); height: auto; margin-top: .2rem; }
 .sign__ask { font: var(--type-sub); letter-spacing: var(--track-sub); }
 
 @container page (min-width: 60rem) {

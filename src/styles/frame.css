@@ -16,12 +16,15 @@
   .top { position: sticky; top: calc((var(--pin) - var(--bar)) * 9); z-index: 20; }
   .top:focus-within { top: 0; }
   /* The glass is a layer of its own. On the bar itself it would trap the phone's tab bar inside the header. */
-  .top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid var(--hair); }
-  /* At the very top the bar has no ground of its own. It gets one as the page begins to pass under it. */
+  .top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); border-bottom: 1px solid var(--hair); }
+  /* At the very top the bar has no ground of its own, and neither has it on a page too short to scroll. It gets one as the page begins to pass under it.
+     The filter comes with the ground. On its own it would make the blue behind the bar a stronger blue. */
   @supports (animation-timeline: scroll()) {
-    .top::before { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 3.5rem; }
-    @keyframes settle { from { background: transparent; border-color: transparent; } }
+    .top::before { background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 3.5rem; }
+    @keyframes settle { to { background: var(--glass); border-color: var(--hair); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); } }
   }
+  /* A browser that cannot do that shows the bar with its ground from the start. The label above gets the same ground, or the wash would be a stripe between them. */
+  @supports not (animation-timeline: scroll()) { :is(.sample, .real) { background: var(--glass); } }
   .top__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; min-height: var(--bar); width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
   .wordmark { display: inline-flex; align-items: center; min-width: 44px; min-height: var(--tap); margin-right: auto; border-radius: var(--r-s); }
   /* The logo files are used as they were supplied. The scheme picks the one that was made for it. */
@@ -72,7 +75,7 @@
   .tab[aria-current] .icon { fill: color-mix(in srgb, currentColor 20%, transparent); }
   @media (max-width: 56.24rem) {
     .tabs { position: fixed; inset: auto 0 0; z-index: 20; container-type: inline-size; padding-bottom: env(safe-area-inset-bottom); }
-    .tabs::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-top: 1px solid var(--hair); }
+    .tabs::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); border-top: 1px solid var(--hair); }
     .tabs ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 34rem; margin-inline: auto; }
     .tab { flex-direction: column; gap: .15rem; min-height: 3.5rem; padding: .3rem .1rem .25rem; font: 500 .75rem/1.2 var(--font); letter-spacing: 0; }
     .tab:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
@@ -151,12 +154,14 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease; }
 :root[data-lite]::view-transition-group(*), :root[data-lite]::view-transition-old(*), :root[data-lite]::view-transition-new(*) { animation: none; }
 
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  /* The ground of the bar follows the scroll and moves nothing. With no length at all it would be there from the start. */
+  .top::before { animation-duration: 1ms !important; }
+}
 :root[data-lite] *, :root[data-lite] ::before, :root[data-lite] ::after { transition-duration: 0s !important; }
 /* While the scheme changes, everything changes at once. A button that fades on its own would lag behind the page. */
 :root[data-switching] *, :root[data-switching] ::before, :root[data-switching] ::after { transition: none !important; }
-:root:is([data-lite], [data-solid]) :is(.top, .tabs)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :is(.top, .tabs)::before { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (forced-colors: active) {
   .btn, .card, .group, .drawer, .stamp, .field, .pick label, .switch, .remark, .panel, .notice:not(:empty), .tile { border: 1px solid ButtonText; }
   /* A list inside a card already has the card's frame, and a small drawer is only a line of text. */

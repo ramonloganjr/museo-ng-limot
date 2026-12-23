@@ -37,6 +37,33 @@ test('a receipt opens on the two prices, and the list can be filtered', async ({
   await expect(page.locator('.charge[data-r=acquitted]').first()).toBeVisible();
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
+test('the label and the bar stand on one ground at the top, and the bar has its own once the page passes under it', async ({ page }) => {
+  // With no ground there may be no filter either. It would change the blue that shows through.
+  const grounds = () => page.evaluate(() => [getComputedStyle(document.querySelector('.sample, .real')!), getComputedStyle(document.querySelector('.top')!, '::before')].map((s) => !/, 0\)$/.test(s.backgroundColor) ? s.backgroundColor : /^(none|saturate\(1\) blur\(0px\))?$/.test(s.backdropFilter) ? 'none' : s.backdropFilter));
+  for (const path of ['/', '/bayan/']) for (const colorScheme of ['light', 'dark'] as const) for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    const at = `${path} in ${colorScheme}, motion: ${reducedMotion}`;
+    await page.emulateMedia({ colorScheme, reducedMotion });
+    await page.goto(path);
+    const [label, bar] = await grounds();
+    expect(bar, at).toBe(label);
+    await page.evaluate(() => scrollTo({ top: 600, behavior: 'instant' }));
+    await expect.poll(async () => (await grounds())[1], at).toMatch(/, 0\.8\d*\)$/);
+  }
+  // A page that fits on the screen never passes under the bar.
+  await page.setViewportSize({ width: 800, height: 3000 });
+  await page.goto('/metodo/');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+  const [label, bar] = await grounds();
+  expect(bar, 'on a page too short to scroll').toBe(label);
+});
+test('in Lite Mode the bar gets a solid ground, and no filter that a cheap phone would have to draw', async ({ page }) => {
+  await page.goto('/silid/');
+  await page.locator('#lite').click();
+  await expect(page.locator('html')).toHaveAttribute('data-lite', '');
+  await page.evaluate(() => scrollTo({ top: 600, behavior: 'instant' }));
+  const bar = () => page.evaluate(() => { const s = getComputedStyle(document.querySelector('.top')!, '::before'); return [s.backgroundColor === getComputedStyle(document.body).backgroundColor, s.backdropFilter]; });
+  await expect.poll(bar).toEqual([true, 'none']);
+});
 test('the peso sign and enye come from our own fonts', async ({ page }) => {
   await page.goto(ROOM);
   await page.evaluate(() => document.fonts.ready);

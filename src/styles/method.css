@@ -8,9 +8,9 @@
 .memo > h2 { font: var(--type-sub); letter-spacing: var(--track-sub); margin-top: var(--s6); }
 .memo > ol:not([class]), .memo > ul:not([class]) { display: grid; gap: var(--s3); }
 .memo > ol:not([class]) { counter-reset: s; }
-.memo > :is(ol, ul):not([class]) > li { position: relative; padding-left: 2.25rem; }
+.memo > :is(ol, ul):not([class]) > li { position: relative; padding-left: min(2.25rem, 14vw); }
 .memo > ol:not([class]) > li { counter-increment: s; }
-.memo > ol:not([class]) > li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--fill-2); font: 600 .8125rem/1 var(--font); }
+.memo > ol:not([class]) > li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-content: center; width: min(1.5rem, 11vw); aspect-ratio: 1; border-radius: 50%; background: var(--fill-2); font: 600 .8125rem/1 var(--font); }
 .memo > ul:not([class]) > li::before { content: ''; position: absolute; left: .55rem; top: .62em; width: .375rem; height: .375rem; border-radius: 50%; background: var(--edge); }
 .memo code { padding: .1em .35em; border-radius: .3em; background: var(--fill); font: .9em/1.4 ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', monospace; }
 
@@ -39,6 +39,11 @@
 .files th:last-child, .files td:last-child { text-align: right; padding-right: 0; }
 /* In very large text the bars give their room to the words and numbers they repeat. */
 @container page (max-width: 18rem) { .tally tr > :last-child, .files a .icon { display: none; } .files tr > * { padding-right: .4rem; } }
+@container page (max-width: 14rem) {
+  .files tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: .5rem; border-bottom: 1px solid var(--hair); }
+  .files tr > * { padding-block: 0; border: 0; }
+  .files th:first-child { grid-column: 1 / -1; }
+}
 .formula { display: grid; gap: var(--s2); font-variant-numeric: tabular-nums; }
 .formula p:first-child { color: var(--ink-2); }
 .formula p:last-child { font: var(--type-sub); }

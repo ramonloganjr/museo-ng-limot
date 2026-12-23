@@ -20,12 +20,13 @@
   /* A link on a line of its own. Always tall enough for a thumb. */
   .go { display: inline-block; min-height: var(--tap); padding-block: .6rem; font-weight: 500; text-decoration: none; }
   .go:hover, .open:hover { text-decoration: underline; }
-  /* The arrow follows the last word, wherever the line breaks. */
-  .go .icon, .open .icon { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .15em; vertical-align: -.18em; transition: translate var(--fast) var(--ease); }
+  /* The arrow follows the last word, wherever the line breaks. The link keeps a place for it, and on the line it takes up exactly nothing, so it never drops to a line of its own and never makes a link wrap. */
+  .go, .open { padding-right: 1.2em; }
+  .go .icon, .open .icon { display: inline-block; position: relative; left: .15em; width: 1.05em; height: 1.05em; margin-right: -1.05em; vertical-align: -.18em; transition: translate var(--fast) var(--ease); }
   /* A heading that opens its own page. */
   /* The target reaches 44px around the line, whatever size the line is, without moving what is above or below it. */
   .open { --reach: max(0px, (var(--tap) - 1lh) / 2); display: inline-block; min-height: var(--tap); padding-block: var(--reach); margin-block: calc(var(--reach) * -1); color: inherit; text-decoration: none; }
-  .open .icon { width: .82em; height: .82em; vertical-align: -.09em; color: var(--link); }
+  .open .icon { width: .82em; height: .82em; margin-right: -.82em; vertical-align: -.09em; color: var(--link); }
   :is(.go, .open):hover .icon--next { translate: .15rem 0; }
 
   /* Cards and grouped lists. */
@@ -47,10 +48,10 @@
   /* A disclosure. The same row everywhere: words left, chevron right. */
   .drawer { background: var(--fill); border-radius: var(--r-m); max-width: none; box-shadow: var(--lift); }
   /* The radius is set again here: a summary cannot inherit it, because the browser puts a slot of its own in between. */
-  .drawer > summary { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .6rem var(--pad-s); border-radius: var(--r-m); font: var(--type-strong); letter-spacing: -.01em; transition: background-color var(--fast) linear; }
+  .drawer > summary { display: flex; align-items: center; gap: min(.75rem, 4.3vw); min-height: 3.25rem; padding: .6rem var(--pad-s); border-radius: var(--r-m); font: var(--type-strong); letter-spacing: -.01em; transition: background-color var(--fast) linear; }
   .drawer > summary:hover { background: var(--fill-2); }
   .drawer[open] > summary { border-radius: var(--r-m) var(--r-m) 0 0; }
-  .drawer > summary > .icon { width: 1.25rem; height: 1.25rem; color: var(--ink-2); }
+  .drawer > summary > .icon { width: min(1.25rem, 7.2vw); height: auto; aspect-ratio: 1; color: var(--ink-2); }
   .drawer > summary > .drawer__sign { margin-left: auto; transition: rotate var(--calm) var(--ease); }
   .drawer[open] > summary > .drawer__sign { rotate: 180deg; }
   .drawer__in { padding: .35rem var(--pad-s) 1.25rem; display: grid; gap: var(--s6); }
@@ -61,14 +62,14 @@
   .drawer.drawer--small { background: none; box-shadow: none; width: 100%; }
   .drawer.drawer--small > summary { width: fit-content; min-height: var(--tap); padding: 0; border-radius: .25rem; gap: .4rem; color: var(--link); font: var(--type-small); font-weight: 500; }
   .drawer.drawer--small > summary:hover { background: none; text-decoration: underline; }
-  .drawer.drawer--small > summary > .drawer__sign { width: 1rem; height: 1rem; color: currentColor; }
+  .drawer.drawer--small > summary > .drawer__sign { width: 1rem; color: currentColor; }
   .drawer.drawer--small > .drawer__in { padding: .25rem 0 .75rem; }
 
   .source { display: grid; gap: var(--s2); }
   .source blockquote { font-weight: 600; max-width: var(--measure); }
   .source ul, .refs { display: grid; gap: var(--s3); }
-  .refs > li { display: flex; gap: .7rem; font: var(--type-small); max-width: 44em; }
-  .refs .icon { width: 1.125rem; height: 1.125rem; margin-top: .1rem; color: var(--ink-2); }
+  .refs > li { display: flex; gap: min(.7rem, 4vw); font: var(--type-small); max-width: 44em; }
+  .refs .icon { align-self: start; width: min(1.125rem, 6.4vw); height: auto; margin-top: .1rem; color: var(--ink-2); }
   .refs b { display: block; }
   .refs span { color: var(--ink-2); }
 
@@ -91,7 +92,7 @@
 
   /* Choose one of a few. Works without a script, because the control is a radio button inside its label. */
   .pick { display: flex; flex-wrap: wrap; gap: var(--s2); max-width: none; }
-  .pick label { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); padding: .45rem 1rem; border-radius: var(--r-pill); background: var(--fill-2); font: var(--type-small); font-weight: 500; cursor: pointer; transition: background-color var(--fast) linear, color var(--fast) linear, scale var(--fast) var(--ease); }
+  .pick label { position: relative; display: inline-flex; align-items: center; gap: min(.5rem, 2.5vw); min-height: var(--tap); padding: .45rem min(1rem, 5vw); border-radius: var(--r-pill); background: var(--fill-2); font: var(--type-small); font-weight: 500; cursor: pointer; transition: background-color var(--fast) linear, color var(--fast) linear, scale var(--fast) var(--ease); }
   .pick label:hover { background: color-mix(in srgb, var(--fill-2), var(--ink) 9%); }
   .pick label:active { scale: .97; }
   /* The real control fills its label, so a finger exploring with a screen reader finds it where it is seen. */
@@ -155,5 +156,8 @@
     .row > .row__more { flex: 1 0 100%; }
     .stamp { grid-template-columns: minmax(0, 1fr); }
     .stamp .icon { grid-row: auto; }
+    .stamp[data-status] { padding-inline: min(1rem, 5vw); }
+    /* This many lines would turn the pill into an egg that cuts into the words. */
+    .stamp[data-status='acquitted'] { border-radius: 1.25rem; }
   }
 }

@@ -23,6 +23,8 @@ await Promise.all(sheets.map(async ({ name, path, colorScheme }) => {
     await page.setViewportSize({ width, height });
     await page.goto(url + path);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    // The dark logo is only asked for once it is shown, so the page is ready before its logo is.
+    await page.waitForFunction(() => [...document.images].filter((i) => i.checkVisibility() && i.getBoundingClientRect().top < innerHeight).every((i) => i.complete && i.naturalWidth > 0));
     const input = await sharp(await page.screenshot()).resize({ height: TALL }).png().toBuffer();
     tiles.push({ input, left: x, top: 0 });
     x += Math.round((width * TALL) / height) + 14;

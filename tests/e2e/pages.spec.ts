@@ -23,7 +23,7 @@ for (const path of PAGES) {
     levels.forEach((l, i) => i && expect(l - levels[i - 1]!, `heading ${i + 1} of ${path}`).toBeLessThanOrEqual(1));
 
     // A squeezed column can stack a word one letter per line, and a card can cut a word off, and the page never scrolls sideways.
-    const lost = () => page.evaluate(() => {
+    const lost = (large = false) => page.evaluate((large) => {
       const bad: string[] = [];
       const edges = new Map<Element, [left: number, right: number]>();
       /** How far to the left and right a word inside this element can be seen. */
@@ -47,8 +47,11 @@ for (const path of PAGES) {
         range.selectNodeContents(n);
         const [left, right] = seen(n.parentElement);
         if ([...range.getClientRects()].some((r) => r.left < left - 1.5 || r.right > right + 1.5)) bad.push(`"${text.slice(0, 30)}" is cut off`);
-        // "4,66" on one line and "2" on the next is a different fact. A word of six letters fits on any line, so one that is broken was squeezed.
-        for (const m of n.parentElement!.closest('code') ? [] : n.textContent!.matchAll(/₱?\d[\d,.]*\d|(?<![\p{L}\p{N}])\p{L}{2,6}(?![\p{L}\p{N}])/gu)) {
+        // "4,66" on one line and "2" on the next is a different fact. With letters of the usual size, every word fits on a line.
+        // At twice the size, words of up to six letters do, and so does every headline, every fold-out's label, every status, and every opinion.
+        const whole = !large || n.parentElement!.closest('h1, h2, h3, h4, .clock__what, .leaf__month, summary, .stamp, .pick, .means dt, .years');
+        for (const m of n.parentElement!.closest('code') ? [] : n.textContent!.matchAll(/₱?\d[\d,.]*\d|(?<![\p{L}\p{N}])\p{L}{2,}(?![\p{L}\p{N}])/gu)) {
+          if (!whole && /^\p{L}{7}/u.test(m[0])) continue;
           range.setStart(n, m.index);
           range.setEnd(n, m.index + m[0].length);
           if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`"${m[0]}" is broken`);
@@ -58,8 +61,33 @@ for (const path of PAGES) {
         const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
         if (lines > 1 && text.length / lines < 3) bad.push(`"${text.slice(0, 30)}" on ${lines} lines`);
       }
+      // An arrow on a line of its own points at nothing. And a link that fits on one line has no reason to take two.
+      for (const icon of document.querySelectorAll('.go .icon, .open .icon')) {
+        if (!icon.checkVisibility({ visibilityProperty: true })) continue;
+        const link = icon.closest<HTMLElement>('.go, .open')!;
+        const name = `"${link.textContent!.trim().slice(0, 40)}"`;
+        const lines = () => {
+          const all: DOMRect[] = [];
+          const words = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+          for (let n = words.nextNode(); n; n = words.nextNode()) {
+            if (!n.textContent!.trim() || n.parentElement!.closest('.hidden')) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            all.push(...range.getClientRects());
+          }
+          return all;
+        };
+        const now = lines();
+        if (icon.getBoundingClientRect().top > now.at(-1)!.bottom - 4) bad.push(`the arrow of ${name} stands alone`);
+        if (now.at(-1)!.top < now[0]!.bottom - 4) continue;
+        const room = link.parentElement!;
+        link.style.whiteSpace = 'nowrap';
+        const needed = lines().at(-1)!.right + parseFloat(getComputedStyle(link).paddingRight);
+        link.style.whiteSpace = '';
+        if (needed < room.getBoundingClientRect().right - parseFloat(getComputedStyle(room).paddingRight) - 1) bad.push(`${name} takes two lines and needs one`);
+      }
       return bad;
-    });
+    }, large);
     // 280 and 344 are the outer screens of folding phones. 320 is a 1280px window at 400% zoom.
     const widths = info.project.name === 'phone' ? [280, 320, 344, 360, 412, 600] : [768, 820, 1024, 1180, 1440, 2560, 3840];
     for (const width of widths) {
@@ -70,6 +98,9 @@ for (const path of PAGES) {
     await page.setViewportSize(info.project.use.viewport!);
     // Everything that folds out is open from here on, because what is inside it has to work too.
     await page.locator('details').evaluateAll((all) => all.forEach((d) => { (d as HTMLDetailsElement).open = true; }));
+    const narrow = info.project.name === 'phone' ? 280 : 768;
+    await page.setViewportSize({ width: narrow, height: 800 });
+    expect(await lost(), `lost words at ${narrow}px with everything open`).toEqual([]);
     // Text at twice the size. Then the same before Inter lands, when a font the phone already has stands in for it.
     const style = (css: Record<string, string>) => page.locator('html').evaluate((e, css) => Object.entries(css).forEach(([k, v]) => e.style.setProperty(k, v)), css);
     await style({ 'font-size': '200%' });
@@ -79,7 +110,7 @@ for (const path of PAGES) {
       for (const width of info.project.name === 'phone' ? [360] : [768, 1440]) {
         await page.setViewportSize({ width, height: 800 });
         expect(await sideways(page), `sideways scroll at ${width}px with 200% text ${state}`).toBeLessThanOrEqual(0);
-        expect(await lost(), `lost words at ${width}px with 200% text ${state}`).toEqual([]);
+        expect(await lost(true), `lost words at ${width}px with 200% text ${state}`).toEqual([]);
       }
     }
     await page.setViewportSize(info.project.use.viewport!);
@@ -88,7 +119,7 @@ for (const path of PAGES) {
     const browser = await page.context().newCDPSession(page);
     await browser.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
     expect(await sideways(page), 'sideways scroll when the browser is set to large text').toBeLessThanOrEqual(0);
-    expect(await lost(), 'lost words when the browser is set to large text').toEqual([]);
+    expect(await lost(true), 'lost words when the browser is set to large text').toEqual([]);
     await browser.send('Page.setFontSizes', { fontSizes: { standard: 16 } });
 
     for (const colorScheme of ['light', 'dark'] as const) {

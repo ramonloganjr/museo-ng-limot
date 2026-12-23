@@ -72,7 +72,7 @@ const called = (p: Area['places'][number]) => (p.kind === 'province' ? (fil ? `L
       <li>{fil ? `Bubuksan ng link ang mismong pahina ng ulat ng COA, sa kopya ng BetterGov.PH. PDF ito na ${Math.floor(Math.min(...sizes))} hanggang ${Math.ceil(Math.max(...sizes))} MB.` : `A link opens the exact page of the COA report, in BetterGov.PH's copy. Each PDF is ${Math.floor(Math.min(...sizes))} to ${Math.ceil(Math.max(...sizes))} MB.`}</li>
       <li>{fil ? <>Galing sa COA ang mga ulat. Hindi opisyal ang talahanayan ng BetterGov.PH na pinagtugmaan namin, bersiyon ng {formatDate(a.dataset.updatedOn, lang)}.</> : <>The reports are COA's. The BetterGov.PH table we matched them with is not official. Its version is {formatDate(a.dataset.updatedOn, lang)}.</>}</li>
     </ul>
-    <a class="go" href={`${href('/bayan/', lang)}#pinagmulan`}>{fil ? 'Paano namin sinuri' : 'How we checked it'}<Icon name="next" /></a>
+    <a class="go" href={`${href('/bayan/', lang)}#pinagmulan`}>{fil ? 'Paano namin sinuri' : 'How we checked it'}<Icon name="next" class="icon--next" /></a>
   </section>
 
   {near.length > 0 && <section class="part" aria-labelledby="malapit">

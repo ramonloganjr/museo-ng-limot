@@ -92,6 +92,22 @@ test('when the list cannot load the finder says so, offers another try, and the 
   await expect(again).toBeHidden();
 });
 
+test('the letters of a town are as large in its row, and in the list of the finder, as in the key', async ({ page }, info) => {
+  const letters = (where: string) => page.locator(`${where} .marks i`).evaluateAll((all) => all.map((e) => e.getBoundingClientRect().width / parseFloat(getComputedStyle(document.documentElement).fontSize)));
+  for (const width of info.project.name === 'phone' ? [320, 360, 412, 600] : [768, 1024, 1440, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/bayan/');
+    const key = Math.min(...await letters('.means'));
+    await page.getByLabel('Lalawigan, lungsod, o bayan').fill('san fernando');
+    await expect(page.locator('.finder__hits li').first()).toBeVisible();
+    expect(Math.min(...await letters('.finder__hits')), `found at ${width}px`).toBeCloseTo(key, 1);
+    await page.goto('/bayan/cebu/');
+    const rows = await letters('.town-row > summary');
+    expect(rows.length, `rows at ${width}px`).toBeGreaterThan(9);
+    expect(Math.min(...rows), `rows at ${width}px`).toBeCloseTo(key, 1);
+  }
+});
+
 test('without a script the provinces lead to every record', async ({ browser, baseURL }) => {
   // Without motion, because Playwright presses the next page while the two still dissolve into each other.
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });

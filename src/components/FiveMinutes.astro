@@ -28,8 +28,8 @@ const fil = lang === 'fil';
   .five__time { display: flex; align-items: center; gap: .5rem; font: var(--type-small); font-weight: 600; color: var(--link); }
   .five__time .icon { width: 1.25rem; height: 1.25rem; }
   .five ol { counter-reset: s; display: grid; gap: var(--s4); }
-  .five li { counter-increment: s; position: relative; padding-left: 2.5rem; }
-  .five li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: color-mix(in srgb, var(--link) 16%, transparent); font: 600 .875rem/1 var(--font); }
+  .five li { counter-increment: s; position: relative; padding-left: min(2.5rem, 17vw); }
+  .five li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: min(1.625rem, 12.5vw); aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--link) 16%, transparent); font: 600 .875rem/1 var(--font); }
   /* The arrow follows the last word, so a long name can wrap on a narrow phone. */
   .five .btn { display: inline-block; margin-top: var(--s2); padding-block: .78rem; text-wrap: balance; }
   .five .btn .icon { display: inline-block; margin: 0 -.15rem 0 .35rem; vertical-align: -.22em; }

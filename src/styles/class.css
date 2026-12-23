@@ -33,6 +33,8 @@
 @container page (min-width: 60rem) { .plan__part { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
 
 /* The sheet is white paper in both colour schemes, so what prints is what you see. */
+/* The desk starts right under the bar, so the wash would be a blue stripe between the two. */
+body:has(.desk) { background: var(--canvas); }
 .desk { margin-top: calc(clamp(1.75rem, 1.1rem + 2.8vw, 4rem) * -1); margin-bottom: calc(var(--section) * -1); padding: var(--s5) var(--gutter) clamp(2.5rem, 5vw, 5rem); background: var(--fill-2); }
 .desk__tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s6); max-width: 54rem; margin: 0 auto var(--s5); }
 .desk .head__back { margin-block: 0; }
@@ -42,13 +44,14 @@
 .quiz__who span { flex: 1 1 9rem; border-bottom: 1px solid var(--ink); padding-bottom: .15rem; min-height: 2.2rem; }
 .quiz__who span:first-child { flex: 3 1 14rem; }
 .quiz__items { counter-reset: q; display: grid; gap: var(--s6); }
-.quiz__items > li { counter-increment: q; position: relative; padding-left: 2rem; display: grid; gap: var(--s2); max-width: none; break-inside: avoid; }
+.quiz__items > li { counter-increment: q; position: relative; padding-left: min(2rem, 10vw); display: grid; gap: var(--s2); max-width: none; break-inside: avoid; }
 .quiz__items > li::before { content: counter(q) '.'; position: absolute; left: 0; font-weight: 700; }
 .quiz__ask { font-weight: 600; max-width: none; }
 .quiz__opts { display: grid; gap: .35rem; }
-.quiz__opts li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .6rem; max-width: none; }
-.quiz__right { display: flex; align-items: flex-start; gap: .5rem; }
+.quiz__opts li { display: grid; grid-template-columns: min(1.25rem, 8vw) minmax(0, 1fr); gap: min(.6rem, 3.5vw); max-width: none; }
+.quiz__right { display: flex; align-items: flex-start; gap: min(.5rem, 2.8vw); }
 .quiz__right .icon { color: var(--link); margin-top: .1rem; }
+@container page (max-width: 14rem) { .quiz__right .icon { display: none; } }
 .quiz__lines { width: 100%; height: 10rem; }
 .quiz__lines path { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .45; }
 .quiz__foot { border-top: 1px solid var(--hair); padding-top: var(--s3); max-width: none; }

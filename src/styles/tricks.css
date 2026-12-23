@@ -3,13 +3,15 @@
 .trick { container-type: inline-size; display: grid; gap: var(--s5); align-content: start; }
 .trick:target { box-shadow: 0 0 0 3px var(--link); }
 .trick__what { display: grid; gap: var(--s2); justify-items: start; }
+/* A card is narrower than the page, so the name is fitted to the card. */
+.trick h2 { font-size: min(var(--size-head), 14.3cqi); }
 .trick__often { display: grid; gap: var(--s2); }
 .often { width: 100%; height: .375rem; border-radius: 1rem; fill: var(--fill-2); }
 .often__n { fill: var(--link); }
 .trick__list { display: grid; gap: var(--s2); align-content: start; }
 .trick__list h3 { font: var(--type-strong); }
-.trick__list li { display: flex; gap: .6rem; }
-.trick__list li > .icon { margin-top: .2rem; color: var(--ink-2); }
+.trick__list li { display: flex; gap: min(.6rem, 3.4vw); }
+.trick__list li > .icon { align-self: start; width: min(1.375rem, 7.8vw); height: auto; margin-top: .2rem; color: var(--ink-2); }
 @container page (min-width: 48rem) {
   .tricks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trick:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); grid-template-rows: 1fr auto auto; }
