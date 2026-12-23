@@ -71,6 +71,7 @@ This is normal for tables read from PDFs, and it is why one reading is not enoug
 ## What this costs
 
 - **The site is bigger to build:** 425 pages instead of 255. A visitor still downloads only the pages they open.
+- **The lobby is a little heavier:** 59 KB instead of 50 on the first visit. The limit is 100.
 - **Real and sample records now live side by side.** The labels keep them apart, and the build stops if one page carries both.
 - **The class pack grew to 1.5 MB,** because it holds every province for schools without a signal.
 - **A new report needs an editor,** and sometimes a new line in `scripts/audits-places.ts` when COA spells a town differently.

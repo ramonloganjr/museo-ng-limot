@@ -1,8 +1,8 @@
 # Design review
 
-A review of the redesign, done on 2026-12-23 by the engineer who built it. **This is a self-review, so treat it as a first opinion.** The rules behind the design are in the [design system](../design/system.md), and the reasons are in [decision 0005](../decisions/0005-one-quiet-system.md).
+A review of the redesign, the blue look, and the town audits, done on 2026-12-23 by the engineer who built them. **This is a self-review, so treat it as a first opinion.** The rules behind the design are in the [design system](../design/system.md), and the reasons are in decisions [0005](../decisions/0005-one-quiet-system.md) and [0006](../decisions/0006-blue-two-themes-real-records.md).
 
-Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. Rebuild them with `npm run review:shots`. The earlier reviews, with the old look, are in the history at commit `76cade9`.
+Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. Rebuild them with `npm run review:shots`. The earlier reviews are in the history: the first look at commit `76cade9`, and the one before the blue at `fbe3711`.
 
 ## Page by page
 
@@ -26,13 +26,29 @@ Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. 
 | [Nasaan Na Sila?](nasaan.png) | A filtered list. The statuses tie it to the records | Close |
 | [Directory](silid.png) | A list of rooms with one icon each | Close |
 | [Klase](klase.png), [a lesson](aralin.png), [a quiz](pagsusulit.png) | Lessons by length, and a sheet made for paper | Close |
+| [Town audits](bayan.png), [one province](bayan-cebu.png) | A box for the name of your town, then nine years of audit opinions as letters | Passes |
 | [Tanong sa Museo](tanong.png) | A question box. What it answers, and what it refuses, is its own | Close |
 | [Metodo](metodo.png), [a memo](memo.png), [search](hanap.png), [offline](offline.png), [not found](404.png) | Plain pages, on purpose | Close |
+
+Eight pages are here in dark mode too: [lobby](lobby-dark.png), [Pork Barrel Room](room-dark.png), [a case](kaso-dark.png), [town audits](bayan-dark.png), [one province](bayan-cebu-dark.png), [a trick](paraan-ghost-dark.png), [Boses ng Baha](boses-dark.png), and [Tanong](tanong-dark.png).
 
 ## Found while checking, and fixed
 
 | Problem | Why it mattered |
 |---|---|
+| On tablets and desktops, the letters of the town audits were 8 pixels wide instead of 20 | Nobody could read the years there. A test now compares them with the key, on every width |
+| At the top of a page, the bar was a stripe of a stronger blue | Its glass changed the blue behind it. In Firefox, and with reduced motion, the label above it was a second stripe. Quiz pages had one under the bar, and pages too short to scroll kept theirs. Label, bar, and page now share one ground |
+| With text at 200% on a phone, long words in headings broke in two: "11 sentim", and under it "o lang" | The first line of the museum was hard to read for the people who need large text most. Headlines now stop growing where their longest word still fits, and a test checks every heading, status, and audit opinion |
+| The frame around "Napawalang-sala" became an egg with large text, and cut into the words | An acquittal must be as easy to read as a charge. The frame keeps its own shape and stays clear of the words |
+| On a folded phone, "Dumating" and "Lighthouse" broke in two, and "pahina 267" took two lines | The columns beside them were wider than what they hold. A test now checks every word on every page at that size |
+| On some widths, the arrow at the end of a link dropped to a line of its own | It pointed at nothing. A test now looks for that on every page |
+| The icons of the "not found" and "offline" pages almost vanished into the blue at the top | Those pages have little else to show. The tile behind the icon is white now, and grey in the dark |
+| With a phone held sideways, the top bar took three lines, and the appearance menu hung off the left edge | Nobody on a small phone could have used the setting. A test now opens it on short and narrow screens |
+| Between 417 and 440 pixels wide, the top bar broke into two lines | The new logo is wider than the old name. The long labels now start a little later |
+| Town pages scrolled sideways, and words broke, with text at 200% | Nine tiles in a row do not shrink by themselves. They do now, and the year table stacks |
+| Over the dark water in Boses ng Baha, the words on the tab bar were too pale | The bar is see-through. Its glass is thicker now, and the contrast is right over every band |
+| In high contrast mode, the key of the audit chart had no colours, and some cards had two frames | The chart could not be read there. It can now |
+| On paper, the key of the audit chart was blank, and town rows were as tall as buttons | Nobody taps on paper. The rows closed up, and a town stays on one sheet |
 | Printing the Pork Barrel Room halfway through its map said ₱1.00 was left, beside a finished journey | A false sum on paper. Every printed drawing is the finished one now, and a test checks it |
 | With text at 200%, the receipt in the same room cut off its amounts | The card hid what did not fit, so no test saw it. The tests now look for words that are cut off, on every page, with every fold-out open |
 | Until the font arrived, eight pages with text at 200% were wider than the screen | Slow phones wait longest for the font. The tests now cover that moment too |
@@ -52,18 +68,22 @@ Each sheet shows the first screen at 280, 360, 768, 1440, and 2560 pixels wide. 
 
 ## How it was checked
 
-- **By eye:** these 27 sheets, dark mode, Lite Mode, high contrast, 200% text, and printed pages.
-- **By tests, on every page:** contrast, target sizes, sideways scrolling, and words that are cut off or broken, from 280 to 3840 pixels.
+- **By eye:** these 37 sheets, all 51 kinds of page in light and dark, Lite Mode, high contrast, 200% text, and printed pages.
+- **By tests, on every page:** contrast, target sizes, sideways scrolling, and words that are cut off or broken, from 280 to 3840 pixels. The birth years and the provinces are two templates printed many times, so seven of those pages stand for the rest. All 168 province pages were checked once as well.
+- **By comparing:** on every kind of page, light looks the same whether the device or the visitor chose it, and so does dark.
 - **By keyboard:** the whole walk is a test. Every stop is visible, in order, and never hidden behind a bar.
 - **In three browsers:** all tests in Chromium, and the main paths in Firefox and in WebKit, the engine Safari uses.
 
 ## Still weak
 
 - **No visitor has tested any of this.** Watch five people use it on their own phones before launch.
-- **Nobody has used it with a screen reader, or on a real iPhone.** Only tools checked the structure, and WebKit on Windows is not Safari on a phone. It cannot play the recordings at all.
+- **Nobody has used it with a screen reader, or on a real iPhone.** Only tools checked the structure, and WebKit on Windows is not Safari on a phone. It cannot play the recordings at all, and it draws every variable font thin, even Microsoft's own. So nobody has seen how heavy the headings look on an iPhone.
 - **Rooms are harder to tell apart at first glance than before.** The drawings have to carry that, and they are still [placeholders made by code](../art-briefs.md).
+- **In the lobby, the red label says that everything is fictional, above one card with real records.** The owner asked to keep its words, so the card says TOTOONG REKORD itself. The conflict ends when the samples go.
+- **No auditor has read how the museum explains an audit opinion.** One should, before launch.
 - **Nasaan Na Sila is long:** many screens for only six cases. With fifty cases it will need pages.
 - **Limot Wrapped has little to say with six cases.**
+- **With text at 200% on a small phone, a few long words in the text still break in two,** above all in the bingo squares. Nothing is lost, but it is not pretty.
 - **Tanong declines more than a visitor may like.** It prefers silence to a guess. Real questions from real people should be added to it.
 - **The three recordings are sounds made by a computer.** The room has no weight until a person speaks in it.
 - **The Filipino was written by the engineer.** A native editor should read it aloud, above all the story, the bingo lines, and the refusals in Tanong. A teacher should try the quizzes.
